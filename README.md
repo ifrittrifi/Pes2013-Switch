@@ -1,0 +1,32 @@
+# PES 2013 — port Nintendo Switch (Pes2013-Switch)
+
+Rekompilasi statis *Pro Evolution Soccer 2013* (Xbox 360, `default.xex` versi 0x3, Title ID `0x4B4E084C`)
+dari PowerPC ke C++ (XenonRecomp), dibangun sebagai NRO libnx dengan driver Vulkan NVK dari
+[MesaBO2-Switch](https://github.com/ifrittrifi/MesaBO2-Switch). Basisnya
+[Pes2017-Switch](https://github.com/ifrittrifi/Pes2017-Switch).
+
+**Status: belum pernah dibangun dengan devkitA64 dan belum pernah dijalankan di konsol.**
+Rincian ada di [docs/PORTING.md](docs/PORTING.md).
+
+## Build
+
+Actions → **Build Switch NRO (full rebuild, manual)** → Run workflow. Hasilnya artifact `pes2013-nro`
+(`pes2013.nro` dan `pes13.map`).
+
+Membuat ulang `ppc/` dari `default.xex` (cmake, clang, python3, openssl):
+
+```bash
+RECOMPILE_ONLY=1 ./build.sh
+```
+
+## Menjalankan
+
+1. Salin `pes2013.nro` ke `sdmc:/switch/pes2013/`.
+2. Salin `default.xex` dan semua file data dari disc sendiri (`dt*.img`, dll.) ke `sdmc:/switch/pes2013/game/`.
+3. Buka lewat hbmenu dalam mode aplikasi penuh (tahan **R** saat membuka game).
+4. Log: `sdmc:/switch/pes2013/pes2013-switch.log`; kalau crash juga `crash.log`.
+   Kirim bersama `pes13.map` dari build yang sama.
+
+Pengaturan ada di `sdmc:/switch/pes2013/config.ini` (kunci berawalan `pes2013_`), dibuat otomatis.
+
+Lisensi: GPL-3.0-only. *Pro Evolution Soccer 2013* milik Konami.
