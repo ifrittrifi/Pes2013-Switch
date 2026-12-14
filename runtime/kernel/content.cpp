@@ -151,8 +151,9 @@ PPC_FUNC(__imp__XamContentGetDeviceState)
     const uint32_t deviceId = ctx.r3.u32;
     const uint32_t result = (deviceId == kSaveDeviceId) ? X_ERROR_SUCCESS
                                                         : X_ERROR_DEVICE_NOT_CONNECTED;
+    // With an overlapped block the call is asynchronous, and the title looks for exactly "pending".
     CompleteOverlapped(ctx.r4.u32, result);
-    ctx.r3.u64 = result;
+    ctx.r3.u64 = ctx.r4.u32 ? X_ERROR_IO_PENDING : result;
 }
 
 // XDEVICE_DATA { id, type, totalBytes, freeBytes, friendlyName[28] }. The title

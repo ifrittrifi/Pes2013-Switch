@@ -5,6 +5,8 @@
 // (online::Live()), the player is signed in to Live and XAM stands in for the
 // parts of it a private match needs: sessions, invitations, and Live storage
 // kept on this machine.
+#include <thread>
+#include <chrono>
 #include <ppc_recomp_shared.h>
 #include "kernel.h"
 #include "objects.h"
@@ -367,7 +369,20 @@ PPC_FUNC(__imp__XamShowDeviceSelectorUI)
     if (auto* deviceId = GuestPtr<be32>(ctx.r7.u32)) *deviceId = kSaveDeviceId;
     const uint32_t overlapped = ctx.r8.u32;
     if (!overlapped) { ctx.r3.u64 = X_ERROR_SUCCESS; return; }
-    CompleteOverlapped(overlapped, X_ERROR_SUCCESS);
+    LOGW("xam: device selector: user %u, type %u, flags %08X, overlapped %08X", ctx.r3.u32, ctx.r4.u32,
+         ctx.r5.u32, overlapped);
+    // As the console (and Xenia) do it: the call is pending while a system dialog opens and closes,
+    // and the title hears both through XN_SYS_UI.
+    auto* pending = GuestPtr<XOverlapped>(overlapped);
+    pending->result = X_ERROR_IO_PENDING;
+    if (auto event = LookupHandleAs<Event>(uint32_t(pending->event))) event->Reset();
+    PostNotification(0x9, 1);
+    std::thread([overlapped] {
+        std::this_thread::sleep_for(std::chrono::milliseconds(100));
+        CompleteOverlapped(overlapped, X_ERROR_SUCCESS);
+        std::this_thread::sleep_for(std::chrono::milliseconds(100));
+        PostNotification(0x9, 0);
+    }).detach();
     ctx.r3.u64 = X_ERROR_IO_PENDING;
 }
 PPC_FUNC(__imp__XamShowMessageBoxUIEx)     { ctx.r3.u64 = X_ERROR_NOT_FOUND; }

@@ -632,13 +632,39 @@ namespace
 
 PPC_FUNC(__imp__XamShowKeyboardUI)
 {
-    // (User, Flags, Default, Title, Description, Buffer, Length, Overlapped). On the phone the app shows a
-    // text dialog; the answer is written into Buffer as big-endian UTF-16 and the overlapped completed.
-    const uint32_t defaultText = ctx.r5.u32, title = ctx.r6.u32, description = ctx.r7.u32;
+    // (User, Flags, Default, Title, Description, Buffer, Length, Overlapped). The console's own keyboard
+    // asks; the answer is written into Buffer as big-endian UTF-16 and the overlapped completed.
+    // PES 2013 asks for the Personal Data name right after the match level: answering "cancelled"
+    // sends it back to the match level for ever.
     const uint32_t buffer = ctx.r8.u32, length = ctx.r9.u32, overlapped = ctx.r10.u32;
-    (void)defaultText; (void)title; (void)description; (void)buffer; (void)length;
-    if (overlapped) { CompleteOverlappedEx(overlapped, X_ERROR_CANCELLED, X_ERROR_CANCELLED, 0); ctx.r3.u64 = X_ERROR_IO_PENDING; }
-    else ctx.r3.u64 = X_ERROR_CANCELLED;
+    if (!buffer || length < 2)
+    {
+        if (overlapped) { CompleteOverlappedEx(overlapped, X_ERROR_SUCCESS, X_ERROR_CANCELLED, 0); ctx.r3.u64 = X_ERROR_IO_PENDING; }
+        else ctx.r3.u64 = X_ERROR_CANCELLED;
+        return;
+    }
+    std::string initial = GuestWideString(ctx.r5.u32, 64);
+    if (initial.empty()) initial = "Player";
+    LOGW("keyboard: asked for up to %u characters (default \"%s\")", length - 1, initial.c_str());
+
+    const KeyboardRequest request{ buffer, length, overlapped, {} };
+    PostNotification(kXnSysUi, 1);
+    if (!overlapped)
+    {
+        std::string text;
+        const bool ok = platform::AskText(initial, length - 1, text);
+        Answer(request, ok, text);
+        ctx.r3.u64 = ok ? X_ERROR_SUCCESS : X_ERROR_CANCELLED;
+        return;
+    }
+    Store32(overlapped, X_ERROR_IO_PENDING);
+    if (auto event = LookupHandleAs<Event>(Load32(overlapped + 12))) event->Reset();
+    std::thread([request, initial] {
+        std::string text;
+        const bool ok = platform::AskText(initial, request.length - 1, text);
+        Answer(request, ok, text);
+    }).detach();
+    ctx.r3.u64 = X_ERROR_IO_PENDING;
 }
 
 // XamInputGetKeystrokeEx is in keystroke.cpp.

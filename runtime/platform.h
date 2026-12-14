@@ -1,6 +1,7 @@
 #pragma once
 // The few things the runtime asks of the host system that Linux and Windows
 // spell differently. Everything else goes through the C++ library or SDL.
+#include <string>
 #include <cstddef>
 #include <cstdint>
 
@@ -15,6 +16,9 @@ namespace platform
     const char* ConfigSummary();
 
     // The system's id for the calling thread, as a profiler shows it.
+    // Ask the player for a line of text (UTF-8). False when they cancel.
+    bool AskText(const std::string& initial, uint32_t maxChars, std::string& out);
+
     uint32_t ThreadId();
     bool IsMainThread();
     // Up to fifteen characters are kept on Linux.

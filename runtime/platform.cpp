@@ -20,6 +20,13 @@
 
 void platform::Initialise() {}
 const char* platform::ConfigSummary() { return ""; }
+// No on-screen keyboard here: the title's own suggestion is the answer.
+bool platform::AskText(const std::string& initial, uint32_t maxChars, std::string& out)
+{
+    out = initial.substr(0, maxChars);
+    return true;
+}
+
 uint32_t platform::ThreadId() { return uint32_t(gettid()); }
 bool platform::IsMainThread() { return gettid() == getpid(); }
 

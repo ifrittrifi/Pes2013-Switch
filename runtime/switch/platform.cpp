@@ -249,6 +249,21 @@ void platform::Initialise()
     switch_input::Initialize();
 }
 
+bool platform::AskText(const std::string& initial, uint32_t maxChars, std::string& out)
+{
+    SwkbdConfig keyboard;
+    if (R_FAILED(swkbdCreate(&keyboard, 0))) return false;
+    swkbdConfigMakePresetDefault(&keyboard);
+    swkbdConfigSetInitialText(&keyboard, initial.c_str());
+    swkbdConfigSetStringLenMax(&keyboard, maxChars < 32 ? maxChars : 32);
+    char text[256] = {};
+    const Result result = swkbdShow(&keyboard, text, sizeof text);
+    swkbdClose(&keyboard);
+    if (R_FAILED(result) || !text[0]) return false;
+    out = text;
+    return true;
+}
+
 uint32_t platform::ThreadId()
 {
     return CurrentThreadId();
