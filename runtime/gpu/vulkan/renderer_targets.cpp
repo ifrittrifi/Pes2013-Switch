@@ -1010,6 +1010,18 @@ namespace vk::renderer::detail
     // The Xenos clears the EDRAM surface as part of the resolve that reads it
     // (bits 8 and 9 of RB_COPY_CONTROL). Without the clear every frame is drawn
     // on top of the last.
+    void ClearForNextTile(Target& colour, Target& depth)
+    {
+        EndPass();
+        // Every row, whatever the dirty tracking holds.
+        colour.dirtyA = depth.dirtyA = depth.dirtyS = UINT32_MAX;
+        const bool colourDone = ClearRows(colour, colour.height, true, 0.0f, false, 0);
+        const bool depthDone = ClearRows(depth, depth.height, false, 1.0f, true, 0);
+        if (depthDone) MarkWholeClear(depth, true, 1.0f, true, 0);
+        static uint32_t told = 0;
+        if (told++ < 4) LOGI("tile: cleared before the next one (colour %d, depth %d)", colourDone, depthDone);
+    }
+
     void ClearAfterResolve(const gpu::RegisterFile& r, const gpu::CopyControl& control)
     {
         if (g_dumpDraws)

@@ -778,6 +778,8 @@ namespace vk::renderer::detail
     bool BeginFrame();
     void OpenGuestQuery();
     void EndPass();
+    // Colour to zero and depth to the far plane, whole, before a later tile draws into them.
+    void ClearForNextTile(Target& colour, Target& depth);
     // See renderer_frame.cpp: the start of each segment's command buffer, and
     // the end of a segment at a point the command processor reports work done.
     void BeginSegmentBuffer();
