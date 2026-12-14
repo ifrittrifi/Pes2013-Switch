@@ -963,19 +963,6 @@ void vk::renderer::Draw(const gpu::RegisterFile& r, const gpu::DrawCall& call)
     // depth image made under another count is reused; a framebuffer cannot mix
     // them.
     if (colourTarget->samples != depthTarget->samples) { Skip("sample counts differ"); return; }
-    // The 2x scene is drawn as two tiles over the same memory. On the console the second starts
-    // from a cleared surface; here it kept the first's depth and colour, so wherever the second
-    // tile's picture was not nearer, the first tile's showed through: two different halves.
-    if (surface.Pitch() == 640 && surface.MsaaSamples() == 1)
-    {
-        static uint32_t lastOffset = 0;
-        const uint32_t offset = r[gpu::PA_SC_WINDOW_OFFSET];
-        if (offset != lastOffset)
-        {
-            lastOffset = offset;
-            if (offset) ClearForNextTile(*colourTarget, *depthTarget);
-        }
-    }
     const uint32_t passWidth = std::min(colourTarget->width, depthTarget->width);
     const uint32_t passHeight = std::min(colourTarget->height, depthTarget->height);
     // What this draw touches of the pass, in the title's pixels and rounded up to
