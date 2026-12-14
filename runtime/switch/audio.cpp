@@ -126,8 +126,16 @@ bool switch_audio::Submit(const float* input, uint32_t samples)
     if (!input || samples != kSamplesPerFrame) return false;
     std::lock_guard<std::mutex> guard(g_lock);
     if (!g_initialised) return false;
-    if (!g_freeCount) Reclaim();
+    Reclaim();
     if (!g_freeCount) return false;
+    // Every ten seconds (1875 frames): how often the output had run dry before this frame.
+    static uint32_t submitted = 0, dry = 0;
+    if (!g_outstanding) ++dry;
+    if (++submitted == 1875)
+    {
+        LOGI("audio: last %u frames: %u found the queue empty, %u queued now", submitted, dry, g_outstanding);
+        submitted = dry = 0;
+    }
 
     AudioOutBuffer* buffer = g_free[--g_freeCount];
     auto* output = static_cast<int16_t*>(buffer->buffer);

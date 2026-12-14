@@ -6,6 +6,8 @@
 // frames are dropped (the device has stalled, or there is none); the callback
 // still runs at the nominal rate either way, because the title's sound state
 // machines advance inside it and a silent run must still finish its sounds.
+#include <deque>
+#include <array>
 #include <ppc_recomp_shared.h>
 #include "audio.h"
 #include "../diagnostics.h"
@@ -51,6 +53,11 @@ namespace
     constexpr uint32_t kHighWaterFrames = 48;   // drop above this (256 ms)
 
     constexpr uint32_t kMaxClients = 8;
+#ifdef __SWITCH__
+    std::mutex g_mixLock;
+    std::atomic<uint32_t> g_activeClients{ 0 };
+    std::deque<std::array<float, 6 * 256>> g_pending[kMaxClients];
+#endif
     constexpr uint32_t kHandleTag = 0x41550000u;
     // Twice what a guest thread gets: the mixer's frames are deep, and an
     // overflow here lands in whichever allocation sits below the stack.
@@ -254,6 +261,9 @@ uint32_t apu::audio::RegisterClient(uint32_t callback, uint32_t callbackContext)
         // the title has finished setting its object up.
         c.next = Clock::now() + std::chrono::milliseconds(100);
         c.inUse = true;
+#ifdef __SWITCH__
+        g_activeClients.fetch_or(1u << i);
+#endif
         EnsureWorker();
         g_wake.notify_all();
         LOGK("audio: client %u registered, callback %08X context %08X", i, callback, callbackContext);
@@ -271,8 +281,54 @@ void apu::audio::UnregisterClient(uint32_t handle)
     Client& c = g_clients[i];
     if (!c.inUse) return;
     c = Client{};
+#ifdef __SWITCH__
+    g_activeClients.fetch_and(~(1u << i));
+    {
+        std::lock_guard<std::mutex> mixGuard(g_mixLock);
+        g_pending[i].clear();
+    }
+#endif
     LOGK("audio: client %u unregistered", i);
 }
+
+#ifdef __SWITCH__
+namespace
+{
+    // One output stream, several clients (PES 2013 registers two): their frames are
+    // added together. Queued one after another they arrive twice as fast as they play,
+    // and what does not fit is dropped -- a constant crackle.
+    constexpr size_t kMixWait = 4;      // frames a client may be ahead before the others are not waited for
+
+    void MixAndSubmit(uint32_t client, const float* frame)
+    {
+        std::lock_guard<std::mutex> guard(g_mixLock);
+        auto& mine = g_pending[client].emplace_back();
+        std::memcpy(mine.data(), frame, sizeof(float) * kFrameFloats);
+        for (;;)
+        {
+            const uint32_t active = g_activeClients.load();
+            bool any = false, all = true, ahead = false;
+            for (uint32_t c = 0; c < kMaxClients; ++c)
+            {
+                if (!(active & (1u << c))) continue;
+                if (g_pending[c].empty()) { all = false; continue; }
+                any = true;
+                if (g_pending[c].size() > kMixWait) ahead = true;
+            }
+            if (!any || !(all || ahead)) return;
+            alignas(16) float mix[kFrameFloats] = {};
+            for (uint32_t c = 0; c < kMaxClients; ++c)
+            {
+                if (!(active & (1u << c)) || g_pending[c].empty()) continue;
+                for (uint32_t i = 0; i < kFrameFloats; ++i) mix[i] += g_pending[c].front()[i];
+                g_pending[c].pop_front();
+            }
+            if (switch_audio::QueuedFrames() > kHighWaterFrames || !switch_audio::Submit(mix, kSamplesPerChannel))
+                g_dropped++;
+        }
+    }
+}
+#endif
 
 void apu::audio::SubmitFrame(uint32_t handle, uint32_t samplesGuestAddress)
 {
@@ -281,7 +337,6 @@ void apu::audio::SubmitFrame(uint32_t handle, uint32_t samplesGuestAddress)
     g_frames++;
 #ifdef __SWITCH__
     if (!g_outputOpen) return;
-    if (switch_audio::QueuedFrames() > kHighWaterFrames) { g_dropped++; return; }
     {
         const uint32_t* in = reinterpret_cast<const uint32_t*>(guest::Base() + samplesGuestAddress);
         alignas(16) float out[kFrameFloats];
@@ -293,7 +348,7 @@ void apu::audio::SubmitFrame(uint32_t handle, uint32_t samplesGuestAddress)
                 bits = __builtin_bswap32(bits);
                 std::memcpy(&out[sample * kChannels + channel], &bits, 4);
             }
-        if (!switch_audio::Submit(out, kSamplesPerChannel)) g_dropped++;
+        MixAndSubmit(i, out);
     }
     return;
 #endif
