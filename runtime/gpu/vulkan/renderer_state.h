@@ -905,6 +905,7 @@ namespace vk::renderer::detail
     void NoteRenderSubmit();
 
     // ---- renderer_draw.cpp ----
+    void WindowOffsetOf(const gpu::RegisterFile& r, int32_t& x, int32_t& y);
     void ScissorOf(const gpu::RegisterFile& r, VkRect2D& scissor);
 
     // ---- renderer_diagnostics.cpp ----

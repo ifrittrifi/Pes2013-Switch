@@ -38,6 +38,7 @@ namespace gpu
         RB_COLOR3_INFO          = 0x2005,
         PA_SC_SCREEN_SCISSOR_TL = 0x200E,
         PA_SC_SCREEN_SCISSOR_BR = 0x200F,
+        PA_SC_WINDOW_OFFSET     = 0x2080,   // signed x and y, added to window coordinates
         PA_SC_WINDOW_SCISSOR_TL = 0x2081,
         PA_SC_WINDOW_SCISSOR_BR = 0x2082,
         RB_COLOR_MASK           = 0x2104,

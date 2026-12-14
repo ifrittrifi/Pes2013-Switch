@@ -420,7 +420,7 @@ void vk::renderer::Resolve(const gpu::RegisterFile& r)
     const gpu::CopyControl control{ r[gpu::RB_COPY_CONTROL] };
     VkRect2D rect{};
     ScissorOf(r, rect);
-    const uint32_t destination = r[gpu::RB_COPY_DEST_BASE] & ~0xFFFu;
+    uint32_t destination = r[gpu::RB_COPY_DEST_BASE] & ~0xFFFu;
     const gpu::SurfaceInfo surface{ r[gpu::RB_SURFACE_INFO] };
     const gpu::ColorInfo colour{ r[gpu::RB_COLOR_INFO] };
     // The title reads the scene's depth back as an ordinary texture: a soft
@@ -454,14 +454,22 @@ void vk::renderer::Resolve(const gpu::RegisterFile& r)
         const gpu::CopyDestInfo destInfo{ r[gpu::RB_COPY_DEST_INFO] };
         const uint32_t texelBytes = std::max(1u, gpu::TextureFormatOf(destInfo.Format()).bitsPerBlock / 8);
         const uint32_t rowBytes = destPitch.Pitch() * texelBytes;
-        uint32_t surfaceBase = destination, row = 0;
+        uint32_t surfaceBase = destination, row = 0, column = 0;
         for (const auto& [base, known] : g.resolveSurfaces)
             if (known.frame == g.frames && base < destination &&
-                destination - base < known.bytes && known.rowBytes == rowBytes && rowBytes &&
-                (destination - base) % rowBytes == 0)
+                destination - base < known.bytes && known.rowBytes == rowBytes && rowBytes)
             {
+                const uint32_t delta = destination - base;
+                // Within the first row of 32x32 macro tiles, 4 KB each: a tile
+                // beside the first one (predicated tiling), not one below it.
+                if (texelBytes == 4 && rect.extent.width < destPitch.Pitch() &&
+                    delta < rowBytes * 32 && delta % 4096 == 0)
+                    column = delta / 128;
+                else if (delta % rowBytes == 0)
+                    row = delta / rowBytes;
+                else
+                    continue;
                 surfaceBase = base;
-                row = (destination - base) / rowBytes;
                 break;
             }
         if (surfaceBase == destination && rowBytes)
@@ -474,7 +482,7 @@ void vk::renderer::Resolve(const gpu::RegisterFile& r)
         // from the draw scissor rounded down to 8, which moves with the camera;
         // writing them at row 0 moved every shadow the atlas casts by that many
         // texels, and by a different amount as the view turned.
-        const uint32_t destX = uint32_t(rect.offset.x);
+        const uint32_t destX = column + uint32_t(rect.offset.x);
         const uint32_t destY = row + uint32_t(rect.offset.y);
 
         Resolved& into = ResolveCopyFor(surfaceBase);
@@ -583,6 +591,8 @@ void vk::renderer::Resolve(const gpu::RegisterFile& r)
                     gridScaleX = gridScaleY = 2;
                 else if (sourceKey.samples == 0 && key.samples == 1 && sourceKey.pitch == key.pitch)
                     gridScaleY = 2;
+                else if (sourceKey.samples == 1 && key.samples == 2 && sourceKey.pitch == key.pitch * 2)
+                    gridScaleX = 2;
                 break;
             }
     }
@@ -627,17 +637,45 @@ void vk::renderer::Resolve(const gpu::RegisterFile& r)
     // pass into a dark bar along the bottom of the screen when aiming down
     // the sights.
     const gpu::CopyDestPitch destPitch{ r[gpu::RB_COPY_DEST_PITCH] };
-    const uint32_t destX = uint32_t(rect.offset.x);
-    const uint32_t destY = uint32_t(rect.offset.y);
+    // Where it is read from in EDRAM, and where it lands in the destination.
+    const uint32_t srcX = uint32_t(rect.offset.x);
+    const uint32_t srcY = uint32_t(rect.offset.y);
+    uint32_t destX = srcX, destY = srcY;
     const uint32_t surfaceWidth = destPitch.Pitch() ? std::min(destPitch.Pitch(), 4096u)
                                                     : destX + rect.extent.width;
     const uint32_t surfaceHeight = destPitch.Height() ? std::min(destPitch.Height(), 4096u)
                                                       : destY + rect.extent.height;
+    // Predicated tiling: a later tile's destination base points inside the surface
+    // the first tile started. It goes into that surface's image, or the title,
+    // which fetches the whole surface at the first address, sees one tile only.
+    {
+        struct Started { uint64_t frame; uint32_t pitchRegister; };
+        static std::map<uint32_t, Started> started;
+        const uint32_t pitchRegister = r[gpu::RB_COPY_DEST_PITCH];
+        const uint32_t rowBytes = destPitch.Pitch() * 4;
+        const bool colour32 = r[gpu::RB_COPY_DEST_INFO] != 0 &&
+            gpu::TextureFormatOf(gpu::CopyDestInfo{ r[gpu::RB_COPY_DEST_INFO] }.Format()).bitsPerBlock == 32;
+        const bool partial = rect.extent.width < surfaceWidth || rect.extent.height < surfaceHeight;
+        bool inside = false;
+        if (colour32 && partial && rowBytes)
+            for (const auto& [base, known] : started)
+            {
+                if (known.frame != g.frames || known.pitchRegister != pitchRegister || base >= destination) continue;
+                const uint32_t delta = destination - base, macroRow = rowBytes * 32;
+                if (delta >= rowBytes * surfaceHeight || (delta % macroRow) % 4096) continue;
+                destX = srcX + delta % macroRow / 128;
+                destY = srcY + delta / macroRow * 32;
+                destination = base;
+                inside = true;
+                break;
+            }
+        if (colour32 && partial && !inside) started[destination] = { g.frames, pitchRegister };
+    }
     const auto room = [](uint32_t size, uint32_t at) { return size > at ? size - at : 0u; };
     const uint32_t width = std::min({ rect.extent.width, room(surfaceWidth, destX),
-                                      room(source->width * gridScaleX, destX) });
+                                      room(source->width * gridScaleX, srcX) });
     const uint32_t height = std::min({ rect.extent.height, room(surfaceHeight, destY),
-                                       room(source->height * gridScaleY, destY) });
+                                       room(source->height * gridScaleY, srcY) });
     Resolved& into = ResolveCopyFor(destination);
     const bool firstThisFrame = into.writtenFrame != g.frames;
     // The copy converts to the destination's format, as the console's resolve
@@ -675,6 +713,8 @@ void vk::renderer::Resolve(const gpu::RegisterFile& r)
         SubmitIfFilling();
         return;
     }
+    // A second tile keeps the first.
+    const bool keep = into.writtenFrame == g.frames;
     into.writtenFrame = g.frames;
     into.from = sourceKey;
     into.guestFormat = destInfo.Format();
@@ -702,21 +742,22 @@ void vk::renderer::Resolve(const gpu::RegisterFile& r)
              destInfo.NumberFormat(), destInfo.ExpBias(), destInfo.Swap() ? 1 : 0, colour.ExpBias());
     }
     VkImage sourceImage = BeginReadingColour(*source,
-                                             { int32_t(destX / gridScaleX), int32_t(destY / gridScaleY) },
+                                             { int32_t(srcX / gridScaleX), int32_t(srcY / gridScaleY) },
                                              (width + gridScaleX - 1) / gridScaleX,
                                              (height + gridScaleY - 1) / gridScaleY);
     if (!sourceImage) { Skip("resolve of a multisampled surface"); SubmitIfFilling(); return; }
     // After the draws that sampled this copy's last contents.
     RecordBarrier(into.image, VK_IMAGE_ASPECT_COLOR_BIT,
-                  VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
+                  keep ? VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL : VK_IMAGE_LAYOUT_UNDEFINED,
+                  VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
                   0, VK_ACCESS_TRANSFER_WRITE_BIT, kShaderStages, VK_PIPELINE_STAGE_TRANSFER_BIT);
 
     VkImageBlit copy{};
     copy.srcSubresource = { VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1 };
     const float s = source->scale;
-    copy.srcOffsets[0] = Scaled(int32_t(destX / gridScaleX), int32_t(destY / gridScaleY), 0, s);
-    copy.srcOffsets[1] = Scaled(int32_t((destX + width) / gridScaleX),
-                                int32_t((destY + height) / gridScaleY), 1, s);
+    copy.srcOffsets[0] = Scaled(int32_t(srcX / gridScaleX), int32_t(srcY / gridScaleY), 0, s);
+    copy.srcOffsets[1] = Scaled(int32_t((srcX + width) / gridScaleX),
+                                int32_t((srcY + height) / gridScaleY), 1, s);
     copy.dstSubresource = copy.srcSubresource;
     copy.dstOffsets[0] = Scaled(int32_t(destX), int32_t(destY), 0, s);
     copy.dstOffsets[1] = Scaled(int32_t(destX + width), int32_t(destY + height), 1, s);

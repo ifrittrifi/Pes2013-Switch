@@ -200,13 +200,28 @@ namespace vk::renderer::detail
         g.frameBall = { true, 0.5f * (minX + maxX), 0.5f * (minY + maxY), radius };
     }
 
+    void WindowOffsetOf(const gpu::RegisterFile& r, int32_t& x, int32_t& y)
+    {
+        const uint32_t value = r[gpu::PA_SC_WINDOW_OFFSET];
+        x = int32_t(value << 17) >> 17;
+        y = int32_t(value << 1) >> 17;
+    }
+
     void ScissorOf(const gpu::RegisterFile& r, VkRect2D& scissor)
     {
         const gpu::ScissorCorner topLeft{ r[gpu::PA_SC_WINDOW_SCISSOR_TL] };
         const gpu::ScissorCorner bottomRight{ r[gpu::PA_SC_WINDOW_SCISSOR_BR] };
-        scissor.offset = { int32_t(topLeft.X()), int32_t(topLeft.Y()) };
-        scissor.extent = { bottomRight.X() > topLeft.X() ? bottomRight.X() - topLeft.X() : 0,
-                           bottomRight.Y() > topLeft.Y() ? bottomRight.Y() - topLeft.Y() : 0 };
+        // Predicated tiling draws the frame once per tile, each time moved by the
+        // window offset (as Xenia's GetScissor has it). Bit 31 of the top-left
+        // corner says the scissor is already in surface coordinates.
+        int32_t offsetX = 0, offsetY = 0;
+        if (!(topLeft.value >> 31)) WindowOffsetOf(r, offsetX, offsetY);
+        const int32_t left = std::max(int32_t(topLeft.X()) + offsetX, 0);
+        const int32_t top = std::max(int32_t(topLeft.Y()) + offsetY, 0);
+        const int32_t right = std::max(int32_t(bottomRight.X()) + offsetX, left);
+        const int32_t bottom = std::max(int32_t(bottomRight.Y()) + offsetY, top);
+        scissor.offset = { left, top };
+        scissor.extent = { uint32_t(right - left), uint32_t(bottom - top) };
     }
 
     // The viewport is a scale and an offset rather than a rectangle, and
@@ -253,6 +268,14 @@ namespace vk::renderer::detail
         {
             x += 0.5f;
             y += 0.5f;
+        }
+        // PA_SU_SC_MODE_CNTL bit 16: vertices take the window offset too.
+        if (r[gpu::PA_SU_SC_MODE_CNTL] & (1u << 16))
+        {
+            int32_t offsetX = 0, offsetY = 0;
+            WindowOffsetOf(r, offsetX, offsetY);
+            x += float(offsetX);
+            y += float(offsetY);
         }
         viewport.x = x;
         viewport.y = y;
