@@ -1017,13 +1017,13 @@ void vk::renderer::Swap(uint32_t frontBuffer)
         last = now;
         pPending = g.shadersPending; pWb = g.windowWriteBacks; pDraws = g.draws; pRec = g.drawsRecorded; pSkipped = g.skippedFrames;
     }
-    // Crowd density follows the load (PES13_CROWD_ADAPTIVE, on): when the GPU stays two or
+    // Crowd density follows the load (PES13_CROWD_ADAPTIVE, off): when the GPU stays two or
     // more submissions behind for a while, the crowd's billboards thin out by a quarter of
     // the configured density, down to a quarter; when it has kept up for a longer while they
     // come back. It moves between frames, so both G-buffer passes always agree, and never
     // faster than every five seconds.
     {
-        static const bool adaptive = env::Real("PES13_CROWD_ADAPTIVE", 1.0) > 0.0;
+        static const bool adaptive = env::Real("PES13_CROWD_ADAPTIVE", 0.0) > 0.0;
         static uint32_t heavy = 0, calm = 0, since = 0;
         if (adaptive && g.crowdKeepMax && g.swapTick > 600)
         {
