@@ -1101,16 +1101,15 @@ void vk::renderer::Draw(const gpu::RegisterFile& r, const gpu::DrawCall& call)
         static thread_local std::vector<uint16_t> narrow;
         if (quadsWide) wide.resize(size_t(quads) * 6);
         else narrow.resize(size_t(quads) * 6);
-        // PES13_CROWD_PERCENT (1-100, 100 by default: the quads are picked by their number, and the
-        // title's list shifts as the camera pans, so thinned stands seem to slide sideways): the crowd's two billboard passes draw this
+        // PES13_CROWD_PERCENT (1-100, 30 by default): the crowd's two billboard passes draw this
         // share of their people, scattered at random. Both passes split their quads the same way,
         // so the same quads are dropped in both G-buffers, every frame (no flicker). The passes
         // were 5.5 ms of GPU. (PES13_CROWD_DENSITY, a fraction of 1, is the old name and is read
         // when the percent is not given.) g.crowdKeep counts in 256ths of the quads.
         if (!g.crowdKeepMax)
         {
-            double percent = 100.0;
-            if (std::getenv("PES13_CROWD_PERCENT")) percent = env::Real("PES13_CROWD_PERCENT", 100.0);
+            double percent = 30.0;
+            if (std::getenv("PES13_CROWD_PERCENT")) percent = env::Real("PES13_CROWD_PERCENT", 30.0);
             else if (std::getenv("PES13_CROWD_DENSITY")) percent = env::Real("PES13_CROWD_DENSITY", 0.3) * 100.0;
             percent = std::clamp(percent, 1.0, 100.0);
             g.crowdKeepMax = g.crowdKeep = std::clamp<uint32_t>(uint32_t(std::lround(percent * 2.56)), 1u, 256u);
@@ -1404,14 +1403,6 @@ void vk::renderer::Draw(const gpu::RegisterFile& r, const gpu::DrawCall& call)
             {
                 ndc[2] += 0.5f * ndc[0];
                 ndc[3] += 0.5f * ndc[1];
-            }
-            // The window offset (predicated tiling), which the whole-surface viewport drops.
-            if (r[gpu::PA_SU_SC_MODE_CNTL] & (1u << 16))
-            {
-                int32_t offsetX = 0, offsetY = 0;
-                WindowOffsetOf(r, offsetX, offsetY);
-                ndc[2] += float(offsetX) * ndc[0];
-                ndc[3] += float(offsetY) * ndc[1];
             }
             viewport.x = 0.0f;
             viewport.y = 0.0f;

@@ -178,7 +178,7 @@ void platform::Initialise()
                 "[log]\npes2013_report=true\npes2013_gpu_timing=true\npes2013_fps_counter=true\npes2013_spike_ms=70\npes2013_auto_dump=false\n\n"
                 "[resolution]\npes2013_resolution=0.8\npes2013_upscaler=fsr\npes2013_resolution_adaptive=false\npes2013_resolution_floor=8\npes2013_resolution_budget_ms=22\n\n"
                 "[graphics]\npes2013_no_msaa=false\npes2013_shadow_strength=1.5\n;pes2013_no_zcull=false\n\n"
-                "[crowd]\npes2013_no_crowd=false\npes2013_crowd_percent=100\npes2013_crowd_adaptive=false\n\n"
+                "[crowd]\npes2013_no_crowd=false\npes2013_crowd_percent=30\npes2013_crowd_adaptive=true\n\n"
                 "[clocks]\npes2013_clocks=true\npes2013_cpu_mhz=1224\npes2013_gpu_mhz=614\npes2013_mem_mhz=1600\n\n"
                 "[performance]\npes2013_frame_skip=true\n\n"
                 "[shader]\n;pes2013_sync_shaders=false\n;pes2013_sync_pipelines=false\n;pes2013_sync_vertex=false\n;pes2013_cache_thread=true\n;pes2013_whole_clears=false\n", made);
