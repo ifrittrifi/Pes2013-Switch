@@ -10,8 +10,12 @@ Rincian ada di [docs/PORTING.md](docs/PORTING.md).
 
 ## Build
 
-Actions → **Build Switch NRO (full rebuild, manual)** → Run workflow. Hasilnya artifact `pes2013-nro`
-(`pes2013.nro` dan `pes13.map`).
+Actions → Run workflow, pilih salah satu. Hasilnya artifact `pes2013-nro` (`pes2013.nro` dan `pes13.map`).
+
+- **Build Switch NRO (no cache)** — `build-nro-skip-cache.yml`, semua file dikompilasi ulang.
+- **Build Switch NRO (full rebuild, manual)** — `build-nro.yml`, opsi PGO/LTO, memakai cache build.
+
+Hasil rekompilasi `default.xex` ada di folder `ppc/`.
 
 Membuat ulang `ppc/` dari `default.xex` (cmake, clang, python3, openssl):
 
