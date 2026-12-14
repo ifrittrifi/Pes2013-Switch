@@ -21,6 +21,8 @@
 #include "objects.h"
 #include "../guest.h"
 #include "../log.h"
+#include "../crash.h"
+#include <atomic>
 #include "../env.h"
 
 #include <cstdlib>
@@ -121,6 +123,19 @@ namespace
     }
 }
 
+namespace
+{
+    // The first storage calls, written through at once: where the save flow gives up is
+    // what these say, and a crash right after must not lose them.
+    void TellStorage(const char* what, uint32_t first, uint32_t second)
+    {
+        static std::atomic<int> told{ 0 };
+        if (told++ >= 64) return;
+        LOGW("storage: %s (%08X, %08X) on '%s'", what, first, second, crash::CurrentThreadName());
+        std::fflush(stderr);
+    }
+}
+
 const fs::path& kernel::SaveRoot()
 {
     // Beside the runtime, not inside the game root: the game root is the disc.
@@ -148,6 +163,7 @@ GUEST_HOOK(T_Memcard_InitializeSystem)
 // "no" here is the save-device prompt.
 PPC_FUNC(__imp__XamContentGetDeviceState)
 {
+    TellStorage("device state", ctx.r3.u32, ctx.r4.u32);
     const uint32_t deviceId = ctx.r3.u32;
     const uint32_t result = (deviceId == kSaveDeviceId) ? X_ERROR_SUCCESS
                                                         : X_ERROR_DEVICE_NOT_CONNECTED;
@@ -161,6 +177,7 @@ PPC_FUNC(__imp__XamContentGetDeviceState)
 // save if it does not fit, so the numbers have to be real enough to pass.
 PPC_FUNC(__imp__XamContentGetDeviceData)
 {
+    TellStorage("device data", ctx.r3.u32, ctx.r4.u32);
     const uint32_t deviceId = ctx.r3.u32;
     if (deviceId != kSaveDeviceId) { ctx.r3.u64 = X_ERROR_DEVICE_NOT_CONNECTED; return; }
 
@@ -185,6 +202,7 @@ PPC_FUNC(__imp__XamContentGetDeviceData)
 // happened so it knows whether there is a save in there to read.
 PPC_FUNC(__imp__XamContentCreateEx)
 {
+    TellStorage("content create", ctx.r4.u32, ctx.r6.u32);
     const uint32_t rootName    = ctx.r4.u32;
     const uint32_t contentData = ctx.r5.u32;
     const uint32_t flags       = ctx.r6.u32;

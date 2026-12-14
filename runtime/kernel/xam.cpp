@@ -1094,6 +1094,8 @@ PPC_FUNC(__imp__XamUserCreateAchievementEnumerator)
 // (user, device, contentType, flags, itemCount, bufferSizeOut, handleOut)
 PPC_FUNC(__imp__XamContentCreateEnumerator)
 {
+    LOGW("storage: enumerate content (device %u, type %u)", ctx.r4.u32, ctx.r5.u32);
+    std::fflush(stderr);
     const uint32_t handle = NewEnumerator(0);
     if (auto enumerator = LookupHandleAs<Enumerator>(handle))
         enumerator->items = kernel::ListContent(ctx.r4.u32, ctx.r5.u32);
