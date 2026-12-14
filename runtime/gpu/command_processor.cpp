@@ -728,6 +728,25 @@ namespace
             break;
         }
 
+        case PM4_EVENT_WRITE_EXT:
+        {
+            // { initiator, address }: the title asks which part of the screen the draws
+            // since the last one touched, and predicated tiling gives each draw to the
+            // tiles that answer names. Unanswered, the memory reads as nothing and the
+            // second tile loses its draws. As Xenia: everything, in units of 8 pixels,
+            // as six big-endian 16-bit values: min x, max x, min y, max y, min z, max z.
+            if (count < 2) break;
+            s.Next();
+            const uint32_t address = s.Next() & ~3u;
+            constexpr uint32_t kWhole = 8192 >> 3;
+            WritePhysical(address + 0, kWhole, false);
+            WritePhysical(address + 4, kWhole, false);
+            WritePhysical(address + 8, 1, false);
+            static bool told = false;
+            if (!told) { told = true; LOGI("gpu: screen extents answered (EVENT_WRITE_EXT, to %08X)", address); }
+            break;
+        }
+
         case PM4_EVENT_WRITE_CFL:
         {
             // { initiator, address, value }, end of pipe as EVENT_WRITE_SHD.
