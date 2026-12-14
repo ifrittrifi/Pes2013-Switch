@@ -10,7 +10,7 @@
 #     executable it was made from; pes/default.xex is optional)
 #
 # No game assets or generated title-specific PPC files are uploaded by this
-# script. The output is build-switch/Pes2017-switch.nro.
+# script. The output is build-switch/Pes2017-Switch.nro.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -60,9 +60,9 @@ if [[ "$BUILD_TARGET" != "configure" ]]; then
 fi
 
 if [[ "$BUILD_TARGET" == "pes13" ]]; then
-  test -s "$BUILD_DIR/Pes2017-switch.nro" || fail "CMake completed but Pes2017-switch.nro was not produced"
-  printf '\nSwitch NRO ready: %s\n' "$BUILD_DIR/Pes2017-switch.nro"
-  sha256sum "$BUILD_DIR/Pes2017-switch.nro"
+  test -s "$BUILD_DIR/Pes2017-Switch.nro" || fail "CMake completed but Pes2017-Switch.nro was not produced"
+  printf '\nSwitch NRO ready: %s\n' "$BUILD_DIR/Pes2017-Switch.nro"
+  sha256sum "$BUILD_DIR/Pes2017-Switch.nro"
 else
   printf '\nSwitch build stage ready: %s\n' "$BUILD_TARGET"
 fi

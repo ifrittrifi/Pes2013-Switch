@@ -379,7 +379,7 @@ if(PES13_SWITCH)
     # A Switch NRO is packaged from the linked ELF; it is not a normal desktop
     # executable and must not export a host-style -rdynamic symbol table.
     set(PES13_SWITCH_NACP "${CMAKE_BINARY_DIR}/pes13.nacp")
-    set(PES13_SWITCH_NRO "${CMAKE_BINARY_DIR}/Pes2017-switch.nro")
+    set(PES13_SWITCH_NRO "${CMAKE_BINARY_DIR}/Pes2017-Switch.nro")
     add_custom_command(TARGET pes13 POST_BUILD
         COMMAND "$ENV{DEVKITPRO}/tools/bin/nacptool"
             --create "Pro Evolution Soccer 2013" "Pes2013-Switch" "0.1.0" "${PES13_SWITCH_NACP}"
