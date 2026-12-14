@@ -46,6 +46,9 @@ namespace
         uint32_t dwords = 0;      // power of two
         uint32_t mask = 0;
         uint32_t readIndex = 0;
+        // Bumped by SetRingBuffer: a batch that started on the old ring must
+        // not move the new one's read pointer.
+        std::atomic<uint32_t> generation{ 0 };
     };
 
     struct State
@@ -125,6 +128,7 @@ namespace
                 continue;
             }
 
+            const uint32_t generation = g.ring.generation.load(std::memory_order_acquire);
             const uint32_t wptr = *GuestPtr<be32>(kCpRbWptr) & g.ring.mask;
             if (wptr != g.ring.readIndex)
             {
@@ -161,6 +165,7 @@ namespace
                                  (long long)std::chrono::duration_cast<std::chrono::milliseconds>(took).count());
                     }
                 }
+                if (g.ring.generation.load(std::memory_order_acquire) != generation) continue;
                 g.ring.readIndex = wptr;
                 if (g.rptrWriteBack) *GuestPtr<be32>(g.rptrWriteBack) = g.ring.readIndex;
                 continue;
@@ -340,10 +345,18 @@ void gpu::SetRingBuffer(uint32_t basePhysical, uint32_t sizeLog2)
     // The title passes log2(size in bytes) - 3.
     const uint32_t sizeBytes = 8u << sizeLog2;
     const uint32_t va = kernel::FromPhysical(basePhysical);
+    // A new ring starts empty: both pointers at zero, as on the console. PES 2013
+    // sets its ring up twice, and the first one's write pointer, left in the
+    // register, had the consumer run through the new ring before anything was
+    // in it and lose its place (black screen, "pm4: packet ... invalid").
+    const uint32_t staleWptr = *GuestPtr<be32>(kCpRbWptr);
+    *GuestPtr<be32>(kCpRbWptr) = 0;
+    if (staleWptr) LOGI("gpu: ring set up again, write pointer %u reset", staleWptr);
     g.ring.base = va;
     g.ring.dwords = sizeBytes / 4;
     g.ring.mask = g.ring.dwords - 1;
     g.ring.readIndex = 0;
+    g.ring.generation.fetch_add(1, std::memory_order_release);
     LOGI("gpu: ring buffer at %08X (physical %08X), %u KB, %u dwords",
          va, basePhysical, sizeBytes / 1024, g.ring.dwords);
 }

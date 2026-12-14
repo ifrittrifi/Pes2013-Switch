@@ -5,7 +5,7 @@ dari PowerPC ke C++ (XenonRecomp), dibangun sebagai NRO libnx dengan driver Vulk
 [MesaBO2-Switch](https://github.com/ifrittrifi/MesaBO2-Switch). Basisnya
 [Pes2017-Switch](https://github.com/ifrittrifi/Pes2017-Switch).
 
-**Status: belum pernah dibangun dengan devkitA64 dan belum pernah dijalankan di konsol.**
+**Status: sudah terbangun dan boot di Switch, belum menampilkan gambar game.**
 Rincian ada di [docs/PORTING.md](docs/PORTING.md).
 
 ## Build

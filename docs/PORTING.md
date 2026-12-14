@@ -1,6 +1,6 @@
 # Status port PES 2013
 
-## Selesai (dicek di PC, bukan di konsol)
+## Selesai (dicek di PC)
 
 | Langkah | Hasil |
 |---|---|
@@ -12,10 +12,16 @@
 | Cek sintaks | semua file `ppc/` lolos `clang++ -fsyntax-only` di x86-64 |
 | Hook D3D/XAudio | alamat dicocokkan dari PES 2017 (lihat `runtime/title.h`) |
 
+## Uji di konsol (14 Des 2026)
+
+- NRO terbangun dan jalan; NVK aktif, game masuk ke kode guest.
+- Macet tanpa frame (`pm4: packet ... invalid`): write pointer ring lama tidak di-reset saat
+  `VdInitializeRingBuffer` kedua. Diperbaiki di `gpu::SetRingBuffer`, belum diuji ulang.
+
 ## Belum
 
-1. Kompilasi dan link dengan devkitA64 (workflow belum pernah dijalankan).
-2. Uji boot di konsol. Perbaikan berikutnya bergantung pada log dan `crash.log`.
+1. Uji ulang boot setelah perbaikan ring buffer.
+2. Perbaikan berikutnya bergantung pada log dan `crash.log`.
 3. 52 impor kernel masih stub; yang benar-benar terpanggil akan muncul di log.
 4. `bctr` di `0x827DD898` dan `0x82C2B088` tidak dikenali sebagai jump table (panjang tabel tidak terbaca).
 5. Alur layar pertama (simpan data sistem) belum diperiksa; dua hook alur PES 2017 tidak dibawa.
