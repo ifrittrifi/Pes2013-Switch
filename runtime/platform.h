@@ -15,10 +15,10 @@ namespace platform
     // What Initialise read from the settings file (config.ini), for the log; empty if none.
     const char* ConfigSummary();
 
-    // The system's id for the calling thread, as a profiler shows it.
     // Ask the player for a line of text (UTF-8). False when they cancel.
     bool AskText(const std::string& initial, uint32_t maxChars, std::string& out);
 
+    // The system's id for the calling thread, as a profiler shows it.
     uint32_t ThreadId();
     bool IsMainThread();
     // Up to fifteen characters are kept on Linux.
