@@ -17,7 +17,7 @@ Actions → Run workflow, pilih salah satu. Hasilnya artifact `pes2013-nro` (`pe
 
 Hasil rekompilasi `default.xex` ada di folder `ppc/`.
 
-Membuat ulang `ppc/` dari `default.xex` (cmake, clang, python3, openssl):
+Membuat ulang `ppc/`: taruh `default.xex` dari disc sendiri di root repo (jangan di-commit), lalu jalankan (cmake, clang, python3, openssl):
 
 ```bash
 RECOMPILE_ONLY=1 ./build.sh
