@@ -371,6 +371,7 @@ PPC_FUNC(__imp__XamShowDeviceSelectorUI)
     if (!overlapped) { ctx.r3.u64 = X_ERROR_SUCCESS; return; }
     LOGW("xam: device selector: user %u, type %u, flags %08X, overlapped %08X", ctx.r3.u32, ctx.r4.u32,
          ctx.r5.u32, overlapped);
+    std::fflush(stderr);
     // As the console (and Xenia) do it: the call is pending while a system dialog opens and closes,
     // and the title hears both through XN_SYS_UI.
     auto* pending = GuestPtr<XOverlapped>(overlapped);

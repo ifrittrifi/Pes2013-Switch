@@ -350,24 +350,37 @@ namespace
     }
 
     // Written with the fs service directly: the faulting thread may hold newlib's locks.
-    void WriteCrashFile(const char* data, size_t len)
+    bool WriteCrashFileAt(const char* where, const char* data, size_t len)
     {
         FsFileSystem* fs = nullptr;
         char path[FS_MAX_PATH];
-        if (fsdevTranslatePath("sdmc:/switch/Pes2013-Switch/crash.log", &fs, path) < 0 || !fs) return;
+        if (fsdevTranslatePath(where, &fs, path) < 0 || !fs) return false;
         fsFsCreateFile(fs, path, 0, 0);
         FsFile f;
-        if (R_FAILED(fsFsOpenFile(fs, path, FsOpenMode_Write | FsOpenMode_Append, &f))) return;
+        if (R_FAILED(fsFsOpenFile(fs, path, FsOpenMode_Write | FsOpenMode_Append, &f))) return false;
         s64 size = 0;
         fsFileGetSize(&f, &size);
-        fsFileWrite(&f, size, data, len, FsWriteOption_Flush);
+        const bool ok = R_SUCCEEDED(fsFileWrite(&f, size, data, len, FsWriteOption_Flush));
         fsFileClose(&f);
+        return ok;
     }
 
-    void CrashLog(const char* reason, const ThreadExceptionDump* ctx)
+    // The game's folder, else the root of the card.
+    bool WriteCrashFile(const char* data, size_t len)
+    {
+        return WriteCrashFileAt("sdmc:/switch/Pes2013-Switch/crash.log", data, len) ||
+               WriteCrashFileAt("sdmc:/pes2013-crash.log", data, len);
+    }
+
+    bool CrashLog(const char* reason, const ThreadExceptionDump* ctx)
     {
         static std::atomic_flag busy = ATOMIC_FLAG_INIT;
-        if (busy.test_and_set()) return;
+        // A second thread that faults meanwhile must not end the process under the writer.
+        for (int waited = 0; busy.test_and_set(); ++waited)
+        {
+            if (waited >= 300) return false;
+            svcSleepThread(10'000'000);
+        }
         static CrashBuf b;
         b.len = 0;
         const uint64_t base = reinterpret_cast<uint64_t>(&_start);
@@ -428,8 +441,9 @@ namespace
             }
         }
         Append(b, "faults handled before this one: %" PRIu64 "\n\n", g_faultsIn.load());
-        WriteCrashFile(b.data, b.len);
+        const bool written = WriteCrashFile(b.data, b.len);
         busy.clear();
+        return written;
     }
 }
 
@@ -457,6 +471,7 @@ extern "C" void __libnx_exception_handler(ThreadExceptionDump* ctx)
         CrashLog(again >= 64 ? "guest address keeps faulting" : "guest memory could not be mapped", ctx);
         fatalThrow(MAKERESULT(Module_HomebrewLoader, 0x101));
     }
-    CrashLog("PES 2013 crashed", ctx);
-    fatalThrow(MAKERESULT(Module_HomebrewLoader, 0x102));
+    // 2347-0258: crash.log was written. 2347-0259: it could not be.
+    const bool written = CrashLog("PES 2013 crashed", ctx);
+    fatalThrow(MAKERESULT(Module_HomebrewLoader, written ? 0x102 : 0x103));
 }

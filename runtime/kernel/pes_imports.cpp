@@ -647,6 +647,7 @@ PPC_FUNC(__imp__XamShowKeyboardUI)
     if (initial.empty()) initial = "Player";
     LOGW("keyboard: asked for up to %u characters (default \"%s\")", length - 1, initial.c_str());
 
+    std::fflush(stderr);
     const KeyboardRequest request{ buffer, length, overlapped, {} };
     PostNotification(kXnSysUi, 1);
     if (!overlapped)
