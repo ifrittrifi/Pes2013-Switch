@@ -1,8 +1,7 @@
-name: Build Switch NRO (full rebuild, manual)
+name: Build Switch NRO (full build, dari nol)
 
-# Builds pes2013.nro from the tree (source + ppc/) with devkitA64 and the pinned
-# BO2 Mesa Horizon SDK. Runs on demand.
-# build-nro-skip-cache.yml is the quick build that keeps the compiled PPC objects.
+# Compiles every file from zero (no cache is restored), then saves the objects
+# for build-nro-skip-cache.yml. Manual only (Run workflow).
 on:
   workflow_dispatch:
     inputs:
@@ -64,15 +63,6 @@ jobs:
           docker pull devkitpro/devkita64:latest
           echo "id=$(docker image inspect --format '{{.Id}}' devkitpro/devkita64:latest)" >> "$GITHUB_OUTPUT"
 
-      - name: Restore build cache
-        id: cache
-        uses: actions/cache/restore@v4
-        with:
-          path: build-switch
-          key: nro-${{ steps.image.outputs.id }}-${{ hashFiles('ppc/**', 'runtime/mmio_hook.h', 'cmake/switch-toolchain.cmake') }}-${{ env.MODE }}-${{ github.run_id }}
-          restore-keys: |
-            nro-${{ steps.image.outputs.id }}-${{ hashFiles('ppc/**', 'runtime/mmio_hook.h', 'cmake/switch-toolchain.cmake') }}-${{ env.MODE }}-
-
       - name: Profile for the PGO build
         if: ${{ inputs.pgo == 'use' }}
         shell: bash
@@ -112,10 +102,16 @@ jobs:
         shell: bash
         run: sudo chown -R "$(id -u):$(id -g)" build-switch 2>/dev/null || true
 
+      # The source list lets the cached build tell which files changed.
+      - name: Record the sources of this build
+        if: success()
+        shell: bash
+        run: git ls-files -s > build-switch/.sources
+
       # Saved even when the runtime fails to build, so the 1.5 hours of PPC
       # objects are not compiled again on the next run.
       - name: Save build cache
-        if: always() && steps.cache.outcome == 'success'
+        if: always() && steps.image.outcome == 'success'
         uses: actions/cache/save@v4
         with:
           path: build-switch

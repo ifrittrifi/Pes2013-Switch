@@ -12,8 +12,8 @@ Rincian ada di [docs/PORTING.md](docs/PORTING.md).
 
 Actions → Run workflow, pilih salah satu. Hasilnya artifact `pes2013-nro` (`pes2013.nro` dan `pes13.map`).
 
-- **Build Switch NRO (no cache)** — `build-nro-skip-cache.yml`, semua file dikompilasi ulang.
-- **Build Switch NRO (full rebuild, manual)** — `build-nro.yml`, opsi PGO/LTO, memakai cache build.
+- **Build Switch NRO (full build, dari nol)** — `build-nro.yml`: mengompilasi semua file, opsi PGO/LTO, lalu menyimpan cache.
+- **Build Switch NRO (cepat, pakai cache)** — `build-nro-skip-cache.yml`: memakai cache build sebelumnya.
 
 Hasil rekompilasi `default.xex` ada di folder `ppc/`.
 

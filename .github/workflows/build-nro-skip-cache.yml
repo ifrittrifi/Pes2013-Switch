@@ -1,8 +1,7 @@
-name: Build Switch NRO (no cache)
+name: Build Switch NRO (cepat, pakai cache)
 
-# Builds pes2013.nro from the tree (source + ppc/) with devkitA64 and the BO2
-# Mesa Horizon SDK from MesaBO2-Switch. No build cache is read or written:
-# every file is compiled on every run. Manual only (Run workflow).
+# Reuses the compiled objects of the last build; only changed files are
+# compiled again. Manual only (Run workflow).
 on:
   workflow_dispatch:
 
@@ -10,7 +9,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: build-nro-no-cache
+  group: build-nro
   cancel-in-progress: true
 
 jobs:
@@ -44,6 +43,48 @@ jobs:
       - name: Mesa Horizon SDK (MesaBO2-Switch)
         uses: ifrittrifi/mesabo2-switch@main
 
+      - name: devkitA64 image
+        id: image
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker pull devkitpro/devkita64:latest
+          echo "id=$(docker image inspect --format '{{.Id}}' devkitpro/devkita64:latest)" >> "$GITHUB_OUTPUT"
+
+      - name: Restore build cache
+        id: cache
+        uses: actions/cache/restore@v4
+        with:
+          path: build-switch
+          key: nro-${{ steps.image.outputs.id }}-${{ hashFiles('ppc/**', 'runtime/mmio_hook.h', 'cmake/switch-toolchain.cmake') }}-${{ github.run_id }}
+          restore-keys: |
+            nro-${{ steps.image.outputs.id }}-${{ hashFiles('ppc/**', 'runtime/mmio_hook.h', 'cmake/switch-toolchain.cmake') }}-
+
+      # A checkout gives every file the current time, so make took every cached
+      # object for out of date and compiled every PPC file again (hours).
+      # Sources go back to an old time; only those whose content differs from
+      # the last successful build get the current one.
+      - name: Make the cache usable (file times)
+        shell: bash
+        run: |
+          set -euo pipefail
+          git ls-files -s > "$RUNNER_TEMP/sources.txt"
+          if [ -f build-switch/.sources ]; then
+            git ls-files -z | xargs -0 touch -h -d '2001-01-01 00:00:00'
+            comm -23 <(sort "$RUNNER_TEMP/sources.txt") <(sort build-switch/.sources) | cut -f2 > "$RUNNER_TEMP/changed.txt"
+            echo "changed since the cached build: $(wc -l < "$RUNNER_TEMP/changed.txt") files"
+            head -n 50 "$RUNNER_TEMP/changed.txt"
+            tr '\n' '\0' < "$RUNNER_TEMP/changed.txt" | xargs -0 -r touch -c
+          elif [ -d build-switch/CMakeFiles ]; then
+            # A cache from before this step: its PPC objects match ppc/ (never
+            # changed) and the headers they include; the runtime is rebuilt.
+            echo "cache without a source list: keeping the PPC objects, rebuilding the runtime"
+            { git ls-files -z ppc third_party; printf '%s\0' runtime/mmio_hook.h runtime/guest_memory.h; } \
+              | xargs -0 touch -h -d '2001-01-01 00:00:00'
+          else
+            echo "no cached build: everything is compiled"
+          fi
+
       - name: Build
         shell: bash
         run: |
@@ -55,7 +96,7 @@ jobs:
               export PATH="$DEVKITA64/bin:$DEVKITPRO/tools/bin:$PATH"
               export PES13_SWITCH_VULKAN_SDK=/mesa-sdk
               export JOBS=3
-              # The PPC archive first, so its errors show apart from the runtime ones.
+              # The PPC archive first, so it is cached even if the runtime fails.
               BUILD_SWITCH_TARGET=ppc_recomp bash ./build-switch.sh 2>&1 | tail -n 40
               bash ./build-switch.sh 2>&1 | grep -E "error|warning: unused|Error|NRO ready|^\[" | grep -v "^\[.*Building CXX object CMakeFiles/ppc_recomp" | tail -n 400
               test -s build-switch/pes2013.nro
@@ -65,6 +106,25 @@ jobs:
           python3 -c 'f=open("pes2013.nro","rb"); f.seek(0x10); assert f.read(4)==b"NRO0", "bad NRO header"'
           ls -lh pes2013.nro pes13.map
           sha256sum pes2013.nro
+
+      - name: Give the build directory back to the runner user
+        if: always()
+        shell: bash
+        run: sudo chown -R "$(id -u):$(id -g)" build-switch 2>/dev/null || true
+
+      - name: Record the sources of this build
+        if: success()
+        shell: bash
+        run: cp "$RUNNER_TEMP/sources.txt" build-switch/.sources
+
+      # Saved even when the runtime fails to build, so the 1.5 hours of PPC
+      # objects are not compiled again on the next run.
+      - name: Save build cache
+        if: always() && steps.cache.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: build-switch
+          key: nro-${{ steps.image.outputs.id }}-${{ hashFiles('ppc/**', 'runtime/mmio_hook.h', 'cmake/switch-toolchain.cmake') }}-${{ github.run_id }}
 
       - name: Upload
         uses: actions/upload-artifact@v4
