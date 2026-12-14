@@ -1,1201 +1,5 @@
 #include "ppc_recomp_shared.h"
 
-__attribute__((alias("__imp__sub_8324D614"))) PPC_WEAK_FUNC(sub_8324D614);
-PPC_FUNC_IMPL(__imp__sub_8324D614) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D618"))) PPC_WEAK_FUNC(sub_8324D618);
-PPC_FUNC_IMPL(__imp__sub_8324D618) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D61C"))) PPC_WEAK_FUNC(sub_8324D61C);
-PPC_FUNC_IMPL(__imp__sub_8324D61C) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D620"))) PPC_WEAK_FUNC(sub_8324D620);
-PPC_FUNC_IMPL(__imp__sub_8324D620) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D624"))) PPC_WEAK_FUNC(sub_8324D624);
-PPC_FUNC_IMPL(__imp__sub_8324D624) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D628"))) PPC_WEAK_FUNC(sub_8324D628);
-PPC_FUNC_IMPL(__imp__sub_8324D628) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D62C"))) PPC_WEAK_FUNC(sub_8324D62C);
-PPC_FUNC_IMPL(__imp__sub_8324D62C) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D630"))) PPC_WEAK_FUNC(sub_8324D630);
-PPC_FUNC_IMPL(__imp__sub_8324D630) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D634"))) PPC_WEAK_FUNC(sub_8324D634);
-PPC_FUNC_IMPL(__imp__sub_8324D634) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D638"))) PPC_WEAK_FUNC(sub_8324D638);
-PPC_FUNC_IMPL(__imp__sub_8324D638) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D63C"))) PPC_WEAK_FUNC(sub_8324D63C);
-PPC_FUNC_IMPL(__imp__sub_8324D63C) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D640"))) PPC_WEAK_FUNC(sub_8324D640);
-PPC_FUNC_IMPL(__imp__sub_8324D640) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D644"))) PPC_WEAK_FUNC(sub_8324D644);
-PPC_FUNC_IMPL(__imp__sub_8324D644) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D648"))) PPC_WEAK_FUNC(sub_8324D648);
-PPC_FUNC_IMPL(__imp__sub_8324D648) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D64C"))) PPC_WEAK_FUNC(sub_8324D64C);
-PPC_FUNC_IMPL(__imp__sub_8324D64C) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D650"))) PPC_WEAK_FUNC(sub_8324D650);
-PPC_FUNC_IMPL(__imp__sub_8324D650) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D654"))) PPC_WEAK_FUNC(sub_8324D654);
-PPC_FUNC_IMPL(__imp__sub_8324D654) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D658"))) PPC_WEAK_FUNC(sub_8324D658);
-PPC_FUNC_IMPL(__imp__sub_8324D658) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D65C"))) PPC_WEAK_FUNC(sub_8324D65C);
-PPC_FUNC_IMPL(__imp__sub_8324D65C) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D660"))) PPC_WEAK_FUNC(sub_8324D660);
-PPC_FUNC_IMPL(__imp__sub_8324D660) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D664"))) PPC_WEAK_FUNC(sub_8324D664);
-PPC_FUNC_IMPL(__imp__sub_8324D664) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D668"))) PPC_WEAK_FUNC(sub_8324D668);
-PPC_FUNC_IMPL(__imp__sub_8324D668) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D66C"))) PPC_WEAK_FUNC(sub_8324D66C);
-PPC_FUNC_IMPL(__imp__sub_8324D66C) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D670"))) PPC_WEAK_FUNC(sub_8324D670);
-PPC_FUNC_IMPL(__imp__sub_8324D670) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D674"))) PPC_WEAK_FUNC(sub_8324D674);
-PPC_FUNC_IMPL(__imp__sub_8324D674) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D678"))) PPC_WEAK_FUNC(sub_8324D678);
-PPC_FUNC_IMPL(__imp__sub_8324D678) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D67C"))) PPC_WEAK_FUNC(sub_8324D67C);
-PPC_FUNC_IMPL(__imp__sub_8324D67C) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D680"))) PPC_WEAK_FUNC(sub_8324D680);
-PPC_FUNC_IMPL(__imp__sub_8324D680) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D684"))) PPC_WEAK_FUNC(sub_8324D684);
-PPC_FUNC_IMPL(__imp__sub_8324D684) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D688"))) PPC_WEAK_FUNC(sub_8324D688);
-PPC_FUNC_IMPL(__imp__sub_8324D688) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D68C"))) PPC_WEAK_FUNC(sub_8324D68C);
-PPC_FUNC_IMPL(__imp__sub_8324D68C) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D690"))) PPC_WEAK_FUNC(sub_8324D690);
-PPC_FUNC_IMPL(__imp__sub_8324D690) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D694"))) PPC_WEAK_FUNC(sub_8324D694);
-PPC_FUNC_IMPL(__imp__sub_8324D694) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D698"))) PPC_WEAK_FUNC(sub_8324D698);
-PPC_FUNC_IMPL(__imp__sub_8324D698) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D69C"))) PPC_WEAK_FUNC(sub_8324D69C);
-PPC_FUNC_IMPL(__imp__sub_8324D69C) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D6A0"))) PPC_WEAK_FUNC(sub_8324D6A0);
-PPC_FUNC_IMPL(__imp__sub_8324D6A0) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D6A4"))) PPC_WEAK_FUNC(sub_8324D6A4);
-PPC_FUNC_IMPL(__imp__sub_8324D6A4) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D6A8"))) PPC_WEAK_FUNC(sub_8324D6A8);
-PPC_FUNC_IMPL(__imp__sub_8324D6A8) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D6AC"))) PPC_WEAK_FUNC(sub_8324D6AC);
-PPC_FUNC_IMPL(__imp__sub_8324D6AC) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D6B0"))) PPC_WEAK_FUNC(sub_8324D6B0);
-PPC_FUNC_IMPL(__imp__sub_8324D6B0) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D6B4"))) PPC_WEAK_FUNC(sub_8324D6B4);
-PPC_FUNC_IMPL(__imp__sub_8324D6B4) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D6B8"))) PPC_WEAK_FUNC(sub_8324D6B8);
-PPC_FUNC_IMPL(__imp__sub_8324D6B8) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D6BC"))) PPC_WEAK_FUNC(sub_8324D6BC);
-PPC_FUNC_IMPL(__imp__sub_8324D6BC) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D6C0"))) PPC_WEAK_FUNC(sub_8324D6C0);
-PPC_FUNC_IMPL(__imp__sub_8324D6C0) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D6C4"))) PPC_WEAK_FUNC(sub_8324D6C4);
-PPC_FUNC_IMPL(__imp__sub_8324D6C4) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D6C8"))) PPC_WEAK_FUNC(sub_8324D6C8);
-PPC_FUNC_IMPL(__imp__sub_8324D6C8) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D6CC"))) PPC_WEAK_FUNC(sub_8324D6CC);
-PPC_FUNC_IMPL(__imp__sub_8324D6CC) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D6D0"))) PPC_WEAK_FUNC(sub_8324D6D0);
-PPC_FUNC_IMPL(__imp__sub_8324D6D0) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D6D4"))) PPC_WEAK_FUNC(sub_8324D6D4);
-PPC_FUNC_IMPL(__imp__sub_8324D6D4) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D6D8"))) PPC_WEAK_FUNC(sub_8324D6D8);
-PPC_FUNC_IMPL(__imp__sub_8324D6D8) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D6DC"))) PPC_WEAK_FUNC(sub_8324D6DC);
-PPC_FUNC_IMPL(__imp__sub_8324D6DC) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D6E0"))) PPC_WEAK_FUNC(sub_8324D6E0);
-PPC_FUNC_IMPL(__imp__sub_8324D6E0) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D6E4"))) PPC_WEAK_FUNC(sub_8324D6E4);
-PPC_FUNC_IMPL(__imp__sub_8324D6E4) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D6E8"))) PPC_WEAK_FUNC(sub_8324D6E8);
-PPC_FUNC_IMPL(__imp__sub_8324D6E8) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D6EC"))) PPC_WEAK_FUNC(sub_8324D6EC);
-PPC_FUNC_IMPL(__imp__sub_8324D6EC) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D6F0"))) PPC_WEAK_FUNC(sub_8324D6F0);
-PPC_FUNC_IMPL(__imp__sub_8324D6F0) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D6F4"))) PPC_WEAK_FUNC(sub_8324D6F4);
-PPC_FUNC_IMPL(__imp__sub_8324D6F4) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D6F8"))) PPC_WEAK_FUNC(sub_8324D6F8);
-PPC_FUNC_IMPL(__imp__sub_8324D6F8) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D6FC"))) PPC_WEAK_FUNC(sub_8324D6FC);
-PPC_FUNC_IMPL(__imp__sub_8324D6FC) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D700"))) PPC_WEAK_FUNC(sub_8324D700);
-PPC_FUNC_IMPL(__imp__sub_8324D700) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D704"))) PPC_WEAK_FUNC(sub_8324D704);
-PPC_FUNC_IMPL(__imp__sub_8324D704) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D708"))) PPC_WEAK_FUNC(sub_8324D708);
-PPC_FUNC_IMPL(__imp__sub_8324D708) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D70C"))) PPC_WEAK_FUNC(sub_8324D70C);
-PPC_FUNC_IMPL(__imp__sub_8324D70C) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D710"))) PPC_WEAK_FUNC(sub_8324D710);
-PPC_FUNC_IMPL(__imp__sub_8324D710) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D714"))) PPC_WEAK_FUNC(sub_8324D714);
-PPC_FUNC_IMPL(__imp__sub_8324D714) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D718"))) PPC_WEAK_FUNC(sub_8324D718);
-PPC_FUNC_IMPL(__imp__sub_8324D718) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D71C"))) PPC_WEAK_FUNC(sub_8324D71C);
-PPC_FUNC_IMPL(__imp__sub_8324D71C) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D720"))) PPC_WEAK_FUNC(sub_8324D720);
-PPC_FUNC_IMPL(__imp__sub_8324D720) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D724"))) PPC_WEAK_FUNC(sub_8324D724);
-PPC_FUNC_IMPL(__imp__sub_8324D724) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D728"))) PPC_WEAK_FUNC(sub_8324D728);
-PPC_FUNC_IMPL(__imp__sub_8324D728) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D72C"))) PPC_WEAK_FUNC(sub_8324D72C);
-PPC_FUNC_IMPL(__imp__sub_8324D72C) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D730"))) PPC_WEAK_FUNC(sub_8324D730);
-PPC_FUNC_IMPL(__imp__sub_8324D730) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D734"))) PPC_WEAK_FUNC(sub_8324D734);
-PPC_FUNC_IMPL(__imp__sub_8324D734) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D738"))) PPC_WEAK_FUNC(sub_8324D738);
-PPC_FUNC_IMPL(__imp__sub_8324D738) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D73C"))) PPC_WEAK_FUNC(sub_8324D73C);
-PPC_FUNC_IMPL(__imp__sub_8324D73C) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D740"))) PPC_WEAK_FUNC(sub_8324D740);
-PPC_FUNC_IMPL(__imp__sub_8324D740) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D744"))) PPC_WEAK_FUNC(sub_8324D744);
-PPC_FUNC_IMPL(__imp__sub_8324D744) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D748"))) PPC_WEAK_FUNC(sub_8324D748);
-PPC_FUNC_IMPL(__imp__sub_8324D748) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D74C"))) PPC_WEAK_FUNC(sub_8324D74C);
-PPC_FUNC_IMPL(__imp__sub_8324D74C) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D750"))) PPC_WEAK_FUNC(sub_8324D750);
-PPC_FUNC_IMPL(__imp__sub_8324D750) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D754"))) PPC_WEAK_FUNC(sub_8324D754);
-PPC_FUNC_IMPL(__imp__sub_8324D754) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D758"))) PPC_WEAK_FUNC(sub_8324D758);
-PPC_FUNC_IMPL(__imp__sub_8324D758) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D75C"))) PPC_WEAK_FUNC(sub_8324D75C);
-PPC_FUNC_IMPL(__imp__sub_8324D75C) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D760"))) PPC_WEAK_FUNC(sub_8324D760);
-PPC_FUNC_IMPL(__imp__sub_8324D760) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D764"))) PPC_WEAK_FUNC(sub_8324D764);
-PPC_FUNC_IMPL(__imp__sub_8324D764) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D768"))) PPC_WEAK_FUNC(sub_8324D768);
-PPC_FUNC_IMPL(__imp__sub_8324D768) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D76C"))) PPC_WEAK_FUNC(sub_8324D76C);
-PPC_FUNC_IMPL(__imp__sub_8324D76C) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D770"))) PPC_WEAK_FUNC(sub_8324D770);
-PPC_FUNC_IMPL(__imp__sub_8324D770) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D774"))) PPC_WEAK_FUNC(sub_8324D774);
-PPC_FUNC_IMPL(__imp__sub_8324D774) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D778"))) PPC_WEAK_FUNC(sub_8324D778);
-PPC_FUNC_IMPL(__imp__sub_8324D778) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D77C"))) PPC_WEAK_FUNC(sub_8324D77C);
-PPC_FUNC_IMPL(__imp__sub_8324D77C) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D780"))) PPC_WEAK_FUNC(sub_8324D780);
-PPC_FUNC_IMPL(__imp__sub_8324D780) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D784"))) PPC_WEAK_FUNC(sub_8324D784);
-PPC_FUNC_IMPL(__imp__sub_8324D784) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D788"))) PPC_WEAK_FUNC(sub_8324D788);
-PPC_FUNC_IMPL(__imp__sub_8324D788) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D78C"))) PPC_WEAK_FUNC(sub_8324D78C);
-PPC_FUNC_IMPL(__imp__sub_8324D78C) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D790"))) PPC_WEAK_FUNC(sub_8324D790);
-PPC_FUNC_IMPL(__imp__sub_8324D790) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D794"))) PPC_WEAK_FUNC(sub_8324D794);
-PPC_FUNC_IMPL(__imp__sub_8324D794) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D798"))) PPC_WEAK_FUNC(sub_8324D798);
-PPC_FUNC_IMPL(__imp__sub_8324D798) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D79C"))) PPC_WEAK_FUNC(sub_8324D79C);
-PPC_FUNC_IMPL(__imp__sub_8324D79C) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D7A0"))) PPC_WEAK_FUNC(sub_8324D7A0);
-PPC_FUNC_IMPL(__imp__sub_8324D7A0) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D7A4"))) PPC_WEAK_FUNC(sub_8324D7A4);
-PPC_FUNC_IMPL(__imp__sub_8324D7A4) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D7A8"))) PPC_WEAK_FUNC(sub_8324D7A8);
-PPC_FUNC_IMPL(__imp__sub_8324D7A8) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D7AC"))) PPC_WEAK_FUNC(sub_8324D7AC);
-PPC_FUNC_IMPL(__imp__sub_8324D7AC) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D7B0"))) PPC_WEAK_FUNC(sub_8324D7B0);
-PPC_FUNC_IMPL(__imp__sub_8324D7B0) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D7B4"))) PPC_WEAK_FUNC(sub_8324D7B4);
-PPC_FUNC_IMPL(__imp__sub_8324D7B4) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D7B8"))) PPC_WEAK_FUNC(sub_8324D7B8);
-PPC_FUNC_IMPL(__imp__sub_8324D7B8) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D7BC"))) PPC_WEAK_FUNC(sub_8324D7BC);
-PPC_FUNC_IMPL(__imp__sub_8324D7BC) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D7C0"))) PPC_WEAK_FUNC(sub_8324D7C0);
-PPC_FUNC_IMPL(__imp__sub_8324D7C0) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D7C4"))) PPC_WEAK_FUNC(sub_8324D7C4);
-PPC_FUNC_IMPL(__imp__sub_8324D7C4) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D7C8"))) PPC_WEAK_FUNC(sub_8324D7C8);
-PPC_FUNC_IMPL(__imp__sub_8324D7C8) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D7CC"))) PPC_WEAK_FUNC(sub_8324D7CC);
-PPC_FUNC_IMPL(__imp__sub_8324D7CC) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D7D0"))) PPC_WEAK_FUNC(sub_8324D7D0);
-PPC_FUNC_IMPL(__imp__sub_8324D7D0) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D7D4"))) PPC_WEAK_FUNC(sub_8324D7D4);
-PPC_FUNC_IMPL(__imp__sub_8324D7D4) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D7D8"))) PPC_WEAK_FUNC(sub_8324D7D8);
-PPC_FUNC_IMPL(__imp__sub_8324D7D8) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D7DC"))) PPC_WEAK_FUNC(sub_8324D7DC);
-PPC_FUNC_IMPL(__imp__sub_8324D7DC) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D7E0"))) PPC_WEAK_FUNC(sub_8324D7E0);
-PPC_FUNC_IMPL(__imp__sub_8324D7E0) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D7E4"))) PPC_WEAK_FUNC(sub_8324D7E4);
-PPC_FUNC_IMPL(__imp__sub_8324D7E4) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D7E8"))) PPC_WEAK_FUNC(sub_8324D7E8);
-PPC_FUNC_IMPL(__imp__sub_8324D7E8) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D7EC"))) PPC_WEAK_FUNC(sub_8324D7EC);
-PPC_FUNC_IMPL(__imp__sub_8324D7EC) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D7F0"))) PPC_WEAK_FUNC(sub_8324D7F0);
-PPC_FUNC_IMPL(__imp__sub_8324D7F0) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D7F4"))) PPC_WEAK_FUNC(sub_8324D7F4);
-PPC_FUNC_IMPL(__imp__sub_8324D7F4) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D7F8"))) PPC_WEAK_FUNC(sub_8324D7F8);
-PPC_FUNC_IMPL(__imp__sub_8324D7F8) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D7FC"))) PPC_WEAK_FUNC(sub_8324D7FC);
-PPC_FUNC_IMPL(__imp__sub_8324D7FC) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D800"))) PPC_WEAK_FUNC(sub_8324D800);
-PPC_FUNC_IMPL(__imp__sub_8324D800) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D804"))) PPC_WEAK_FUNC(sub_8324D804);
-PPC_FUNC_IMPL(__imp__sub_8324D804) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D808"))) PPC_WEAK_FUNC(sub_8324D808);
-PPC_FUNC_IMPL(__imp__sub_8324D808) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D80C"))) PPC_WEAK_FUNC(sub_8324D80C);
-PPC_FUNC_IMPL(__imp__sub_8324D80C) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D810"))) PPC_WEAK_FUNC(sub_8324D810);
-PPC_FUNC_IMPL(__imp__sub_8324D810) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D814"))) PPC_WEAK_FUNC(sub_8324D814);
-PPC_FUNC_IMPL(__imp__sub_8324D814) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D818"))) PPC_WEAK_FUNC(sub_8324D818);
-PPC_FUNC_IMPL(__imp__sub_8324D818) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D81C"))) PPC_WEAK_FUNC(sub_8324D81C);
-PPC_FUNC_IMPL(__imp__sub_8324D81C) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D820"))) PPC_WEAK_FUNC(sub_8324D820);
-PPC_FUNC_IMPL(__imp__sub_8324D820) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D824"))) PPC_WEAK_FUNC(sub_8324D824);
-PPC_FUNC_IMPL(__imp__sub_8324D824) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D828"))) PPC_WEAK_FUNC(sub_8324D828);
-PPC_FUNC_IMPL(__imp__sub_8324D828) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D82C"))) PPC_WEAK_FUNC(sub_8324D82C);
-PPC_FUNC_IMPL(__imp__sub_8324D82C) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D830"))) PPC_WEAK_FUNC(sub_8324D830);
-PPC_FUNC_IMPL(__imp__sub_8324D830) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D834"))) PPC_WEAK_FUNC(sub_8324D834);
-PPC_FUNC_IMPL(__imp__sub_8324D834) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D838"))) PPC_WEAK_FUNC(sub_8324D838);
-PPC_FUNC_IMPL(__imp__sub_8324D838) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D83C"))) PPC_WEAK_FUNC(sub_8324D83C);
-PPC_FUNC_IMPL(__imp__sub_8324D83C) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D840"))) PPC_WEAK_FUNC(sub_8324D840);
-PPC_FUNC_IMPL(__imp__sub_8324D840) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D844"))) PPC_WEAK_FUNC(sub_8324D844);
-PPC_FUNC_IMPL(__imp__sub_8324D844) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D848"))) PPC_WEAK_FUNC(sub_8324D848);
-PPC_FUNC_IMPL(__imp__sub_8324D848) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D84C"))) PPC_WEAK_FUNC(sub_8324D84C);
-PPC_FUNC_IMPL(__imp__sub_8324D84C) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D850"))) PPC_WEAK_FUNC(sub_8324D850);
-PPC_FUNC_IMPL(__imp__sub_8324D850) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D854"))) PPC_WEAK_FUNC(sub_8324D854);
-PPC_FUNC_IMPL(__imp__sub_8324D854) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D858"))) PPC_WEAK_FUNC(sub_8324D858);
-PPC_FUNC_IMPL(__imp__sub_8324D858) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D85C"))) PPC_WEAK_FUNC(sub_8324D85C);
-PPC_FUNC_IMPL(__imp__sub_8324D85C) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D860"))) PPC_WEAK_FUNC(sub_8324D860);
-PPC_FUNC_IMPL(__imp__sub_8324D860) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D864"))) PPC_WEAK_FUNC(sub_8324D864);
-PPC_FUNC_IMPL(__imp__sub_8324D864) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D868"))) PPC_WEAK_FUNC(sub_8324D868);
-PPC_FUNC_IMPL(__imp__sub_8324D868) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D86C"))) PPC_WEAK_FUNC(sub_8324D86C);
-PPC_FUNC_IMPL(__imp__sub_8324D86C) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D870"))) PPC_WEAK_FUNC(sub_8324D870);
-PPC_FUNC_IMPL(__imp__sub_8324D870) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D874"))) PPC_WEAK_FUNC(sub_8324D874);
-PPC_FUNC_IMPL(__imp__sub_8324D874) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D878"))) PPC_WEAK_FUNC(sub_8324D878);
-PPC_FUNC_IMPL(__imp__sub_8324D878) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D87C"))) PPC_WEAK_FUNC(sub_8324D87C);
-PPC_FUNC_IMPL(__imp__sub_8324D87C) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D880"))) PPC_WEAK_FUNC(sub_8324D880);
-PPC_FUNC_IMPL(__imp__sub_8324D880) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D884"))) PPC_WEAK_FUNC(sub_8324D884);
-PPC_FUNC_IMPL(__imp__sub_8324D884) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D888"))) PPC_WEAK_FUNC(sub_8324D888);
-PPC_FUNC_IMPL(__imp__sub_8324D888) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D88C"))) PPC_WEAK_FUNC(sub_8324D88C);
-PPC_FUNC_IMPL(__imp__sub_8324D88C) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D890"))) PPC_WEAK_FUNC(sub_8324D890);
-PPC_FUNC_IMPL(__imp__sub_8324D890) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D894"))) PPC_WEAK_FUNC(sub_8324D894);
-PPC_FUNC_IMPL(__imp__sub_8324D894) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D898"))) PPC_WEAK_FUNC(sub_8324D898);
-PPC_FUNC_IMPL(__imp__sub_8324D898) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D89C"))) PPC_WEAK_FUNC(sub_8324D89C);
-PPC_FUNC_IMPL(__imp__sub_8324D89C) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D8A0"))) PPC_WEAK_FUNC(sub_8324D8A0);
-PPC_FUNC_IMPL(__imp__sub_8324D8A0) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D8A4"))) PPC_WEAK_FUNC(sub_8324D8A4);
-PPC_FUNC_IMPL(__imp__sub_8324D8A4) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D8A8"))) PPC_WEAK_FUNC(sub_8324D8A8);
-PPC_FUNC_IMPL(__imp__sub_8324D8A8) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D8AC"))) PPC_WEAK_FUNC(sub_8324D8AC);
-PPC_FUNC_IMPL(__imp__sub_8324D8AC) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D8B0"))) PPC_WEAK_FUNC(sub_8324D8B0);
-PPC_FUNC_IMPL(__imp__sub_8324D8B0) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D8B4"))) PPC_WEAK_FUNC(sub_8324D8B4);
-PPC_FUNC_IMPL(__imp__sub_8324D8B4) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D8B8"))) PPC_WEAK_FUNC(sub_8324D8B8);
-PPC_FUNC_IMPL(__imp__sub_8324D8B8) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D8BC"))) PPC_WEAK_FUNC(sub_8324D8BC);
-PPC_FUNC_IMPL(__imp__sub_8324D8BC) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D8C0"))) PPC_WEAK_FUNC(sub_8324D8C0);
-PPC_FUNC_IMPL(__imp__sub_8324D8C0) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D8C4"))) PPC_WEAK_FUNC(sub_8324D8C4);
-PPC_FUNC_IMPL(__imp__sub_8324D8C4) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D8C8"))) PPC_WEAK_FUNC(sub_8324D8C8);
-PPC_FUNC_IMPL(__imp__sub_8324D8C8) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D8CC"))) PPC_WEAK_FUNC(sub_8324D8CC);
-PPC_FUNC_IMPL(__imp__sub_8324D8CC) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D8D0"))) PPC_WEAK_FUNC(sub_8324D8D0);
-PPC_FUNC_IMPL(__imp__sub_8324D8D0) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D8D4"))) PPC_WEAK_FUNC(sub_8324D8D4);
-PPC_FUNC_IMPL(__imp__sub_8324D8D4) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D8D8"))) PPC_WEAK_FUNC(sub_8324D8D8);
-PPC_FUNC_IMPL(__imp__sub_8324D8D8) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D8DC"))) PPC_WEAK_FUNC(sub_8324D8DC);
-PPC_FUNC_IMPL(__imp__sub_8324D8DC) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D8E0"))) PPC_WEAK_FUNC(sub_8324D8E0);
-PPC_FUNC_IMPL(__imp__sub_8324D8E0) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D8E4"))) PPC_WEAK_FUNC(sub_8324D8E4);
-PPC_FUNC_IMPL(__imp__sub_8324D8E4) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D8E8"))) PPC_WEAK_FUNC(sub_8324D8E8);
-PPC_FUNC_IMPL(__imp__sub_8324D8E8) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_8324D8EC"))) PPC_WEAK_FUNC(sub_8324D8EC);
-PPC_FUNC_IMPL(__imp__sub_8324D8EC) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_8324D8F0"))) PPC_WEAK_FUNC(sub_8324D8F0);
-PPC_FUNC_IMPL(__imp__sub_8324D8F0) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
 __attribute__((alias("__imp__sub_8324D8F4"))) PPC_WEAK_FUNC(sub_8324D8F4);
 PPC_FUNC_IMPL(__imp__sub_8324D8F4) {
 	PPC_FUNC_PROLOGUE();
@@ -1659,6 +463,1202 @@ PPC_FUNC_IMPL(__imp__sub_8324DA0C) {
 
 __attribute__((alias("__imp__sub_8324DA10"))) PPC_WEAK_FUNC(sub_8324DA10);
 PPC_FUNC_IMPL(__imp__sub_8324DA10) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DA14"))) PPC_WEAK_FUNC(sub_8324DA14);
+PPC_FUNC_IMPL(__imp__sub_8324DA14) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DA18"))) PPC_WEAK_FUNC(sub_8324DA18);
+PPC_FUNC_IMPL(__imp__sub_8324DA18) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DA1C"))) PPC_WEAK_FUNC(sub_8324DA1C);
+PPC_FUNC_IMPL(__imp__sub_8324DA1C) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DA20"))) PPC_WEAK_FUNC(sub_8324DA20);
+PPC_FUNC_IMPL(__imp__sub_8324DA20) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DA24"))) PPC_WEAK_FUNC(sub_8324DA24);
+PPC_FUNC_IMPL(__imp__sub_8324DA24) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DA28"))) PPC_WEAK_FUNC(sub_8324DA28);
+PPC_FUNC_IMPL(__imp__sub_8324DA28) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DA2C"))) PPC_WEAK_FUNC(sub_8324DA2C);
+PPC_FUNC_IMPL(__imp__sub_8324DA2C) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DA30"))) PPC_WEAK_FUNC(sub_8324DA30);
+PPC_FUNC_IMPL(__imp__sub_8324DA30) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DA34"))) PPC_WEAK_FUNC(sub_8324DA34);
+PPC_FUNC_IMPL(__imp__sub_8324DA34) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DA38"))) PPC_WEAK_FUNC(sub_8324DA38);
+PPC_FUNC_IMPL(__imp__sub_8324DA38) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DA3C"))) PPC_WEAK_FUNC(sub_8324DA3C);
+PPC_FUNC_IMPL(__imp__sub_8324DA3C) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DA40"))) PPC_WEAK_FUNC(sub_8324DA40);
+PPC_FUNC_IMPL(__imp__sub_8324DA40) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DA44"))) PPC_WEAK_FUNC(sub_8324DA44);
+PPC_FUNC_IMPL(__imp__sub_8324DA44) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DA48"))) PPC_WEAK_FUNC(sub_8324DA48);
+PPC_FUNC_IMPL(__imp__sub_8324DA48) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DA4C"))) PPC_WEAK_FUNC(sub_8324DA4C);
+PPC_FUNC_IMPL(__imp__sub_8324DA4C) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DA50"))) PPC_WEAK_FUNC(sub_8324DA50);
+PPC_FUNC_IMPL(__imp__sub_8324DA50) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DA54"))) PPC_WEAK_FUNC(sub_8324DA54);
+PPC_FUNC_IMPL(__imp__sub_8324DA54) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DA58"))) PPC_WEAK_FUNC(sub_8324DA58);
+PPC_FUNC_IMPL(__imp__sub_8324DA58) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DA5C"))) PPC_WEAK_FUNC(sub_8324DA5C);
+PPC_FUNC_IMPL(__imp__sub_8324DA5C) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DA60"))) PPC_WEAK_FUNC(sub_8324DA60);
+PPC_FUNC_IMPL(__imp__sub_8324DA60) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DA64"))) PPC_WEAK_FUNC(sub_8324DA64);
+PPC_FUNC_IMPL(__imp__sub_8324DA64) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DA68"))) PPC_WEAK_FUNC(sub_8324DA68);
+PPC_FUNC_IMPL(__imp__sub_8324DA68) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DA6C"))) PPC_WEAK_FUNC(sub_8324DA6C);
+PPC_FUNC_IMPL(__imp__sub_8324DA6C) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DA70"))) PPC_WEAK_FUNC(sub_8324DA70);
+PPC_FUNC_IMPL(__imp__sub_8324DA70) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DA74"))) PPC_WEAK_FUNC(sub_8324DA74);
+PPC_FUNC_IMPL(__imp__sub_8324DA74) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DA78"))) PPC_WEAK_FUNC(sub_8324DA78);
+PPC_FUNC_IMPL(__imp__sub_8324DA78) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DA7C"))) PPC_WEAK_FUNC(sub_8324DA7C);
+PPC_FUNC_IMPL(__imp__sub_8324DA7C) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DA80"))) PPC_WEAK_FUNC(sub_8324DA80);
+PPC_FUNC_IMPL(__imp__sub_8324DA80) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DA84"))) PPC_WEAK_FUNC(sub_8324DA84);
+PPC_FUNC_IMPL(__imp__sub_8324DA84) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DA88"))) PPC_WEAK_FUNC(sub_8324DA88);
+PPC_FUNC_IMPL(__imp__sub_8324DA88) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DA8C"))) PPC_WEAK_FUNC(sub_8324DA8C);
+PPC_FUNC_IMPL(__imp__sub_8324DA8C) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DA90"))) PPC_WEAK_FUNC(sub_8324DA90);
+PPC_FUNC_IMPL(__imp__sub_8324DA90) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DA94"))) PPC_WEAK_FUNC(sub_8324DA94);
+PPC_FUNC_IMPL(__imp__sub_8324DA94) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DA98"))) PPC_WEAK_FUNC(sub_8324DA98);
+PPC_FUNC_IMPL(__imp__sub_8324DA98) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DA9C"))) PPC_WEAK_FUNC(sub_8324DA9C);
+PPC_FUNC_IMPL(__imp__sub_8324DA9C) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DAA0"))) PPC_WEAK_FUNC(sub_8324DAA0);
+PPC_FUNC_IMPL(__imp__sub_8324DAA0) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DAA4"))) PPC_WEAK_FUNC(sub_8324DAA4);
+PPC_FUNC_IMPL(__imp__sub_8324DAA4) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DAA8"))) PPC_WEAK_FUNC(sub_8324DAA8);
+PPC_FUNC_IMPL(__imp__sub_8324DAA8) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DAAC"))) PPC_WEAK_FUNC(sub_8324DAAC);
+PPC_FUNC_IMPL(__imp__sub_8324DAAC) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DAB0"))) PPC_WEAK_FUNC(sub_8324DAB0);
+PPC_FUNC_IMPL(__imp__sub_8324DAB0) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DAB4"))) PPC_WEAK_FUNC(sub_8324DAB4);
+PPC_FUNC_IMPL(__imp__sub_8324DAB4) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DAB8"))) PPC_WEAK_FUNC(sub_8324DAB8);
+PPC_FUNC_IMPL(__imp__sub_8324DAB8) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DABC"))) PPC_WEAK_FUNC(sub_8324DABC);
+PPC_FUNC_IMPL(__imp__sub_8324DABC) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DAC0"))) PPC_WEAK_FUNC(sub_8324DAC0);
+PPC_FUNC_IMPL(__imp__sub_8324DAC0) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DAC4"))) PPC_WEAK_FUNC(sub_8324DAC4);
+PPC_FUNC_IMPL(__imp__sub_8324DAC4) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DAC8"))) PPC_WEAK_FUNC(sub_8324DAC8);
+PPC_FUNC_IMPL(__imp__sub_8324DAC8) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DACC"))) PPC_WEAK_FUNC(sub_8324DACC);
+PPC_FUNC_IMPL(__imp__sub_8324DACC) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DAD0"))) PPC_WEAK_FUNC(sub_8324DAD0);
+PPC_FUNC_IMPL(__imp__sub_8324DAD0) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DAD4"))) PPC_WEAK_FUNC(sub_8324DAD4);
+PPC_FUNC_IMPL(__imp__sub_8324DAD4) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DAD8"))) PPC_WEAK_FUNC(sub_8324DAD8);
+PPC_FUNC_IMPL(__imp__sub_8324DAD8) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DADC"))) PPC_WEAK_FUNC(sub_8324DADC);
+PPC_FUNC_IMPL(__imp__sub_8324DADC) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DAE0"))) PPC_WEAK_FUNC(sub_8324DAE0);
+PPC_FUNC_IMPL(__imp__sub_8324DAE0) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DAE4"))) PPC_WEAK_FUNC(sub_8324DAE4);
+PPC_FUNC_IMPL(__imp__sub_8324DAE4) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DAE8"))) PPC_WEAK_FUNC(sub_8324DAE8);
+PPC_FUNC_IMPL(__imp__sub_8324DAE8) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DAEC"))) PPC_WEAK_FUNC(sub_8324DAEC);
+PPC_FUNC_IMPL(__imp__sub_8324DAEC) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DAF0"))) PPC_WEAK_FUNC(sub_8324DAF0);
+PPC_FUNC_IMPL(__imp__sub_8324DAF0) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DAF4"))) PPC_WEAK_FUNC(sub_8324DAF4);
+PPC_FUNC_IMPL(__imp__sub_8324DAF4) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DAF8"))) PPC_WEAK_FUNC(sub_8324DAF8);
+PPC_FUNC_IMPL(__imp__sub_8324DAF8) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DAFC"))) PPC_WEAK_FUNC(sub_8324DAFC);
+PPC_FUNC_IMPL(__imp__sub_8324DAFC) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DB00"))) PPC_WEAK_FUNC(sub_8324DB00);
+PPC_FUNC_IMPL(__imp__sub_8324DB00) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DB04"))) PPC_WEAK_FUNC(sub_8324DB04);
+PPC_FUNC_IMPL(__imp__sub_8324DB04) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DB08"))) PPC_WEAK_FUNC(sub_8324DB08);
+PPC_FUNC_IMPL(__imp__sub_8324DB08) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DB0C"))) PPC_WEAK_FUNC(sub_8324DB0C);
+PPC_FUNC_IMPL(__imp__sub_8324DB0C) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DB10"))) PPC_WEAK_FUNC(sub_8324DB10);
+PPC_FUNC_IMPL(__imp__sub_8324DB10) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DB14"))) PPC_WEAK_FUNC(sub_8324DB14);
+PPC_FUNC_IMPL(__imp__sub_8324DB14) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DB18"))) PPC_WEAK_FUNC(sub_8324DB18);
+PPC_FUNC_IMPL(__imp__sub_8324DB18) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DB1C"))) PPC_WEAK_FUNC(sub_8324DB1C);
+PPC_FUNC_IMPL(__imp__sub_8324DB1C) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DB20"))) PPC_WEAK_FUNC(sub_8324DB20);
+PPC_FUNC_IMPL(__imp__sub_8324DB20) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DB24"))) PPC_WEAK_FUNC(sub_8324DB24);
+PPC_FUNC_IMPL(__imp__sub_8324DB24) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DB28"))) PPC_WEAK_FUNC(sub_8324DB28);
+PPC_FUNC_IMPL(__imp__sub_8324DB28) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DB2C"))) PPC_WEAK_FUNC(sub_8324DB2C);
+PPC_FUNC_IMPL(__imp__sub_8324DB2C) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DB30"))) PPC_WEAK_FUNC(sub_8324DB30);
+PPC_FUNC_IMPL(__imp__sub_8324DB30) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DB34"))) PPC_WEAK_FUNC(sub_8324DB34);
+PPC_FUNC_IMPL(__imp__sub_8324DB34) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DB38"))) PPC_WEAK_FUNC(sub_8324DB38);
+PPC_FUNC_IMPL(__imp__sub_8324DB38) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DB3C"))) PPC_WEAK_FUNC(sub_8324DB3C);
+PPC_FUNC_IMPL(__imp__sub_8324DB3C) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DB40"))) PPC_WEAK_FUNC(sub_8324DB40);
+PPC_FUNC_IMPL(__imp__sub_8324DB40) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DB44"))) PPC_WEAK_FUNC(sub_8324DB44);
+PPC_FUNC_IMPL(__imp__sub_8324DB44) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DB48"))) PPC_WEAK_FUNC(sub_8324DB48);
+PPC_FUNC_IMPL(__imp__sub_8324DB48) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DB4C"))) PPC_WEAK_FUNC(sub_8324DB4C);
+PPC_FUNC_IMPL(__imp__sub_8324DB4C) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DB50"))) PPC_WEAK_FUNC(sub_8324DB50);
+PPC_FUNC_IMPL(__imp__sub_8324DB50) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DB54"))) PPC_WEAK_FUNC(sub_8324DB54);
+PPC_FUNC_IMPL(__imp__sub_8324DB54) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DB58"))) PPC_WEAK_FUNC(sub_8324DB58);
+PPC_FUNC_IMPL(__imp__sub_8324DB58) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DB5C"))) PPC_WEAK_FUNC(sub_8324DB5C);
+PPC_FUNC_IMPL(__imp__sub_8324DB5C) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DB60"))) PPC_WEAK_FUNC(sub_8324DB60);
+PPC_FUNC_IMPL(__imp__sub_8324DB60) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DB64"))) PPC_WEAK_FUNC(sub_8324DB64);
+PPC_FUNC_IMPL(__imp__sub_8324DB64) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DB68"))) PPC_WEAK_FUNC(sub_8324DB68);
+PPC_FUNC_IMPL(__imp__sub_8324DB68) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DB6C"))) PPC_WEAK_FUNC(sub_8324DB6C);
+PPC_FUNC_IMPL(__imp__sub_8324DB6C) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DB70"))) PPC_WEAK_FUNC(sub_8324DB70);
+PPC_FUNC_IMPL(__imp__sub_8324DB70) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DB74"))) PPC_WEAK_FUNC(sub_8324DB74);
+PPC_FUNC_IMPL(__imp__sub_8324DB74) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DB78"))) PPC_WEAK_FUNC(sub_8324DB78);
+PPC_FUNC_IMPL(__imp__sub_8324DB78) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DB7C"))) PPC_WEAK_FUNC(sub_8324DB7C);
+PPC_FUNC_IMPL(__imp__sub_8324DB7C) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DB80"))) PPC_WEAK_FUNC(sub_8324DB80);
+PPC_FUNC_IMPL(__imp__sub_8324DB80) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DB84"))) PPC_WEAK_FUNC(sub_8324DB84);
+PPC_FUNC_IMPL(__imp__sub_8324DB84) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DB88"))) PPC_WEAK_FUNC(sub_8324DB88);
+PPC_FUNC_IMPL(__imp__sub_8324DB88) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DB8C"))) PPC_WEAK_FUNC(sub_8324DB8C);
+PPC_FUNC_IMPL(__imp__sub_8324DB8C) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DB90"))) PPC_WEAK_FUNC(sub_8324DB90);
+PPC_FUNC_IMPL(__imp__sub_8324DB90) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DB94"))) PPC_WEAK_FUNC(sub_8324DB94);
+PPC_FUNC_IMPL(__imp__sub_8324DB94) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DB98"))) PPC_WEAK_FUNC(sub_8324DB98);
+PPC_FUNC_IMPL(__imp__sub_8324DB98) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DB9C"))) PPC_WEAK_FUNC(sub_8324DB9C);
+PPC_FUNC_IMPL(__imp__sub_8324DB9C) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DBA0"))) PPC_WEAK_FUNC(sub_8324DBA0);
+PPC_FUNC_IMPL(__imp__sub_8324DBA0) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DBA4"))) PPC_WEAK_FUNC(sub_8324DBA4);
+PPC_FUNC_IMPL(__imp__sub_8324DBA4) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DBA8"))) PPC_WEAK_FUNC(sub_8324DBA8);
+PPC_FUNC_IMPL(__imp__sub_8324DBA8) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DBAC"))) PPC_WEAK_FUNC(sub_8324DBAC);
+PPC_FUNC_IMPL(__imp__sub_8324DBAC) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DBB0"))) PPC_WEAK_FUNC(sub_8324DBB0);
+PPC_FUNC_IMPL(__imp__sub_8324DBB0) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DBB4"))) PPC_WEAK_FUNC(sub_8324DBB4);
+PPC_FUNC_IMPL(__imp__sub_8324DBB4) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DBB8"))) PPC_WEAK_FUNC(sub_8324DBB8);
+PPC_FUNC_IMPL(__imp__sub_8324DBB8) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DBBC"))) PPC_WEAK_FUNC(sub_8324DBBC);
+PPC_FUNC_IMPL(__imp__sub_8324DBBC) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DBC0"))) PPC_WEAK_FUNC(sub_8324DBC0);
+PPC_FUNC_IMPL(__imp__sub_8324DBC0) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DBC4"))) PPC_WEAK_FUNC(sub_8324DBC4);
+PPC_FUNC_IMPL(__imp__sub_8324DBC4) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DBC8"))) PPC_WEAK_FUNC(sub_8324DBC8);
+PPC_FUNC_IMPL(__imp__sub_8324DBC8) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DBCC"))) PPC_WEAK_FUNC(sub_8324DBCC);
+PPC_FUNC_IMPL(__imp__sub_8324DBCC) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DBD0"))) PPC_WEAK_FUNC(sub_8324DBD0);
+PPC_FUNC_IMPL(__imp__sub_8324DBD0) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DBD4"))) PPC_WEAK_FUNC(sub_8324DBD4);
+PPC_FUNC_IMPL(__imp__sub_8324DBD4) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DBD8"))) PPC_WEAK_FUNC(sub_8324DBD8);
+PPC_FUNC_IMPL(__imp__sub_8324DBD8) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DBDC"))) PPC_WEAK_FUNC(sub_8324DBDC);
+PPC_FUNC_IMPL(__imp__sub_8324DBDC) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DBE0"))) PPC_WEAK_FUNC(sub_8324DBE0);
+PPC_FUNC_IMPL(__imp__sub_8324DBE0) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DBE4"))) PPC_WEAK_FUNC(sub_8324DBE4);
+PPC_FUNC_IMPL(__imp__sub_8324DBE4) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DBE8"))) PPC_WEAK_FUNC(sub_8324DBE8);
+PPC_FUNC_IMPL(__imp__sub_8324DBE8) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DBEC"))) PPC_WEAK_FUNC(sub_8324DBEC);
+PPC_FUNC_IMPL(__imp__sub_8324DBEC) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DBF0"))) PPC_WEAK_FUNC(sub_8324DBF0);
+PPC_FUNC_IMPL(__imp__sub_8324DBF0) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DBF4"))) PPC_WEAK_FUNC(sub_8324DBF4);
+PPC_FUNC_IMPL(__imp__sub_8324DBF4) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DBF8"))) PPC_WEAK_FUNC(sub_8324DBF8);
+PPC_FUNC_IMPL(__imp__sub_8324DBF8) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DBFC"))) PPC_WEAK_FUNC(sub_8324DBFC);
+PPC_FUNC_IMPL(__imp__sub_8324DBFC) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DC00"))) PPC_WEAK_FUNC(sub_8324DC00);
+PPC_FUNC_IMPL(__imp__sub_8324DC00) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DC04"))) PPC_WEAK_FUNC(sub_8324DC04);
+PPC_FUNC_IMPL(__imp__sub_8324DC04) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DC08"))) PPC_WEAK_FUNC(sub_8324DC08);
+PPC_FUNC_IMPL(__imp__sub_8324DC08) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DC0C"))) PPC_WEAK_FUNC(sub_8324DC0C);
+PPC_FUNC_IMPL(__imp__sub_8324DC0C) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DC10"))) PPC_WEAK_FUNC(sub_8324DC10);
+PPC_FUNC_IMPL(__imp__sub_8324DC10) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DC14"))) PPC_WEAK_FUNC(sub_8324DC14);
+PPC_FUNC_IMPL(__imp__sub_8324DC14) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DC18"))) PPC_WEAK_FUNC(sub_8324DC18);
+PPC_FUNC_IMPL(__imp__sub_8324DC18) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DC1C"))) PPC_WEAK_FUNC(sub_8324DC1C);
+PPC_FUNC_IMPL(__imp__sub_8324DC1C) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DC20"))) PPC_WEAK_FUNC(sub_8324DC20);
+PPC_FUNC_IMPL(__imp__sub_8324DC20) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DC24"))) PPC_WEAK_FUNC(sub_8324DC24);
+PPC_FUNC_IMPL(__imp__sub_8324DC24) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DC28"))) PPC_WEAK_FUNC(sub_8324DC28);
+PPC_FUNC_IMPL(__imp__sub_8324DC28) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DC2C"))) PPC_WEAK_FUNC(sub_8324DC2C);
+PPC_FUNC_IMPL(__imp__sub_8324DC2C) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DC30"))) PPC_WEAK_FUNC(sub_8324DC30);
+PPC_FUNC_IMPL(__imp__sub_8324DC30) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DC34"))) PPC_WEAK_FUNC(sub_8324DC34);
+PPC_FUNC_IMPL(__imp__sub_8324DC34) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DC38"))) PPC_WEAK_FUNC(sub_8324DC38);
+PPC_FUNC_IMPL(__imp__sub_8324DC38) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DC3C"))) PPC_WEAK_FUNC(sub_8324DC3C);
+PPC_FUNC_IMPL(__imp__sub_8324DC3C) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DC40"))) PPC_WEAK_FUNC(sub_8324DC40);
+PPC_FUNC_IMPL(__imp__sub_8324DC40) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DC44"))) PPC_WEAK_FUNC(sub_8324DC44);
+PPC_FUNC_IMPL(__imp__sub_8324DC44) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DC48"))) PPC_WEAK_FUNC(sub_8324DC48);
+PPC_FUNC_IMPL(__imp__sub_8324DC48) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DC4C"))) PPC_WEAK_FUNC(sub_8324DC4C);
+PPC_FUNC_IMPL(__imp__sub_8324DC4C) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DC50"))) PPC_WEAK_FUNC(sub_8324DC50);
+PPC_FUNC_IMPL(__imp__sub_8324DC50) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DC54"))) PPC_WEAK_FUNC(sub_8324DC54);
+PPC_FUNC_IMPL(__imp__sub_8324DC54) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DC58"))) PPC_WEAK_FUNC(sub_8324DC58);
+PPC_FUNC_IMPL(__imp__sub_8324DC58) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DC5C"))) PPC_WEAK_FUNC(sub_8324DC5C);
+PPC_FUNC_IMPL(__imp__sub_8324DC5C) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DC60"))) PPC_WEAK_FUNC(sub_8324DC60);
+PPC_FUNC_IMPL(__imp__sub_8324DC60) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DC64"))) PPC_WEAK_FUNC(sub_8324DC64);
+PPC_FUNC_IMPL(__imp__sub_8324DC64) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DC68"))) PPC_WEAK_FUNC(sub_8324DC68);
+PPC_FUNC_IMPL(__imp__sub_8324DC68) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DC6C"))) PPC_WEAK_FUNC(sub_8324DC6C);
+PPC_FUNC_IMPL(__imp__sub_8324DC6C) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DC70"))) PPC_WEAK_FUNC(sub_8324DC70);
+PPC_FUNC_IMPL(__imp__sub_8324DC70) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DC74"))) PPC_WEAK_FUNC(sub_8324DC74);
+PPC_FUNC_IMPL(__imp__sub_8324DC74) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DC78"))) PPC_WEAK_FUNC(sub_8324DC78);
+PPC_FUNC_IMPL(__imp__sub_8324DC78) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DC7C"))) PPC_WEAK_FUNC(sub_8324DC7C);
+PPC_FUNC_IMPL(__imp__sub_8324DC7C) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DC80"))) PPC_WEAK_FUNC(sub_8324DC80);
+PPC_FUNC_IMPL(__imp__sub_8324DC80) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DC84"))) PPC_WEAK_FUNC(sub_8324DC84);
+PPC_FUNC_IMPL(__imp__sub_8324DC84) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DC88"))) PPC_WEAK_FUNC(sub_8324DC88);
+PPC_FUNC_IMPL(__imp__sub_8324DC88) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DC8C"))) PPC_WEAK_FUNC(sub_8324DC8C);
+PPC_FUNC_IMPL(__imp__sub_8324DC8C) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DC90"))) PPC_WEAK_FUNC(sub_8324DC90);
+PPC_FUNC_IMPL(__imp__sub_8324DC90) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DC94"))) PPC_WEAK_FUNC(sub_8324DC94);
+PPC_FUNC_IMPL(__imp__sub_8324DC94) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DC98"))) PPC_WEAK_FUNC(sub_8324DC98);
+PPC_FUNC_IMPL(__imp__sub_8324DC98) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DC9C"))) PPC_WEAK_FUNC(sub_8324DC9C);
+PPC_FUNC_IMPL(__imp__sub_8324DC9C) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DCA0"))) PPC_WEAK_FUNC(sub_8324DCA0);
+PPC_FUNC_IMPL(__imp__sub_8324DCA0) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DCA4"))) PPC_WEAK_FUNC(sub_8324DCA4);
+PPC_FUNC_IMPL(__imp__sub_8324DCA4) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DCA8"))) PPC_WEAK_FUNC(sub_8324DCA8);
+PPC_FUNC_IMPL(__imp__sub_8324DCA8) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DCAC"))) PPC_WEAK_FUNC(sub_8324DCAC);
+PPC_FUNC_IMPL(__imp__sub_8324DCAC) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DCB0"))) PPC_WEAK_FUNC(sub_8324DCB0);
+PPC_FUNC_IMPL(__imp__sub_8324DCB0) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DCB4"))) PPC_WEAK_FUNC(sub_8324DCB4);
+PPC_FUNC_IMPL(__imp__sub_8324DCB4) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DCB8"))) PPC_WEAK_FUNC(sub_8324DCB8);
+PPC_FUNC_IMPL(__imp__sub_8324DCB8) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DCBC"))) PPC_WEAK_FUNC(sub_8324DCBC);
+PPC_FUNC_IMPL(__imp__sub_8324DCBC) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DCC0"))) PPC_WEAK_FUNC(sub_8324DCC0);
+PPC_FUNC_IMPL(__imp__sub_8324DCC0) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DCC4"))) PPC_WEAK_FUNC(sub_8324DCC4);
+PPC_FUNC_IMPL(__imp__sub_8324DCC4) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DCC8"))) PPC_WEAK_FUNC(sub_8324DCC8);
+PPC_FUNC_IMPL(__imp__sub_8324DCC8) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DCCC"))) PPC_WEAK_FUNC(sub_8324DCCC);
+PPC_FUNC_IMPL(__imp__sub_8324DCCC) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DCD0"))) PPC_WEAK_FUNC(sub_8324DCD0);
+PPC_FUNC_IMPL(__imp__sub_8324DCD0) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DCD4"))) PPC_WEAK_FUNC(sub_8324DCD4);
+PPC_FUNC_IMPL(__imp__sub_8324DCD4) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DCD8"))) PPC_WEAK_FUNC(sub_8324DCD8);
+PPC_FUNC_IMPL(__imp__sub_8324DCD8) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DCDC"))) PPC_WEAK_FUNC(sub_8324DCDC);
+PPC_FUNC_IMPL(__imp__sub_8324DCDC) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DCE0"))) PPC_WEAK_FUNC(sub_8324DCE0);
+PPC_FUNC_IMPL(__imp__sub_8324DCE0) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DCE4"))) PPC_WEAK_FUNC(sub_8324DCE4);
+PPC_FUNC_IMPL(__imp__sub_8324DCE4) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DCE8"))) PPC_WEAK_FUNC(sub_8324DCE8);
+PPC_FUNC_IMPL(__imp__sub_8324DCE8) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_8324DCEC"))) PPC_WEAK_FUNC(sub_8324DCEC);
+PPC_FUNC_IMPL(__imp__sub_8324DCEC) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_8324DCF0"))) PPC_WEAK_FUNC(sub_8324DCF0);
+PPC_FUNC_IMPL(__imp__sub_8324DCF0) {
 	PPC_FUNC_PROLOGUE();
 	// blr 
 	return;

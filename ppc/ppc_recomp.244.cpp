@@ -1,11853 +1,5 @@
 #include "ppc_recomp_shared.h"
 
-__attribute__((alias("__imp__sub_82F4B408"))) PPC_WEAK_FUNC(sub_82F4B408);
-PPC_FUNC_IMPL(__imp__sub_82F4B408) {
-	PPC_FUNC_PROLOGUE();
-	PPCRegister ctr{};
-	PPCXERRegister xer{};
-	PPCCRRegister cr6{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// bl 0x82a0fb68
-	ctx.lr = 0x82F4B410;
-	__savegprlr_28(ctx, base);
-	// stwu r1,-128(r1)
-	ea = -128 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// mr r28,r5
-	ctx.r28.u64 = ctx.r5.u64;
-	// lis r11,-32245
-	ctx.r11.s64 = -2113208320;
-	// mr r29,r4
-	ctx.r29.u64 = ctx.r4.u64;
-	// mr r5,r4
-	ctx.r5.u64 = ctx.r4.u64;
-	// mr r30,r3
-	ctx.r30.u64 = ctx.r3.u64;
-	// mr r4,r3
-	ctx.r4.u64 = ctx.r3.u64;
-	// li r7,4
-	ctx.r7.s64 = 4;
-	// addi r6,r11,31572
-	ctx.r6.s64 = ctx.r11.s64 + 31572;
-	// li r3,16
-	ctx.r3.s64 = 16;
-	// bl 0x82f69eb0
-	ctx.lr = 0x82F4B43C;
-	sub_82F69EB0(ctx, base);
-	// mr r31,r3
-	ctx.r31.u64 = ctx.r3.u64;
-	// cmplwi cr6,r3,0
-	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
-	// beq cr6,0x82f4b4a4
-	if (cr6.eq) goto loc_82F4B4A4;
-	// lis r11,-32245
-	ctx.r11.s64 = -2113208320;
-	// stw r30,4(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 4, ctx.r30.u32);
-	// li r10,0
-	ctx.r10.s64 = 0;
-	// stw r28,12(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 12, ctx.r28.u32);
-	// addi r9,r11,31232
-	ctx.r9.s64 = ctx.r11.s64 + 31232;
-	// stw r10,8(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 8, ctx.r10.u32);
-	// mr r4,r29
-	ctx.r4.u64 = ctx.r29.u64;
-	// stw r9,0(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 0, ctx.r9.u32);
-	// rotlwi r11,r9,0
-	ctx.r11.u64 = __builtin_rotateleft32(ctx.r9.u32, 0);
-	// lwz r10,40(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 40);
-	// mtctr r10
-	ctr.u64 = ctx.r10.u64;
-	// bctrl 
-	ctx.lr = 0x82F4B478;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-	// cmpwi cr6,r3,0
-	cr6.compare<int32_t>(ctx.r3.s32, 0, xer);
-	// bne cr6,0x82f4b4c4
-	if (!cr6.eq) goto loc_82F4B4C4;
-	// lwz r11,0(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
-	// li r4,1
-	ctx.r4.s64 = 1;
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// lwz r10,36(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 36);
-	// mtctr r10
-	ctr.u64 = ctx.r10.u64;
-	// bctrl 
-	ctx.lr = 0x82F4B498;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// addi r1,r1,128
-	ctx.r1.s64 = ctx.r1.s64 + 128;
-	// b 0x82a0fbb8
-	__restgprlr_28(ctx, base);
-	return;
-loc_82F4B4A4:
-	// lis r11,-32245
-	ctx.r11.s64 = -2113208320;
-	// li r5,-3
-	ctx.r5.s64 = -3;
-	// addi r4,r11,31560
-	ctx.r4.s64 = ctx.r11.s64 + 31560;
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// bl 0x82f68e30
-	ctx.lr = 0x82F4B4B8;
-	sub_82F68E30(ctx, base);
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// addi r1,r1,128
-	ctx.r1.s64 = ctx.r1.s64 + 128;
-	// b 0x82a0fbb8
-	__restgprlr_28(ctx, base);
-	return;
-loc_82F4B4C4:
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// addi r1,r1,128
-	ctx.r1.s64 = ctx.r1.s64 + 128;
-	// b 0x82a0fbb8
-	__restgprlr_28(ctx, base);
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4B4D0"))) PPC_WEAK_FUNC(sub_82F4B4D0);
-PPC_FUNC_IMPL(__imp__sub_82F4B4D0) {
-	PPC_FUNC_PROLOGUE();
-	PPCXERRegister xer{};
-	PPCCRRegister cr6{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// stw r12,-8(r1)
-	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
-	// std r31,-16(r1)
-	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
-	// stwu r1,-96(r1)
-	ea = -96 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// lis r11,-32245
-	ctx.r11.s64 = -2113208320;
-	// clrlwi r10,r4,31
-	ctx.r10.u64 = ctx.r4.u32 & 0x1;
-	// addi r9,r11,31232
-	ctx.r9.s64 = ctx.r11.s64 + 31232;
-	// mr r31,r3
-	ctx.r31.u64 = ctx.r3.u64;
-	// cmplwi cr6,r10,0
-	cr6.compare<uint32_t>(ctx.r10.u32, 0, xer);
-	// stw r9,0(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 0, ctx.r9.u32);
-	// beq cr6,0x82f4b508
-	if (cr6.eq) goto loc_82F4B508;
-	// li r4,16
-	ctx.r4.s64 = 16;
-	// bl 0x82f69f18
-	ctx.lr = 0x82F4B504;
-	sub_82F69F18(ctx, base);
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-loc_82F4B508:
-	// addi r1,r1,96
-	ctx.r1.s64 = ctx.r1.s64 + 96;
-	// lwz r12,-8(r1)
-	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
-	// mtlr r12
-	ctx.lr = ctx.r12.u64;
-	// ld r31,-16(r1)
-	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4B51C"))) PPC_WEAK_FUNC(sub_82F4B51C);
-PPC_FUNC_IMPL(__imp__sub_82F4B51C) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4B520"))) PPC_WEAK_FUNC(sub_82F4B520);
-PPC_FUNC_IMPL(__imp__sub_82F4B520) {
-	PPC_FUNC_PROLOGUE();
-	PPCXERRegister xer{};
-	PPCCRRegister cr6{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// bl 0x82a0fb6c
-	ctx.lr = 0x82F4B528;
-	__savegprlr_29(ctx, base);
-	// stwu r1,-112(r1)
-	ea = -112 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// lwz r11,12(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 12);
-	// mr r31,r3
-	ctx.r31.u64 = ctx.r3.u64;
-	// mr r29,r4
-	ctx.r29.u64 = ctx.r4.u64;
-	// cmplw cr6,r5,r11
-	cr6.compare<uint32_t>(ctx.r5.u32, ctx.r11.u32, xer);
-	// blt cr6,0x82f4b560
-	if (cr6.lt) goto loc_82F4B560;
-	// lis r10,-32245
-	ctx.r10.s64 = -2113208320;
-	// mr r6,r11
-	ctx.r6.u64 = ctx.r11.u64;
-	// addi r4,r10,31688
-	ctx.r4.s64 = ctx.r10.s64 + 31688;
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// bl 0x82f68e28
-	ctx.lr = 0x82F4B554;
-	sub_82F68E28(ctx, base);
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// addi r1,r1,112
-	ctx.r1.s64 = ctx.r1.s64 + 112;
-	// b 0x82a0fbbc
-	__restgprlr_29(ctx, base);
-	return;
-loc_82F4B560:
-	// lwz r11,8(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 8);
-	// rlwinm r30,r5,2,0,29
-	ctx.r30.u64 = __builtin_rotateleft64(ctx.r5.u32 | (ctx.r5.u64 << 32), 2) & 0xFFFFFFFC;
-	// lwzx r10,r11,r30
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + ctx.r30.u32);
-	// cmplwi cr6,r10,0
-	cr6.compare<uint32_t>(ctx.r10.u32, 0, xer);
-	// beq cr6,0x82f4b590
-	if (cr6.eq) goto loc_82F4B590;
-	// lis r11,-32245
-	ctx.r11.s64 = -2113208320;
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// addi r4,r11,31632
-	ctx.r4.s64 = ctx.r11.s64 + 31632;
-	// bl 0x82f68e18
-	ctx.lr = 0x82F4B584;
-	sub_82F68E18(ctx, base);
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// addi r1,r1,112
-	ctx.r1.s64 = ctx.r1.s64 + 112;
-	// b 0x82a0fbbc
-	__restgprlr_29(ctx, base);
-	return;
-loc_82F4B590:
-	// mr r5,r6
-	ctx.r5.u64 = ctx.r6.u64;
-	// lwz r3,4(r31)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 4);
-	// mr r4,r29
-	ctx.r4.u64 = ctx.r29.u64;
-	// bl 0x82f4b300
-	ctx.lr = 0x82F4B5A0;
-	sub_82F4B300(ctx, base);
-	// lwz r11,8(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 8);
-	// stwx r3,r11,r30
-	PPC_STORE_U32(ctx.r11.u32 + ctx.r30.u32, ctx.r3.u32);
-	// lwz r10,8(r31)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r31.u32 + 8);
-	// lwzx r9,r10,r30
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r10.u32 + ctx.r30.u32);
-	// cmplwi cr6,r9,0
-	cr6.compare<uint32_t>(ctx.r9.u32, 0, xer);
-	// bne cr6,0x82f4b5d8
-	if (!cr6.eq) goto loc_82F4B5D8;
-	// lis r11,-32245
-	ctx.r11.s64 = -2113208320;
-	// lwz r5,12(r29)
-	ctx.r5.u64 = PPC_LOAD_U32(ctx.r29.u32 + 12);
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// addi r4,r11,31588
-	ctx.r4.s64 = ctx.r11.s64 + 31588;
-	// bl 0x82f68e18
-	ctx.lr = 0x82F4B5CC;
-	sub_82F68E18(ctx, base);
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// addi r1,r1,112
-	ctx.r1.s64 = ctx.r1.s64 + 112;
-	// b 0x82a0fbbc
-	__restgprlr_29(ctx, base);
-	return;
-loc_82F4B5D8:
-	// li r3,1
-	ctx.r3.s64 = 1;
-	// addi r1,r1,112
-	ctx.r1.s64 = ctx.r1.s64 + 112;
-	// b 0x82a0fbbc
-	__restgprlr_29(ctx, base);
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4B5E4"))) PPC_WEAK_FUNC(sub_82F4B5E4);
-PPC_FUNC_IMPL(__imp__sub_82F4B5E4) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4B5E8"))) PPC_WEAK_FUNC(sub_82F4B5E8);
-PPC_FUNC_IMPL(__imp__sub_82F4B5E8) {
-	PPC_FUNC_PROLOGUE();
-	PPCXERRegister xer{};
-	PPCCRRegister cr6{};
-	PPCRegister temp{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// stw r12,-8(r1)
-	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
-	// stfd f31,-16(r1)
-	ctx.fpscr.disableFlushMode();
-	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.f31.u64);
-	// stwu r1,-96(r1)
-	ea = -96 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// lis r11,-32245
-	ctx.r11.s64 = -2113208320;
-	// fmr f31,f1
-	ctx.f31.f64 = ctx.f1.f64;
-	// mr r4,r3
-	ctx.r4.u64 = ctx.r3.u64;
-	// addi r6,r11,31776
-	ctx.r6.s64 = ctx.r11.s64 + 31776;
-	// li r7,4
-	ctx.r7.s64 = 4;
-	// li r5,2
-	ctx.r5.s64 = 2;
-	// li r3,52
-	ctx.r3.s64 = 52;
-	// bl 0x82f69eb0
-	ctx.lr = 0x82F4B618;
-	sub_82F69EB0(ctx, base);
-	// cmplwi cr6,r3,0
-	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
-	// beq cr6,0x82f4b684
-	if (cr6.eq) goto loc_82F4B684;
-	// lis r9,-32256
-	ctx.r9.s64 = -2113929216;
-	// lis r8,-32256
-	ctx.r8.s64 = -2113929216;
-	// lis r7,-32245
-	ctx.r7.s64 = -2113208320;
-	// li r11,0
-	ctx.r11.s64 = 0;
-	// li r10,1
-	ctx.r10.s64 = 1;
-	// addi r6,r7,31376
-	ctx.r6.s64 = ctx.r7.s64 + 31376;
-	// stw r11,4(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 4, ctx.r11.u32);
-	// stw r11,8(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 8, ctx.r11.u32);
-	// lfs f0,17968(r9)
-	ctx.fpscr.disableFlushMode();
-	temp.u32 = PPC_LOAD_U32(ctx.r9.u32 + 17968);
-	ctx.f0.f64 = double(temp.f32);
-	// stw r11,12(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 12, ctx.r11.u32);
-	// lfs f13,19276(r8)
-	temp.u32 = PPC_LOAD_U32(ctx.r8.u32 + 19276);
-	ctx.f13.f64 = double(temp.f32);
-	// stfs f0,24(r3)
-	temp.f32 = float(ctx.f0.f64);
-	PPC_STORE_U32(ctx.r3.u32 + 24, temp.u32);
-	// stw r6,0(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 0, ctx.r6.u32);
-	// stfs f13,28(r3)
-	temp.f32 = float(ctx.f13.f64);
-	PPC_STORE_U32(ctx.r3.u32 + 28, temp.u32);
-	// stw r11,16(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 16, ctx.r11.u32);
-	// stfs f31,32(r3)
-	temp.f32 = float(ctx.f31.f64);
-	PPC_STORE_U32(ctx.r3.u32 + 32, temp.u32);
-	// stw r11,20(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 20, ctx.r11.u32);
-	// stfs f31,36(r3)
-	temp.f32 = float(ctx.f31.f64);
-	PPC_STORE_U32(ctx.r3.u32 + 36, temp.u32);
-	// stw r10,44(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 44, ctx.r10.u32);
-	// stw r10,48(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 48, ctx.r10.u32);
-	// addi r1,r1,96
-	ctx.r1.s64 = ctx.r1.s64 + 96;
-	// lwz r12,-8(r1)
-	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
-	// mtlr r12
-	ctx.lr = ctx.r12.u64;
-	// lfd f31,-16(r1)
-	ctx.f31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
-	// blr 
-	return;
-loc_82F4B684:
-	// lis r11,-32245
-	ctx.r11.s64 = -2113208320;
-	// li r5,-3
-	ctx.r5.s64 = -3;
-	// addi r4,r11,31760
-	ctx.r4.s64 = ctx.r11.s64 + 31760;
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// bl 0x82f68e30
-	ctx.lr = 0x82F4B698;
-	sub_82F68E30(ctx, base);
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// addi r1,r1,96
-	ctx.r1.s64 = ctx.r1.s64 + 96;
-	// lwz r12,-8(r1)
-	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
-	// mtlr r12
-	ctx.lr = ctx.r12.u64;
-	// lfd f31,-16(r1)
-	ctx.fpscr.disableFlushMode();
-	ctx.f31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4B6B0"))) PPC_WEAK_FUNC(sub_82F4B6B0);
-PPC_FUNC_IMPL(__imp__sub_82F4B6B0) {
-	PPC_FUNC_PROLOGUE();
-	PPCXERRegister xer{};
-	PPCCRRegister cr6{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// stw r12,-8(r1)
-	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
-	// std r31,-16(r1)
-	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
-	// stwu r1,-96(r1)
-	ea = -96 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// lis r11,-32245
-	ctx.r11.s64 = -2113208320;
-	// clrlwi r10,r4,31
-	ctx.r10.u64 = ctx.r4.u32 & 0x1;
-	// addi r9,r11,31376
-	ctx.r9.s64 = ctx.r11.s64 + 31376;
-	// mr r31,r3
-	ctx.r31.u64 = ctx.r3.u64;
-	// cmplwi cr6,r10,0
-	cr6.compare<uint32_t>(ctx.r10.u32, 0, xer);
-	// stw r9,0(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 0, ctx.r9.u32);
-	// beq cr6,0x82f4b6e8
-	if (cr6.eq) goto loc_82F4B6E8;
-	// li r4,52
-	ctx.r4.s64 = 52;
-	// bl 0x82f69f18
-	ctx.lr = 0x82F4B6E4;
-	sub_82F69F18(ctx, base);
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-loc_82F4B6E8:
-	// addi r1,r1,96
-	ctx.r1.s64 = ctx.r1.s64 + 96;
-	// lwz r12,-8(r1)
-	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
-	// mtlr r12
-	ctx.lr = ctx.r12.u64;
-	// ld r31,-16(r1)
-	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4B6FC"))) PPC_WEAK_FUNC(sub_82F4B6FC);
-PPC_FUNC_IMPL(__imp__sub_82F4B6FC) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4B700"))) PPC_WEAK_FUNC(sub_82F4B700);
-PPC_FUNC_IMPL(__imp__sub_82F4B700) {
-	PPC_FUNC_PROLOGUE();
-	PPCXERRegister xer{};
-	PPCCRRegister cr6{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// bl 0x82a0fb6c
-	ctx.lr = 0x82F4B708;
-	__savegprlr_29(ctx, base);
-	// stwu r1,-112(r1)
-	ea = -112 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// lis r11,-32245
-	ctx.r11.s64 = -2113208320;
-	// mr r29,r4
-	ctx.r29.u64 = ctx.r4.u64;
-	// mr r30,r3
-	ctx.r30.u64 = ctx.r3.u64;
-	// mr r4,r3
-	ctx.r4.u64 = ctx.r3.u64;
-	// li r7,4
-	ctx.r7.s64 = 4;
-	// addi r6,r11,31804
-	ctx.r6.s64 = ctx.r11.s64 + 31804;
-	// li r5,2
-	ctx.r5.s64 = 2;
-	// li r3,16
-	ctx.r3.s64 = 16;
-	// bl 0x82f69eb0
-	ctx.lr = 0x82F4B730;
-	sub_82F69EB0(ctx, base);
-	// mr r31,r3
-	ctx.r31.u64 = ctx.r3.u64;
-	// cmplwi cr6,r3,0
-	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
-	// beq cr6,0x82f4b77c
-	if (cr6.eq) goto loc_82F4B77C;
-	// li r11,0
-	ctx.r11.s64 = 0;
-	// stw r30,0(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 0, ctx.r30.u32);
-	// lwz r10,0(r29)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r29.u32 + 0);
-	// mr r4,r29
-	ctx.r4.u64 = ctx.r29.u64;
-	// stw r10,4(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 4, ctx.r10.u32);
-	// stw r11,8(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 8, ctx.r11.u32);
-	// stw r11,12(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 12, ctx.r11.u32);
-	// bl 0x82f4af18
-	ctx.lr = 0x82F4B75C;
-	sub_82F4AF18(ctx, base);
-	// cmpwi cr6,r3,0
-	cr6.compare<int32_t>(ctx.r3.s32, 0, xer);
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// bne cr6,0x82f4b774
-	if (!cr6.eq) goto loc_82F4B774;
-	// li r4,16
-	ctx.r4.s64 = 16;
-	// bl 0x82f69f18
-	ctx.lr = 0x82F4B770;
-	sub_82F69F18(ctx, base);
-	// li r3,0
-	ctx.r3.s64 = 0;
-loc_82F4B774:
-	// addi r1,r1,112
-	ctx.r1.s64 = ctx.r1.s64 + 112;
-	// b 0x82a0fbbc
-	__restgprlr_29(ctx, base);
-	return;
-loc_82F4B77C:
-	// lis r11,-32245
-	ctx.r11.s64 = -2113208320;
-	// li r5,-3
-	ctx.r5.s64 = -3;
-	// addi r4,r11,31792
-	ctx.r4.s64 = ctx.r11.s64 + 31792;
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// bl 0x82f68e30
-	ctx.lr = 0x82F4B790;
-	sub_82F68E30(ctx, base);
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// addi r1,r1,112
-	ctx.r1.s64 = ctx.r1.s64 + 112;
-	// b 0x82a0fbbc
-	__restgprlr_29(ctx, base);
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4B79C"))) PPC_WEAK_FUNC(sub_82F4B79C);
-PPC_FUNC_IMPL(__imp__sub_82F4B79C) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4B7A0"))) PPC_WEAK_FUNC(sub_82F4B7A0);
-PPC_FUNC_IMPL(__imp__sub_82F4B7A0) {
-	PPC_FUNC_PROLOGUE();
-	PPCRegister ctr{};
-	PPCXERRegister xer{};
-	PPCCRRegister cr6{};
-	PPCRegister temp{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// bl 0x82a0fb68
-	ctx.lr = 0x82F4B7A8;
-	__savegprlr_28(ctx, base);
-	// stwu r1,-192(r1)
-	ea = -192 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// mr r29,r4
-	ctx.r29.u64 = ctx.r4.u64;
-	// li r4,1
-	ctx.r4.s64 = 1;
-	// mr r31,r3
-	ctx.r31.u64 = ctx.r3.u64;
-	// lwz r3,4(r3)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r3.u32 + 4);
-	// lwz r6,16(r29)
-	ctx.r6.u64 = PPC_LOAD_U32(ctx.r29.u32 + 16);
-	// lwz r5,12(r29)
-	ctx.r5.u64 = PPC_LOAD_U32(ctx.r29.u32 + 12);
-	// bl 0x82f6b208
-	ctx.lr = 0x82F4B7C8;
-	sub_82F6B208(ctx, base);
-	// mr r30,r3
-	ctx.r30.u64 = ctx.r3.u64;
-	// cmplwi cr6,r3,0
-	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
-	// bne cr6,0x82f4b804
-	if (!cr6.eq) goto loc_82F4B804;
-	// lis r11,-32245
-	ctx.r11.s64 = -2113208320;
-	// li r5,-3
-	ctx.r5.s64 = -3;
-	// addi r4,r11,31880
-	ctx.r4.s64 = ctx.r11.s64 + 31880;
-	// bl 0x82f68e30
-	ctx.lr = 0x82F4B7E4;
-	sub_82F68E30(ctx, base);
-	// lwz r10,0(r31)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// lwz r9,20(r10)
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r10.u32 + 20);
-	// mtctr r9
-	ctr.u64 = ctx.r9.u64;
-	// bctrl 
-	ctx.lr = 0x82F4B7F8;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// addi r1,r1,192
-	ctx.r1.s64 = ctx.r1.s64 + 192;
-	// b 0x82a0fbb8
-	__restgprlr_28(ctx, base);
-	return;
-loc_82F4B804:
-	// mr r3,r30
-	ctx.r3.u64 = ctx.r30.u64;
-	// bl 0x82f4ad68
-	ctx.lr = 0x82F4B80C;
-	sub_82F4AD68(ctx, base);
-	// stw r3,20(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 20, ctx.r3.u32);
-	// mr r3,r30
-	ctx.r3.u64 = ctx.r30.u64;
-	// bl 0x82f6b2d0
-	ctx.lr = 0x82F4B818;
-	sub_82F6B2D0(ctx, base);
-	// lwz r11,20(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 20);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4b9e0
-	if (cr6.eq) goto loc_82F4B9E0;
-	// lis r10,-32245
-	ctx.r10.s64 = -2113208320;
-	// lwz r3,4(r31)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 4);
-	// li r7,2
-	ctx.r7.s64 = 2;
-	// addi r5,r10,31856
-	ctx.r5.s64 = ctx.r10.s64 + 31856;
-	// li r6,4
-	ctx.r6.s64 = 4;
-	// rlwinm r4,r11,2,0,29
-	ctx.r4.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 2) & 0xFFFFFFFC;
-	// bl 0x82f69b28
-	ctx.lr = 0x82F4B840;
-	sub_82F69B28(ctx, base);
-	// cmplwi cr6,r3,0
-	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
-	// stw r3,24(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 24, ctx.r3.u32);
-	// bne cr6,0x82f4b880
-	if (!cr6.eq) goto loc_82F4B880;
-	// lis r11,-32245
-	ctx.r11.s64 = -2113208320;
-	// li r5,-3
-	ctx.r5.s64 = -3;
-	// addi r4,r11,31844
-	ctx.r4.s64 = ctx.r11.s64 + 31844;
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// bl 0x82f68e30
-	ctx.lr = 0x82F4B860;
-	sub_82F68E30(ctx, base);
-	// lwz r10,0(r31)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// lwz r9,20(r10)
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r10.u32 + 20);
-	// mtctr r9
-	ctr.u64 = ctx.r9.u64;
-	// bctrl 
-	ctx.lr = 0x82F4B874;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// addi r1,r1,192
-	ctx.r1.s64 = ctx.r1.s64 + 192;
-	// b 0x82a0fbb8
-	__restgprlr_28(ctx, base);
-	return;
-loc_82F4B880:
-	// lwz r11,20(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 20);
-	// li r30,0
-	ctx.r30.s64 = 0;
-	// mr r10,r30
-	ctx.r10.u64 = ctx.r30.u64;
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// ble cr6,0x82f4b8b4
-	if (!cr6.gt) goto loc_82F4B8B4;
-	// mr r11,r30
-	ctx.r11.u64 = ctx.r30.u64;
-loc_82F4B898:
-	// lwz r9,24(r31)
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r31.u32 + 24);
-	// addi r10,r10,1
-	ctx.r10.s64 = ctx.r10.s64 + 1;
-	// stwx r30,r11,r9
-	PPC_STORE_U32(ctx.r11.u32 + ctx.r9.u32, ctx.r30.u32);
-	// addi r11,r11,4
-	ctx.r11.s64 = ctx.r11.s64 + 4;
-	// lwz r8,20(r31)
-	ctx.r8.u64 = PPC_LOAD_U32(ctx.r31.u32 + 20);
-	// cmplw cr6,r10,r8
-	cr6.compare<uint32_t>(ctx.r10.u32, ctx.r8.u32, xer);
-	// blt cr6,0x82f4b898
-	if (cr6.lt) goto loc_82F4B898;
-loc_82F4B8B4:
-	// li r4,1
-	ctx.r4.s64 = 1;
-	// lwz r6,16(r29)
-	ctx.r6.u64 = PPC_LOAD_U32(ctx.r29.u32 + 16);
-	// lwz r5,12(r29)
-	ctx.r5.u64 = PPC_LOAD_U32(ctx.r29.u32 + 12);
-	// lwz r3,4(r31)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 4);
-	// bl 0x82f6b208
-	ctx.lr = 0x82F4B8C8;
-	sub_82F6B208(ctx, base);
-	// mr r29,r3
-	ctx.r29.u64 = ctx.r3.u64;
-	// cmplwi cr6,r3,0
-	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
-	// bne cr6,0x82f4b904
-	if (!cr6.eq) goto loc_82F4B904;
-	// lis r11,-32245
-	ctx.r11.s64 = -2113208320;
-	// li r5,-3
-	ctx.r5.s64 = -3;
-	// addi r4,r11,31832
-	ctx.r4.s64 = ctx.r11.s64 + 31832;
-	// bl 0x82f68e30
-	ctx.lr = 0x82F4B8E4;
-	sub_82F68E30(ctx, base);
-	// lwz r10,0(r31)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// lwz r9,20(r10)
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r10.u32 + 20);
-	// mtctr r9
-	ctr.u64 = ctx.r9.u64;
-	// bctrl 
-	ctx.lr = 0x82F4B8F8;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// addi r1,r1,192
-	ctx.r1.s64 = ctx.r1.s64 + 192;
-	// b 0x82a0fbb8
-	__restgprlr_28(ctx, base);
-	return;
-loc_82F4B904:
-	// lwz r11,20(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 20);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// ble cr6,0x82f4b9d8
-	if (!cr6.gt) goto loc_82F4B9D8;
-	// mr r28,r30
-	ctx.r28.u64 = ctx.r30.u64;
-loc_82F4B914:
-	// li r5,0
-	ctx.r5.s64 = 0;
-	// mr r4,r30
-	ctx.r4.u64 = ctx.r30.u64;
-	// mr r3,r29
-	ctx.r3.u64 = ctx.r29.u64;
-	// bl 0x82f6a680
-	ctx.lr = 0x82F4B924;
-	sub_82F6A680(ctx, base);
-	// clrlwi r11,r3,24
-	ctx.r11.u64 = ctx.r3.u32 & 0xFF;
-	// li r5,1
-	ctx.r5.s64 = 1;
-	// mr r4,r30
-	ctx.r4.u64 = ctx.r30.u64;
-	// stw r11,112(r1)
-	PPC_STORE_U32(ctx.r1.u32 + 112, ctx.r11.u32);
-	// mr r3,r29
-	ctx.r3.u64 = ctx.r29.u64;
-	// bl 0x82f6a9c8
-	ctx.lr = 0x82F4B93C;
-	sub_82F6A9C8(ctx, base);
-	// li r5,2
-	ctx.r5.s64 = 2;
-	// mr r4,r30
-	ctx.r4.u64 = ctx.r30.u64;
-	// stfs f1,124(r1)
-	ctx.fpscr.disableFlushMode();
-	temp.f32 = float(ctx.f1.f64);
-	PPC_STORE_U32(ctx.r1.u32 + 124, temp.u32);
-	// mr r3,r29
-	ctx.r3.u64 = ctx.r29.u64;
-	// bl 0x82f6a9c8
-	ctx.lr = 0x82F4B950;
-	sub_82F6A9C8(ctx, base);
-	// li r5,3
-	ctx.r5.s64 = 3;
-	// mr r4,r30
-	ctx.r4.u64 = ctx.r30.u64;
-	// stfs f1,128(r1)
-	ctx.fpscr.disableFlushMode();
-	temp.f32 = float(ctx.f1.f64);
-	PPC_STORE_U32(ctx.r1.u32 + 128, temp.u32);
-	// mr r3,r29
-	ctx.r3.u64 = ctx.r29.u64;
-	// bl 0x82f6a9c8
-	ctx.lr = 0x82F4B964;
-	sub_82F6A9C8(ctx, base);
-	// li r5,4
-	ctx.r5.s64 = 4;
-	// mr r4,r30
-	ctx.r4.u64 = ctx.r30.u64;
-	// stfs f1,132(r1)
-	ctx.fpscr.disableFlushMode();
-	temp.f32 = float(ctx.f1.f64);
-	PPC_STORE_U32(ctx.r1.u32 + 132, temp.u32);
-	// mr r3,r29
-	ctx.r3.u64 = ctx.r29.u64;
-	// bl 0x82f6a9c8
-	ctx.lr = 0x82F4B978;
-	sub_82F6A9C8(ctx, base);
-	// addi r6,r1,80
-	ctx.r6.s64 = ctx.r1.s64 + 80;
-	// li r5,5
-	ctx.r5.s64 = 5;
-	// stfs f1,136(r1)
-	ctx.fpscr.disableFlushMode();
-	temp.f32 = float(ctx.f1.f64);
-	PPC_STORE_U32(ctx.r1.u32 + 136, temp.u32);
-	// mr r4,r30
-	ctx.r4.u64 = ctx.r30.u64;
-	// mr r3,r29
-	ctx.r3.u64 = ctx.r29.u64;
-	// bl 0x82f6ae78
-	ctx.lr = 0x82F4B990;
-	sub_82F6AE78(ctx, base);
-	// lwz r10,88(r1)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r1.u32 + 88);
-	// lwz r9,92(r1)
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r1.u32 + 92);
-	// addi r4,r1,112
-	ctx.r4.s64 = ctx.r1.s64 + 112;
-	// lwz r3,4(r31)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 4);
-	// stw r10,116(r1)
-	PPC_STORE_U32(ctx.r1.u32 + 116, ctx.r10.u32);
-	// stw r9,120(r1)
-	PPC_STORE_U32(ctx.r1.u32 + 120, ctx.r9.u32);
-	// bl 0x82f4b700
-	ctx.lr = 0x82F4B9AC;
-	sub_82F4B700(ctx, base);
-	// lwz r8,24(r31)
-	ctx.r8.u64 = PPC_LOAD_U32(ctx.r31.u32 + 24);
-	// stwx r3,r28,r8
-	PPC_STORE_U32(ctx.r28.u32 + ctx.r8.u32, ctx.r3.u32);
-	// lwz r7,24(r31)
-	ctx.r7.u64 = PPC_LOAD_U32(ctx.r31.u32 + 24);
-	// lwzx r6,r28,r7
-	ctx.r6.u64 = PPC_LOAD_U32(ctx.r28.u32 + ctx.r7.u32);
-	// cmplwi cr6,r6,0
-	cr6.compare<uint32_t>(ctx.r6.u32, 0, xer);
-	// beq cr6,0x82f4b9ec
-	if (cr6.eq) goto loc_82F4B9EC;
-	// lwz r11,20(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 20);
-	// addi r30,r30,1
-	ctx.r30.s64 = ctx.r30.s64 + 1;
-	// addi r28,r28,4
-	ctx.r28.s64 = ctx.r28.s64 + 4;
-	// cmplw cr6,r30,r11
-	cr6.compare<uint32_t>(ctx.r30.u32, ctx.r11.u32, xer);
-	// blt cr6,0x82f4b914
-	if (cr6.lt) goto loc_82F4B914;
-loc_82F4B9D8:
-	// mr r3,r29
-	ctx.r3.u64 = ctx.r29.u64;
-	// bl 0x82f6b2d0
-	ctx.lr = 0x82F4B9E0;
-	sub_82F6B2D0(ctx, base);
-loc_82F4B9E0:
-	// li r3,1
-	ctx.r3.s64 = 1;
-	// addi r1,r1,192
-	ctx.r1.s64 = ctx.r1.s64 + 192;
-	// b 0x82a0fbb8
-	__restgprlr_28(ctx, base);
-	return;
-loc_82F4B9EC:
-	// lis r11,-32245
-	ctx.r11.s64 = -2113208320;
-	// li r5,-3
-	ctx.r5.s64 = -3;
-	// addi r4,r11,31820
-	ctx.r4.s64 = ctx.r11.s64 + 31820;
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// bl 0x82f68e30
-	ctx.lr = 0x82F4BA00;
-	sub_82F68E30(ctx, base);
-	// mr r3,r29
-	ctx.r3.u64 = ctx.r29.u64;
-	// bl 0x82f6b2d0
-	ctx.lr = 0x82F4BA08;
-	sub_82F6B2D0(ctx, base);
-	// lwz r10,0(r31)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// lwz r9,20(r10)
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r10.u32 + 20);
-	// mtctr r9
-	ctr.u64 = ctx.r9.u64;
-	// bctrl 
-	ctx.lr = 0x82F4BA1C;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// addi r1,r1,192
-	ctx.r1.s64 = ctx.r1.s64 + 192;
-	// b 0x82a0fbb8
-	__restgprlr_28(ctx, base);
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4BA28"))) PPC_WEAK_FUNC(sub_82F4BA28);
-PPC_FUNC_IMPL(__imp__sub_82F4BA28) {
-	PPC_FUNC_PROLOGUE();
-	PPCRegister ctr{};
-	PPCXERRegister xer{};
-	PPCCRRegister cr6{};
-	PPCRegister temp{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// bl 0x82a0fb60
-	ctx.lr = 0x82F4BA30;
-	__savegprlr_26(ctx, base);
-	// stfd f31,-64(r1)
-	ctx.fpscr.disableFlushMode();
-	PPC_STORE_U64(ctx.r1.u32 + -64, ctx.f31.u64);
-	// stwu r1,-144(r1)
-	ea = -144 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// lwz r11,12(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 12);
-	// mr r29,r3
-	ctx.r29.u64 = ctx.r3.u64;
-	// mr r27,r4
-	ctx.r27.u64 = ctx.r4.u64;
-	// li r26,0
-	ctx.r26.s64 = 0;
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// ble cr6,0x82f4bb3c
-	if (!cr6.gt) goto loc_82F4BB3C;
-	// lis r11,-32256
-	ctx.r11.s64 = -2113929216;
-	// li r30,0
-	ctx.r30.s64 = 0;
-	// lfs f31,17968(r11)
-	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 17968);
-	ctx.f31.f64 = double(temp.f32);
-loc_82F4BA5C:
-	// lwz r11,8(r29)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r29.u32 + 8);
-	// lwzx r10,r30,r11
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r30.u32 + ctx.r11.u32);
-	// cmplwi cr6,r10,0
-	cr6.compare<uint32_t>(ctx.r10.u32, 0, xer);
-	// beq cr6,0x82f4bb0c
-	if (cr6.eq) goto loc_82F4BB0C;
-	// rotlwi r11,r11,0
-	ctx.r11.u64 = __builtin_rotateleft32(ctx.r11.u32, 0);
-	// lwzx r3,r30,r11
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r30.u32 + ctx.r11.u32);
-	// lwz r10,0(r3)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r3.u32 + 0);
-	// lwz r9,12(r10)
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r10.u32 + 12);
-	// mtctr r9
-	ctr.u64 = ctx.r9.u64;
-	// bctrl 
-	ctx.lr = 0x82F4BA84;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-	// mr r4,r3
-	ctx.r4.u64 = ctx.r3.u64;
-	// mr r3,r27
-	ctx.r3.u64 = ctx.r27.u64;
-	// bl 0x82f3e118
-	ctx.lr = 0x82F4BA90;
-	sub_82F3E118(ctx, base);
-	// mr r31,r3
-	ctx.r31.u64 = ctx.r3.u64;
-	// cmplwi cr6,r3,0
-	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
-	// bne cr6,0x82f4baf4
-	if (!cr6.eq) goto loc_82F4BAF4;
-	// lwz r11,16(r27)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r27.u32 + 16);
-	// fmr f1,f31
-	ctx.fpscr.disableFlushMode();
-	ctx.f1.f64 = ctx.f31.f64;
-	// lwz r3,4(r11)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
-	// bl 0x82f4b5e8
-	ctx.lr = 0x82F4BAAC;
-	sub_82F4B5E8(ctx, base);
-	// mr r31,r3
-	ctx.r31.u64 = ctx.r3.u64;
-	// cmplwi cr6,r3,0
-	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
-	// beq cr6,0x82f4bb2c
-	if (cr6.eq) goto loc_82F4BB2C;
-	// addi r4,r3,4
-	ctx.r4.s64 = ctx.r3.s64 + 4;
-	// addi r3,r27,1984
-	ctx.r3.s64 = ctx.r27.s64 + 1984;
-	// bl 0x82f3e5a0
-	ctx.lr = 0x82F4BAC4;
-	sub_82F3E5A0(ctx, base);
-	// lwz r11,8(r29)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r29.u32 + 8);
-	// lwzx r3,r30,r11
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r30.u32 + ctx.r11.u32);
-	// lwz r10,0(r3)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r3.u32 + 0);
-	// lwz r9,12(r10)
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r10.u32 + 12);
-	// lwz r28,0(r31)
-	ctx.r28.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
-	// mtctr r9
-	ctr.u64 = ctx.r9.u64;
-	// bctrl 
-	ctx.lr = 0x82F4BAE0;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-	// lwz r8,56(r28)
-	ctx.r8.u64 = PPC_LOAD_U32(ctx.r28.u32 + 56);
-	// mr r4,r3
-	ctx.r4.u64 = ctx.r3.u64;
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// mtctr r8
-	ctr.u64 = ctx.r8.u64;
-	// bctrl 
-	ctx.lr = 0x82F4BAF4;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-loc_82F4BAF4:
-	// lwz r11,0(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
-	// li r4,1
-	ctx.r4.s64 = 1;
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// lwz r10,12(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 12);
-	// mtctr r10
-	ctr.u64 = ctx.r10.u64;
-	// bctrl 
-	ctx.lr = 0x82F4BB0C;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-loc_82F4BB0C:
-	// lwz r11,12(r29)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r29.u32 + 12);
-	// addi r26,r26,1
-	ctx.r26.s64 = ctx.r26.s64 + 1;
-	// addi r30,r30,4
-	ctx.r30.s64 = ctx.r30.s64 + 4;
-	// cmplw cr6,r26,r11
-	cr6.compare<uint32_t>(ctx.r26.u32, ctx.r11.u32, xer);
-	// blt cr6,0x82f4ba5c
-	if (cr6.lt) goto loc_82F4BA5C;
-	// addi r1,r1,144
-	ctx.r1.s64 = ctx.r1.s64 + 144;
-	// lfd f31,-64(r1)
-	ctx.fpscr.disableFlushMode();
-	ctx.f31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -64);
-	// b 0x82a0fbb0
-	__restgprlr_26(ctx, base);
-	return;
-loc_82F4BB2C:
-	// lis r11,-32245
-	ctx.r11.s64 = -2113208320;
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// addi r4,r11,31892
-	ctx.r4.s64 = ctx.r11.s64 + 31892;
-	// bl 0x82f68e08
-	ctx.lr = 0x82F4BB3C;
-	sub_82F68E08(ctx, base);
-loc_82F4BB3C:
-	// addi r1,r1,144
-	ctx.r1.s64 = ctx.r1.s64 + 144;
-	// lfd f31,-64(r1)
-	ctx.fpscr.disableFlushMode();
-	ctx.f31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -64);
-	// b 0x82a0fbb0
-	__restgprlr_26(ctx, base);
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4BB48"))) PPC_WEAK_FUNC(sub_82F4BB48);
-PPC_FUNC_IMPL(__imp__sub_82F4BB48) {
-	PPC_FUNC_PROLOGUE();
-	PPCXERRegister xer{};
-	PPCCRRegister cr6{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// bl 0x82a0fb6c
-	ctx.lr = 0x82F4BB50;
-	__savegprlr_29(ctx, base);
-	// stwu r1,-112(r1)
-	ea = -112 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// lis r11,-32245
-	ctx.r11.s64 = -2113208320;
-	// lwz r4,4(r3)
-	ctx.r4.u64 = PPC_LOAD_U32(ctx.r3.u32 + 4);
-	// mr r29,r3
-	ctx.r29.u64 = ctx.r3.u64;
-	// li r6,4
-	ctx.r6.s64 = 4;
-	// addi r5,r11,31960
-	ctx.r5.s64 = ctx.r11.s64 + 31960;
-	// li r3,36
-	ctx.r3.s64 = 36;
-	// bl 0x82f69f50
-	ctx.lr = 0x82F4BB70;
-	sub_82F69F50(ctx, base);
-	// mr r31,r3
-	ctx.r31.u64 = ctx.r3.u64;
-	// cmplwi cr6,r3,0
-	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
-	// beq cr6,0x82f4bbb4
-	if (cr6.eq) goto loc_82F4BBB4;
-	// li r30,0
-	ctx.r30.s64 = 0;
-	// stw r29,0(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 0, ctx.r29.u32);
-	// stw r30,4(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 4, ctx.r30.u32);
-	// stw r30,8(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 8, ctx.r30.u32);
-	// stw r30,12(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 12, ctx.r30.u32);
-	// stw r30,16(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 16, ctx.r30.u32);
-	// stw r30,20(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 20, ctx.r30.u32);
-	// stw r30,24(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 24, ctx.r30.u32);
-	// bl 0x82f54a00
-	ctx.lr = 0x82F4BBA0;
-	sub_82F54A00(ctx, base);
-	// stw r3,28(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 28, ctx.r3.u32);
-	// stw r30,32(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 32, ctx.r30.u32);
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// addi r1,r1,112
-	ctx.r1.s64 = ctx.r1.s64 + 112;
-	// b 0x82a0fbbc
-	__restgprlr_29(ctx, base);
-	return;
-loc_82F4BBB4:
-	// lis r11,-32245
-	ctx.r11.s64 = -2113208320;
-	// li r5,-3
-	ctx.r5.s64 = -3;
-	// addi r4,r11,31948
-	ctx.r4.s64 = ctx.r11.s64 + 31948;
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// bl 0x82f68e30
-	ctx.lr = 0x82F4BBC8;
-	sub_82F68E30(ctx, base);
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// addi r1,r1,112
-	ctx.r1.s64 = ctx.r1.s64 + 112;
-	// b 0x82a0fbbc
-	__restgprlr_29(ctx, base);
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4BBD4"))) PPC_WEAK_FUNC(sub_82F4BBD4);
-PPC_FUNC_IMPL(__imp__sub_82F4BBD4) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4BBD8"))) PPC_WEAK_FUNC(sub_82F4BBD8);
-PPC_FUNC_IMPL(__imp__sub_82F4BBD8) {
-	PPC_FUNC_PROLOGUE();
-	PPCRegister ctr{};
-	PPCXERRegister xer{};
-	PPCCRRegister cr0{};
-	PPCCRRegister cr6{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// bl 0x82a0fb60
-	ctx.lr = 0x82F4BBE0;
-	__savegprlr_26(ctx, base);
-	// stwu r1,-144(r1)
-	ea = -144 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// lwz r11,0(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 0);
-	// mr r30,r3
-	ctx.r30.u64 = ctx.r3.u64;
-	// lwz r26,924(r4)
-	ctx.r26.u64 = PPC_LOAD_U32(ctx.r4.u32 + 924);
-	// mr r27,r4
-	ctx.r27.u64 = ctx.r4.u64;
-	// mr r29,r5
-	ctx.r29.u64 = ctx.r5.u64;
-	// mr r28,r6
-	ctx.r28.u64 = ctx.r6.u64;
-	// lwz r3,60(r11)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r11.u32 + 60);
-	// lwz r10,0(r3)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r3.u32 + 0);
-	// lwz r9,12(r10)
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r10.u32 + 12);
-	// mtctr r9
-	ctr.u64 = ctx.r9.u64;
-	// bctrl 
-	ctx.lr = 0x82F4BC10;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-	// lwz r11,4(r30)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r30.u32 + 4);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4bc98
-	if (cr6.eq) goto loc_82F4BC98;
-	// addi r31,r11,-4
-	ctx.r31.s64 = ctx.r11.s64 + -4;
-	// cmplwi cr6,r31,0
-	cr6.compare<uint32_t>(ctx.r31.u32, 0, xer);
-	// beq cr6,0x82f4bc98
-	if (cr6.eq) goto loc_82F4BC98;
-loc_82F4BC28:
-	// mr r3,r26
-	ctx.r3.u64 = ctx.r26.u64;
-	// bl 0x82f3e090
-	ctx.lr = 0x82F4BC30;
-	sub_82F3E090(ctx, base);
-	// cmpwi cr6,r3,-1
-	cr6.compare<int32_t>(ctx.r3.s32, -1, xer);
-	// beq cr6,0x82f4bc44
-	if (cr6.eq) goto loc_82F4BC44;
-	// lwz r11,36(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 36);
-	// cmplw cr6,r11,r3
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r3.u32, xer);
-	// bne cr6,0x82f4bc84
-	if (!cr6.eq) goto loc_82F4BC84;
-loc_82F4BC44:
-	// cmpwi cr6,r29,-1
-	cr6.compare<int32_t>(ctx.r29.s32, -1, xer);
-	// beq cr6,0x82f4bc58
-	if (cr6.eq) goto loc_82F4BC58;
-	// lwz r11,40(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 40);
-	// cmplw cr6,r11,r29
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r29.u32, xer);
-	// bne cr6,0x82f4bc84
-	if (!cr6.eq) goto loc_82F4BC84;
-loc_82F4BC58:
-	// cmpwi cr6,r28,-1
-	cr6.compare<int32_t>(ctx.r28.s32, -1, xer);
-	// beq cr6,0x82f4bc6c
-	if (cr6.eq) goto loc_82F4BC6C;
-	// lwz r11,44(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 44);
-	// cmplw cr6,r11,r28
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r28.u32, xer);
-	// bne cr6,0x82f4bc84
-	if (!cr6.eq) goto loc_82F4BC84;
-loc_82F4BC6C:
-	// lwz r11,0(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
-	// mr r4,r27
-	ctx.r4.u64 = ctx.r27.u64;
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// lwz r10,4(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
-	// mtctr r10
-	ctr.u64 = ctx.r10.u64;
-	// bctrl 
-	ctx.lr = 0x82F4BC84;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-loc_82F4BC84:
-	// lwz r11,8(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 8);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4bc98
-	if (cr6.eq) goto loc_82F4BC98;
-	// addic. r31,r11,-4
-	xer.ca = ctx.r11.u32 > 3;
-	ctx.r31.s64 = ctx.r11.s64 + -4;
-	cr0.compare<int32_t>(ctx.r31.s32, 0, xer);
-	// bne 0x82f4bc28
-	if (!cr0.eq) goto loc_82F4BC28;
-loc_82F4BC98:
-	// lwz r11,0(r30)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r30.u32 + 0);
-	// lwz r3,60(r11)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r11.u32 + 60);
-	// lwz r10,0(r3)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r3.u32 + 0);
-	// lwz r9,16(r10)
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r10.u32 + 16);
-	// mtctr r9
-	ctr.u64 = ctx.r9.u64;
-	// bctrl 
-	ctx.lr = 0x82F4BCB0;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-	// lwz r11,16(r30)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r30.u32 + 16);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4bd38
-	if (cr6.eq) goto loc_82F4BD38;
-	// addi r31,r11,-4
-	ctx.r31.s64 = ctx.r11.s64 + -4;
-	// cmplwi cr6,r31,0
-	cr6.compare<uint32_t>(ctx.r31.u32, 0, xer);
-	// beq cr6,0x82f4bd38
-	if (cr6.eq) goto loc_82F4BD38;
-loc_82F4BCC8:
-	// mr r3,r26
-	ctx.r3.u64 = ctx.r26.u64;
-	// bl 0x82f3e090
-	ctx.lr = 0x82F4BCD0;
-	sub_82F3E090(ctx, base);
-	// cmpwi cr6,r3,-1
-	cr6.compare<int32_t>(ctx.r3.s32, -1, xer);
-	// beq cr6,0x82f4bce4
-	if (cr6.eq) goto loc_82F4BCE4;
-	// lwz r11,36(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 36);
-	// cmplw cr6,r11,r3
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r3.u32, xer);
-	// bne cr6,0x82f4bd24
-	if (!cr6.eq) goto loc_82F4BD24;
-loc_82F4BCE4:
-	// cmpwi cr6,r29,-1
-	cr6.compare<int32_t>(ctx.r29.s32, -1, xer);
-	// beq cr6,0x82f4bcf8
-	if (cr6.eq) goto loc_82F4BCF8;
-	// lwz r11,40(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 40);
-	// cmplw cr6,r11,r29
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r29.u32, xer);
-	// bne cr6,0x82f4bd24
-	if (!cr6.eq) goto loc_82F4BD24;
-loc_82F4BCF8:
-	// cmpwi cr6,r28,-1
-	cr6.compare<int32_t>(ctx.r28.s32, -1, xer);
-	// beq cr6,0x82f4bd0c
-	if (cr6.eq) goto loc_82F4BD0C;
-	// lwz r11,44(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 44);
-	// cmplw cr6,r11,r28
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r28.u32, xer);
-	// bne cr6,0x82f4bd24
-	if (!cr6.eq) goto loc_82F4BD24;
-loc_82F4BD0C:
-	// lwz r11,0(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
-	// mr r4,r27
-	ctx.r4.u64 = ctx.r27.u64;
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// lwz r10,8(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 8);
-	// mtctr r10
-	ctr.u64 = ctx.r10.u64;
-	// bctrl 
-	ctx.lr = 0x82F4BD24;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-loc_82F4BD24:
-	// lwz r11,8(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 8);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4bd38
-	if (cr6.eq) goto loc_82F4BD38;
-	// addic. r31,r11,-4
-	xer.ca = ctx.r11.u32 > 3;
-	ctx.r31.s64 = ctx.r11.s64 + -4;
-	cr0.compare<int32_t>(ctx.r31.s32, 0, xer);
-	// bne 0x82f4bcc8
-	if (!cr0.eq) goto loc_82F4BCC8;
-loc_82F4BD38:
-	// addi r1,r1,144
-	ctx.r1.s64 = ctx.r1.s64 + 144;
-	// b 0x82a0fbb0
-	__restgprlr_26(ctx, base);
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4BD40"))) PPC_WEAK_FUNC(sub_82F4BD40);
-PPC_FUNC_IMPL(__imp__sub_82F4BD40) {
-	PPC_FUNC_PROLOGUE();
-	PPCXERRegister xer{};
-	PPCCRRegister cr6{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// bl 0x82a0fb5c
-	ctx.lr = 0x82F4BD48;
-	__savegprlr_25(ctx, base);
-	// stwu r1,-144(r1)
-	ea = -144 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// lwz r11,4(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 4);
-	// mr r28,r3
-	ctx.r28.u64 = ctx.r3.u64;
-	// mr r26,r5
-	ctx.r26.u64 = ctx.r5.u64;
-	// li r25,0
-	ctx.r25.s64 = 0;
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// addi r31,r11,-4
-	ctx.r31.s64 = ctx.r11.s64 + -4;
-	// bne cr6,0x82f4bd6c
-	if (!cr6.eq) goto loc_82F4BD6C;
-	// li r31,0
-	ctx.r31.s64 = 0;
-loc_82F4BD6C:
-	// lwz r27,924(r4)
-	ctx.r27.u64 = PPC_LOAD_U32(ctx.r4.u32 + 924);
-	// cmplwi cr6,r31,0
-	cr6.compare<uint32_t>(ctx.r31.u32, 0, xer);
-	// beq cr6,0x82f4be18
-	if (cr6.eq) goto loc_82F4BE18;
-loc_82F4BD78:
-	// lwz r11,8(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 8);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// addi r29,r11,-4
-	ctx.r29.s64 = ctx.r11.s64 + -4;
-	// bne cr6,0x82f4bd8c
-	if (!cr6.eq) goto loc_82F4BD8C;
-	// li r29,0
-	ctx.r29.s64 = 0;
-loc_82F4BD8C:
-	// mr r3,r27
-	ctx.r3.u64 = ctx.r27.u64;
-	// bl 0x82f3e098
-	ctx.lr = 0x82F4BD94;
-	sub_82F3E098(ctx, base);
-	// mr r30,r3
-	ctx.r30.u64 = ctx.r3.u64;
-	// mr r3,r27
-	ctx.r3.u64 = ctx.r27.u64;
-	// bl 0x82f3e090
-	ctx.lr = 0x82F4BDA0;
-	sub_82F3E090(ctx, base);
-	// cmpwi cr6,r3,-1
-	cr6.compare<int32_t>(ctx.r3.s32, -1, xer);
-	// beq cr6,0x82f4bdb4
-	if (cr6.eq) goto loc_82F4BDB4;
-	// lwz r11,36(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 36);
-	// cmplw cr6,r11,r3
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r3.u32, xer);
-	// bne cr6,0x82f4be04
-	if (!cr6.eq) goto loc_82F4BE04;
-loc_82F4BDB4:
-	// cmpwi cr6,r30,-1
-	cr6.compare<int32_t>(ctx.r30.s32, -1, xer);
-	// beq cr6,0x82f4bdc8
-	if (cr6.eq) goto loc_82F4BDC8;
-	// lwz r11,40(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 40);
-	// cmplw cr6,r11,r30
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r30.u32, xer);
-	// bne cr6,0x82f4be04
-	if (!cr6.eq) goto loc_82F4BE04;
-loc_82F4BDC8:
-	// cmpwi cr6,r26,-1
-	cr6.compare<int32_t>(ctx.r26.s32, -1, xer);
-	// beq cr6,0x82f4bddc
-	if (cr6.eq) goto loc_82F4BDDC;
-	// lwz r11,44(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 44);
-	// cmplw cr6,r11,r26
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r26.u32, xer);
-	// bne cr6,0x82f4be04
-	if (!cr6.eq) goto loc_82F4BE04;
-loc_82F4BDDC:
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// bl 0x82f55650
-	ctx.lr = 0x82F4BDE4;
-	sub_82F55650(ctx, base);
-	// cmpwi cr6,r3,1
-	cr6.compare<int32_t>(ctx.r3.s32, 1, xer);
-	// beq cr6,0x82f4be14
-	if (cr6.eq) goto loc_82F4BE14;
-	// cmpwi cr6,r3,2
-	cr6.compare<int32_t>(ctx.r3.s32, 2, xer);
-	// beq cr6,0x82f4be14
-	if (cr6.eq) goto loc_82F4BE14;
-	// cmpwi cr6,r3,3
-	cr6.compare<int32_t>(ctx.r3.s32, 3, xer);
-	// beq cr6,0x82f4be14
-	if (cr6.eq) goto loc_82F4BE14;
-	// cmpwi cr6,r3,4
-	cr6.compare<int32_t>(ctx.r3.s32, 4, xer);
-	// beq cr6,0x82f4be14
-	if (cr6.eq) goto loc_82F4BE14;
-loc_82F4BE04:
-	// mr r31,r29
-	ctx.r31.u64 = ctx.r29.u64;
-	// cmplwi cr6,r29,0
-	cr6.compare<uint32_t>(ctx.r29.u32, 0, xer);
-	// bne cr6,0x82f4bd78
-	if (!cr6.eq) goto loc_82F4BD78;
-	// b 0x82f4be18
-	goto loc_82F4BE18;
-loc_82F4BE14:
-	// li r25,1
-	ctx.r25.s64 = 1;
-loc_82F4BE18:
-	// lwz r11,16(r28)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r28.u32 + 16);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4beb8
-	if (cr6.eq) goto loc_82F4BEB8;
-	// addi r31,r11,-4
-	ctx.r31.s64 = ctx.r11.s64 + -4;
-	// cmplwi cr6,r31,0
-	cr6.compare<uint32_t>(ctx.r31.u32, 0, xer);
-	// beq cr6,0x82f4beb8
-	if (cr6.eq) goto loc_82F4BEB8;
-loc_82F4BE30:
-	// lwz r11,8(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 8);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// addi r29,r11,-4
-	ctx.r29.s64 = ctx.r11.s64 + -4;
-	// bne cr6,0x82f4be44
-	if (!cr6.eq) goto loc_82F4BE44;
-	// li r29,0
-	ctx.r29.s64 = 0;
-loc_82F4BE44:
-	// mr r3,r27
-	ctx.r3.u64 = ctx.r27.u64;
-	// bl 0x82f3e098
-	ctx.lr = 0x82F4BE4C;
-	sub_82F3E098(ctx, base);
-	// mr r30,r3
-	ctx.r30.u64 = ctx.r3.u64;
-	// mr r3,r27
-	ctx.r3.u64 = ctx.r27.u64;
-	// bl 0x82f3e090
-	ctx.lr = 0x82F4BE58;
-	sub_82F3E090(ctx, base);
-	// cmpwi cr6,r3,-1
-	cr6.compare<int32_t>(ctx.r3.s32, -1, xer);
-	// beq cr6,0x82f4be6c
-	if (cr6.eq) goto loc_82F4BE6C;
-	// lwz r11,36(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 36);
-	// cmplw cr6,r11,r3
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r3.u32, xer);
-	// bne cr6,0x82f4beac
-	if (!cr6.eq) goto loc_82F4BEAC;
-loc_82F4BE6C:
-	// cmpwi cr6,r30,-1
-	cr6.compare<int32_t>(ctx.r30.s32, -1, xer);
-	// beq cr6,0x82f4be80
-	if (cr6.eq) goto loc_82F4BE80;
-	// lwz r11,40(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 40);
-	// cmplw cr6,r11,r30
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r30.u32, xer);
-	// bne cr6,0x82f4beac
-	if (!cr6.eq) goto loc_82F4BEAC;
-loc_82F4BE80:
-	// cmpwi cr6,r26,-1
-	cr6.compare<int32_t>(ctx.r26.s32, -1, xer);
-	// beq cr6,0x82f4be94
-	if (cr6.eq) goto loc_82F4BE94;
-	// lwz r11,44(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 44);
-	// cmplw cr6,r11,r26
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r26.u32, xer);
-	// bne cr6,0x82f4beac
-	if (!cr6.eq) goto loc_82F4BEAC;
-loc_82F4BE94:
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// bl 0x82f55650
-	ctx.lr = 0x82F4BE9C;
-	sub_82F55650(ctx, base);
-	// cmpwi cr6,r3,6
-	cr6.compare<int32_t>(ctx.r3.s32, 6, xer);
-	// beq cr6,0x82f4bec4
-	if (cr6.eq) goto loc_82F4BEC4;
-	// cmpwi cr6,r3,7
-	cr6.compare<int32_t>(ctx.r3.s32, 7, xer);
-	// beq cr6,0x82f4bec4
-	if (cr6.eq) goto loc_82F4BEC4;
-loc_82F4BEAC:
-	// mr r31,r29
-	ctx.r31.u64 = ctx.r29.u64;
-	// cmplwi cr6,r29,0
-	cr6.compare<uint32_t>(ctx.r29.u32, 0, xer);
-	// bne cr6,0x82f4be30
-	if (!cr6.eq) goto loc_82F4BE30;
-loc_82F4BEB8:
-	// mr r3,r25
-	ctx.r3.u64 = ctx.r25.u64;
-	// addi r1,r1,144
-	ctx.r1.s64 = ctx.r1.s64 + 144;
-	// b 0x82a0fbac
-	__restgprlr_25(ctx, base);
-	return;
-loc_82F4BEC4:
-	// li r3,1
-	ctx.r3.s64 = 1;
-	// addi r1,r1,144
-	ctx.r1.s64 = ctx.r1.s64 + 144;
-	// b 0x82a0fbac
-	__restgprlr_25(ctx, base);
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4BED0"))) PPC_WEAK_FUNC(sub_82F4BED0);
-PPC_FUNC_IMPL(__imp__sub_82F4BED0) {
-	PPC_FUNC_PROLOGUE();
-	PPCXERRegister xer{};
-	PPCCRRegister cr6{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// bl 0x82a0fb60
-	ctx.lr = 0x82F4BED8;
-	__savegprlr_26(ctx, base);
-	// stwu r1,-144(r1)
-	ea = -144 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// lwz r11,4(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 4);
-	// mr r30,r3
-	ctx.r30.u64 = ctx.r3.u64;
-	// mr r29,r4
-	ctx.r29.u64 = ctx.r4.u64;
-	// mr r28,r5
-	ctx.r28.u64 = ctx.r5.u64;
-	// mr r27,r6
-	ctx.r27.u64 = ctx.r6.u64;
-	// mr r26,r7
-	ctx.r26.u64 = ctx.r7.u64;
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4bf6c
-	if (cr6.eq) goto loc_82F4BF6C;
-	// addi r3,r11,-4
-	ctx.r3.s64 = ctx.r11.s64 + -4;
-	// cmplwi cr6,r3,0
-	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
-	// beq cr6,0x82f4bf6c
-	if (cr6.eq) goto loc_82F4BF6C;
-loc_82F4BF08:
-	// lwz r11,8(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 8);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// addi r31,r11,-4
-	ctx.r31.s64 = ctx.r11.s64 + -4;
-	// bne cr6,0x82f4bf1c
-	if (!cr6.eq) goto loc_82F4BF1C;
-	// li r31,0
-	ctx.r31.s64 = 0;
-loc_82F4BF1C:
-	// cmpwi cr6,r29,-1
-	cr6.compare<int32_t>(ctx.r29.s32, -1, xer);
-	// beq cr6,0x82f4bf30
-	if (cr6.eq) goto loc_82F4BF30;
-	// lwz r11,36(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 36);
-	// cmplw cr6,r11,r29
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r29.u32, xer);
-	// bne cr6,0x82f4bf60
-	if (!cr6.eq) goto loc_82F4BF60;
-loc_82F4BF30:
-	// cmpwi cr6,r28,-1
-	cr6.compare<int32_t>(ctx.r28.s32, -1, xer);
-	// beq cr6,0x82f4bf44
-	if (cr6.eq) goto loc_82F4BF44;
-	// lwz r11,40(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 40);
-	// cmplw cr6,r11,r28
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r28.u32, xer);
-	// bne cr6,0x82f4bf60
-	if (!cr6.eq) goto loc_82F4BF60;
-loc_82F4BF44:
-	// cmpwi cr6,r27,-1
-	cr6.compare<int32_t>(ctx.r27.s32, -1, xer);
-	// beq cr6,0x82f4bf58
-	if (cr6.eq) goto loc_82F4BF58;
-	// lwz r11,44(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 44);
-	// cmplw cr6,r11,r27
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r27.u32, xer);
-	// bne cr6,0x82f4bf60
-	if (!cr6.eq) goto loc_82F4BF60;
-loc_82F4BF58:
-	// mr r4,r26
-	ctx.r4.u64 = ctx.r26.u64;
-	// bl 0x82f555d0
-	ctx.lr = 0x82F4BF60;
-	sub_82F555D0(ctx, base);
-loc_82F4BF60:
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// cmplwi cr6,r31,0
-	cr6.compare<uint32_t>(ctx.r31.u32, 0, xer);
-	// bne cr6,0x82f4bf08
-	if (!cr6.eq) goto loc_82F4BF08;
-loc_82F4BF6C:
-	// lwz r11,16(r30)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r30.u32 + 16);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4bfe8
-	if (cr6.eq) goto loc_82F4BFE8;
-	// addi r3,r11,-4
-	ctx.r3.s64 = ctx.r11.s64 + -4;
-	// cmplwi cr6,r3,0
-	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
-	// beq cr6,0x82f4bfe8
-	if (cr6.eq) goto loc_82F4BFE8;
-loc_82F4BF84:
-	// lwz r11,8(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 8);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// addi r31,r11,-4
-	ctx.r31.s64 = ctx.r11.s64 + -4;
-	// bne cr6,0x82f4bf98
-	if (!cr6.eq) goto loc_82F4BF98;
-	// li r31,0
-	ctx.r31.s64 = 0;
-loc_82F4BF98:
-	// cmpwi cr6,r29,-1
-	cr6.compare<int32_t>(ctx.r29.s32, -1, xer);
-	// beq cr6,0x82f4bfac
-	if (cr6.eq) goto loc_82F4BFAC;
-	// lwz r11,36(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 36);
-	// cmplw cr6,r11,r29
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r29.u32, xer);
-	// bne cr6,0x82f4bfdc
-	if (!cr6.eq) goto loc_82F4BFDC;
-loc_82F4BFAC:
-	// cmpwi cr6,r28,-1
-	cr6.compare<int32_t>(ctx.r28.s32, -1, xer);
-	// beq cr6,0x82f4bfc0
-	if (cr6.eq) goto loc_82F4BFC0;
-	// lwz r11,40(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 40);
-	// cmplw cr6,r11,r28
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r28.u32, xer);
-	// bne cr6,0x82f4bfdc
-	if (!cr6.eq) goto loc_82F4BFDC;
-loc_82F4BFC0:
-	// cmpwi cr6,r27,-1
-	cr6.compare<int32_t>(ctx.r27.s32, -1, xer);
-	// beq cr6,0x82f4bfd4
-	if (cr6.eq) goto loc_82F4BFD4;
-	// lwz r11,44(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 44);
-	// cmplw cr6,r11,r27
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r27.u32, xer);
-	// bne cr6,0x82f4bfdc
-	if (!cr6.eq) goto loc_82F4BFDC;
-loc_82F4BFD4:
-	// mr r4,r26
-	ctx.r4.u64 = ctx.r26.u64;
-	// bl 0x82f55640
-	ctx.lr = 0x82F4BFDC;
-	sub_82F55640(ctx, base);
-loc_82F4BFDC:
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// cmplwi cr6,r31,0
-	cr6.compare<uint32_t>(ctx.r31.u32, 0, xer);
-	// bne cr6,0x82f4bf84
-	if (!cr6.eq) goto loc_82F4BF84;
-loc_82F4BFE8:
-	// addi r1,r1,144
-	ctx.r1.s64 = ctx.r1.s64 + 144;
-	// b 0x82a0fbb0
-	__restgprlr_26(ctx, base);
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4BFF0"))) PPC_WEAK_FUNC(sub_82F4BFF0);
-PPC_FUNC_IMPL(__imp__sub_82F4BFF0) {
-	PPC_FUNC_PROLOGUE();
-	PPCXERRegister xer{};
-	PPCCRRegister cr0{};
-	PPCCRRegister cr6{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// bl 0x82a0fb60
-	ctx.lr = 0x82F4BFF8;
-	__savegprlr_26(ctx, base);
-	// stwu r1,-144(r1)
-	ea = -144 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// lwz r28,148(r4)
-	ctx.r28.u64 = PPC_LOAD_U32(ctx.r4.u32 + 148);
-	// mr r26,r3
-	ctx.r26.u64 = ctx.r3.u64;
-	// mr r27,r5
-	ctx.r27.u64 = ctx.r5.u64;
-	// li r29,0
-	ctx.r29.s64 = 0;
-	// cmplwi cr6,r28,0
-	cr6.compare<uint32_t>(ctx.r28.u32, 0, xer);
-	// bne cr6,0x82f4c020
-	if (!cr6.eq) goto loc_82F4C020;
-loc_82F4C014:
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// addi r1,r1,144
-	ctx.r1.s64 = ctx.r1.s64 + 144;
-	// b 0x82a0fbb0
-	__restgprlr_26(ctx, base);
-	return;
-loc_82F4C020:
-	// lis r10,-32241
-	ctx.r10.s64 = -2112946176;
-	// mr r11,r28
-	ctx.r11.u64 = ctx.r28.u64;
-	// addi r10,r10,-2320
-	ctx.r10.s64 = ctx.r10.s64 + -2320;
-loc_82F4C02C:
-	// lbz r9,0(r11)
-	ctx.r9.u64 = PPC_LOAD_U8(ctx.r11.u32 + 0);
-	// lbz r8,0(r10)
-	ctx.r8.u64 = PPC_LOAD_U8(ctx.r10.u32 + 0);
-	// cmpwi cr6,r9,0
-	cr6.compare<int32_t>(ctx.r9.s32, 0, xer);
-	// subf r9,r8,r9
-	ctx.r9.s64 = ctx.r9.s64 - ctx.r8.s64;
-	// beq cr6,0x82f4c050
-	if (cr6.eq) goto loc_82F4C050;
-	// addi r11,r11,1
-	ctx.r11.s64 = ctx.r11.s64 + 1;
-	// addi r10,r10,1
-	ctx.r10.s64 = ctx.r10.s64 + 1;
-	// cmpwi cr6,r9,0
-	cr6.compare<int32_t>(ctx.r9.s32, 0, xer);
-	// beq cr6,0x82f4c02c
-	if (cr6.eq) goto loc_82F4C02C;
-loc_82F4C050:
-	// cmpwi cr6,r9,0
-	cr6.compare<int32_t>(ctx.r9.s32, 0, xer);
-	// beq cr6,0x82f4c014
-	if (cr6.eq) goto loc_82F4C014;
-	// lwz r11,8(r26)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r26.u32 + 8);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// addi r30,r11,-4
-	ctx.r30.s64 = ctx.r11.s64 + -4;
-	// bne cr6,0x82f4c06c
-	if (!cr6.eq) goto loc_82F4C06C;
-	// mr r30,r29
-	ctx.r30.u64 = ctx.r29.u64;
-loc_82F4C06C:
-	// cmplwi cr6,r30,0
-	cr6.compare<uint32_t>(ctx.r30.u32, 0, xer);
-	// stw r29,0(r27)
-	PPC_STORE_U32(ctx.r27.u32 + 0, ctx.r29.u32);
-	// beq cr6,0x82f4c144
-	if (cr6.eq) goto loc_82F4C144;
-loc_82F4C078:
-	// mr r3,r30
-	ctx.r3.u64 = ctx.r30.u64;
-	// mr r31,r28
-	ctx.r31.u64 = ctx.r28.u64;
-	// bl 0x82f55668
-	ctx.lr = 0x82F4C084;
-	sub_82F55668(ctx, base);
-loc_82F4C084:
-	// lbz r11,0(r3)
-	ctx.r11.u64 = PPC_LOAD_U8(ctx.r3.u32 + 0);
-	// lbz r10,0(r31)
-	ctx.r10.u64 = PPC_LOAD_U8(ctx.r31.u32 + 0);
-	// cmpwi cr6,r11,0
-	cr6.compare<int32_t>(ctx.r11.s32, 0, xer);
-	// subf r11,r10,r11
-	ctx.r11.s64 = ctx.r11.s64 - ctx.r10.s64;
-	// beq cr6,0x82f4c0a8
-	if (cr6.eq) goto loc_82F4C0A8;
-	// addi r3,r3,1
-	ctx.r3.s64 = ctx.r3.s64 + 1;
-	// addi r31,r31,1
-	ctx.r31.s64 = ctx.r31.s64 + 1;
-	// cmpwi cr6,r11,0
-	cr6.compare<int32_t>(ctx.r11.s32, 0, xer);
-	// beq cr6,0x82f4c084
-	if (cr6.eq) goto loc_82F4C084;
-loc_82F4C0A8:
-	// cmpwi cr6,r11,0
-	cr6.compare<int32_t>(ctx.r11.s32, 0, xer);
-	// bne cr6,0x82f4c130
-	if (!cr6.eq) goto loc_82F4C130;
-	// mr r3,r30
-	ctx.r3.u64 = ctx.r30.u64;
-	// bl 0x82f55650
-	ctx.lr = 0x82F4C0B8;
-	sub_82F55650(ctx, base);
-	// lwz r11,32(r26)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r26.u32 + 32);
-	// cmpwi cr6,r11,1
-	cr6.compare<int32_t>(ctx.r11.s32, 1, xer);
-	// bne cr6,0x82f4c0e4
-	if (!cr6.eq) goto loc_82F4C0E4;
-	// cmpwi cr6,r3,1
-	cr6.compare<int32_t>(ctx.r3.s32, 1, xer);
-	// beq cr6,0x82f4c0fc
-	if (cr6.eq) goto loc_82F4C0FC;
-	// cmpwi cr6,r3,2
-	cr6.compare<int32_t>(ctx.r3.s32, 2, xer);
-	// beq cr6,0x82f4c0fc
-	if (cr6.eq) goto loc_82F4C0FC;
-	// cmpwi cr6,r3,3
-	cr6.compare<int32_t>(ctx.r3.s32, 3, xer);
-	// beq cr6,0x82f4c0fc
-	if (cr6.eq) goto loc_82F4C0FC;
-	// cmpwi cr6,r3,4
-	cr6.compare<int32_t>(ctx.r3.s32, 4, xer);
-	// b 0x82f4c0f8
-	goto loc_82F4C0F8;
-loc_82F4C0E4:
-	// cmpwi cr6,r3,1
-	cr6.compare<int32_t>(ctx.r3.s32, 1, xer);
-	// beq cr6,0x82f4c0fc
-	if (cr6.eq) goto loc_82F4C0FC;
-	// cmpwi cr6,r3,2
-	cr6.compare<int32_t>(ctx.r3.s32, 2, xer);
-	// beq cr6,0x82f4c0fc
-	if (cr6.eq) goto loc_82F4C0FC;
-	// cmpwi cr6,r3,3
-	cr6.compare<int32_t>(ctx.r3.s32, 3, xer);
-loc_82F4C0F8:
-	// bne cr6,0x82f4c130
-	if (!cr6.eq) goto loc_82F4C130;
-loc_82F4C0FC:
-	// cmplwi cr6,r29,0
-	cr6.compare<uint32_t>(ctx.r29.u32, 0, xer);
-	// beq cr6,0x82f4c120
-	if (cr6.eq) goto loc_82F4C120;
-	// mr r3,r30
-	ctx.r3.u64 = ctx.r30.u64;
-	// bl 0x82f55660
-	ctx.lr = 0x82F4C10C;
-	sub_82F55660(ctx, base);
-	// mr r31,r3
-	ctx.r31.u64 = ctx.r3.u64;
-	// mr r3,r29
-	ctx.r3.u64 = ctx.r29.u64;
-	// bl 0x82f55660
-	ctx.lr = 0x82F4C118;
-	sub_82F55660(ctx, base);
-	// cmpw cr6,r31,r3
-	cr6.compare<int32_t>(ctx.r31.s32, ctx.r3.s32, xer);
-	// bge cr6,0x82f4c124
-	if (!cr6.lt) goto loc_82F4C124;
-loc_82F4C120:
-	// mr r29,r30
-	ctx.r29.u64 = ctx.r30.u64;
-loc_82F4C124:
-	// lwz r11,0(r27)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r27.u32 + 0);
-	// addi r11,r11,1
-	ctx.r11.s64 = ctx.r11.s64 + 1;
-	// stw r11,0(r27)
-	PPC_STORE_U32(ctx.r27.u32 + 0, ctx.r11.u32);
-loc_82F4C130:
-	// lwz r11,4(r30)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r30.u32 + 4);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4c144
-	if (cr6.eq) goto loc_82F4C144;
-	// addic. r30,r11,-4
-	xer.ca = ctx.r11.u32 > 3;
-	ctx.r30.s64 = ctx.r11.s64 + -4;
-	cr0.compare<int32_t>(ctx.r30.s32, 0, xer);
-	// bne 0x82f4c078
-	if (!cr0.eq) goto loc_82F4C078;
-loc_82F4C144:
-	// mr r3,r29
-	ctx.r3.u64 = ctx.r29.u64;
-	// addi r1,r1,144
-	ctx.r1.s64 = ctx.r1.s64 + 144;
-	// b 0x82a0fbb0
-	__restgprlr_26(ctx, base);
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4C150"))) PPC_WEAK_FUNC(sub_82F4C150);
-PPC_FUNC_IMPL(__imp__sub_82F4C150) {
-	PPC_FUNC_PROLOGUE();
-	PPCXERRegister xer{};
-	PPCCRRegister cr0{};
-	PPCCRRegister cr6{};
-	PPCRegister temp{};
-	// lwz r11,8(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 8);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// addi r3,r11,-4
-	ctx.r3.s64 = ctx.r11.s64 + -4;
-	// bne cr6,0x82f4c164
-	if (!cr6.eq) goto loc_82F4C164;
-	// li r3,0
-	ctx.r3.s64 = 0;
-loc_82F4C164:
-	// li r10,0
-	ctx.r10.s64 = 0;
-	// cmplwi cr6,r3,0
-	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
-	// beq cr6,0x82f4c1a4
-	if (cr6.eq) goto loc_82F4C1A4;
-loc_82F4C170:
-	// cmpwi cr6,r4,-1
-	cr6.compare<int32_t>(ctx.r4.s32, -1, xer);
-	// beq cr6,0x82f4c184
-	if (cr6.eq) goto loc_82F4C184;
-	// lwz r11,36(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 36);
-	// cmplw cr6,r11,r4
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r4.u32, xer);
-	// bne cr6,0x82f4c190
-	if (!cr6.eq) goto loc_82F4C190;
-loc_82F4C184:
-	// cmplw cr6,r10,r5
-	cr6.compare<uint32_t>(ctx.r10.u32, ctx.r5.u32, xer);
-	// beq cr6,0x82f4c1b0
-	if (cr6.eq) goto loc_82F4C1B0;
-	// addi r10,r10,1
-	ctx.r10.s64 = ctx.r10.s64 + 1;
-loc_82F4C190:
-	// lwz r11,4(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 4);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4c1a4
-	if (cr6.eq) goto loc_82F4C1A4;
-	// addic. r3,r11,-4
-	xer.ca = ctx.r11.u32 > 3;
-	ctx.r3.s64 = ctx.r11.s64 + -4;
-	cr0.compare<int32_t>(ctx.r3.s32, 0, xer);
-	// bne 0x82f4c170
-	if (!cr0.eq) goto loc_82F4C170;
-loc_82F4C1A4:
-	// lis r11,-32256
-	ctx.r11.s64 = -2113929216;
-	// lfs f1,17968(r11)
-	ctx.fpscr.disableFlushMode();
-	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 17968);
-	ctx.f1.f64 = double(temp.f32);
-	// blr 
-	return;
-loc_82F4C1B0:
-	// b 0x82f556a0
-	sub_82F556A0(ctx, base);
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4C1B4"))) PPC_WEAK_FUNC(sub_82F4C1B4);
-PPC_FUNC_IMPL(__imp__sub_82F4C1B4) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4C1B8"))) PPC_WEAK_FUNC(sub_82F4C1B8);
-PPC_FUNC_IMPL(__imp__sub_82F4C1B8) {
-	PPC_FUNC_PROLOGUE();
-	PPCXERRegister xer{};
-	PPCCRRegister cr0{};
-	PPCCRRegister cr6{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// stw r12,-8(r1)
-	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
-	// std r31,-16(r1)
-	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
-	// stwu r1,-96(r1)
-	ea = -96 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// lwz r11,4(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 4);
-	// mr r31,r6
-	ctx.r31.u64 = ctx.r6.u64;
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4c220
-	if (cr6.eq) goto loc_82F4C220;
-	// addi r3,r11,-4
-	ctx.r3.s64 = ctx.r11.s64 + -4;
-	// cmplwi cr6,r3,0
-	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
-	// beq cr6,0x82f4c220
-	if (cr6.eq) goto loc_82F4C220;
-loc_82F4C1E4:
-	// cmpwi cr6,r4,-1
-	cr6.compare<int32_t>(ctx.r4.s32, -1, xer);
-	// beq cr6,0x82f4c1f8
-	if (cr6.eq) goto loc_82F4C1F8;
-	// lwz r11,36(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 36);
-	// cmplw cr6,r11,r4
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r4.u32, xer);
-	// bne cr6,0x82f4c20c
-	if (!cr6.eq) goto loc_82F4C20C;
-loc_82F4C1F8:
-	// cmpwi cr6,r5,-1
-	cr6.compare<int32_t>(ctx.r5.s32, -1, xer);
-	// beq cr6,0x82f4c240
-	if (cr6.eq) goto loc_82F4C240;
-	// lwz r11,40(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 40);
-	// cmplw cr6,r11,r5
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r5.u32, xer);
-	// beq cr6,0x82f4c240
-	if (cr6.eq) goto loc_82F4C240;
-loc_82F4C20C:
-	// lwz r11,8(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 8);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4c220
-	if (cr6.eq) goto loc_82F4C220;
-	// addic. r3,r11,-4
-	xer.ca = ctx.r11.u32 > 3;
-	ctx.r3.s64 = ctx.r11.s64 + -4;
-	cr0.compare<int32_t>(ctx.r3.s32, 0, xer);
-	// bne 0x82f4c1e4
-	if (!cr0.eq) goto loc_82F4C1E4;
-loc_82F4C220:
-	// li r11,0
-	ctx.r11.s64 = 0;
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// stw r11,0(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 0, ctx.r11.u32);
-	// addi r1,r1,96
-	ctx.r1.s64 = ctx.r1.s64 + 96;
-	// lwz r12,-8(r1)
-	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
-	// mtlr r12
-	ctx.lr = ctx.r12.u64;
-	// ld r31,-16(r1)
-	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
-	// blr 
-	return;
-loc_82F4C240:
-	// bl 0x82f556a8
-	ctx.lr = 0x82F4C244;
-	sub_82F556A8(ctx, base);
-	// stw r3,0(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 0, ctx.r3.u32);
-	// li r3,1
-	ctx.r3.s64 = 1;
-	// addi r1,r1,96
-	ctx.r1.s64 = ctx.r1.s64 + 96;
-	// lwz r12,-8(r1)
-	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
-	// mtlr r12
-	ctx.lr = ctx.r12.u64;
-	// ld r31,-16(r1)
-	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4C260"))) PPC_WEAK_FUNC(sub_82F4C260);
-PPC_FUNC_IMPL(__imp__sub_82F4C260) {
-	PPC_FUNC_PROLOGUE();
-	PPCXERRegister xer{};
-	PPCCRRegister cr0{};
-	PPCCRRegister cr6{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// bl 0x82a0fb6c
-	ctx.lr = 0x82F4C268;
-	__savegprlr_29(ctx, base);
-	// stwu r1,-112(r1)
-	ea = -112 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// lwz r11,4(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 4);
-	// mr r30,r6
-	ctx.r30.u64 = ctx.r6.u64;
-	// mr r29,r7
-	ctx.r29.u64 = ctx.r7.u64;
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4c2c8
-	if (cr6.eq) goto loc_82F4C2C8;
-	// addi r31,r11,-4
-	ctx.r31.s64 = ctx.r11.s64 + -4;
-	// cmplwi cr6,r31,0
-	cr6.compare<uint32_t>(ctx.r31.u32, 0, xer);
-	// beq cr6,0x82f4c2c8
-	if (cr6.eq) goto loc_82F4C2C8;
-loc_82F4C28C:
-	// cmpwi cr6,r4,-1
-	cr6.compare<int32_t>(ctx.r4.s32, -1, xer);
-	// beq cr6,0x82f4c2a0
-	if (cr6.eq) goto loc_82F4C2A0;
-	// lwz r11,36(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 36);
-	// cmplw cr6,r11,r4
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r4.u32, xer);
-	// bne cr6,0x82f4c2b4
-	if (!cr6.eq) goto loc_82F4C2B4;
-loc_82F4C2A0:
-	// cmpwi cr6,r5,-1
-	cr6.compare<int32_t>(ctx.r5.s32, -1, xer);
-	// beq cr6,0x82f4c2e0
-	if (cr6.eq) goto loc_82F4C2E0;
-	// lwz r11,40(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 40);
-	// cmplw cr6,r11,r5
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r5.u32, xer);
-	// beq cr6,0x82f4c2e0
-	if (cr6.eq) goto loc_82F4C2E0;
-loc_82F4C2B4:
-	// lwz r11,8(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 8);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4c2c8
-	if (cr6.eq) goto loc_82F4C2C8;
-	// addic. r31,r11,-4
-	xer.ca = ctx.r11.u32 > 3;
-	ctx.r31.s64 = ctx.r11.s64 + -4;
-	cr0.compare<int32_t>(ctx.r31.s32, 0, xer);
-	// bne 0x82f4c28c
-	if (!cr0.eq) goto loc_82F4C28C;
-loc_82F4C2C8:
-	// li r11,0
-	ctx.r11.s64 = 0;
-	// li r10,1
-	ctx.r10.s64 = 1;
-	// stw r11,0(r30)
-	PPC_STORE_U32(ctx.r30.u32 + 0, ctx.r11.u32);
-	// stw r10,0(r29)
-	PPC_STORE_U32(ctx.r29.u32 + 0, ctx.r10.u32);
-	// addi r1,r1,112
-	ctx.r1.s64 = ctx.r1.s64 + 112;
-	// b 0x82a0fbbc
-	__restgprlr_29(ctx, base);
-	return;
-loc_82F4C2E0:
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// bl 0x82f556c0
-	ctx.lr = 0x82F4C2E8;
-	sub_82F556C0(ctx, base);
-	// stw r3,0(r30)
-	PPC_STORE_U32(ctx.r30.u32 + 0, ctx.r3.u32);
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// bl 0x82f556b0
-	ctx.lr = 0x82F4C2F4;
-	sub_82F556B0(ctx, base);
-	// fctidz f0,f1
-	ctx.fpscr.disableFlushMode();
-	ctx.f0.s64 = (ctx.f1.f64 > double(LLONG_MAX)) ? LLONG_MAX : simde_mm_cvttsd_si64(simde_mm_load_sd(&ctx.f1.f64));
-	// stfiwx f0,0,r29
-	PPC_STORE_U32(ctx.r29.u32, ctx.f0.u32);
-	// addi r1,r1,112
-	ctx.r1.s64 = ctx.r1.s64 + 112;
-	// b 0x82a0fbbc
-	__restgprlr_29(ctx, base);
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4C304"))) PPC_WEAK_FUNC(sub_82F4C304);
-PPC_FUNC_IMPL(__imp__sub_82F4C304) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4C308"))) PPC_WEAK_FUNC(sub_82F4C308);
-PPC_FUNC_IMPL(__imp__sub_82F4C308) {
-	PPC_FUNC_PROLOGUE();
-	PPCXERRegister xer{};
-	PPCCRRegister cr0{};
-	PPCCRRegister cr6{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// bl 0x82a0fb6c
-	ctx.lr = 0x82F4C310;
-	__savegprlr_29(ctx, base);
-	// stwu r1,-112(r1)
-	ea = -112 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// lwz r11,4(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 4);
-	// mr r30,r6
-	ctx.r30.u64 = ctx.r6.u64;
-	// mr r29,r7
-	ctx.r29.u64 = ctx.r7.u64;
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4c370
-	if (cr6.eq) goto loc_82F4C370;
-	// addi r31,r11,-4
-	ctx.r31.s64 = ctx.r11.s64 + -4;
-	// cmplwi cr6,r31,0
-	cr6.compare<uint32_t>(ctx.r31.u32, 0, xer);
-	// beq cr6,0x82f4c370
-	if (cr6.eq) goto loc_82F4C370;
-loc_82F4C334:
-	// cmpwi cr6,r4,-1
-	cr6.compare<int32_t>(ctx.r4.s32, -1, xer);
-	// beq cr6,0x82f4c348
-	if (cr6.eq) goto loc_82F4C348;
-	// lwz r11,36(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 36);
-	// cmplw cr6,r11,r4
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r4.u32, xer);
-	// bne cr6,0x82f4c35c
-	if (!cr6.eq) goto loc_82F4C35C;
-loc_82F4C348:
-	// cmpwi cr6,r5,-1
-	cr6.compare<int32_t>(ctx.r5.s32, -1, xer);
-	// beq cr6,0x82f4c388
-	if (cr6.eq) goto loc_82F4C388;
-	// lwz r11,40(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 40);
-	// cmplw cr6,r11,r5
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r5.u32, xer);
-	// beq cr6,0x82f4c388
-	if (cr6.eq) goto loc_82F4C388;
-loc_82F4C35C:
-	// lwz r11,8(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 8);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4c370
-	if (cr6.eq) goto loc_82F4C370;
-	// addic. r31,r11,-4
-	xer.ca = ctx.r11.u32 > 3;
-	ctx.r31.s64 = ctx.r11.s64 + -4;
-	cr0.compare<int32_t>(ctx.r31.s32, 0, xer);
-	// bne 0x82f4c334
-	if (!cr0.eq) goto loc_82F4C334;
-loc_82F4C370:
-	// li r11,0
-	ctx.r11.s64 = 0;
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// stw r11,0(r30)
-	PPC_STORE_U32(ctx.r30.u32 + 0, ctx.r11.u32);
-	// stw r11,0(r29)
-	PPC_STORE_U32(ctx.r29.u32 + 0, ctx.r11.u32);
-	// addi r1,r1,112
-	ctx.r1.s64 = ctx.r1.s64 + 112;
-	// b 0x82a0fbbc
-	__restgprlr_29(ctx, base);
-	return;
-loc_82F4C388:
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// bl 0x82f556a8
-	ctx.lr = 0x82F4C390;
-	sub_82F556A8(ctx, base);
-	// stw r3,0(r30)
-	PPC_STORE_U32(ctx.r30.u32 + 0, ctx.r3.u32);
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// bl 0x82f556b0
-	ctx.lr = 0x82F4C39C;
-	sub_82F556B0(ctx, base);
-	// fctidz f0,f1
-	ctx.fpscr.disableFlushMode();
-	ctx.f0.s64 = (ctx.f1.f64 > double(LLONG_MAX)) ? LLONG_MAX : simde_mm_cvttsd_si64(simde_mm_load_sd(&ctx.f1.f64));
-	// stfiwx f0,0,r29
-	PPC_STORE_U32(ctx.r29.u32, ctx.f0.u32);
-	// li r3,1
-	ctx.r3.s64 = 1;
-	// addi r1,r1,112
-	ctx.r1.s64 = ctx.r1.s64 + 112;
-	// b 0x82a0fbbc
-	__restgprlr_29(ctx, base);
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4C3B0"))) PPC_WEAK_FUNC(sub_82F4C3B0);
-PPC_FUNC_IMPL(__imp__sub_82F4C3B0) {
-	PPC_FUNC_PROLOGUE();
-	PPCXERRegister xer{};
-	PPCCRRegister cr0{};
-	PPCCRRegister cr6{};
-	PPCRegister temp{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// bl 0x82a0fb58
-	ctx.lr = 0x82F4C3B8;
-	__savegprlr_24(ctx, base);
-	// stfd f31,-80(r1)
-	ctx.fpscr.disableFlushMode();
-	PPC_STORE_U64(ctx.r1.u32 + -80, ctx.f31.u64);
-	// stwu r1,-192(r1)
-	ea = -192 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// lis r11,-32256
-	ctx.r11.s64 = -2113929216;
-	// li r10,0
-	ctx.r10.s64 = 0;
-	// li r9,1
-	ctx.r9.s64 = 1;
-	// stw r10,0(r6)
-	PPC_STORE_U32(ctx.r6.u32 + 0, ctx.r10.u32);
-	// mr r24,r3
-	ctx.r24.u64 = ctx.r3.u64;
-	// mr r29,r4
-	ctx.r29.u64 = ctx.r4.u64;
-	// stw r9,0(r7)
-	PPC_STORE_U32(ctx.r7.u32 + 0, ctx.r9.u32);
-	// lfs f31,17968(r11)
-	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 17968);
-	ctx.f31.f64 = double(temp.f32);
-	// mr r28,r5
-	ctx.r28.u64 = ctx.r5.u64;
-	// mr r27,r6
-	ctx.r27.u64 = ctx.r6.u64;
-	// mr r26,r7
-	ctx.r26.u64 = ctx.r7.u64;
-	// li r25,0
-	ctx.r25.s64 = 0;
-loc_82F4C3F0:
-	// lwz r11,8(r24)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r24.u32 + 8);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// addi r31,r11,-4
-	ctx.r31.s64 = ctx.r11.s64 + -4;
-	// bne cr6,0x82f4c404
-	if (!cr6.eq) goto loc_82F4C404;
-	// li r31,0
-	ctx.r31.s64 = 0;
-loc_82F4C404:
-	// li r10,0
-	ctx.r10.s64 = 0;
-	// cmplwi cr6,r31,0
-	cr6.compare<uint32_t>(ctx.r31.u32, 0, xer);
-	// beq cr6,0x82f4c458
-	if (cr6.eq) goto loc_82F4C458;
-loc_82F4C410:
-	// cmpwi cr6,r29,-1
-	cr6.compare<int32_t>(ctx.r29.s32, -1, xer);
-	// beq cr6,0x82f4c424
-	if (cr6.eq) goto loc_82F4C424;
-	// lwz r11,36(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 36);
-	// cmplw cr6,r11,r29
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r29.u32, xer);
-	// bne cr6,0x82f4c444
-	if (!cr6.eq) goto loc_82F4C444;
-loc_82F4C424:
-	// cmpwi cr6,r28,-1
-	cr6.compare<int32_t>(ctx.r28.s32, -1, xer);
-	// beq cr6,0x82f4c438
-	if (cr6.eq) goto loc_82F4C438;
-	// lwz r11,40(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 40);
-	// cmplw cr6,r11,r28
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r28.u32, xer);
-	// bne cr6,0x82f4c444
-	if (!cr6.eq) goto loc_82F4C444;
-loc_82F4C438:
-	// cmplw cr6,r10,r25
-	cr6.compare<uint32_t>(ctx.r10.u32, ctx.r25.u32, xer);
-	// beq cr6,0x82f4c464
-	if (cr6.eq) goto loc_82F4C464;
-	// addi r10,r10,1
-	ctx.r10.s64 = ctx.r10.s64 + 1;
-loc_82F4C444:
-	// lwz r11,4(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 4);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4c458
-	if (cr6.eq) goto loc_82F4C458;
-	// addic. r31,r11,-4
-	xer.ca = ctx.r11.u32 > 3;
-	ctx.r31.s64 = ctx.r11.s64 + -4;
-	cr0.compare<int32_t>(ctx.r31.s32, 0, xer);
-	// bne 0x82f4c410
-	if (!cr0.eq) goto loc_82F4C410;
-loc_82F4C458:
-	// addi r1,r1,192
-	ctx.r1.s64 = ctx.r1.s64 + 192;
-	// lfd f31,-80(r1)
-	ctx.fpscr.disableFlushMode();
-	ctx.f31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -80);
-	// b 0x82a0fba8
-	__restgprlr_24(ctx, base);
-	return;
-loc_82F4C464:
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// bl 0x82f556c8
-	ctx.lr = 0x82F4C46C;
-	sub_82F556C8(ctx, base);
-	// mr r30,r3
-	ctx.r30.u64 = ctx.r3.u64;
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// bl 0x82f556b0
-	ctx.lr = 0x82F4C478;
-	sub_82F556B0(ctx, base);
-	// clrldi r9,r30,32
-	ctx.r9.u64 = ctx.r30.u64 & 0xFFFFFFFF;
-	// fctidz f0,f1
-	ctx.fpscr.disableFlushMode();
-	ctx.f0.s64 = (ctx.f1.f64 > double(LLONG_MAX)) ? LLONG_MAX : simde_mm_cvttsd_si64(simde_mm_load_sd(&ctx.f1.f64));
-	// stfd f0,80(r1)
-	PPC_STORE_U64(ctx.r1.u32 + 80, ctx.f0.u64);
-	// std r9,96(r1)
-	PPC_STORE_U64(ctx.r1.u32 + 96, ctx.r9.u64);
-	// lfd f12,96(r1)
-	ctx.f12.u64 = PPC_LOAD_U64(ctx.r1.u32 + 96);
-	// lwz r11,84(r1)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r1.u32 + 84);
-	// mr r10,r11
-	ctx.r10.u64 = ctx.r11.u64;
-	// std r11,88(r1)
-	PPC_STORE_U64(ctx.r1.u32 + 88, ctx.r11.u64);
-	// lfd f13,88(r1)
-	ctx.f13.u64 = PPC_LOAD_U64(ctx.r1.u32 + 88);
-	// fcfid f11,f12
-	ctx.f11.f64 = double(ctx.f12.s64);
-	// fcfid f10,f13
-	ctx.f10.f64 = double(ctx.f13.s64);
-	// frsp f9,f11
-	ctx.f9.f64 = double(float(ctx.f11.f64));
-	// frsp f8,f10
-	ctx.f8.f64 = double(float(ctx.f10.f64));
-	// fdivs f0,f9,f8
-	ctx.f0.f64 = double(float(ctx.f9.f64 / ctx.f8.f64));
-	// fcmpu cr6,f31,f0
-	cr6.compare(ctx.f31.f64, ctx.f0.f64);
-	// bge cr6,0x82f4c4c4
-	if (!cr6.lt) goto loc_82F4C4C4;
-	// stw r30,0(r27)
-	PPC_STORE_U32(ctx.r27.u32 + 0, ctx.r30.u32);
-	// fmr f31,f0
-	ctx.f31.f64 = ctx.f0.f64;
-	// stw r11,0(r26)
-	PPC_STORE_U32(ctx.r26.u32 + 0, ctx.r11.u32);
-loc_82F4C4C4:
-	// addi r25,r25,1
-	ctx.r25.s64 = ctx.r25.s64 + 1;
-	// b 0x82f4c3f0
-	goto loc_82F4C3F0;
-}
-
-__attribute__((alias("__imp__sub_82F4C4CC"))) PPC_WEAK_FUNC(sub_82F4C4CC);
-PPC_FUNC_IMPL(__imp__sub_82F4C4CC) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4C4D0"))) PPC_WEAK_FUNC(sub_82F4C4D0);
-PPC_FUNC_IMPL(__imp__sub_82F4C4D0) {
-	PPC_FUNC_PROLOGUE();
-	PPCXERRegister xer{};
-	PPCCRRegister cr6{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// stw r12,-8(r1)
-	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
-	// std r30,-24(r1)
-	PPC_STORE_U64(ctx.r1.u32 + -24, ctx.r30.u64);
-	// std r31,-16(r1)
-	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
-	// stwu r1,-112(r1)
-	ea = -112 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// lwz r11,4(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 4);
-	// li r30,0
-	ctx.r30.s64 = 0;
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4c534
-	if (cr6.eq) goto loc_82F4C534;
-	// addi r10,r11,-4
-	ctx.r10.s64 = ctx.r11.s64 + -4;
-	// cmplwi cr6,r10,0
-	cr6.compare<uint32_t>(ctx.r10.u32, 0, xer);
-	// beq cr6,0x82f4c534
-	if (cr6.eq) goto loc_82F4C534;
-loc_82F4C500:
-	// lwz r11,8(r10)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r10.u32 + 8);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// addi r31,r11,-4
-	ctx.r31.s64 = ctx.r11.s64 + -4;
-	// bne cr6,0x82f4c514
-	if (!cr6.eq) goto loc_82F4C514;
-	// li r31,0
-	ctx.r31.s64 = 0;
-loc_82F4C514:
-	// lwz r3,28(r10)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r10.u32 + 28);
-	// bl 0x82f55650
-	ctx.lr = 0x82F4C51C;
-	sub_82F55650(ctx, base);
-	// cmpwi cr6,r3,0
-	cr6.compare<int32_t>(ctx.r3.s32, 0, xer);
-	// beq cr6,0x82f4c528
-	if (cr6.eq) goto loc_82F4C528;
-	// addi r30,r30,1
-	ctx.r30.s64 = ctx.r30.s64 + 1;
-loc_82F4C528:
-	// mr r10,r31
-	ctx.r10.u64 = ctx.r31.u64;
-	// cmplwi cr6,r31,0
-	cr6.compare<uint32_t>(ctx.r31.u32, 0, xer);
-	// bne cr6,0x82f4c500
-	if (!cr6.eq) goto loc_82F4C500;
-loc_82F4C534:
-	// mr r3,r30
-	ctx.r3.u64 = ctx.r30.u64;
-	// addi r1,r1,112
-	ctx.r1.s64 = ctx.r1.s64 + 112;
-	// lwz r12,-8(r1)
-	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
-	// mtlr r12
-	ctx.lr = ctx.r12.u64;
-	// ld r30,-24(r1)
-	ctx.r30.u64 = PPC_LOAD_U64(ctx.r1.u32 + -24);
-	// ld r31,-16(r1)
-	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4C550"))) PPC_WEAK_FUNC(sub_82F4C550);
-PPC_FUNC_IMPL(__imp__sub_82F4C550) {
-	PPC_FUNC_PROLOGUE();
-	PPCRegister ctr{};
-	PPCXERRegister xer{};
-	PPCCRRegister cr0{};
-	PPCCRRegister cr6{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// bl 0x82a0fb6c
-	ctx.lr = 0x82F4C558;
-	__savegprlr_29(ctx, base);
-	// stfd f31,-40(r1)
-	ctx.fpscr.disableFlushMode();
-	PPC_STORE_U64(ctx.r1.u32 + -40, ctx.f31.u64);
-	// stwu r1,-128(r1)
-	ea = -128 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// lwz r11,4(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 4);
-	// mr r30,r3
-	ctx.r30.u64 = ctx.r3.u64;
-	// mr r29,r4
-	ctx.r29.u64 = ctx.r4.u64;
-	// fmr f31,f1
-	ctx.f31.f64 = ctx.f1.f64;
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4c5e8
-	if (cr6.eq) goto loc_82F4C5E8;
-	// addi r31,r11,-4
-	ctx.r31.s64 = ctx.r11.s64 + -4;
-	// cmplwi cr6,r31,0
-	cr6.compare<uint32_t>(ctx.r31.u32, 0, xer);
-	// beq cr6,0x82f4c5e8
-	if (cr6.eq) goto loc_82F4C5E8;
-loc_82F4C584:
-	// cmpwi cr6,r29,-1
-	cr6.compare<int32_t>(ctx.r29.s32, -1, xer);
-	// beq cr6,0x82f4c598
-	if (cr6.eq) goto loc_82F4C598;
-	// lwz r11,36(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 36);
-	// cmplw cr6,r11,r29
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r29.u32, xer);
-	// bne cr6,0x82f4c5d4
-	if (!cr6.eq) goto loc_82F4C5D4;
-loc_82F4C598:
-	// lwz r11,0(r30)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r30.u32 + 0);
-	// lwz r3,60(r11)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r11.u32 + 60);
-	// lwz r10,0(r3)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r3.u32 + 0);
-	// lwz r9,12(r10)
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r10.u32 + 12);
-	// mtctr r9
-	ctr.u64 = ctx.r9.u64;
-	// bctrl 
-	ctx.lr = 0x82F4C5B0;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// fmr f1,f31
-	ctx.fpscr.disableFlushMode();
-	ctx.f1.f64 = ctx.f31.f64;
-	// bl 0x82f556f0
-	ctx.lr = 0x82F4C5BC;
-	sub_82F556F0(ctx, base);
-	// lwz r8,0(r30)
-	ctx.r8.u64 = PPC_LOAD_U32(ctx.r30.u32 + 0);
-	// lwz r3,60(r8)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r8.u32 + 60);
-	// lwz r7,0(r3)
-	ctx.r7.u64 = PPC_LOAD_U32(ctx.r3.u32 + 0);
-	// lwz r6,16(r7)
-	ctx.r6.u64 = PPC_LOAD_U32(ctx.r7.u32 + 16);
-	// mtctr r6
-	ctr.u64 = ctx.r6.u64;
-	// bctrl 
-	ctx.lr = 0x82F4C5D4;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-loc_82F4C5D4:
-	// lwz r11,8(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 8);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4c5e8
-	if (cr6.eq) goto loc_82F4C5E8;
-	// addic. r31,r11,-4
-	xer.ca = ctx.r11.u32 > 3;
-	ctx.r31.s64 = ctx.r11.s64 + -4;
-	cr0.compare<int32_t>(ctx.r31.s32, 0, xer);
-	// bne 0x82f4c584
-	if (!cr0.eq) goto loc_82F4C584;
-loc_82F4C5E8:
-	// lwz r11,16(r30)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r30.u32 + 16);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4c634
-	if (cr6.eq) goto loc_82F4C634;
-	// addi r31,r11,-4
-	ctx.r31.s64 = ctx.r11.s64 + -4;
-	// cmplwi cr6,r31,0
-	cr6.compare<uint32_t>(ctx.r31.u32, 0, xer);
-	// beq cr6,0x82f4c634
-	if (cr6.eq) goto loc_82F4C634;
-loc_82F4C600:
-	// cmpwi cr6,r29,-1
-	cr6.compare<int32_t>(ctx.r29.s32, -1, xer);
-	// beq cr6,0x82f4c614
-	if (cr6.eq) goto loc_82F4C614;
-	// lwz r11,36(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 36);
-	// cmplw cr6,r11,r29
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r29.u32, xer);
-	// bne cr6,0x82f4c620
-	if (!cr6.eq) goto loc_82F4C620;
-loc_82F4C614:
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// fmr f1,f31
-	ctx.fpscr.disableFlushMode();
-	ctx.f1.f64 = ctx.f31.f64;
-	// bl 0x82f556f0
-	ctx.lr = 0x82F4C620;
-	sub_82F556F0(ctx, base);
-loc_82F4C620:
-	// lwz r11,8(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 8);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4c634
-	if (cr6.eq) goto loc_82F4C634;
-	// addic. r31,r11,-4
-	xer.ca = ctx.r11.u32 > 3;
-	ctx.r31.s64 = ctx.r11.s64 + -4;
-	cr0.compare<int32_t>(ctx.r31.s32, 0, xer);
-	// bne 0x82f4c600
-	if (!cr0.eq) goto loc_82F4C600;
-loc_82F4C634:
-	// addi r1,r1,128
-	ctx.r1.s64 = ctx.r1.s64 + 128;
-	// lfd f31,-40(r1)
-	ctx.fpscr.disableFlushMode();
-	ctx.f31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -40);
-	// b 0x82a0fbbc
-	__restgprlr_29(ctx, base);
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4C640"))) PPC_WEAK_FUNC(sub_82F4C640);
-PPC_FUNC_IMPL(__imp__sub_82F4C640) {
-	PPC_FUNC_PROLOGUE();
-	PPCRegister ctr{};
-	PPCXERRegister xer{};
-	PPCCRRegister cr0{};
-	PPCCRRegister cr6{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// bl 0x82a0fb60
-	ctx.lr = 0x82F4C648;
-	__savegprlr_26(ctx, base);
-	// stwu r1,-144(r1)
-	ea = -144 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// lwz r11,4(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 4);
-	// mr r26,r3
-	ctx.r26.u64 = ctx.r3.u64;
-	// addi r31,r3,4
-	ctx.r31.s64 = ctx.r3.s64 + 4;
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4c728
-	if (cr6.eq) goto loc_82F4C728;
-	// addi r30,r11,-4
-	ctx.r30.s64 = ctx.r11.s64 + -4;
-	// cmplwi cr6,r30,0
-	cr6.compare<uint32_t>(ctx.r30.u32, 0, xer);
-	// beq cr6,0x82f4c728
-	if (cr6.eq) goto loc_82F4C728;
-	// lis r11,-32245
-	ctx.r11.s64 = -2113208320;
-	// li r28,0
-	ctx.r28.s64 = 0;
-	// addi r27,r11,24928
-	ctx.r27.s64 = ctx.r11.s64 + 24928;
-loc_82F4C678:
-	// lwz r11,8(r30)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r30.u32 + 8);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// addi r29,r11,-4
-	ctx.r29.s64 = ctx.r11.s64 + -4;
-	// bne cr6,0x82f4c68c
-	if (!cr6.eq) goto loc_82F4C68C;
-	// mr r29,r28
-	ctx.r29.u64 = ctx.r28.u64;
-loc_82F4C68C:
-	// addic. r11,r30,4
-	xer.ca = ctx.r30.u32 > 4294967291;
-	ctx.r11.s64 = ctx.r30.s64 + 4;
-	cr0.compare<int32_t>(ctx.r11.s32, 0, xer);
-	// bne 0x82f4c6a4
-	if (!cr0.eq) goto loc_82F4C6A4;
-	// mr r4,r27
-	ctx.r4.u64 = ctx.r27.u64;
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// bl 0x82f68e08
-	ctx.lr = 0x82F4C6A0;
-	sub_82F68E08(ctx, base);
-	// b 0x82f4c708
-	goto loc_82F4C708;
-loc_82F4C6A4:
-	// lwz r10,0(r31)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
-	// cmplw cr6,r10,r11
-	cr6.compare<uint32_t>(ctx.r10.u32, ctx.r11.u32, xer);
-	// bne cr6,0x82f4c6b8
-	if (!cr6.eq) goto loc_82F4C6B8;
-	// lwz r10,4(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
-	// stw r10,0(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 0, ctx.r10.u32);
-loc_82F4C6B8:
-	// lwz r10,4(r31)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r31.u32 + 4);
-	// cmplw cr6,r10,r11
-	cr6.compare<uint32_t>(ctx.r10.u32, ctx.r11.u32, xer);
-	// bne cr6,0x82f4c6cc
-	if (!cr6.eq) goto loc_82F4C6CC;
-	// lwz r10,0(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 0);
-	// stw r10,4(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 4, ctx.r10.u32);
-loc_82F4C6CC:
-	// lwz r10,0(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 0);
-	// cmplwi cr6,r10,0
-	cr6.compare<uint32_t>(ctx.r10.u32, 0, xer);
-	// beq cr6,0x82f4c6e0
-	if (cr6.eq) goto loc_82F4C6E0;
-	// lwz r9,4(r11)
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
-	// stw r9,4(r10)
-	PPC_STORE_U32(ctx.r10.u32 + 4, ctx.r9.u32);
-loc_82F4C6E0:
-	// lwz r10,4(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
-	// cmplwi cr6,r10,0
-	cr6.compare<uint32_t>(ctx.r10.u32, 0, xer);
-	// beq cr6,0x82f4c6f4
-	if (cr6.eq) goto loc_82F4C6F4;
-	// lwz r9,0(r11)
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r11.u32 + 0);
-	// stw r9,0(r10)
-	PPC_STORE_U32(ctx.r10.u32 + 0, ctx.r9.u32);
-loc_82F4C6F4:
-	// stw r28,4(r11)
-	PPC_STORE_U32(ctx.r11.u32 + 4, ctx.r28.u32);
-	// stw r28,0(r11)
-	PPC_STORE_U32(ctx.r11.u32 + 0, ctx.r28.u32);
-	// lwz r11,8(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 8);
-	// addi r11,r11,-1
-	ctx.r11.s64 = ctx.r11.s64 + -1;
-	// stw r11,8(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 8, ctx.r11.u32);
-loc_82F4C708:
-	// lwz r11,0(r30)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r30.u32 + 0);
-	// mr r3,r30
-	ctx.r3.u64 = ctx.r30.u64;
-	// lwz r10,0(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 0);
-	// mtctr r10
-	ctr.u64 = ctx.r10.u64;
-	// bctrl 
-	ctx.lr = 0x82F4C71C;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-	// mr r30,r29
-	ctx.r30.u64 = ctx.r29.u64;
-	// cmplwi cr6,r29,0
-	cr6.compare<uint32_t>(ctx.r29.u32, 0, xer);
-	// bne cr6,0x82f4c678
-	if (!cr6.eq) goto loc_82F4C678;
-loc_82F4C728:
-	// li r4,36
-	ctx.r4.s64 = 36;
-	// mr r3,r26
-	ctx.r3.u64 = ctx.r26.u64;
-	// bl 0x82f69f18
-	ctx.lr = 0x82F4C734;
-	sub_82F69F18(ctx, base);
-	// addi r1,r1,144
-	ctx.r1.s64 = ctx.r1.s64 + 144;
-	// b 0x82a0fbb0
-	__restgprlr_26(ctx, base);
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4C73C"))) PPC_WEAK_FUNC(sub_82F4C73C);
-PPC_FUNC_IMPL(__imp__sub_82F4C73C) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4C740"))) PPC_WEAK_FUNC(sub_82F4C740);
-PPC_FUNC_IMPL(__imp__sub_82F4C740) {
-	PPC_FUNC_PROLOGUE();
-	PPCXERRegister xer{};
-	PPCCRRegister cr0{};
-	PPCCRRegister cr6{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// bl 0x82a0fb58
-	ctx.lr = 0x82F4C748;
-	__savegprlr_24(ctx, base);
-	// stwu r1,-160(r1)
-	ea = -160 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// lwz r11,4(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 4);
-	// mr r28,r3
-	ctx.r28.u64 = ctx.r3.u64;
-	// mr r24,r5
-	ctx.r24.u64 = ctx.r5.u64;
-	// li r25,0
-	ctx.r25.s64 = 0;
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// addi r31,r11,-4
-	ctx.r31.s64 = ctx.r11.s64 + -4;
-	// bne cr6,0x82f4c76c
-	if (!cr6.eq) goto loc_82F4C76C;
-	// mr r31,r25
-	ctx.r31.u64 = ctx.r25.u64;
-loc_82F4C76C:
-	// lwz r26,924(r4)
-	ctx.r26.u64 = PPC_LOAD_U32(ctx.r4.u32 + 924);
-	// cmplwi cr6,r31,0
-	cr6.compare<uint32_t>(ctx.r31.u32, 0, xer);
-	// beq cr6,0x82f4c7f0
-	if (cr6.eq) goto loc_82F4C7F0;
-loc_82F4C778:
-	// lwz r11,8(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 8);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// addi r29,r11,-4
-	ctx.r29.s64 = ctx.r11.s64 + -4;
-	// bne cr6,0x82f4c78c
-	if (!cr6.eq) goto loc_82F4C78C;
-	// mr r29,r25
-	ctx.r29.u64 = ctx.r25.u64;
-loc_82F4C78C:
-	// mr r3,r26
-	ctx.r3.u64 = ctx.r26.u64;
-	// bl 0x82f3e098
-	ctx.lr = 0x82F4C794;
-	sub_82F3E098(ctx, base);
-	// mr r30,r3
-	ctx.r30.u64 = ctx.r3.u64;
-	// mr r3,r26
-	ctx.r3.u64 = ctx.r26.u64;
-	// bl 0x82f3e090
-	ctx.lr = 0x82F4C7A0;
-	sub_82F3E090(ctx, base);
-	// cmpwi cr6,r3,-1
-	cr6.compare<int32_t>(ctx.r3.s32, -1, xer);
-	// beq cr6,0x82f4c7b4
-	if (cr6.eq) goto loc_82F4C7B4;
-	// lwz r11,36(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 36);
-	// cmplw cr6,r11,r3
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r3.u32, xer);
-	// bne cr6,0x82f4c7e4
-	if (!cr6.eq) goto loc_82F4C7E4;
-loc_82F4C7B4:
-	// cmpwi cr6,r30,-1
-	cr6.compare<int32_t>(ctx.r30.s32, -1, xer);
-	// beq cr6,0x82f4c7c8
-	if (cr6.eq) goto loc_82F4C7C8;
-	// lwz r11,40(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 40);
-	// cmplw cr6,r11,r30
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r30.u32, xer);
-	// bne cr6,0x82f4c7e4
-	if (!cr6.eq) goto loc_82F4C7E4;
-loc_82F4C7C8:
-	// cmpwi cr6,r24,-1
-	cr6.compare<int32_t>(ctx.r24.s32, -1, xer);
-	// beq cr6,0x82f4c7dc
-	if (cr6.eq) goto loc_82F4C7DC;
-	// lwz r11,44(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 44);
-	// cmplw cr6,r11,r24
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r24.u32, xer);
-	// bne cr6,0x82f4c7e4
-	if (!cr6.eq) goto loc_82F4C7E4;
-loc_82F4C7DC:
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// bl 0x82f554f8
-	ctx.lr = 0x82F4C7E4;
-	sub_82F554F8(ctx, base);
-loc_82F4C7E4:
-	// mr r31,r29
-	ctx.r31.u64 = ctx.r29.u64;
-	// cmplwi cr6,r29,0
-	cr6.compare<uint32_t>(ctx.r29.u32, 0, xer);
-	// bne cr6,0x82f4c778
-	if (!cr6.eq) goto loc_82F4C778;
-loc_82F4C7F0:
-	// lwz r11,16(r28)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r28.u32 + 16);
-	// addi r30,r28,16
-	ctx.r30.s64 = ctx.r28.s64 + 16;
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4c908
-	if (cr6.eq) goto loc_82F4C908;
-	// addi r29,r11,-4
-	ctx.r29.s64 = ctx.r11.s64 + -4;
-	// cmplwi cr6,r29,0
-	cr6.compare<uint32_t>(ctx.r29.u32, 0, xer);
-	// beq cr6,0x82f4c908
-	if (cr6.eq) goto loc_82F4C908;
-	// lis r11,-32245
-	ctx.r11.s64 = -2113208320;
-	// addi r27,r11,24928
-	ctx.r27.s64 = ctx.r11.s64 + 24928;
-loc_82F4C814:
-	// lwz r11,8(r29)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r29.u32 + 8);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// addi r28,r11,-4
-	ctx.r28.s64 = ctx.r11.s64 + -4;
-	// bne cr6,0x82f4c828
-	if (!cr6.eq) goto loc_82F4C828;
-	// mr r28,r25
-	ctx.r28.u64 = ctx.r25.u64;
-loc_82F4C828:
-	// mr r3,r26
-	ctx.r3.u64 = ctx.r26.u64;
-	// bl 0x82f3e098
-	ctx.lr = 0x82F4C830;
-	sub_82F3E098(ctx, base);
-	// mr r31,r3
-	ctx.r31.u64 = ctx.r3.u64;
-	// mr r3,r26
-	ctx.r3.u64 = ctx.r26.u64;
-	// bl 0x82f3e090
-	ctx.lr = 0x82F4C83C;
-	sub_82F3E090(ctx, base);
-	// cmpwi cr6,r3,-1
-	cr6.compare<int32_t>(ctx.r3.s32, -1, xer);
-	// beq cr6,0x82f4c850
-	if (cr6.eq) goto loc_82F4C850;
-	// lwz r11,36(r29)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r29.u32 + 36);
-	// cmplw cr6,r11,r3
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r3.u32, xer);
-	// bne cr6,0x82f4c8fc
-	if (!cr6.eq) goto loc_82F4C8FC;
-loc_82F4C850:
-	// cmpwi cr6,r31,-1
-	cr6.compare<int32_t>(ctx.r31.s32, -1, xer);
-	// beq cr6,0x82f4c864
-	if (cr6.eq) goto loc_82F4C864;
-	// lwz r11,40(r29)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r29.u32 + 40);
-	// cmplw cr6,r11,r31
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r31.u32, xer);
-	// bne cr6,0x82f4c8fc
-	if (!cr6.eq) goto loc_82F4C8FC;
-loc_82F4C864:
-	// cmpwi cr6,r24,-1
-	cr6.compare<int32_t>(ctx.r24.s32, -1, xer);
-	// beq cr6,0x82f4c878
-	if (cr6.eq) goto loc_82F4C878;
-	// lwz r11,44(r29)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r29.u32 + 44);
-	// cmplw cr6,r11,r24
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r24.u32, xer);
-	// bne cr6,0x82f4c8fc
-	if (!cr6.eq) goto loc_82F4C8FC;
-loc_82F4C878:
-	// addic. r11,r29,4
-	xer.ca = ctx.r29.u32 > 4294967291;
-	ctx.r11.s64 = ctx.r29.s64 + 4;
-	cr0.compare<int32_t>(ctx.r11.s32, 0, xer);
-	// bne 0x82f4c890
-	if (!cr0.eq) goto loc_82F4C890;
-	// mr r4,r27
-	ctx.r4.u64 = ctx.r27.u64;
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// bl 0x82f68e08
-	ctx.lr = 0x82F4C88C;
-	sub_82F68E08(ctx, base);
-	// b 0x82f4c8f4
-	goto loc_82F4C8F4;
-loc_82F4C890:
-	// lwz r10,0(r30)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r30.u32 + 0);
-	// cmplw cr6,r10,r11
-	cr6.compare<uint32_t>(ctx.r10.u32, ctx.r11.u32, xer);
-	// bne cr6,0x82f4c8a4
-	if (!cr6.eq) goto loc_82F4C8A4;
-	// lwz r10,4(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
-	// stw r10,0(r30)
-	PPC_STORE_U32(ctx.r30.u32 + 0, ctx.r10.u32);
-loc_82F4C8A4:
-	// lwz r10,4(r30)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r30.u32 + 4);
-	// cmplw cr6,r10,r11
-	cr6.compare<uint32_t>(ctx.r10.u32, ctx.r11.u32, xer);
-	// bne cr6,0x82f4c8b8
-	if (!cr6.eq) goto loc_82F4C8B8;
-	// lwz r10,0(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 0);
-	// stw r10,4(r30)
-	PPC_STORE_U32(ctx.r30.u32 + 4, ctx.r10.u32);
-loc_82F4C8B8:
-	// lwz r10,0(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 0);
-	// cmplwi cr6,r10,0
-	cr6.compare<uint32_t>(ctx.r10.u32, 0, xer);
-	// beq cr6,0x82f4c8cc
-	if (cr6.eq) goto loc_82F4C8CC;
-	// lwz r9,4(r11)
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
-	// stw r9,4(r10)
-	PPC_STORE_U32(ctx.r10.u32 + 4, ctx.r9.u32);
-loc_82F4C8CC:
-	// lwz r10,4(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
-	// cmplwi cr6,r10,0
-	cr6.compare<uint32_t>(ctx.r10.u32, 0, xer);
-	// beq cr6,0x82f4c8e0
-	if (cr6.eq) goto loc_82F4C8E0;
-	// lwz r9,0(r11)
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r11.u32 + 0);
-	// stw r9,0(r10)
-	PPC_STORE_U32(ctx.r10.u32 + 0, ctx.r9.u32);
-loc_82F4C8E0:
-	// stw r25,4(r11)
-	PPC_STORE_U32(ctx.r11.u32 + 4, ctx.r25.u32);
-	// stw r25,0(r11)
-	PPC_STORE_U32(ctx.r11.u32 + 0, ctx.r25.u32);
-	// lwz r11,8(r30)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r30.u32 + 8);
-	// addi r11,r11,-1
-	ctx.r11.s64 = ctx.r11.s64 + -1;
-	// stw r11,8(r30)
-	PPC_STORE_U32(ctx.r30.u32 + 8, ctx.r11.u32);
-loc_82F4C8F4:
-	// mr r3,r29
-	ctx.r3.u64 = ctx.r29.u64;
-	// bl 0x82f55a70
-	ctx.lr = 0x82F4C8FC;
-	sub_82F55A70(ctx, base);
-loc_82F4C8FC:
-	// mr r29,r28
-	ctx.r29.u64 = ctx.r28.u64;
-	// cmplwi cr6,r28,0
-	cr6.compare<uint32_t>(ctx.r28.u32, 0, xer);
-	// bne cr6,0x82f4c814
-	if (!cr6.eq) goto loc_82F4C814;
-loc_82F4C908:
-	// addi r1,r1,160
-	ctx.r1.s64 = ctx.r1.s64 + 160;
-	// b 0x82a0fba8
-	__restgprlr_24(ctx, base);
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4C910"))) PPC_WEAK_FUNC(sub_82F4C910);
-PPC_FUNC_IMPL(__imp__sub_82F4C910) {
-	PPC_FUNC_PROLOGUE();
-	PPCXERRegister xer{};
-	PPCCRRegister cr6{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// bl 0x82a0fb64
-	ctx.lr = 0x82F4C918;
-	__savegprlr_27(ctx, base);
-	// stwu r1,-128(r1)
-	ea = -128 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// lwz r11,4(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 4);
-	// mr r29,r3
-	ctx.r29.u64 = ctx.r3.u64;
-	// mr r27,r4
-	ctx.r27.u64 = ctx.r4.u64;
-	// mr r28,r5
-	ctx.r28.u64 = ctx.r5.u64;
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4c9b8
-	if (cr6.eq) goto loc_82F4C9B8;
-	// addi r31,r11,-4
-	ctx.r31.s64 = ctx.r11.s64 + -4;
-	// cmplwi cr6,r31,0
-	cr6.compare<uint32_t>(ctx.r31.u32, 0, xer);
-	// beq cr6,0x82f4c9b8
-	if (cr6.eq) goto loc_82F4C9B8;
-loc_82F4C940:
-	// lwz r11,8(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 8);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// addi r30,r11,-4
-	ctx.r30.s64 = ctx.r11.s64 + -4;
-	// bne cr6,0x82f4c954
-	if (!cr6.eq) goto loc_82F4C954;
-	// li r30,0
-	ctx.r30.s64 = 0;
-loc_82F4C954:
-	// cmplwi cr6,r27,1
-	cr6.compare<uint32_t>(ctx.r27.u32, 1, xer);
-	// blt cr6,0x82f4c990
-	if (cr6.lt) goto loc_82F4C990;
-	// beq cr6,0x82f4c978
-	if (cr6.eq) goto loc_82F4C978;
-	// cmplwi cr6,r27,3
-	cr6.compare<uint32_t>(ctx.r27.u32, 3, xer);
-	// bge cr6,0x82f4c9ac
-	if (!cr6.lt) goto loc_82F4C9AC;
-	// cmpwi cr6,r28,-1
-	cr6.compare<int32_t>(ctx.r28.s32, -1, xer);
-	// beq cr6,0x82f4c9a4
-	if (cr6.eq) goto loc_82F4C9A4;
-	// lwz r11,44(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 44);
-	// b 0x82f4c99c
-	goto loc_82F4C99C;
-loc_82F4C978:
-	// mr r4,r28
-	ctx.r4.u64 = ctx.r28.u64;
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// bl 0x82f55680
-	ctx.lr = 0x82F4C984;
-	sub_82F55680(ctx, base);
-	// cmpwi cr6,r3,0
-	cr6.compare<int32_t>(ctx.r3.s32, 0, xer);
-	// beq cr6,0x82f4c9ac
-	if (cr6.eq) goto loc_82F4C9AC;
-	// b 0x82f4c9a4
-	goto loc_82F4C9A4;
-loc_82F4C990:
-	// cmpwi cr6,r28,-1
-	cr6.compare<int32_t>(ctx.r28.s32, -1, xer);
-	// beq cr6,0x82f4c9a4
-	if (cr6.eq) goto loc_82F4C9A4;
-	// lwz r11,36(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 36);
-loc_82F4C99C:
-	// cmplw cr6,r11,r28
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r28.u32, xer);
-	// bne cr6,0x82f4c9ac
-	if (!cr6.eq) goto loc_82F4C9AC;
-loc_82F4C9A4:
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// bl 0x82f554f8
-	ctx.lr = 0x82F4C9AC;
-	sub_82F554F8(ctx, base);
-loc_82F4C9AC:
-	// mr r31,r30
-	ctx.r31.u64 = ctx.r30.u64;
-	// cmplwi cr6,r30,0
-	cr6.compare<uint32_t>(ctx.r30.u32, 0, xer);
-	// bne cr6,0x82f4c940
-	if (!cr6.eq) goto loc_82F4C940;
-loc_82F4C9B8:
-	// addi r29,r29,16
-	ctx.r29.s64 = ctx.r29.s64 + 16;
-	// lwz r11,0(r29)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r29.u32 + 0);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4ca40
-	if (cr6.eq) goto loc_82F4CA40;
-	// addi r31,r11,-4
-	ctx.r31.s64 = ctx.r11.s64 + -4;
-	// cmplwi cr6,r31,0
-	cr6.compare<uint32_t>(ctx.r31.u32, 0, xer);
-	// beq cr6,0x82f4ca40
-	if (cr6.eq) goto loc_82F4CA40;
-loc_82F4C9D4:
-	// lwz r11,8(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 8);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// addi r30,r11,-4
-	ctx.r30.s64 = ctx.r11.s64 + -4;
-	// bne cr6,0x82f4c9e8
-	if (!cr6.eq) goto loc_82F4C9E8;
-	// li r30,0
-	ctx.r30.s64 = 0;
-loc_82F4C9E8:
-	// cmplwi cr6,r27,1
-	cr6.compare<uint32_t>(ctx.r27.u32, 1, xer);
-	// blt cr6,0x82f4ca0c
-	if (cr6.lt) goto loc_82F4CA0C;
-	// bne cr6,0x82f4ca34
-	if (!cr6.eq) goto loc_82F4CA34;
-	// mr r4,r28
-	ctx.r4.u64 = ctx.r28.u64;
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// bl 0x82f55680
-	ctx.lr = 0x82F4CA00;
-	sub_82F55680(ctx, base);
-	// cmpwi cr6,r3,0
-	cr6.compare<int32_t>(ctx.r3.s32, 0, xer);
-	// beq cr6,0x82f4ca34
-	if (cr6.eq) goto loc_82F4CA34;
-	// b 0x82f4ca20
-	goto loc_82F4CA20;
-loc_82F4CA0C:
-	// cmpwi cr6,r28,-1
-	cr6.compare<int32_t>(ctx.r28.s32, -1, xer);
-	// beq cr6,0x82f4ca20
-	if (cr6.eq) goto loc_82F4CA20;
-	// lwz r11,36(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 36);
-	// cmplw cr6,r11,r28
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r28.u32, xer);
-	// bne cr6,0x82f4ca34
-	if (!cr6.eq) goto loc_82F4CA34;
-loc_82F4CA20:
-	// addi r4,r31,4
-	ctx.r4.s64 = ctx.r31.s64 + 4;
-	// mr r3,r29
-	ctx.r3.u64 = ctx.r29.u64;
-	// bl 0x82f3e620
-	ctx.lr = 0x82F4CA2C;
-	sub_82F3E620(ctx, base);
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// bl 0x82f55a70
-	ctx.lr = 0x82F4CA34;
-	sub_82F55A70(ctx, base);
-loc_82F4CA34:
-	// mr r31,r30
-	ctx.r31.u64 = ctx.r30.u64;
-	// cmplwi cr6,r30,0
-	cr6.compare<uint32_t>(ctx.r30.u32, 0, xer);
-	// bne cr6,0x82f4c9d4
-	if (!cr6.eq) goto loc_82F4C9D4;
-loc_82F4CA40:
-	// addi r1,r1,128
-	ctx.r1.s64 = ctx.r1.s64 + 128;
-	// b 0x82a0fbb4
-	__restgprlr_27(ctx, base);
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4CA48"))) PPC_WEAK_FUNC(sub_82F4CA48);
-PPC_FUNC_IMPL(__imp__sub_82F4CA48) {
-	PPC_FUNC_PROLOGUE();
-	PPCXERRegister xer{};
-	PPCCRRegister cr0{};
-	PPCCRRegister cr6{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// bl 0x82a0fb58
-	ctx.lr = 0x82F4CA50;
-	__savegprlr_24(ctx, base);
-	// stwu r1,-160(r1)
-	ea = -160 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// lwz r11,4(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 4);
-	// mr r28,r3
-	ctx.r28.u64 = ctx.r3.u64;
-	// mr r24,r5
-	ctx.r24.u64 = ctx.r5.u64;
-	// li r25,0
-	ctx.r25.s64 = 0;
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// addi r31,r11,-4
-	ctx.r31.s64 = ctx.r11.s64 + -4;
-	// bne cr6,0x82f4ca74
-	if (!cr6.eq) goto loc_82F4CA74;
-	// mr r31,r25
-	ctx.r31.u64 = ctx.r25.u64;
-loc_82F4CA74:
-	// lwz r26,924(r4)
-	ctx.r26.u64 = PPC_LOAD_U32(ctx.r4.u32 + 924);
-	// cmplwi cr6,r31,0
-	cr6.compare<uint32_t>(ctx.r31.u32, 0, xer);
-	// beq cr6,0x82f4caf8
-	if (cr6.eq) goto loc_82F4CAF8;
-loc_82F4CA80:
-	// lwz r11,8(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 8);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// addi r29,r11,-4
-	ctx.r29.s64 = ctx.r11.s64 + -4;
-	// bne cr6,0x82f4ca94
-	if (!cr6.eq) goto loc_82F4CA94;
-	// mr r29,r25
-	ctx.r29.u64 = ctx.r25.u64;
-loc_82F4CA94:
-	// mr r3,r26
-	ctx.r3.u64 = ctx.r26.u64;
-	// bl 0x82f3e098
-	ctx.lr = 0x82F4CA9C;
-	sub_82F3E098(ctx, base);
-	// mr r30,r3
-	ctx.r30.u64 = ctx.r3.u64;
-	// mr r3,r26
-	ctx.r3.u64 = ctx.r26.u64;
-	// bl 0x82f3e090
-	ctx.lr = 0x82F4CAA8;
-	sub_82F3E090(ctx, base);
-	// cmpwi cr6,r3,-1
-	cr6.compare<int32_t>(ctx.r3.s32, -1, xer);
-	// beq cr6,0x82f4cabc
-	if (cr6.eq) goto loc_82F4CABC;
-	// lwz r11,36(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 36);
-	// cmplw cr6,r11,r3
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r3.u32, xer);
-	// bne cr6,0x82f4caec
-	if (!cr6.eq) goto loc_82F4CAEC;
-loc_82F4CABC:
-	// cmpwi cr6,r30,-1
-	cr6.compare<int32_t>(ctx.r30.s32, -1, xer);
-	// beq cr6,0x82f4cad0
-	if (cr6.eq) goto loc_82F4CAD0;
-	// lwz r11,40(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 40);
-	// cmplw cr6,r11,r30
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r30.u32, xer);
-	// bne cr6,0x82f4caec
-	if (!cr6.eq) goto loc_82F4CAEC;
-loc_82F4CAD0:
-	// cmpwi cr6,r24,-1
-	cr6.compare<int32_t>(ctx.r24.s32, -1, xer);
-	// beq cr6,0x82f4cae4
-	if (cr6.eq) goto loc_82F4CAE4;
-	// lwz r11,44(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 44);
-	// cmplw cr6,r11,r24
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r24.u32, xer);
-	// bne cr6,0x82f4caec
-	if (!cr6.eq) goto loc_82F4CAEC;
-loc_82F4CAE4:
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// bl 0x82f55470
-	ctx.lr = 0x82F4CAEC;
-	sub_82F55470(ctx, base);
-loc_82F4CAEC:
-	// mr r31,r29
-	ctx.r31.u64 = ctx.r29.u64;
-	// cmplwi cr6,r29,0
-	cr6.compare<uint32_t>(ctx.r29.u32, 0, xer);
-	// bne cr6,0x82f4ca80
-	if (!cr6.eq) goto loc_82F4CA80;
-loc_82F4CAF8:
-	// lwz r11,16(r28)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r28.u32 + 16);
-	// addi r30,r28,16
-	ctx.r30.s64 = ctx.r28.s64 + 16;
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4cc10
-	if (cr6.eq) goto loc_82F4CC10;
-	// addi r29,r11,-4
-	ctx.r29.s64 = ctx.r11.s64 + -4;
-	// cmplwi cr6,r29,0
-	cr6.compare<uint32_t>(ctx.r29.u32, 0, xer);
-	// beq cr6,0x82f4cc10
-	if (cr6.eq) goto loc_82F4CC10;
-	// lis r11,-32245
-	ctx.r11.s64 = -2113208320;
-	// addi r27,r11,24928
-	ctx.r27.s64 = ctx.r11.s64 + 24928;
-loc_82F4CB1C:
-	// lwz r11,8(r29)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r29.u32 + 8);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// addi r28,r11,-4
-	ctx.r28.s64 = ctx.r11.s64 + -4;
-	// bne cr6,0x82f4cb30
-	if (!cr6.eq) goto loc_82F4CB30;
-	// mr r28,r25
-	ctx.r28.u64 = ctx.r25.u64;
-loc_82F4CB30:
-	// mr r3,r26
-	ctx.r3.u64 = ctx.r26.u64;
-	// bl 0x82f3e098
-	ctx.lr = 0x82F4CB38;
-	sub_82F3E098(ctx, base);
-	// mr r31,r3
-	ctx.r31.u64 = ctx.r3.u64;
-	// mr r3,r26
-	ctx.r3.u64 = ctx.r26.u64;
-	// bl 0x82f3e090
-	ctx.lr = 0x82F4CB44;
-	sub_82F3E090(ctx, base);
-	// cmpwi cr6,r3,-1
-	cr6.compare<int32_t>(ctx.r3.s32, -1, xer);
-	// beq cr6,0x82f4cb58
-	if (cr6.eq) goto loc_82F4CB58;
-	// lwz r11,36(r29)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r29.u32 + 36);
-	// cmplw cr6,r11,r3
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r3.u32, xer);
-	// bne cr6,0x82f4cc04
-	if (!cr6.eq) goto loc_82F4CC04;
-loc_82F4CB58:
-	// cmpwi cr6,r31,-1
-	cr6.compare<int32_t>(ctx.r31.s32, -1, xer);
-	// beq cr6,0x82f4cb6c
-	if (cr6.eq) goto loc_82F4CB6C;
-	// lwz r11,40(r29)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r29.u32 + 40);
-	// cmplw cr6,r11,r31
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r31.u32, xer);
-	// bne cr6,0x82f4cc04
-	if (!cr6.eq) goto loc_82F4CC04;
-loc_82F4CB6C:
-	// cmpwi cr6,r24,-1
-	cr6.compare<int32_t>(ctx.r24.s32, -1, xer);
-	// beq cr6,0x82f4cb80
-	if (cr6.eq) goto loc_82F4CB80;
-	// lwz r11,44(r29)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r29.u32 + 44);
-	// cmplw cr6,r11,r24
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r24.u32, xer);
-	// bne cr6,0x82f4cc04
-	if (!cr6.eq) goto loc_82F4CC04;
-loc_82F4CB80:
-	// addic. r11,r29,4
-	xer.ca = ctx.r29.u32 > 4294967291;
-	ctx.r11.s64 = ctx.r29.s64 + 4;
-	cr0.compare<int32_t>(ctx.r11.s32, 0, xer);
-	// bne 0x82f4cb98
-	if (!cr0.eq) goto loc_82F4CB98;
-	// mr r4,r27
-	ctx.r4.u64 = ctx.r27.u64;
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// bl 0x82f68e08
-	ctx.lr = 0x82F4CB94;
-	sub_82F68E08(ctx, base);
-	// b 0x82f4cbfc
-	goto loc_82F4CBFC;
-loc_82F4CB98:
-	// lwz r10,0(r30)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r30.u32 + 0);
-	// cmplw cr6,r10,r11
-	cr6.compare<uint32_t>(ctx.r10.u32, ctx.r11.u32, xer);
-	// bne cr6,0x82f4cbac
-	if (!cr6.eq) goto loc_82F4CBAC;
-	// lwz r10,4(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
-	// stw r10,0(r30)
-	PPC_STORE_U32(ctx.r30.u32 + 0, ctx.r10.u32);
-loc_82F4CBAC:
-	// lwz r10,4(r30)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r30.u32 + 4);
-	// cmplw cr6,r10,r11
-	cr6.compare<uint32_t>(ctx.r10.u32, ctx.r11.u32, xer);
-	// bne cr6,0x82f4cbc0
-	if (!cr6.eq) goto loc_82F4CBC0;
-	// lwz r10,0(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 0);
-	// stw r10,4(r30)
-	PPC_STORE_U32(ctx.r30.u32 + 4, ctx.r10.u32);
-loc_82F4CBC0:
-	// lwz r10,0(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 0);
-	// cmplwi cr6,r10,0
-	cr6.compare<uint32_t>(ctx.r10.u32, 0, xer);
-	// beq cr6,0x82f4cbd4
-	if (cr6.eq) goto loc_82F4CBD4;
-	// lwz r9,4(r11)
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
-	// stw r9,4(r10)
-	PPC_STORE_U32(ctx.r10.u32 + 4, ctx.r9.u32);
-loc_82F4CBD4:
-	// lwz r10,4(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
-	// cmplwi cr6,r10,0
-	cr6.compare<uint32_t>(ctx.r10.u32, 0, xer);
-	// beq cr6,0x82f4cbe8
-	if (cr6.eq) goto loc_82F4CBE8;
-	// lwz r9,0(r11)
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r11.u32 + 0);
-	// stw r9,0(r10)
-	PPC_STORE_U32(ctx.r10.u32 + 0, ctx.r9.u32);
-loc_82F4CBE8:
-	// stw r25,4(r11)
-	PPC_STORE_U32(ctx.r11.u32 + 4, ctx.r25.u32);
-	// stw r25,0(r11)
-	PPC_STORE_U32(ctx.r11.u32 + 0, ctx.r25.u32);
-	// lwz r11,8(r30)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r30.u32 + 8);
-	// addi r11,r11,-1
-	ctx.r11.s64 = ctx.r11.s64 + -1;
-	// stw r11,8(r30)
-	PPC_STORE_U32(ctx.r30.u32 + 8, ctx.r11.u32);
-loc_82F4CBFC:
-	// mr r3,r29
-	ctx.r3.u64 = ctx.r29.u64;
-	// bl 0x82f55a70
-	ctx.lr = 0x82F4CC04;
-	sub_82F55A70(ctx, base);
-loc_82F4CC04:
-	// mr r29,r28
-	ctx.r29.u64 = ctx.r28.u64;
-	// cmplwi cr6,r28,0
-	cr6.compare<uint32_t>(ctx.r28.u32, 0, xer);
-	// bne cr6,0x82f4cb1c
-	if (!cr6.eq) goto loc_82F4CB1C;
-loc_82F4CC10:
-	// addi r1,r1,160
-	ctx.r1.s64 = ctx.r1.s64 + 160;
-	// b 0x82a0fba8
-	__restgprlr_24(ctx, base);
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4CC18"))) PPC_WEAK_FUNC(sub_82F4CC18);
-PPC_FUNC_IMPL(__imp__sub_82F4CC18) {
-	PPC_FUNC_PROLOGUE();
-	PPCXERRegister xer{};
-	PPCCRRegister cr0{};
-	PPCCRRegister cr6{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// bl 0x82a0fb60
-	ctx.lr = 0x82F4CC20;
-	__savegprlr_26(ctx, base);
-	// stwu r1,-144(r1)
-	ea = -144 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// lwz r11,4(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 4);
-	// mr r30,r3
-	ctx.r30.u64 = ctx.r3.u64;
-	// mr r26,r4
-	ctx.r26.u64 = ctx.r4.u64;
-	// li r27,0
-	ctx.r27.s64 = 0;
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4cc80
-	if (cr6.eq) goto loc_82F4CC80;
-	// addi r3,r11,-4
-	ctx.r3.s64 = ctx.r11.s64 + -4;
-	// cmplwi cr6,r3,0
-	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
-	// beq cr6,0x82f4cc80
-	if (cr6.eq) goto loc_82F4CC80;
-loc_82F4CC48:
-	// lwz r11,8(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 8);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// addi r31,r11,-4
-	ctx.r31.s64 = ctx.r11.s64 + -4;
-	// bne cr6,0x82f4cc5c
-	if (!cr6.eq) goto loc_82F4CC5C;
-	// mr r31,r27
-	ctx.r31.u64 = ctx.r27.u64;
-loc_82F4CC5C:
-	// cmpwi cr6,r26,-1
-	cr6.compare<int32_t>(ctx.r26.s32, -1, xer);
-	// beq cr6,0x82f4cc70
-	if (cr6.eq) goto loc_82F4CC70;
-	// lwz r11,36(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 36);
-	// cmplw cr6,r11,r26
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r26.u32, xer);
-	// bne cr6,0x82f4cc74
-	if (!cr6.eq) goto loc_82F4CC74;
-loc_82F4CC70:
-	// bl 0x82f55470
-	ctx.lr = 0x82F4CC74;
-	sub_82F55470(ctx, base);
-loc_82F4CC74:
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// cmplwi cr6,r31,0
-	cr6.compare<uint32_t>(ctx.r31.u32, 0, xer);
-	// bne cr6,0x82f4cc48
-	if (!cr6.eq) goto loc_82F4CC48;
-loc_82F4CC80:
-	// lwz r11,16(r30)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r30.u32 + 16);
-	// addi r31,r30,16
-	ctx.r31.s64 = ctx.r30.s64 + 16;
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4cd5c
-	if (cr6.eq) goto loc_82F4CD5C;
-	// addi r30,r11,-4
-	ctx.r30.s64 = ctx.r11.s64 + -4;
-	// cmplwi cr6,r30,0
-	cr6.compare<uint32_t>(ctx.r30.u32, 0, xer);
-	// beq cr6,0x82f4cd5c
-	if (cr6.eq) goto loc_82F4CD5C;
-	// lis r11,-32245
-	ctx.r11.s64 = -2113208320;
-	// addi r28,r11,24928
-	ctx.r28.s64 = ctx.r11.s64 + 24928;
-loc_82F4CCA4:
-	// lwz r11,8(r30)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r30.u32 + 8);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// addi r29,r11,-4
-	ctx.r29.s64 = ctx.r11.s64 + -4;
-	// bne cr6,0x82f4ccb8
-	if (!cr6.eq) goto loc_82F4CCB8;
-	// mr r29,r27
-	ctx.r29.u64 = ctx.r27.u64;
-loc_82F4CCB8:
-	// cmpwi cr6,r26,-1
-	cr6.compare<int32_t>(ctx.r26.s32, -1, xer);
-	// beq cr6,0x82f4cccc
-	if (cr6.eq) goto loc_82F4CCCC;
-	// lwz r11,36(r30)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r30.u32 + 36);
-	// cmplw cr6,r11,r26
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r26.u32, xer);
-	// bne cr6,0x82f4cd50
-	if (!cr6.eq) goto loc_82F4CD50;
-loc_82F4CCCC:
-	// addic. r11,r30,4
-	xer.ca = ctx.r30.u32 > 4294967291;
-	ctx.r11.s64 = ctx.r30.s64 + 4;
-	cr0.compare<int32_t>(ctx.r11.s32, 0, xer);
-	// bne 0x82f4cce4
-	if (!cr0.eq) goto loc_82F4CCE4;
-	// mr r4,r28
-	ctx.r4.u64 = ctx.r28.u64;
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// bl 0x82f68e08
-	ctx.lr = 0x82F4CCE0;
-	sub_82F68E08(ctx, base);
-	// b 0x82f4cd48
-	goto loc_82F4CD48;
-loc_82F4CCE4:
-	// lwz r10,0(r31)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
-	// cmplw cr6,r10,r11
-	cr6.compare<uint32_t>(ctx.r10.u32, ctx.r11.u32, xer);
-	// bne cr6,0x82f4ccf8
-	if (!cr6.eq) goto loc_82F4CCF8;
-	// lwz r10,4(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
-	// stw r10,0(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 0, ctx.r10.u32);
-loc_82F4CCF8:
-	// lwz r10,4(r31)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r31.u32 + 4);
-	// cmplw cr6,r10,r11
-	cr6.compare<uint32_t>(ctx.r10.u32, ctx.r11.u32, xer);
-	// bne cr6,0x82f4cd0c
-	if (!cr6.eq) goto loc_82F4CD0C;
-	// lwz r10,0(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 0);
-	// stw r10,4(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 4, ctx.r10.u32);
-loc_82F4CD0C:
-	// lwz r10,0(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 0);
-	// cmplwi cr6,r10,0
-	cr6.compare<uint32_t>(ctx.r10.u32, 0, xer);
-	// beq cr6,0x82f4cd20
-	if (cr6.eq) goto loc_82F4CD20;
-	// lwz r9,4(r11)
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
-	// stw r9,4(r10)
-	PPC_STORE_U32(ctx.r10.u32 + 4, ctx.r9.u32);
-loc_82F4CD20:
-	// lwz r10,4(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
-	// cmplwi cr6,r10,0
-	cr6.compare<uint32_t>(ctx.r10.u32, 0, xer);
-	// beq cr6,0x82f4cd34
-	if (cr6.eq) goto loc_82F4CD34;
-	// lwz r9,0(r11)
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r11.u32 + 0);
-	// stw r9,0(r10)
-	PPC_STORE_U32(ctx.r10.u32 + 0, ctx.r9.u32);
-loc_82F4CD34:
-	// stw r27,4(r11)
-	PPC_STORE_U32(ctx.r11.u32 + 4, ctx.r27.u32);
-	// stw r27,0(r11)
-	PPC_STORE_U32(ctx.r11.u32 + 0, ctx.r27.u32);
-	// lwz r11,8(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 8);
-	// addi r11,r11,-1
-	ctx.r11.s64 = ctx.r11.s64 + -1;
-	// stw r11,8(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 8, ctx.r11.u32);
-loc_82F4CD48:
-	// mr r3,r30
-	ctx.r3.u64 = ctx.r30.u64;
-	// bl 0x82f55a70
-	ctx.lr = 0x82F4CD50;
-	sub_82F55A70(ctx, base);
-loc_82F4CD50:
-	// mr r30,r29
-	ctx.r30.u64 = ctx.r29.u64;
-	// cmplwi cr6,r29,0
-	cr6.compare<uint32_t>(ctx.r29.u32, 0, xer);
-	// bne cr6,0x82f4cca4
-	if (!cr6.eq) goto loc_82F4CCA4;
-loc_82F4CD5C:
-	// addi r1,r1,144
-	ctx.r1.s64 = ctx.r1.s64 + 144;
-	// b 0x82a0fbb0
-	__restgprlr_26(ctx, base);
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4CD64"))) PPC_WEAK_FUNC(sub_82F4CD64);
-PPC_FUNC_IMPL(__imp__sub_82F4CD64) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4CD68"))) PPC_WEAK_FUNC(sub_82F4CD68);
-PPC_FUNC_IMPL(__imp__sub_82F4CD68) {
-	PPC_FUNC_PROLOGUE();
-	PPCXERRegister xer{};
-	PPCCRRegister cr0{};
-	PPCCRRegister cr6{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// bl 0x82a0fb60
-	ctx.lr = 0x82F4CD70;
-	__savegprlr_26(ctx, base);
-	// stwu r1,-144(r1)
-	ea = -144 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// lwz r11,16(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 16);
-	// mr r27,r4
-	ctx.r27.u64 = ctx.r4.u64;
-	// addi r31,r3,16
-	ctx.r31.s64 = ctx.r3.s64 + 16;
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4ce58
-	if (cr6.eq) goto loc_82F4CE58;
-	// addi r30,r11,-4
-	ctx.r30.s64 = ctx.r11.s64 + -4;
-	// cmplwi cr6,r30,0
-	cr6.compare<uint32_t>(ctx.r30.u32, 0, xer);
-	// beq cr6,0x82f4ce58
-	if (cr6.eq) goto loc_82F4CE58;
-	// lis r11,-32245
-	ctx.r11.s64 = -2113208320;
-	// li r28,0
-	ctx.r28.s64 = 0;
-	// addi r26,r11,24928
-	ctx.r26.s64 = ctx.r11.s64 + 24928;
-loc_82F4CDA0:
-	// lwz r11,8(r30)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r30.u32 + 8);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// addi r29,r11,-4
-	ctx.r29.s64 = ctx.r11.s64 + -4;
-	// bne cr6,0x82f4cdb4
-	if (!cr6.eq) goto loc_82F4CDB4;
-	// mr r29,r28
-	ctx.r29.u64 = ctx.r28.u64;
-loc_82F4CDB4:
-	// cmpwi cr6,r27,-1
-	cr6.compare<int32_t>(ctx.r27.s32, -1, xer);
-	// beq cr6,0x82f4cdc8
-	if (cr6.eq) goto loc_82F4CDC8;
-	// lwz r11,44(r30)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r30.u32 + 44);
-	// cmplw cr6,r11,r27
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r27.u32, xer);
-	// bne cr6,0x82f4ce4c
-	if (!cr6.eq) goto loc_82F4CE4C;
-loc_82F4CDC8:
-	// addic. r11,r30,4
-	xer.ca = ctx.r30.u32 > 4294967291;
-	ctx.r11.s64 = ctx.r30.s64 + 4;
-	cr0.compare<int32_t>(ctx.r11.s32, 0, xer);
-	// bne 0x82f4cde0
-	if (!cr0.eq) goto loc_82F4CDE0;
-	// mr r4,r26
-	ctx.r4.u64 = ctx.r26.u64;
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// bl 0x82f68e08
-	ctx.lr = 0x82F4CDDC;
-	sub_82F68E08(ctx, base);
-	// b 0x82f4ce44
-	goto loc_82F4CE44;
-loc_82F4CDE0:
-	// lwz r10,0(r31)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
-	// cmplw cr6,r10,r11
-	cr6.compare<uint32_t>(ctx.r10.u32, ctx.r11.u32, xer);
-	// bne cr6,0x82f4cdf4
-	if (!cr6.eq) goto loc_82F4CDF4;
-	// lwz r10,4(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
-	// stw r10,0(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 0, ctx.r10.u32);
-loc_82F4CDF4:
-	// lwz r10,4(r31)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r31.u32 + 4);
-	// cmplw cr6,r10,r11
-	cr6.compare<uint32_t>(ctx.r10.u32, ctx.r11.u32, xer);
-	// bne cr6,0x82f4ce08
-	if (!cr6.eq) goto loc_82F4CE08;
-	// lwz r10,0(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 0);
-	// stw r10,4(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 4, ctx.r10.u32);
-loc_82F4CE08:
-	// lwz r10,0(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 0);
-	// cmplwi cr6,r10,0
-	cr6.compare<uint32_t>(ctx.r10.u32, 0, xer);
-	// beq cr6,0x82f4ce1c
-	if (cr6.eq) goto loc_82F4CE1C;
-	// lwz r9,4(r11)
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
-	// stw r9,4(r10)
-	PPC_STORE_U32(ctx.r10.u32 + 4, ctx.r9.u32);
-loc_82F4CE1C:
-	// lwz r10,4(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
-	// cmplwi cr6,r10,0
-	cr6.compare<uint32_t>(ctx.r10.u32, 0, xer);
-	// beq cr6,0x82f4ce30
-	if (cr6.eq) goto loc_82F4CE30;
-	// lwz r9,0(r11)
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r11.u32 + 0);
-	// stw r9,0(r10)
-	PPC_STORE_U32(ctx.r10.u32 + 0, ctx.r9.u32);
-loc_82F4CE30:
-	// stw r28,4(r11)
-	PPC_STORE_U32(ctx.r11.u32 + 4, ctx.r28.u32);
-	// stw r28,0(r11)
-	PPC_STORE_U32(ctx.r11.u32 + 0, ctx.r28.u32);
-	// lwz r11,8(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 8);
-	// addi r11,r11,-1
-	ctx.r11.s64 = ctx.r11.s64 + -1;
-	// stw r11,8(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 8, ctx.r11.u32);
-loc_82F4CE44:
-	// mr r3,r30
-	ctx.r3.u64 = ctx.r30.u64;
-	// bl 0x82f55a70
-	ctx.lr = 0x82F4CE4C;
-	sub_82F55A70(ctx, base);
-loc_82F4CE4C:
-	// mr r30,r29
-	ctx.r30.u64 = ctx.r29.u64;
-	// cmplwi cr6,r29,0
-	cr6.compare<uint32_t>(ctx.r29.u32, 0, xer);
-	// bne cr6,0x82f4cda0
-	if (!cr6.eq) goto loc_82F4CDA0;
-loc_82F4CE58:
-	// addi r1,r1,144
-	ctx.r1.s64 = ctx.r1.s64 + 144;
-	// b 0x82a0fbb0
-	__restgprlr_26(ctx, base);
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4CE60"))) PPC_WEAK_FUNC(sub_82F4CE60);
-PPC_FUNC_IMPL(__imp__sub_82F4CE60) {
-	PPC_FUNC_PROLOGUE();
-	PPCRegister ctr{};
-	PPCXERRegister xer{};
-	PPCCRRegister cr6{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// stw r12,-8(r1)
-	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
-	// std r30,-24(r1)
-	PPC_STORE_U64(ctx.r1.u32 + -24, ctx.r30.u64);
-	// std r31,-16(r1)
-	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
-	// stwu r1,-112(r1)
-	ea = -112 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// mr r30,r3
-	ctx.r30.u64 = ctx.r3.u64;
-	// mr r3,r4
-	ctx.r3.u64 = ctx.r4.u64;
-	// mr r31,r4
-	ctx.r31.u64 = ctx.r4.u64;
-	// bl 0x82f55650
-	ctx.lr = 0x82F4CE84;
-	sub_82F55650(ctx, base);
-	// cmpwi cr6,r3,0
-	cr6.compare<int32_t>(ctx.r3.s32, 0, xer);
-	// beq cr6,0x82f4ceac
-	if (cr6.eq) goto loc_82F4CEAC;
-	// cmpwi cr6,r3,5
-	cr6.compare<int32_t>(ctx.r3.s32, 5, xer);
-	// beq cr6,0x82f4ceac
-	if (cr6.eq) goto loc_82F4CEAC;
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// bl 0x82f55588
-	ctx.lr = 0x82F4CE9C;
-	sub_82F55588(ctx, base);
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// bl 0x82f56000
-	ctx.lr = 0x82F4CEA4;
-	sub_82F56000(ctx, base);
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// b 0x82f4cedc
-	goto loc_82F4CEDC;
-loc_82F4CEAC:
-	// cmplwi cr6,r31,0
-	cr6.compare<uint32_t>(ctx.r31.u32, 0, xer);
-	// addi r4,r31,4
-	ctx.r4.s64 = ctx.r31.s64 + 4;
-	// bne cr6,0x82f4cebc
-	if (!cr6.eq) goto loc_82F4CEBC;
-	// li r4,0
-	ctx.r4.s64 = 0;
-loc_82F4CEBC:
-	// addi r3,r30,4
-	ctx.r3.s64 = ctx.r30.s64 + 4;
-	// bl 0x82f3e620
-	ctx.lr = 0x82F4CEC4;
-	sub_82F3E620(ctx, base);
-	// lwz r11,0(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// lwz r10,0(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 0);
-	// mtctr r10
-	ctr.u64 = ctx.r10.u64;
-	// bctrl 
-	ctx.lr = 0x82F4CED8;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-	// li r3,1
-	ctx.r3.s64 = 1;
-loc_82F4CEDC:
-	// addi r1,r1,112
-	ctx.r1.s64 = ctx.r1.s64 + 112;
-	// lwz r12,-8(r1)
-	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
-	// mtlr r12
-	ctx.lr = ctx.r12.u64;
-	// ld r30,-24(r1)
-	ctx.r30.u64 = PPC_LOAD_U64(ctx.r1.u32 + -24);
-	// ld r31,-16(r1)
-	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4CEF4"))) PPC_WEAK_FUNC(sub_82F4CEF4);
-PPC_FUNC_IMPL(__imp__sub_82F4CEF4) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4CEF8"))) PPC_WEAK_FUNC(sub_82F4CEF8);
-PPC_FUNC_IMPL(__imp__sub_82F4CEF8) {
-	PPC_FUNC_PROLOGUE();
-	PPCRegister ctr{};
-	PPCXERRegister xer{};
-	PPCCRRegister cr0{};
-	PPCCRRegister cr6{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// bl 0x82a0fb50
-	ctx.lr = 0x82F4CF00;
-	__savegprlr_22(ctx, base);
-	// stwu r1,-176(r1)
-	ea = -176 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// lis r11,-32245
-	ctx.r11.s64 = -2113208320;
-	// mr r29,r3
-	ctx.r29.u64 = ctx.r3.u64;
-	// addi r22,r11,24928
-	ctx.r22.s64 = ctx.r11.s64 + 24928;
-	// lwz r11,4(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 4);
-	// addi r28,r3,4
-	ctx.r28.s64 = ctx.r3.s64 + 4;
-	// li r25,0
-	ctx.r25.s64 = 0;
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4d02c
-	if (cr6.eq) goto loc_82F4D02C;
-	// addi r31,r11,-4
-	ctx.r31.s64 = ctx.r11.s64 + -4;
-	// cmplwi cr6,r31,0
-	cr6.compare<uint32_t>(ctx.r31.u32, 0, xer);
-	// beq cr6,0x82f4d02c
-	if (cr6.eq) goto loc_82F4D02C;
-loc_82F4CF30:
-	// lwz r11,8(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 8);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// addi r30,r11,-4
-	ctx.r30.s64 = ctx.r11.s64 + -4;
-	// bne cr6,0x82f4cf44
-	if (!cr6.eq) goto loc_82F4CF44;
-	// mr r30,r25
-	ctx.r30.u64 = ctx.r25.u64;
-loc_82F4CF44:
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// bl 0x82f56000
-	ctx.lr = 0x82F4CF4C;
-	sub_82F56000(ctx, base);
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// bl 0x82f55650
-	ctx.lr = 0x82F4CF54;
-	sub_82F55650(ctx, base);
-	// cmpwi cr6,r3,0
-	cr6.compare<int32_t>(ctx.r3.s32, 0, xer);
-	// beq cr6,0x82f4cf64
-	if (cr6.eq) goto loc_82F4CF64;
-	// cmpwi cr6,r3,5
-	cr6.compare<int32_t>(ctx.r3.s32, 5, xer);
-	// bne cr6,0x82f4d020
-	if (!cr6.eq) goto loc_82F4D020;
-loc_82F4CF64:
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// bl 0x82f55650
-	ctx.lr = 0x82F4CF6C;
-	sub_82F55650(ctx, base);
-	// cmpwi cr6,r3,0
-	cr6.compare<int32_t>(ctx.r3.s32, 0, xer);
-	// beq cr6,0x82f4cf90
-	if (cr6.eq) goto loc_82F4CF90;
-	// cmpwi cr6,r3,5
-	cr6.compare<int32_t>(ctx.r3.s32, 5, xer);
-	// beq cr6,0x82f4cf90
-	if (cr6.eq) goto loc_82F4CF90;
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// bl 0x82f55588
-	ctx.lr = 0x82F4CF84;
-	sub_82F55588(ctx, base);
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// bl 0x82f56000
-	ctx.lr = 0x82F4CF8C;
-	sub_82F56000(ctx, base);
-	// b 0x82f4d020
-	goto loc_82F4D020;
-loc_82F4CF90:
-	// addic. r11,r31,4
-	xer.ca = ctx.r31.u32 > 4294967291;
-	ctx.r11.s64 = ctx.r31.s64 + 4;
-	cr0.compare<int32_t>(ctx.r11.s32, 0, xer);
-	// bne 0x82f4cfa8
-	if (!cr0.eq) goto loc_82F4CFA8;
-	// mr r4,r22
-	ctx.r4.u64 = ctx.r22.u64;
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// bl 0x82f68e08
-	ctx.lr = 0x82F4CFA4;
-	sub_82F68E08(ctx, base);
-	// b 0x82f4d00c
-	goto loc_82F4D00C;
-loc_82F4CFA8:
-	// lwz r10,0(r28)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r28.u32 + 0);
-	// cmplw cr6,r10,r11
-	cr6.compare<uint32_t>(ctx.r10.u32, ctx.r11.u32, xer);
-	// bne cr6,0x82f4cfbc
-	if (!cr6.eq) goto loc_82F4CFBC;
-	// lwz r10,4(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
-	// stw r10,0(r28)
-	PPC_STORE_U32(ctx.r28.u32 + 0, ctx.r10.u32);
-loc_82F4CFBC:
-	// lwz r10,4(r28)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r28.u32 + 4);
-	// cmplw cr6,r10,r11
-	cr6.compare<uint32_t>(ctx.r10.u32, ctx.r11.u32, xer);
-	// bne cr6,0x82f4cfd0
-	if (!cr6.eq) goto loc_82F4CFD0;
-	// lwz r10,0(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 0);
-	// stw r10,4(r28)
-	PPC_STORE_U32(ctx.r28.u32 + 4, ctx.r10.u32);
-loc_82F4CFD0:
-	// lwz r10,0(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 0);
-	// cmplwi cr6,r10,0
-	cr6.compare<uint32_t>(ctx.r10.u32, 0, xer);
-	// beq cr6,0x82f4cfe4
-	if (cr6.eq) goto loc_82F4CFE4;
-	// lwz r9,4(r11)
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
-	// stw r9,4(r10)
-	PPC_STORE_U32(ctx.r10.u32 + 4, ctx.r9.u32);
-loc_82F4CFE4:
-	// lwz r10,4(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
-	// cmplwi cr6,r10,0
-	cr6.compare<uint32_t>(ctx.r10.u32, 0, xer);
-	// beq cr6,0x82f4cff8
-	if (cr6.eq) goto loc_82F4CFF8;
-	// lwz r9,0(r11)
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r11.u32 + 0);
-	// stw r9,0(r10)
-	PPC_STORE_U32(ctx.r10.u32 + 0, ctx.r9.u32);
-loc_82F4CFF8:
-	// stw r25,4(r11)
-	PPC_STORE_U32(ctx.r11.u32 + 4, ctx.r25.u32);
-	// stw r25,0(r11)
-	PPC_STORE_U32(ctx.r11.u32 + 0, ctx.r25.u32);
-	// lwz r11,8(r28)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r28.u32 + 8);
-	// addi r11,r11,-1
-	ctx.r11.s64 = ctx.r11.s64 + -1;
-	// stw r11,8(r28)
-	PPC_STORE_U32(ctx.r28.u32 + 8, ctx.r11.u32);
-loc_82F4D00C:
-	// lwz r11,0(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// lwz r10,0(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 0);
-	// mtctr r10
-	ctr.u64 = ctx.r10.u64;
-	// bctrl 
-	ctx.lr = 0x82F4D020;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-loc_82F4D020:
-	// mr r31,r30
-	ctx.r31.u64 = ctx.r30.u64;
-	// cmplwi cr6,r30,0
-	cr6.compare<uint32_t>(ctx.r30.u32, 0, xer);
-	// bne cr6,0x82f4cf30
-	if (!cr6.eq) goto loc_82F4CF30;
-loc_82F4D02C:
-	// addi r29,r29,16
-	ctx.r29.s64 = ctx.r29.s64 + 16;
-	// lwz r11,0(r29)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r29.u32 + 0);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4d354
-	if (cr6.eq) goto loc_82F4D354;
-	// addi r27,r11,-4
-	ctx.r27.s64 = ctx.r11.s64 + -4;
-	// cmplwi cr6,r27,0
-	cr6.compare<uint32_t>(ctx.r27.u32, 0, xer);
-	// beq cr6,0x82f4d354
-	if (cr6.eq) goto loc_82F4D354;
-	// lis r10,-32245
-	ctx.r10.s64 = -2113208320;
-	// lis r11,-32245
-	ctx.r11.s64 = -2113208320;
-	// addi r24,r10,24404
-	ctx.r24.s64 = ctx.r10.s64 + 24404;
-	// addi r23,r11,24888
-	ctx.r23.s64 = ctx.r11.s64 + 24888;
-loc_82F4D058:
-	// lwz r11,8(r27)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r27.u32 + 8);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// addi r26,r11,-4
-	ctx.r26.s64 = ctx.r11.s64 + -4;
-	// bne cr6,0x82f4d06c
-	if (!cr6.eq) goto loc_82F4D06C;
-	// mr r26,r25
-	ctx.r26.u64 = ctx.r25.u64;
-loc_82F4D06C:
-	// mr r3,r27
-	ctx.r3.u64 = ctx.r27.u64;
-	// bl 0x82f56000
-	ctx.lr = 0x82F4D074;
-	sub_82F56000(ctx, base);
-	// mr r3,r27
-	ctx.r3.u64 = ctx.r27.u64;
-	// bl 0x82f55650
-	ctx.lr = 0x82F4D07C;
-	sub_82F55650(ctx, base);
-	// cmpwi cr6,r3,0
-	cr6.compare<int32_t>(ctx.r3.s32, 0, xer);
-	// beq cr6,0x82f4d198
-	if (cr6.eq) goto loc_82F4D198;
-	// cmpwi cr6,r3,7
-	cr6.compare<int32_t>(ctx.r3.s32, 7, xer);
-	// bne cr6,0x82f4d348
-	if (!cr6.eq) goto loc_82F4D348;
-	// addi r31,r27,4
-	ctx.r31.s64 = ctx.r27.s64 + 4;
-	// cmplwi cr6,r31,0
-	cr6.compare<uint32_t>(ctx.r31.u32, 0, xer);
-	// bne cr6,0x82f4d0a8
-	if (!cr6.eq) goto loc_82F4D0A8;
-	// mr r4,r22
-	ctx.r4.u64 = ctx.r22.u64;
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// bl 0x82f68e08
-	ctx.lr = 0x82F4D0A4;
-	sub_82F68E08(ctx, base);
-	// b 0x82f4d10c
-	goto loc_82F4D10C;
-loc_82F4D0A8:
-	// lwz r11,0(r29)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r29.u32 + 0);
-	// cmplw cr6,r11,r31
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r31.u32, xer);
-	// bne cr6,0x82f4d0bc
-	if (!cr6.eq) goto loc_82F4D0BC;
-	// lwz r11,4(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 4);
-	// stw r11,0(r29)
-	PPC_STORE_U32(ctx.r29.u32 + 0, ctx.r11.u32);
-loc_82F4D0BC:
-	// lwz r11,4(r29)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r29.u32 + 4);
-	// cmplw cr6,r11,r31
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r31.u32, xer);
-	// bne cr6,0x82f4d0d0
-	if (!cr6.eq) goto loc_82F4D0D0;
-	// lwz r11,0(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
-	// stw r11,4(r29)
-	PPC_STORE_U32(ctx.r29.u32 + 4, ctx.r11.u32);
-loc_82F4D0D0:
-	// lwz r11,0(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4d0e4
-	if (cr6.eq) goto loc_82F4D0E4;
-	// lwz r10,4(r31)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r31.u32 + 4);
-	// stw r10,4(r11)
-	PPC_STORE_U32(ctx.r11.u32 + 4, ctx.r10.u32);
-loc_82F4D0E4:
-	// lwz r11,4(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 4);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4d0f8
-	if (cr6.eq) goto loc_82F4D0F8;
-	// lwz r10,0(r31)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
-	// stw r10,0(r11)
-	PPC_STORE_U32(ctx.r11.u32 + 0, ctx.r10.u32);
-loc_82F4D0F8:
-	// stw r25,4(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 4, ctx.r25.u32);
-	// stw r25,0(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 0, ctx.r25.u32);
-	// lwz r11,8(r29)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r29.u32 + 8);
-	// addi r11,r11,-1
-	ctx.r11.s64 = ctx.r11.s64 + -1;
-	// stw r11,8(r29)
-	PPC_STORE_U32(ctx.r29.u32 + 8, ctx.r11.u32);
-loc_82F4D10C:
-	// mr r3,r27
-	ctx.r3.u64 = ctx.r27.u64;
-	// bl 0x82f55428
-	ctx.lr = 0x82F4D114;
-	sub_82F55428(ctx, base);
-	// lwz r30,0(r28)
-	ctx.r30.u64 = PPC_LOAD_U32(ctx.r28.u32 + 0);
-	// cmplwi cr6,r30,0
-	cr6.compare<uint32_t>(ctx.r30.u32, 0, xer);
-	// beq cr6,0x82f4d168
-	if (cr6.eq) goto loc_82F4D168;
-	// lwz r11,0(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// bne cr6,0x82f4d138
-	if (!cr6.eq) goto loc_82F4D138;
-	// lwz r11,4(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 4);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4d144
-	if (cr6.eq) goto loc_82F4D144;
-loc_82F4D138:
-	// mr r4,r24
-	ctx.r4.u64 = ctx.r24.u64;
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// bl 0x82f68e08
-	ctx.lr = 0x82F4D144;
-	sub_82F68E08(ctx, base);
-loc_82F4D144:
-	// lwz r11,0(r30)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r30.u32 + 0);
-	// stw r30,4(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 4, ctx.r30.u32);
-	// stw r11,0(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 0, ctx.r11.u32);
-	// stw r31,0(r30)
-	PPC_STORE_U32(ctx.r30.u32 + 0, ctx.r31.u32);
-	// lwz r11,8(r28)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r28.u32 + 8);
-	// addi r11,r11,1
-	ctx.r11.s64 = ctx.r11.s64 + 1;
-	// stw r31,0(r28)
-	PPC_STORE_U32(ctx.r28.u32 + 0, ctx.r31.u32);
-	// stw r11,8(r28)
-	PPC_STORE_U32(ctx.r28.u32 + 8, ctx.r11.u32);
-	// b 0x82f4d348
-	goto loc_82F4D348;
-loc_82F4D168:
-	// lwz r11,4(r28)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r28.u32 + 4);
-	// stw r31,0(r28)
-	PPC_STORE_U32(ctx.r28.u32 + 0, ctx.r31.u32);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4d184
-	if (cr6.eq) goto loc_82F4D184;
-	// mr r4,r23
-	ctx.r4.u64 = ctx.r23.u64;
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// bl 0x82f68e08
-	ctx.lr = 0x82F4D184;
-	sub_82F68E08(ctx, base);
-loc_82F4D184:
-	// lwz r11,8(r28)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r28.u32 + 8);
-	// stw r31,4(r28)
-	PPC_STORE_U32(ctx.r28.u32 + 4, ctx.r31.u32);
-	// addi r11,r11,1
-	ctx.r11.s64 = ctx.r11.s64 + 1;
-	// stw r11,8(r28)
-	PPC_STORE_U32(ctx.r28.u32 + 8, ctx.r11.u32);
-	// b 0x82f4d348
-	goto loc_82F4D348;
-loc_82F4D198:
-	// addi r31,r27,4
-	ctx.r31.s64 = ctx.r27.s64 + 4;
-	// cmplwi cr6,r31,0
-	cr6.compare<uint32_t>(ctx.r31.u32, 0, xer);
-	// bne cr6,0x82f4d1b4
-	if (!cr6.eq) goto loc_82F4D1B4;
-	// mr r4,r22
-	ctx.r4.u64 = ctx.r22.u64;
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// bl 0x82f68e08
-	ctx.lr = 0x82F4D1B0;
-	sub_82F68E08(ctx, base);
-	// b 0x82f4d218
-	goto loc_82F4D218;
-loc_82F4D1B4:
-	// lwz r11,0(r29)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r29.u32 + 0);
-	// cmplw cr6,r11,r31
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r31.u32, xer);
-	// bne cr6,0x82f4d1c8
-	if (!cr6.eq) goto loc_82F4D1C8;
-	// lwz r11,4(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 4);
-	// stw r11,0(r29)
-	PPC_STORE_U32(ctx.r29.u32 + 0, ctx.r11.u32);
-loc_82F4D1C8:
-	// lwz r11,4(r29)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r29.u32 + 4);
-	// cmplw cr6,r11,r31
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r31.u32, xer);
-	// bne cr6,0x82f4d1dc
-	if (!cr6.eq) goto loc_82F4D1DC;
-	// lwz r11,0(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
-	// stw r11,4(r29)
-	PPC_STORE_U32(ctx.r29.u32 + 4, ctx.r11.u32);
-loc_82F4D1DC:
-	// lwz r11,0(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4d1f0
-	if (cr6.eq) goto loc_82F4D1F0;
-	// lwz r10,4(r31)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r31.u32 + 4);
-	// stw r10,4(r11)
-	PPC_STORE_U32(ctx.r11.u32 + 4, ctx.r10.u32);
-loc_82F4D1F0:
-	// lwz r11,4(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 4);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4d204
-	if (cr6.eq) goto loc_82F4D204;
-	// lwz r10,0(r31)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
-	// stw r10,0(r11)
-	PPC_STORE_U32(ctx.r11.u32 + 0, ctx.r10.u32);
-loc_82F4D204:
-	// stw r25,4(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 4, ctx.r25.u32);
-	// stw r25,0(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 0, ctx.r25.u32);
-	// lwz r11,8(r29)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r29.u32 + 8);
-	// addi r11,r11,-1
-	ctx.r11.s64 = ctx.r11.s64 + -1;
-	// stw r11,8(r29)
-	PPC_STORE_U32(ctx.r29.u32 + 8, ctx.r11.u32);
-loc_82F4D218:
-	// lwz r30,0(r28)
-	ctx.r30.u64 = PPC_LOAD_U32(ctx.r28.u32 + 0);
-	// cmplwi cr6,r30,0
-	cr6.compare<uint32_t>(ctx.r30.u32, 0, xer);
-	// beq cr6,0x82f4d260
-	if (cr6.eq) goto loc_82F4D260;
-	// lwz r11,0(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// bne cr6,0x82f4d23c
-	if (!cr6.eq) goto loc_82F4D23C;
-	// lwz r11,4(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 4);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4d248
-	if (cr6.eq) goto loc_82F4D248;
-loc_82F4D23C:
-	// mr r4,r24
-	ctx.r4.u64 = ctx.r24.u64;
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// bl 0x82f68e08
-	ctx.lr = 0x82F4D248;
-	sub_82F68E08(ctx, base);
-loc_82F4D248:
-	// lwz r11,0(r30)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r30.u32 + 0);
-	// stw r30,4(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 4, ctx.r30.u32);
-	// stw r11,0(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 0, ctx.r11.u32);
-	// stw r31,0(r30)
-	PPC_STORE_U32(ctx.r30.u32 + 0, ctx.r31.u32);
-	// stw r31,0(r28)
-	PPC_STORE_U32(ctx.r28.u32 + 0, ctx.r31.u32);
-	// b 0x82f4d280
-	goto loc_82F4D280;
-loc_82F4D260:
-	// lwz r11,4(r28)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r28.u32 + 4);
-	// stw r31,0(r28)
-	PPC_STORE_U32(ctx.r28.u32 + 0, ctx.r31.u32);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4d27c
-	if (cr6.eq) goto loc_82F4D27C;
-	// mr r4,r23
-	ctx.r4.u64 = ctx.r23.u64;
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// bl 0x82f68e08
-	ctx.lr = 0x82F4D27C;
-	sub_82F68E08(ctx, base);
-loc_82F4D27C:
-	// stw r31,4(r28)
-	PPC_STORE_U32(ctx.r28.u32 + 4, ctx.r31.u32);
-loc_82F4D280:
-	// lwz r11,8(r28)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r28.u32 + 8);
-	// mr r3,r27
-	ctx.r3.u64 = ctx.r27.u64;
-	// addi r11,r11,1
-	ctx.r11.s64 = ctx.r11.s64 + 1;
-	// stw r11,8(r28)
-	PPC_STORE_U32(ctx.r28.u32 + 8, ctx.r11.u32);
-	// bl 0x82f55650
-	ctx.lr = 0x82F4D294;
-	sub_82F55650(ctx, base);
-	// cmpwi cr6,r3,0
-	cr6.compare<int32_t>(ctx.r3.s32, 0, xer);
-	// beq cr6,0x82f4d2b8
-	if (cr6.eq) goto loc_82F4D2B8;
-	// cmpwi cr6,r3,5
-	cr6.compare<int32_t>(ctx.r3.s32, 5, xer);
-	// beq cr6,0x82f4d2b8
-	if (cr6.eq) goto loc_82F4D2B8;
-	// mr r3,r27
-	ctx.r3.u64 = ctx.r27.u64;
-	// bl 0x82f55588
-	ctx.lr = 0x82F4D2AC;
-	sub_82F55588(ctx, base);
-	// mr r3,r27
-	ctx.r3.u64 = ctx.r27.u64;
-	// bl 0x82f56000
-	ctx.lr = 0x82F4D2B4;
-	sub_82F56000(ctx, base);
-	// b 0x82f4d348
-	goto loc_82F4D348;
-loc_82F4D2B8:
-	// cmplwi cr6,r31,0
-	cr6.compare<uint32_t>(ctx.r31.u32, 0, xer);
-	// bne cr6,0x82f4d2d0
-	if (!cr6.eq) goto loc_82F4D2D0;
-	// mr r4,r22
-	ctx.r4.u64 = ctx.r22.u64;
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// bl 0x82f68e08
-	ctx.lr = 0x82F4D2CC;
-	sub_82F68E08(ctx, base);
-	// b 0x82f4d334
-	goto loc_82F4D334;
-loc_82F4D2D0:
-	// lwz r11,0(r28)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r28.u32 + 0);
-	// cmplw cr6,r11,r31
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r31.u32, xer);
-	// bne cr6,0x82f4d2e4
-	if (!cr6.eq) goto loc_82F4D2E4;
-	// lwz r11,4(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 4);
-	// stw r11,0(r28)
-	PPC_STORE_U32(ctx.r28.u32 + 0, ctx.r11.u32);
-loc_82F4D2E4:
-	// lwz r11,4(r28)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r28.u32 + 4);
-	// cmplw cr6,r11,r31
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r31.u32, xer);
-	// bne cr6,0x82f4d2f8
-	if (!cr6.eq) goto loc_82F4D2F8;
-	// lwz r11,0(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
-	// stw r11,4(r28)
-	PPC_STORE_U32(ctx.r28.u32 + 4, ctx.r11.u32);
-loc_82F4D2F8:
-	// lwz r11,0(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4d30c
-	if (cr6.eq) goto loc_82F4D30C;
-	// lwz r10,4(r31)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r31.u32 + 4);
-	// stw r10,4(r11)
-	PPC_STORE_U32(ctx.r11.u32 + 4, ctx.r10.u32);
-loc_82F4D30C:
-	// lwz r11,4(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 4);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4d320
-	if (cr6.eq) goto loc_82F4D320;
-	// lwz r10,0(r31)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
-	// stw r10,0(r11)
-	PPC_STORE_U32(ctx.r11.u32 + 0, ctx.r10.u32);
-loc_82F4D320:
-	// stw r25,4(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 4, ctx.r25.u32);
-	// stw r25,0(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 0, ctx.r25.u32);
-	// lwz r11,8(r28)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r28.u32 + 8);
-	// addi r11,r11,-1
-	ctx.r11.s64 = ctx.r11.s64 + -1;
-	// stw r11,8(r28)
-	PPC_STORE_U32(ctx.r28.u32 + 8, ctx.r11.u32);
-loc_82F4D334:
-	// lwz r11,0(r27)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r27.u32 + 0);
-	// mr r3,r27
-	ctx.r3.u64 = ctx.r27.u64;
-	// lwz r10,0(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 0);
-	// mtctr r10
-	ctr.u64 = ctx.r10.u64;
-	// bctrl 
-	ctx.lr = 0x82F4D348;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-loc_82F4D348:
-	// mr r27,r26
-	ctx.r27.u64 = ctx.r26.u64;
-	// cmplwi cr6,r26,0
-	cr6.compare<uint32_t>(ctx.r26.u32, 0, xer);
-	// bne cr6,0x82f4d058
-	if (!cr6.eq) goto loc_82F4D058;
-loc_82F4D354:
-	// addi r1,r1,176
-	ctx.r1.s64 = ctx.r1.s64 + 176;
-	// b 0x82a0fba0
-	__restgprlr_22(ctx, base);
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4D35C"))) PPC_WEAK_FUNC(sub_82F4D35C);
-PPC_FUNC_IMPL(__imp__sub_82F4D35C) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4D360"))) PPC_WEAK_FUNC(sub_82F4D360);
-PPC_FUNC_IMPL(__imp__sub_82F4D360) {
-	PPC_FUNC_PROLOGUE();
-	PPCRegister ctr{};
-	PPCXERRegister xer{};
-	PPCCRRegister cr6{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// bl 0x82a0fb64
-	ctx.lr = 0x82F4D368;
-	__savegprlr_27(ctx, base);
-	// stwu r1,-160(r1)
-	ea = -160 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// addi r5,r1,80
-	ctx.r5.s64 = ctx.r1.s64 + 80;
-	// mr r31,r3
-	ctx.r31.u64 = ctx.r3.u64;
-	// mr r30,r4
-	ctx.r30.u64 = ctx.r4.u64;
-	// bl 0x82f4bff0
-	ctx.lr = 0x82F4D37C;
-	sub_82F4BFF0(ctx, base);
-	// mr r29,r3
-	ctx.r29.u64 = ctx.r3.u64;
-	// cmplwi cr6,r3,0
-	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
-	// beq cr6,0x82f4d560
-	if (cr6.eq) goto loc_82F4D560;
-	// lwz r11,164(r30)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r30.u32 + 164);
-	// lwz r10,80(r1)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r1.u32 + 80);
-	// cmplw cr6,r10,r11
-	cr6.compare<uint32_t>(ctx.r10.u32, ctx.r11.u32, xer);
-	// blt cr6,0x82f4d560
-	if (cr6.lt) goto loc_82F4D560;
-	// lwz r28,168(r30)
-	ctx.r28.u64 = PPC_LOAD_U32(ctx.r30.u32 + 168);
-	// lwz r27,152(r30)
-	ctx.r27.u64 = PPC_LOAD_U32(ctx.r30.u32 + 152);
-	// bl 0x82f55660
-	ctx.lr = 0x82F4D3A4;
-	sub_82F55660(ctx, base);
-	// add r11,r27,r28
-	ctx.r11.u64 = ctx.r27.u64 + ctx.r28.u64;
-	// cmpw cr6,r3,r11
-	cr6.compare<int32_t>(ctx.r3.s32, ctx.r11.s32, xer);
-	// ble cr6,0x82f4d3b8
-	if (!cr6.gt) goto loc_82F4D3B8;
-	// li r28,0
-	ctx.r28.s64 = 0;
-	// b 0x82f4d3e8
-	goto loc_82F4D3E8;
-loc_82F4D3B8:
-	// mr r3,r29
-	ctx.r3.u64 = ctx.r29.u64;
-	// lwz r28,168(r30)
-	ctx.r28.u64 = PPC_LOAD_U32(ctx.r30.u32 + 168);
-	// lwz r27,152(r30)
-	ctx.r27.u64 = PPC_LOAD_U32(ctx.r30.u32 + 152);
-	// bl 0x82f55660
-	ctx.lr = 0x82F4D3C8;
-	sub_82F55660(ctx, base);
-	// add r11,r27,r28
-	ctx.r11.u64 = ctx.r27.u64 + ctx.r28.u64;
-	// cmpw cr6,r3,r11
-	cr6.compare<int32_t>(ctx.r3.s32, ctx.r11.s32, xer);
-	// bne cr6,0x82f4d3e4
-	if (!cr6.eq) goto loc_82F4D3E4;
-	// lwz r11,144(r30)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r30.u32 + 144);
-	// cntlzw r10,r11
-	ctx.r10.u64 = ctx.r11.u32 == 0 ? 32 : __builtin_clz(ctx.r11.u32);
-	// rlwinm r28,r10,27,31,31
-	ctx.r28.u64 = __builtin_rotateleft64(ctx.r10.u32 | (ctx.r10.u64 << 32), 27) & 0x1;
-	// b 0x82f4d3e8
-	goto loc_82F4D3E8;
-loc_82F4D3E4:
-	// li r28,1
-	ctx.r28.s64 = 1;
-loc_82F4D3E8:
-	// lwz r11,28(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 28);
-	// lwz r10,0(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 0);
-	// cmplwi cr6,r10,0
-	cr6.compare<uint32_t>(ctx.r10.u32, 0, xer);
-	// beq cr6,0x82f4d438
-	if (cr6.eq) goto loc_82F4D438;
-	// lwz r11,916(r30)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r30.u32 + 916);
-	// li r10,0
-	ctx.r10.s64 = 0;
-	// cmpwi cr6,r28,1
-	cr6.compare<int32_t>(ctx.r28.s32, 1, xer);
-	// stw r10,88(r1)
-	PPC_STORE_U32(ctx.r1.u32 + 88, ctx.r10.u32);
-	// lwz r9,24(r11)
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r11.u32 + 24);
-	// stw r9,92(r1)
-	PPC_STORE_U32(ctx.r1.u32 + 92, ctx.r9.u32);
-	// bne cr6,0x82f4d424
-	if (!cr6.eq) goto loc_82F4D424;
-	// mr r3,r29
-	ctx.r3.u64 = ctx.r29.u64;
-	// bl 0x82f55670
-	ctx.lr = 0x82F4D41C;
-	sub_82F55670(ctx, base);
-	// stw r3,96(r1)
-	PPC_STORE_U32(ctx.r1.u32 + 96, ctx.r3.u32);
-	// b 0x82f4d42c
-	goto loc_82F4D42C;
-loc_82F4D424:
-	// lwz r11,24(r11)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r11.u32 + 24);
-	// stw r11,96(r1)
-	PPC_STORE_U32(ctx.r1.u32 + 96, ctx.r11.u32);
-loc_82F4D42C:
-	// addi r4,r1,88
-	ctx.r4.s64 = ctx.r1.s64 + 88;
-	// lwz r3,28(r31)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 28);
-	// bl 0x82f54950
-	ctx.lr = 0x82F4D438;
-	sub_82F54950(ctx, base);
-loc_82F4D438:
-	// cmpwi cr6,r28,1
-	cr6.compare<int32_t>(ctx.r28.s32, 1, xer);
-	// bne cr6,0x82f4d580
-	if (!cr6.eq) goto loc_82F4D580;
-	// lwz r11,32(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 32);
-	// cmpwi cr6,r11,1
-	cr6.compare<int32_t>(ctx.r11.s32, 1, xer);
-	// bne cr6,0x82f4d56c
-	if (!cr6.eq) goto loc_82F4D56C;
-	// addi r4,r29,4
-	ctx.r4.s64 = ctx.r29.s64 + 4;
-	// addi r3,r31,4
-	ctx.r3.s64 = ctx.r31.s64 + 4;
-	// bl 0x82f3e620
-	ctx.lr = 0x82F4D458;
-	sub_82F3E620(ctx, base);
-	// lwz r11,0(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
-	// lwz r3,60(r11)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r11.u32 + 60);
-	// lwz r10,0(r3)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r3.u32 + 0);
-	// lwz r9,4(r10)
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r10.u32 + 4);
-	// mtctr r9
-	ctr.u64 = ctx.r9.u64;
-	// bctrl 
-	ctx.lr = 0x82F4D470;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-	// lwz r8,0(r31)
-	ctx.r8.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
-	// lwz r3,60(r8)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r8.u32 + 60);
-	// lwz r7,0(r3)
-	ctx.r7.u64 = PPC_LOAD_U32(ctx.r3.u32 + 0);
-	// lwz r6,12(r7)
-	ctx.r6.u64 = PPC_LOAD_U32(ctx.r7.u32 + 12);
-	// mtctr r6
-	ctr.u64 = ctx.r6.u64;
-	// bctrl 
-	ctx.lr = 0x82F4D488;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-	// mr r4,r29
-	ctx.r4.u64 = ctx.r29.u64;
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// bl 0x82f4ce60
-	ctx.lr = 0x82F4D494;
-	sub_82F4CE60(ctx, base);
-	// lwz r5,0(r31)
-	ctx.r5.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
-	// mr r30,r3
-	ctx.r30.u64 = ctx.r3.u64;
-	// lwz r3,60(r5)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r5.u32 + 60);
-	// lwz r4,0(r3)
-	ctx.r4.u64 = PPC_LOAD_U32(ctx.r3.u32 + 0);
-	// lwz r11,16(r4)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r4.u32 + 16);
-	// mtctr r11
-	ctr.u64 = ctx.r11.u64;
-	// bctrl 
-	ctx.lr = 0x82F4D4B0;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-	// lwz r10,0(r31)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
-	// lwz r3,60(r10)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r10.u32 + 60);
-	// lwz r9,0(r3)
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r3.u32 + 0);
-	// lwz r8,8(r9)
-	ctx.r8.u64 = PPC_LOAD_U32(ctx.r9.u32 + 8);
-	// mtctr r8
-	ctr.u64 = ctx.r8.u64;
-	// bctrl 
-	ctx.lr = 0x82F4D4C8;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-	// cmpwi cr6,r30,1
-	cr6.compare<int32_t>(ctx.r30.s32, 1, xer);
-	// beq cr6,0x82f4d560
-	if (cr6.eq) goto loc_82F4D560;
-loc_82F4D4D0:
-	// lwz r11,0(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
-	// lwz r10,60(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 60);
-	// lwz r3,176(r10)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r10.u32 + 176);
-	// bl 0x82f507e0
-	ctx.lr = 0x82F4D4E0;
-	sub_82F507E0(ctx, base);
-	// li r3,1
-	ctx.r3.s64 = 1;
-	// bl 0x82f6a0b0
-	ctx.lr = 0x82F4D4E8;
-	sub_82F6A0B0(ctx, base);
-	// lwz r9,0(r31)
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
-	// lwz r3,60(r9)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r9.u32 + 60);
-	// lwz r8,0(r3)
-	ctx.r8.u64 = PPC_LOAD_U32(ctx.r3.u32 + 0);
-	// lwz r7,4(r8)
-	ctx.r7.u64 = PPC_LOAD_U32(ctx.r8.u32 + 4);
-	// mtctr r7
-	ctr.u64 = ctx.r7.u64;
-	// bctrl 
-	ctx.lr = 0x82F4D500;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-	// lwz r6,0(r31)
-	ctx.r6.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
-	// lwz r3,60(r6)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r6.u32 + 60);
-	// lwz r5,0(r3)
-	ctx.r5.u64 = PPC_LOAD_U32(ctx.r3.u32 + 0);
-	// lwz r4,12(r5)
-	ctx.r4.u64 = PPC_LOAD_U32(ctx.r5.u32 + 12);
-	// mtctr r4
-	ctr.u64 = ctx.r4.u64;
-	// bctrl 
-	ctx.lr = 0x82F4D518;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-	// mr r4,r29
-	ctx.r4.u64 = ctx.r29.u64;
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// bl 0x82f4ce60
-	ctx.lr = 0x82F4D524;
-	sub_82F4CE60(ctx, base);
-	// lwz r11,0(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
-	// mr r30,r3
-	ctx.r30.u64 = ctx.r3.u64;
-	// lwz r3,60(r11)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r11.u32 + 60);
-	// lwz r10,0(r3)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r3.u32 + 0);
-	// lwz r9,16(r10)
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r10.u32 + 16);
-	// mtctr r9
-	ctr.u64 = ctx.r9.u64;
-	// bctrl 
-	ctx.lr = 0x82F4D540;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-	// lwz r8,0(r31)
-	ctx.r8.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
-	// lwz r3,60(r8)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r8.u32 + 60);
-	// lwz r7,0(r3)
-	ctx.r7.u64 = PPC_LOAD_U32(ctx.r3.u32 + 0);
-	// lwz r6,8(r7)
-	ctx.r6.u64 = PPC_LOAD_U32(ctx.r7.u32 + 8);
-	// mtctr r6
-	ctr.u64 = ctx.r6.u64;
-	// bctrl 
-	ctx.lr = 0x82F4D558;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-	// cmpwi cr6,r30,1
-	cr6.compare<int32_t>(ctx.r30.s32, 1, xer);
-	// bne cr6,0x82f4d4d0
-	if (!cr6.eq) goto loc_82F4D4D0;
-loc_82F4D560:
-	// li r3,1
-	ctx.r3.s64 = 1;
-	// addi r1,r1,160
-	ctx.r1.s64 = ctx.r1.s64 + 160;
-	// b 0x82a0fbb4
-	__restgprlr_27(ctx, base);
-	return;
-loc_82F4D56C:
-	// mr r3,r29
-	ctx.r3.u64 = ctx.r29.u64;
-	// bl 0x82f554f8
-	ctx.lr = 0x82F4D574;
-	sub_82F554F8(ctx, base);
-	// li r3,1
-	ctx.r3.s64 = 1;
-	// addi r1,r1,160
-	ctx.r1.s64 = ctx.r1.s64 + 160;
-	// b 0x82a0fbb4
-	__restgprlr_27(ctx, base);
-	return;
-loc_82F4D580:
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// addi r1,r1,160
-	ctx.r1.s64 = ctx.r1.s64 + 160;
-	// b 0x82a0fbb4
-	__restgprlr_27(ctx, base);
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4D58C"))) PPC_WEAK_FUNC(sub_82F4D58C);
-PPC_FUNC_IMPL(__imp__sub_82F4D58C) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4D590"))) PPC_WEAK_FUNC(sub_82F4D590);
-PPC_FUNC_IMPL(__imp__sub_82F4D590) {
-	PPC_FUNC_PROLOGUE();
-	PPCRegister ctr{};
-	PPCXERRegister xer{};
-	PPCCRRegister cr0{};
-	PPCCRRegister cr6{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// bl 0x82a0fb58
-	ctx.lr = 0x82F4D598;
-	__savegprlr_24(ctx, base);
-	// stwu r1,-160(r1)
-	ea = -160 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// lis r11,-32245
-	ctx.r11.s64 = -2113208320;
-	// mr r28,r3
-	ctx.r28.u64 = ctx.r3.u64;
-	// addi r24,r11,24928
-	ctx.r24.s64 = ctx.r11.s64 + 24928;
-	// lwz r11,4(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 4);
-	// mr r25,r4
-	ctx.r25.u64 = ctx.r4.u64;
-	// addi r29,r3,4
-	ctx.r29.s64 = ctx.r3.s64 + 4;
-	// li r26,0
-	ctx.r26.s64 = 0;
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4d740
-	if (cr6.eq) goto loc_82F4D740;
-	// addi r30,r11,-4
-	ctx.r30.s64 = ctx.r11.s64 + -4;
-	// cmplwi cr6,r30,0
-	cr6.compare<uint32_t>(ctx.r30.u32, 0, xer);
-	// beq cr6,0x82f4d740
-	if (cr6.eq) goto loc_82F4D740;
-loc_82F4D5CC:
-	// lwz r11,8(r30)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r30.u32 + 8);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// addi r27,r11,-4
-	ctx.r27.s64 = ctx.r11.s64 + -4;
-	// bne cr6,0x82f4d5e0
-	if (!cr6.eq) goto loc_82F4D5E0;
-	// mr r27,r26
-	ctx.r27.u64 = ctx.r26.u64;
-loc_82F4D5E0:
-	// lwz r11,64(r30)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r30.u32 + 64);
-	// cmplw cr6,r11,r25
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r25.u32, xer);
-	// bne cr6,0x82f4d734
-	if (!cr6.eq) goto loc_82F4D734;
-loc_82F4D5EC:
-	// lwz r11,0(r28)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r28.u32 + 0);
-	// lwz r3,60(r11)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r11.u32 + 60);
-	// lwz r10,0(r3)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r3.u32 + 0);
-	// lwz r9,4(r10)
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r10.u32 + 4);
-	// mtctr r9
-	ctr.u64 = ctx.r9.u64;
-	// bctrl 
-	ctx.lr = 0x82F4D604;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-	// lwz r8,0(r28)
-	ctx.r8.u64 = PPC_LOAD_U32(ctx.r28.u32 + 0);
-	// lwz r3,60(r8)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r8.u32 + 60);
-	// lwz r7,0(r3)
-	ctx.r7.u64 = PPC_LOAD_U32(ctx.r3.u32 + 0);
-	// lwz r6,12(r7)
-	ctx.r6.u64 = PPC_LOAD_U32(ctx.r7.u32 + 12);
-	// mtctr r6
-	ctr.u64 = ctx.r6.u64;
-	// bctrl 
-	ctx.lr = 0x82F4D61C;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-	// mr r3,r30
-	ctx.r3.u64 = ctx.r30.u64;
-	// bl 0x82f55650
-	ctx.lr = 0x82F4D624;
-	sub_82F55650(ctx, base);
-	// cmpwi cr6,r3,0
-	cr6.compare<int32_t>(ctx.r3.s32, 0, xer);
-	// beq cr6,0x82f4d64c
-	if (cr6.eq) goto loc_82F4D64C;
-	// cmpwi cr6,r3,5
-	cr6.compare<int32_t>(ctx.r3.s32, 5, xer);
-	// beq cr6,0x82f4d64c
-	if (cr6.eq) goto loc_82F4D64C;
-	// mr r3,r30
-	ctx.r3.u64 = ctx.r30.u64;
-	// bl 0x82f55588
-	ctx.lr = 0x82F4D63C;
-	sub_82F55588(ctx, base);
-	// mr r3,r30
-	ctx.r3.u64 = ctx.r30.u64;
-	// bl 0x82f56000
-	ctx.lr = 0x82F4D644;
-	sub_82F56000(ctx, base);
-	// mr r31,r26
-	ctx.r31.u64 = ctx.r26.u64;
-	// b 0x82f4d6e0
-	goto loc_82F4D6E0;
-loc_82F4D64C:
-	// addic. r11,r30,4
-	xer.ca = ctx.r30.u32 > 4294967291;
-	ctx.r11.s64 = ctx.r30.s64 + 4;
-	cr0.compare<int32_t>(ctx.r11.s32, 0, xer);
-	// bne 0x82f4d664
-	if (!cr0.eq) goto loc_82F4D664;
-	// mr r4,r24
-	ctx.r4.u64 = ctx.r24.u64;
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// bl 0x82f68e08
-	ctx.lr = 0x82F4D660;
-	sub_82F68E08(ctx, base);
-	// b 0x82f4d6c8
-	goto loc_82F4D6C8;
-loc_82F4D664:
-	// lwz r10,0(r29)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r29.u32 + 0);
-	// cmplw cr6,r10,r11
-	cr6.compare<uint32_t>(ctx.r10.u32, ctx.r11.u32, xer);
-	// bne cr6,0x82f4d678
-	if (!cr6.eq) goto loc_82F4D678;
-	// lwz r10,4(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
-	// stw r10,0(r29)
-	PPC_STORE_U32(ctx.r29.u32 + 0, ctx.r10.u32);
-loc_82F4D678:
-	// lwz r10,4(r29)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r29.u32 + 4);
-	// cmplw cr6,r10,r11
-	cr6.compare<uint32_t>(ctx.r10.u32, ctx.r11.u32, xer);
-	// bne cr6,0x82f4d68c
-	if (!cr6.eq) goto loc_82F4D68C;
-	// lwz r10,0(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 0);
-	// stw r10,4(r29)
-	PPC_STORE_U32(ctx.r29.u32 + 4, ctx.r10.u32);
-loc_82F4D68C:
-	// lwz r10,0(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 0);
-	// cmplwi cr6,r10,0
-	cr6.compare<uint32_t>(ctx.r10.u32, 0, xer);
-	// beq cr6,0x82f4d6a0
-	if (cr6.eq) goto loc_82F4D6A0;
-	// lwz r9,4(r11)
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
-	// stw r9,4(r10)
-	PPC_STORE_U32(ctx.r10.u32 + 4, ctx.r9.u32);
-loc_82F4D6A0:
-	// lwz r10,4(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
-	// cmplwi cr6,r10,0
-	cr6.compare<uint32_t>(ctx.r10.u32, 0, xer);
-	// beq cr6,0x82f4d6b4
-	if (cr6.eq) goto loc_82F4D6B4;
-	// lwz r9,0(r11)
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r11.u32 + 0);
-	// stw r9,0(r10)
-	PPC_STORE_U32(ctx.r10.u32 + 0, ctx.r9.u32);
-loc_82F4D6B4:
-	// stw r26,4(r11)
-	PPC_STORE_U32(ctx.r11.u32 + 4, ctx.r26.u32);
-	// stw r26,0(r11)
-	PPC_STORE_U32(ctx.r11.u32 + 0, ctx.r26.u32);
-	// lwz r11,8(r29)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r29.u32 + 8);
-	// addi r11,r11,-1
-	ctx.r11.s64 = ctx.r11.s64 + -1;
-	// stw r11,8(r29)
-	PPC_STORE_U32(ctx.r29.u32 + 8, ctx.r11.u32);
-loc_82F4D6C8:
-	// lwz r11,0(r30)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r30.u32 + 0);
-	// mr r3,r30
-	ctx.r3.u64 = ctx.r30.u64;
-	// lwz r10,0(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 0);
-	// mtctr r10
-	ctr.u64 = ctx.r10.u64;
-	// bctrl 
-	ctx.lr = 0x82F4D6DC;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-	// li r31,1
-	ctx.r31.s64 = 1;
-loc_82F4D6E0:
-	// lwz r11,0(r28)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r28.u32 + 0);
-	// lwz r3,60(r11)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r11.u32 + 60);
-	// lwz r10,0(r3)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r3.u32 + 0);
-	// lwz r9,16(r10)
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r10.u32 + 16);
-	// mtctr r9
-	ctr.u64 = ctx.r9.u64;
-	// bctrl 
-	ctx.lr = 0x82F4D6F8;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-	// lwz r8,0(r28)
-	ctx.r8.u64 = PPC_LOAD_U32(ctx.r28.u32 + 0);
-	// lwz r3,60(r8)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r8.u32 + 60);
-	// lwz r7,0(r3)
-	ctx.r7.u64 = PPC_LOAD_U32(ctx.r3.u32 + 0);
-	// lwz r6,8(r7)
-	ctx.r6.u64 = PPC_LOAD_U32(ctx.r7.u32 + 8);
-	// mtctr r6
-	ctr.u64 = ctx.r6.u64;
-	// bctrl 
-	ctx.lr = 0x82F4D710;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-	// cmpwi cr6,r31,1
-	cr6.compare<int32_t>(ctx.r31.s32, 1, xer);
-	// beq cr6,0x82f4d734
-	if (cr6.eq) goto loc_82F4D734;
-	// lwz r11,0(r28)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r28.u32 + 0);
-	// lwz r10,60(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 60);
-	// lwz r3,176(r10)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r10.u32 + 176);
-	// bl 0x82f507e0
-	ctx.lr = 0x82F4D728;
-	sub_82F507E0(ctx, base);
-	// li r3,1
-	ctx.r3.s64 = 1;
-	// bl 0x82f6a0b0
-	ctx.lr = 0x82F4D730;
-	sub_82F6A0B0(ctx, base);
-	// b 0x82f4d5ec
-	goto loc_82F4D5EC;
-loc_82F4D734:
-	// mr r30,r27
-	ctx.r30.u64 = ctx.r27.u64;
-	// cmplwi cr6,r27,0
-	cr6.compare<uint32_t>(ctx.r27.u32, 0, xer);
-	// bne cr6,0x82f4d5cc
-	if (!cr6.eq) goto loc_82F4D5CC;
-loc_82F4D740:
-	// lwz r11,16(r28)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r28.u32 + 16);
-	// addi r31,r28,16
-	ctx.r31.s64 = ctx.r28.s64 + 16;
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4d80c
-	if (cr6.eq) goto loc_82F4D80C;
-	// addi r30,r11,-4
-	ctx.r30.s64 = ctx.r11.s64 + -4;
-	// cmplwi cr6,r30,0
-	cr6.compare<uint32_t>(ctx.r30.u32, 0, xer);
-	// beq cr6,0x82f4d80c
-	if (cr6.eq) goto loc_82F4D80C;
-loc_82F4D75C:
-	// lwz r11,8(r30)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r30.u32 + 8);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// addi r29,r11,-4
-	ctx.r29.s64 = ctx.r11.s64 + -4;
-	// bne cr6,0x82f4d770
-	if (!cr6.eq) goto loc_82F4D770;
-	// mr r29,r26
-	ctx.r29.u64 = ctx.r26.u64;
-loc_82F4D770:
-	// lwz r11,64(r30)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r30.u32 + 64);
-	// cmplw cr6,r11,r25
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r25.u32, xer);
-	// bne cr6,0x82f4d800
-	if (!cr6.eq) goto loc_82F4D800;
-	// addic. r11,r30,4
-	xer.ca = ctx.r30.u32 > 4294967291;
-	ctx.r11.s64 = ctx.r30.s64 + 4;
-	cr0.compare<int32_t>(ctx.r11.s32, 0, xer);
-	// bne 0x82f4d794
-	if (!cr0.eq) goto loc_82F4D794;
-	// mr r4,r24
-	ctx.r4.u64 = ctx.r24.u64;
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// bl 0x82f68e08
-	ctx.lr = 0x82F4D790;
-	sub_82F68E08(ctx, base);
-	// b 0x82f4d7f8
-	goto loc_82F4D7F8;
-loc_82F4D794:
-	// lwz r10,0(r31)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
-	// cmplw cr6,r10,r11
-	cr6.compare<uint32_t>(ctx.r10.u32, ctx.r11.u32, xer);
-	// bne cr6,0x82f4d7a8
-	if (!cr6.eq) goto loc_82F4D7A8;
-	// lwz r10,4(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
-	// stw r10,0(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 0, ctx.r10.u32);
-loc_82F4D7A8:
-	// lwz r10,4(r31)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r31.u32 + 4);
-	// cmplw cr6,r10,r11
-	cr6.compare<uint32_t>(ctx.r10.u32, ctx.r11.u32, xer);
-	// bne cr6,0x82f4d7bc
-	if (!cr6.eq) goto loc_82F4D7BC;
-	// lwz r10,0(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 0);
-	// stw r10,4(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 4, ctx.r10.u32);
-loc_82F4D7BC:
-	// lwz r10,0(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 0);
-	// cmplwi cr6,r10,0
-	cr6.compare<uint32_t>(ctx.r10.u32, 0, xer);
-	// beq cr6,0x82f4d7d0
-	if (cr6.eq) goto loc_82F4D7D0;
-	// lwz r9,4(r11)
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
-	// stw r9,4(r10)
-	PPC_STORE_U32(ctx.r10.u32 + 4, ctx.r9.u32);
-loc_82F4D7D0:
-	// lwz r10,4(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
-	// cmplwi cr6,r10,0
-	cr6.compare<uint32_t>(ctx.r10.u32, 0, xer);
-	// beq cr6,0x82f4d7e4
-	if (cr6.eq) goto loc_82F4D7E4;
-	// lwz r9,0(r11)
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r11.u32 + 0);
-	// stw r9,0(r10)
-	PPC_STORE_U32(ctx.r10.u32 + 0, ctx.r9.u32);
-loc_82F4D7E4:
-	// stw r26,0(r11)
-	PPC_STORE_U32(ctx.r11.u32 + 0, ctx.r26.u32);
-	// stw r26,4(r11)
-	PPC_STORE_U32(ctx.r11.u32 + 4, ctx.r26.u32);
-	// lwz r11,8(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 8);
-	// addi r11,r11,-1
-	ctx.r11.s64 = ctx.r11.s64 + -1;
-	// stw r11,8(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 8, ctx.r11.u32);
-loc_82F4D7F8:
-	// mr r3,r30
-	ctx.r3.u64 = ctx.r30.u64;
-	// bl 0x82f55a70
-	ctx.lr = 0x82F4D800;
-	sub_82F55A70(ctx, base);
-loc_82F4D800:
-	// mr r30,r29
-	ctx.r30.u64 = ctx.r29.u64;
-	// cmplwi cr6,r29,0
-	cr6.compare<uint32_t>(ctx.r29.u32, 0, xer);
-	// bne cr6,0x82f4d75c
-	if (!cr6.eq) goto loc_82F4D75C;
-loc_82F4D80C:
-	// addi r1,r1,160
-	ctx.r1.s64 = ctx.r1.s64 + 160;
-	// b 0x82a0fba8
-	__restgprlr_24(ctx, base);
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4D814"))) PPC_WEAK_FUNC(sub_82F4D814);
-PPC_FUNC_IMPL(__imp__sub_82F4D814) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4D818"))) PPC_WEAK_FUNC(sub_82F4D818);
-PPC_FUNC_IMPL(__imp__sub_82F4D818) {
-	PPC_FUNC_PROLOGUE();
-	PPCRegister ctr{};
-	PPCXERRegister xer{};
-	PPCCRRegister cr0{};
-	PPCCRRegister cr6{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// bl 0x82a0fb58
-	ctx.lr = 0x82F4D820;
-	__savegprlr_24(ctx, base);
-	// stwu r1,-160(r1)
-	ea = -160 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// lis r11,-32245
-	ctx.r11.s64 = -2113208320;
-	// mr r28,r3
-	ctx.r28.u64 = ctx.r3.u64;
-	// addi r24,r11,24928
-	ctx.r24.s64 = ctx.r11.s64 + 24928;
-	// lwz r11,4(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 4);
-	// mr r25,r4
-	ctx.r25.u64 = ctx.r4.u64;
-	// addi r29,r3,4
-	ctx.r29.s64 = ctx.r3.s64 + 4;
-	// li r26,0
-	ctx.r26.s64 = 0;
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4d9d0
-	if (cr6.eq) goto loc_82F4D9D0;
-	// addi r30,r11,-4
-	ctx.r30.s64 = ctx.r11.s64 + -4;
-	// cmplwi cr6,r30,0
-	cr6.compare<uint32_t>(ctx.r30.u32, 0, xer);
-	// beq cr6,0x82f4d9d0
-	if (cr6.eq) goto loc_82F4D9D0;
-loc_82F4D854:
-	// lwz r11,8(r30)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r30.u32 + 8);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// addi r27,r11,-4
-	ctx.r27.s64 = ctx.r11.s64 + -4;
-	// bne cr6,0x82f4d868
-	if (!cr6.eq) goto loc_82F4D868;
-	// mr r27,r26
-	ctx.r27.u64 = ctx.r26.u64;
-loc_82F4D868:
-	// cmpwi cr6,r25,-1
-	cr6.compare<int32_t>(ctx.r25.s32, -1, xer);
-	// beq cr6,0x82f4d87c
-	if (cr6.eq) goto loc_82F4D87C;
-	// lwz r11,36(r30)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r30.u32 + 36);
-	// cmplw cr6,r11,r25
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r25.u32, xer);
-	// bne cr6,0x82f4d9c4
-	if (!cr6.eq) goto loc_82F4D9C4;
-loc_82F4D87C:
-	// lwz r11,0(r28)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r28.u32 + 0);
-	// lwz r3,60(r11)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r11.u32 + 60);
-	// lwz r10,0(r3)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r3.u32 + 0);
-	// lwz r9,4(r10)
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r10.u32 + 4);
-	// mtctr r9
-	ctr.u64 = ctx.r9.u64;
-	// bctrl 
-	ctx.lr = 0x82F4D894;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-	// lwz r8,0(r28)
-	ctx.r8.u64 = PPC_LOAD_U32(ctx.r28.u32 + 0);
-	// lwz r3,60(r8)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r8.u32 + 60);
-	// lwz r7,0(r3)
-	ctx.r7.u64 = PPC_LOAD_U32(ctx.r3.u32 + 0);
-	// lwz r6,12(r7)
-	ctx.r6.u64 = PPC_LOAD_U32(ctx.r7.u32 + 12);
-	// mtctr r6
-	ctr.u64 = ctx.r6.u64;
-	// bctrl 
-	ctx.lr = 0x82F4D8AC;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-	// mr r3,r30
-	ctx.r3.u64 = ctx.r30.u64;
-	// bl 0x82f55650
-	ctx.lr = 0x82F4D8B4;
-	sub_82F55650(ctx, base);
-	// cmpwi cr6,r3,0
-	cr6.compare<int32_t>(ctx.r3.s32, 0, xer);
-	// beq cr6,0x82f4d8dc
-	if (cr6.eq) goto loc_82F4D8DC;
-	// cmpwi cr6,r3,5
-	cr6.compare<int32_t>(ctx.r3.s32, 5, xer);
-	// beq cr6,0x82f4d8dc
-	if (cr6.eq) goto loc_82F4D8DC;
-	// mr r3,r30
-	ctx.r3.u64 = ctx.r30.u64;
-	// bl 0x82f55588
-	ctx.lr = 0x82F4D8CC;
-	sub_82F55588(ctx, base);
-	// mr r3,r30
-	ctx.r3.u64 = ctx.r30.u64;
-	// bl 0x82f56000
-	ctx.lr = 0x82F4D8D4;
-	sub_82F56000(ctx, base);
-	// mr r31,r26
-	ctx.r31.u64 = ctx.r26.u64;
-	// b 0x82f4d970
-	goto loc_82F4D970;
-loc_82F4D8DC:
-	// addic. r11,r30,4
-	xer.ca = ctx.r30.u32 > 4294967291;
-	ctx.r11.s64 = ctx.r30.s64 + 4;
-	cr0.compare<int32_t>(ctx.r11.s32, 0, xer);
-	// bne 0x82f4d8f4
-	if (!cr0.eq) goto loc_82F4D8F4;
-	// mr r4,r24
-	ctx.r4.u64 = ctx.r24.u64;
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// bl 0x82f68e08
-	ctx.lr = 0x82F4D8F0;
-	sub_82F68E08(ctx, base);
-	// b 0x82f4d958
-	goto loc_82F4D958;
-loc_82F4D8F4:
-	// lwz r10,0(r29)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r29.u32 + 0);
-	// cmplw cr6,r10,r11
-	cr6.compare<uint32_t>(ctx.r10.u32, ctx.r11.u32, xer);
-	// bne cr6,0x82f4d908
-	if (!cr6.eq) goto loc_82F4D908;
-	// lwz r10,4(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
-	// stw r10,0(r29)
-	PPC_STORE_U32(ctx.r29.u32 + 0, ctx.r10.u32);
-loc_82F4D908:
-	// lwz r10,4(r29)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r29.u32 + 4);
-	// cmplw cr6,r10,r11
-	cr6.compare<uint32_t>(ctx.r10.u32, ctx.r11.u32, xer);
-	// bne cr6,0x82f4d91c
-	if (!cr6.eq) goto loc_82F4D91C;
-	// lwz r10,0(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 0);
-	// stw r10,4(r29)
-	PPC_STORE_U32(ctx.r29.u32 + 4, ctx.r10.u32);
-loc_82F4D91C:
-	// lwz r10,0(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 0);
-	// cmplwi cr6,r10,0
-	cr6.compare<uint32_t>(ctx.r10.u32, 0, xer);
-	// beq cr6,0x82f4d930
-	if (cr6.eq) goto loc_82F4D930;
-	// lwz r9,4(r11)
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
-	// stw r9,4(r10)
-	PPC_STORE_U32(ctx.r10.u32 + 4, ctx.r9.u32);
-loc_82F4D930:
-	// lwz r10,4(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
-	// cmplwi cr6,r10,0
-	cr6.compare<uint32_t>(ctx.r10.u32, 0, xer);
-	// beq cr6,0x82f4d944
-	if (cr6.eq) goto loc_82F4D944;
-	// lwz r9,0(r11)
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r11.u32 + 0);
-	// stw r9,0(r10)
-	PPC_STORE_U32(ctx.r10.u32 + 0, ctx.r9.u32);
-loc_82F4D944:
-	// stw r26,4(r11)
-	PPC_STORE_U32(ctx.r11.u32 + 4, ctx.r26.u32);
-	// stw r26,0(r11)
-	PPC_STORE_U32(ctx.r11.u32 + 0, ctx.r26.u32);
-	// lwz r11,8(r29)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r29.u32 + 8);
-	// addi r11,r11,-1
-	ctx.r11.s64 = ctx.r11.s64 + -1;
-	// stw r11,8(r29)
-	PPC_STORE_U32(ctx.r29.u32 + 8, ctx.r11.u32);
-loc_82F4D958:
-	// lwz r11,0(r30)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r30.u32 + 0);
-	// mr r3,r30
-	ctx.r3.u64 = ctx.r30.u64;
-	// lwz r10,0(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 0);
-	// mtctr r10
-	ctr.u64 = ctx.r10.u64;
-	// bctrl 
-	ctx.lr = 0x82F4D96C;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-	// li r31,1
-	ctx.r31.s64 = 1;
-loc_82F4D970:
-	// lwz r11,0(r28)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r28.u32 + 0);
-	// lwz r3,60(r11)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r11.u32 + 60);
-	// lwz r10,0(r3)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r3.u32 + 0);
-	// lwz r9,16(r10)
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r10.u32 + 16);
-	// mtctr r9
-	ctr.u64 = ctx.r9.u64;
-	// bctrl 
-	ctx.lr = 0x82F4D988;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-	// lwz r8,0(r28)
-	ctx.r8.u64 = PPC_LOAD_U32(ctx.r28.u32 + 0);
-	// lwz r3,60(r8)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r8.u32 + 60);
-	// lwz r7,0(r3)
-	ctx.r7.u64 = PPC_LOAD_U32(ctx.r3.u32 + 0);
-	// lwz r6,8(r7)
-	ctx.r6.u64 = PPC_LOAD_U32(ctx.r7.u32 + 8);
-	// mtctr r6
-	ctr.u64 = ctx.r6.u64;
-	// bctrl 
-	ctx.lr = 0x82F4D9A0;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-	// cmpwi cr6,r31,1
-	cr6.compare<int32_t>(ctx.r31.s32, 1, xer);
-	// beq cr6,0x82f4d9c4
-	if (cr6.eq) goto loc_82F4D9C4;
-	// lwz r11,0(r28)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r28.u32 + 0);
-	// lwz r10,60(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 60);
-	// lwz r3,176(r10)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r10.u32 + 176);
-	// bl 0x82f507e0
-	ctx.lr = 0x82F4D9B8;
-	sub_82F507E0(ctx, base);
-	// li r3,1
-	ctx.r3.s64 = 1;
-	// bl 0x82f6a0b0
-	ctx.lr = 0x82F4D9C0;
-	sub_82F6A0B0(ctx, base);
-	// b 0x82f4d87c
-	goto loc_82F4D87C;
-loc_82F4D9C4:
-	// mr r30,r27
-	ctx.r30.u64 = ctx.r27.u64;
-	// cmplwi cr6,r27,0
-	cr6.compare<uint32_t>(ctx.r27.u32, 0, xer);
-	// bne cr6,0x82f4d854
-	if (!cr6.eq) goto loc_82F4D854;
-loc_82F4D9D0:
-	// lwz r11,16(r28)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r28.u32 + 16);
-	// addi r31,r28,16
-	ctx.r31.s64 = ctx.r28.s64 + 16;
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4daa4
-	if (cr6.eq) goto loc_82F4DAA4;
-	// addi r30,r11,-4
-	ctx.r30.s64 = ctx.r11.s64 + -4;
-	// cmplwi cr6,r30,0
-	cr6.compare<uint32_t>(ctx.r30.u32, 0, xer);
-	// beq cr6,0x82f4daa4
-	if (cr6.eq) goto loc_82F4DAA4;
-loc_82F4D9EC:
-	// lwz r11,8(r30)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r30.u32 + 8);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// addi r29,r11,-4
-	ctx.r29.s64 = ctx.r11.s64 + -4;
-	// bne cr6,0x82f4da00
-	if (!cr6.eq) goto loc_82F4DA00;
-	// mr r29,r26
-	ctx.r29.u64 = ctx.r26.u64;
-loc_82F4DA00:
-	// cmpwi cr6,r25,-1
-	cr6.compare<int32_t>(ctx.r25.s32, -1, xer);
-	// beq cr6,0x82f4da14
-	if (cr6.eq) goto loc_82F4DA14;
-	// lwz r11,36(r30)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r30.u32 + 36);
-	// cmplw cr6,r11,r25
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r25.u32, xer);
-	// bne cr6,0x82f4da98
-	if (!cr6.eq) goto loc_82F4DA98;
-loc_82F4DA14:
-	// addic. r11,r30,4
-	xer.ca = ctx.r30.u32 > 4294967291;
-	ctx.r11.s64 = ctx.r30.s64 + 4;
-	cr0.compare<int32_t>(ctx.r11.s32, 0, xer);
-	// bne 0x82f4da2c
-	if (!cr0.eq) goto loc_82F4DA2C;
-	// mr r4,r24
-	ctx.r4.u64 = ctx.r24.u64;
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// bl 0x82f68e08
-	ctx.lr = 0x82F4DA28;
-	sub_82F68E08(ctx, base);
-	// b 0x82f4da90
-	goto loc_82F4DA90;
-loc_82F4DA2C:
-	// lwz r10,0(r31)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
-	// cmplw cr6,r10,r11
-	cr6.compare<uint32_t>(ctx.r10.u32, ctx.r11.u32, xer);
-	// bne cr6,0x82f4da40
-	if (!cr6.eq) goto loc_82F4DA40;
-	// lwz r10,4(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
-	// stw r10,0(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 0, ctx.r10.u32);
-loc_82F4DA40:
-	// lwz r10,4(r31)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r31.u32 + 4);
-	// cmplw cr6,r10,r11
-	cr6.compare<uint32_t>(ctx.r10.u32, ctx.r11.u32, xer);
-	// bne cr6,0x82f4da54
-	if (!cr6.eq) goto loc_82F4DA54;
-	// lwz r10,0(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 0);
-	// stw r10,4(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 4, ctx.r10.u32);
-loc_82F4DA54:
-	// lwz r10,0(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 0);
-	// cmplwi cr6,r10,0
-	cr6.compare<uint32_t>(ctx.r10.u32, 0, xer);
-	// beq cr6,0x82f4da68
-	if (cr6.eq) goto loc_82F4DA68;
-	// lwz r9,4(r11)
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
-	// stw r9,4(r10)
-	PPC_STORE_U32(ctx.r10.u32 + 4, ctx.r9.u32);
-loc_82F4DA68:
-	// lwz r10,4(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
-	// cmplwi cr6,r10,0
-	cr6.compare<uint32_t>(ctx.r10.u32, 0, xer);
-	// beq cr6,0x82f4da7c
-	if (cr6.eq) goto loc_82F4DA7C;
-	// lwz r9,0(r11)
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r11.u32 + 0);
-	// stw r9,0(r10)
-	PPC_STORE_U32(ctx.r10.u32 + 0, ctx.r9.u32);
-loc_82F4DA7C:
-	// stw r26,0(r11)
-	PPC_STORE_U32(ctx.r11.u32 + 0, ctx.r26.u32);
-	// stw r26,4(r11)
-	PPC_STORE_U32(ctx.r11.u32 + 4, ctx.r26.u32);
-	// lwz r11,8(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 8);
-	// addi r11,r11,-1
-	ctx.r11.s64 = ctx.r11.s64 + -1;
-	// stw r11,8(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 8, ctx.r11.u32);
-loc_82F4DA90:
-	// mr r3,r30
-	ctx.r3.u64 = ctx.r30.u64;
-	// bl 0x82f55a70
-	ctx.lr = 0x82F4DA98;
-	sub_82F55A70(ctx, base);
-loc_82F4DA98:
-	// mr r30,r29
-	ctx.r30.u64 = ctx.r29.u64;
-	// cmplwi cr6,r29,0
-	cr6.compare<uint32_t>(ctx.r29.u32, 0, xer);
-	// bne cr6,0x82f4d9ec
-	if (!cr6.eq) goto loc_82F4D9EC;
-loc_82F4DAA4:
-	// addi r1,r1,160
-	ctx.r1.s64 = ctx.r1.s64 + 160;
-	// b 0x82a0fba8
-	__restgprlr_24(ctx, base);
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4DAAC"))) PPC_WEAK_FUNC(sub_82F4DAAC);
-PPC_FUNC_IMPL(__imp__sub_82F4DAAC) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4DAB0"))) PPC_WEAK_FUNC(sub_82F4DAB0);
-PPC_FUNC_IMPL(__imp__sub_82F4DAB0) {
-	PPC_FUNC_PROLOGUE();
-	PPCRegister ctr{};
-	PPCXERRegister xer{};
-	PPCCRRegister cr6{};
-	PPCRegister temp{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// bl 0x82a0fb60
-	ctx.lr = 0x82F4DAB8;
-	__savegprlr_26(ctx, base);
-	// stwu r1,-144(r1)
-	ea = -144 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// lwz r29,924(r4)
-	ctx.r29.u64 = PPC_LOAD_U32(ctx.r4.u32 + 924);
-	// mr r31,r3
-	ctx.r31.u64 = ctx.r3.u64;
-	// mr r30,r4
-	ctx.r30.u64 = ctx.r4.u64;
-	// mr r28,r5
-	ctx.r28.u64 = ctx.r5.u64;
-	// bl 0x82f4d360
-	ctx.lr = 0x82F4DAD0;
-	sub_82F4D360(ctx, base);
-	// cmpwi cr6,r3,0
-	cr6.compare<int32_t>(ctx.r3.s32, 0, xer);
-	// beq cr6,0x82f4dbc0
-	if (cr6.eq) goto loc_82F4DBC0;
-	// lwz r11,0(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
-	// lwz r3,60(r11)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r11.u32 + 60);
-	// lwz r10,0(r3)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r3.u32 + 0);
-	// lwz r9,4(r10)
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r10.u32 + 4);
-	// mtctr r9
-	ctr.u64 = ctx.r9.u64;
-	// bctrl 
-	ctx.lr = 0x82F4DAF0;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-	// lwz r8,0(r31)
-	ctx.r8.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
-	// lwz r3,60(r8)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r8.u32 + 60);
-	// lwz r7,0(r3)
-	ctx.r7.u64 = PPC_LOAD_U32(ctx.r3.u32 + 0);
-	// lwz r6,12(r7)
-	ctx.r6.u64 = PPC_LOAD_U32(ctx.r7.u32 + 12);
-	// mtctr r6
-	ctr.u64 = ctx.r6.u64;
-	// bctrl 
-	ctx.lr = 0x82F4DB08;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-	// mr r3,r29
-	ctx.r3.u64 = ctx.r29.u64;
-	// lwz r27,1944(r29)
-	ctx.r27.u64 = PPC_LOAD_U32(ctx.r29.u32 + 1944);
-	// bl 0x82f3e098
-	ctx.lr = 0x82F4DB14;
-	sub_82F3E098(ctx, base);
-	// mr r26,r3
-	ctx.r26.u64 = ctx.r3.u64;
-	// mr r3,r29
-	ctx.r3.u64 = ctx.r29.u64;
-	// bl 0x82f3e090
-	ctx.lr = 0x82F4DB20;
-	sub_82F3E090(ctx, base);
-	// lis r5,-32245
-	ctx.r5.s64 = -2113208320;
-	// mr r6,r3
-	ctx.r6.u64 = ctx.r3.u64;
-	// lwz r3,0(r31)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
-	// addi r4,r5,31976
-	ctx.r4.s64 = ctx.r5.s64 + 31976;
-	// mr r5,r30
-	ctx.r5.u64 = ctx.r30.u64;
-	// mr r7,r26
-	ctx.r7.u64 = ctx.r26.u64;
-	// mr r8,r28
-	ctx.r8.u64 = ctx.r28.u64;
-	// mr r9,r27
-	ctx.r9.u64 = ctx.r27.u64;
-	// bl 0x82f55930
-	ctx.lr = 0x82F4DB44;
-	sub_82F55930(ctx, base);
-	// mr r30,r3
-	ctx.r30.u64 = ctx.r3.u64;
-	// cmplwi cr6,r3,0
-	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
-	// beq cr6,0x82f4db84
-	if (cr6.eq) goto loc_82F4DB84;
-	// lfs f1,1996(r29)
-	ctx.fpscr.disableFlushMode();
-	temp.u32 = PPC_LOAD_U32(ctx.r29.u32 + 1996);
-	ctx.f1.f64 = double(temp.f32);
-	// bl 0x82f556f0
-	ctx.lr = 0x82F4DB58;
-	sub_82F556F0(ctx, base);
-	// mr r3,r30
-	ctx.r3.u64 = ctx.r30.u64;
-	// bl 0x82f55650
-	ctx.lr = 0x82F4DB60;
-	sub_82F55650(ctx, base);
-	// cmpwi cr6,r3,6
-	cr6.compare<int32_t>(ctx.r3.s32, 6, xer);
-	// beq cr6,0x82f4db78
-	if (cr6.eq) goto loc_82F4DB78;
-	// mr r3,r30
-	ctx.r3.u64 = ctx.r30.u64;
-	// bl 0x82f55428
-	ctx.lr = 0x82F4DB70;
-	sub_82F55428(ctx, base);
-	// addi r3,r31,4
-	ctx.r3.s64 = ctx.r31.s64 + 4;
-	// b 0x82f4db7c
-	goto loc_82F4DB7C;
-loc_82F4DB78:
-	// addi r3,r31,16
-	ctx.r3.s64 = ctx.r31.s64 + 16;
-loc_82F4DB7C:
-	// addi r4,r30,4
-	ctx.r4.s64 = ctx.r30.s64 + 4;
-	// bl 0x82f3e5a0
-	ctx.lr = 0x82F4DB84;
-	sub_82F3E5A0(ctx, base);
-loc_82F4DB84:
-	// lwz r11,0(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
-	// lwz r3,60(r11)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r11.u32 + 60);
-	// lwz r10,0(r3)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r3.u32 + 0);
-	// lwz r9,16(r10)
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r10.u32 + 16);
-	// mtctr r9
-	ctr.u64 = ctx.r9.u64;
-	// bctrl 
-	ctx.lr = 0x82F4DB9C;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-	// lwz r8,0(r31)
-	ctx.r8.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
-	// lwz r3,60(r8)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r8.u32 + 60);
-	// lwz r7,0(r3)
-	ctx.r7.u64 = PPC_LOAD_U32(ctx.r3.u32 + 0);
-	// lwz r6,8(r7)
-	ctx.r6.u64 = PPC_LOAD_U32(ctx.r7.u32 + 8);
-	// mtctr r6
-	ctr.u64 = ctx.r6.u64;
-	// bctrl 
-	ctx.lr = 0x82F4DBB4;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-	// cmplwi cr6,r30,0
-	cr6.compare<uint32_t>(ctx.r30.u32, 0, xer);
-	// li r3,1
-	ctx.r3.s64 = 1;
-	// bne cr6,0x82f4dbc4
-	if (!cr6.eq) goto loc_82F4DBC4;
-loc_82F4DBC0:
-	// li r3,0
-	ctx.r3.s64 = 0;
-loc_82F4DBC4:
-	// addi r1,r1,144
-	ctx.r1.s64 = ctx.r1.s64 + 144;
-	// b 0x82a0fbb0
-	__restgprlr_26(ctx, base);
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4DBCC"))) PPC_WEAK_FUNC(sub_82F4DBCC);
-PPC_FUNC_IMPL(__imp__sub_82F4DBCC) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4DBD0"))) PPC_WEAK_FUNC(sub_82F4DBD0);
-PPC_FUNC_IMPL(__imp__sub_82F4DBD0) {
-	PPC_FUNC_PROLOGUE();
-	PPCRegister ctr{};
-	PPCXERRegister xer{};
-	PPCCRRegister cr0{};
-	PPCCRRegister cr6{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// bl 0x82a0fb6c
-	ctx.lr = 0x82F4DBD8;
-	__savegprlr_29(ctx, base);
-	// stwu r1,-112(r1)
-	ea = -112 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// lis r11,-31944
-	ctx.r11.s64 = -2093481984;
-	// mr r29,r3
-	ctx.r29.u64 = ctx.r3.u64;
-	// lwz r11,-23496(r11)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r11.u32 + -23496);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4dc4c
-	if (cr6.eq) goto loc_82F4DC4C;
-	// addi r31,r11,-12
-	ctx.r31.s64 = ctx.r11.s64 + -12;
-	// cmplwi cr6,r31,0
-	cr6.compare<uint32_t>(ctx.r31.u32, 0, xer);
-	// beq cr6,0x82f4dc4c
-	if (cr6.eq) goto loc_82F4DC4C;
-	// li r30,0
-	ctx.r30.s64 = 0;
-loc_82F4DC00:
-	// lwz r3,44(r31)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 44);
-	// cmplw cr6,r3,r29
-	cr6.compare<uint32_t>(ctx.r3.u32, ctx.r29.u32, xer);
-	// bne cr6,0x82f4dc38
-	if (!cr6.eq) goto loc_82F4DC38;
-	// lwz r11,0(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 0);
-	// lwz r10,180(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 180);
-	// mtctr r10
-	ctr.u64 = ctx.r10.u64;
-	// bctrl 
-	ctx.lr = 0x82F4DC1C;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-	// lwz r3,48(r31)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 48);
-	// lwz r9,0(r3)
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r3.u32 + 0);
-	// lwz r8,0(r9)
-	ctx.r8.u64 = PPC_LOAD_U32(ctx.r9.u32 + 0);
-	// mtctr r8
-	ctr.u64 = ctx.r8.u64;
-	// bctrl 
-	ctx.lr = 0x82F4DC30;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-	// stw r30,48(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 48, ctx.r30.u32);
-	// stw r30,44(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 44, ctx.r30.u32);
-loc_82F4DC38:
-	// lwz r11,16(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 16);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4dc4c
-	if (cr6.eq) goto loc_82F4DC4C;
-	// addic. r31,r11,-12
-	xer.ca = ctx.r11.u32 > 11;
-	ctx.r31.s64 = ctx.r11.s64 + -12;
-	cr0.compare<int32_t>(ctx.r31.s32, 0, xer);
-	// bne 0x82f4dc00
-	if (!cr0.eq) goto loc_82F4DC00;
-loc_82F4DC4C:
-	// addi r1,r1,112
-	ctx.r1.s64 = ctx.r1.s64 + 112;
-	// b 0x82a0fbbc
-	__restgprlr_29(ctx, base);
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4DC54"))) PPC_WEAK_FUNC(sub_82F4DC54);
-PPC_FUNC_IMPL(__imp__sub_82F4DC54) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4DC58"))) PPC_WEAK_FUNC(sub_82F4DC58);
-PPC_FUNC_IMPL(__imp__sub_82F4DC58) {
-	PPC_FUNC_PROLOGUE();
-	PPCRegister ctr{};
-	PPCXERRegister xer{};
-	PPCCRRegister cr6{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// stw r12,-8(r1)
-	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
-	// std r31,-16(r1)
-	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
-	// stwu r1,-96(r1)
-	ea = -96 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// mr r31,r3
-	ctx.r31.u64 = ctx.r3.u64;
-	// lwz r3,44(r3)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r3.u32 + 44);
-	// cmplwi cr6,r3,0
-	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
-	// beq cr6,0x82f4dc88
-	if (cr6.eq) goto loc_82F4DC88;
-	// lwz r11,0(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 0);
-	// lwz r10,180(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 180);
-	// mtctr r10
-	ctr.u64 = ctx.r10.u64;
-	// bctrl 
-	ctx.lr = 0x82F4DC88;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-loc_82F4DC88:
-	// lwz r3,48(r31)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 48);
-	// cmplwi cr6,r3,0
-	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
-	// beq cr6,0x82f4dcac
-	if (cr6.eq) goto loc_82F4DCAC;
-	// lwz r11,0(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 0);
-	// lwz r10,0(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 0);
-	// mtctr r10
-	ctr.u64 = ctx.r10.u64;
-	// bctrl 
-	ctx.lr = 0x82F4DCA4;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-	// li r9,0
-	ctx.r9.s64 = 0;
-	// stw r9,48(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 48, ctx.r9.u32);
-loc_82F4DCAC:
-	// addi r1,r1,96
-	ctx.r1.s64 = ctx.r1.s64 + 96;
-	// lwz r12,-8(r1)
-	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
-	// mtlr r12
-	ctx.lr = ctx.r12.u64;
-	// ld r31,-16(r1)
-	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4DCC0"))) PPC_WEAK_FUNC(sub_82F4DCC0);
-PPC_FUNC_IMPL(__imp__sub_82F4DCC0) {
-	PPC_FUNC_PROLOGUE();
-	// lwz r11,52(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 52);
-	// addi r11,r11,1
-	ctx.r11.s64 = ctx.r11.s64 + 1;
-	// stw r11,52(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 52, ctx.r11.u32);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4DCD0"))) PPC_WEAK_FUNC(sub_82F4DCD0);
-PPC_FUNC_IMPL(__imp__sub_82F4DCD0) {
-	PPC_FUNC_PROLOGUE();
-	// lwz r11,52(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 52);
-	// mr r10,r3
-	ctx.r10.u64 = ctx.r3.u64;
-	// addi r3,r11,-1
-	ctx.r3.s64 = ctx.r11.s64 + -1;
-	// stw r3,52(r10)
-	PPC_STORE_U32(ctx.r10.u32 + 52, ctx.r3.u32);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4DCE4"))) PPC_WEAK_FUNC(sub_82F4DCE4);
-PPC_FUNC_IMPL(__imp__sub_82F4DCE4) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4DCE8"))) PPC_WEAK_FUNC(sub_82F4DCE8);
-PPC_FUNC_IMPL(__imp__sub_82F4DCE8) {
-	PPC_FUNC_PROLOGUE();
-	PPCRegister ctr{};
-	// lwz r3,48(r3)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r3.u32 + 48);
-	// lwz r11,0(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 0);
-	// lwz r10,64(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 64);
-	// mtctr r10
-	ctr.u64 = ctx.r10.u64;
-	// bctr 
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4DCFC"))) PPC_WEAK_FUNC(sub_82F4DCFC);
-PPC_FUNC_IMPL(__imp__sub_82F4DCFC) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4DD00"))) PPC_WEAK_FUNC(sub_82F4DD00);
-PPC_FUNC_IMPL(__imp__sub_82F4DD00) {
-	PPC_FUNC_PROLOGUE();
-	PPCXERRegister xer{};
-	PPCCRRegister cr6{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// stw r12,-8(r1)
-	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
-	// std r31,-16(r1)
-	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
-	// stwu r1,-96(r1)
-	ea = -96 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// lis r11,-32245
-	ctx.r11.s64 = -2113208320;
-	// clrlwi r10,r4,31
-	ctx.r10.u64 = ctx.r4.u32 & 0x1;
-	// addi r9,r11,31992
-	ctx.r9.s64 = ctx.r11.s64 + 31992;
-	// mr r31,r3
-	ctx.r31.u64 = ctx.r3.u64;
-	// cmplwi cr6,r10,0
-	cr6.compare<uint32_t>(ctx.r10.u32, 0, xer);
-	// stw r9,0(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 0, ctx.r9.u32);
-	// beq cr6,0x82f4dd38
-	if (cr6.eq) goto loc_82F4DD38;
-	// li r4,12
-	ctx.r4.s64 = 12;
-	// bl 0x82f69f18
-	ctx.lr = 0x82F4DD34;
-	sub_82F69F18(ctx, base);
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-loc_82F4DD38:
-	// addi r1,r1,96
-	ctx.r1.s64 = ctx.r1.s64 + 96;
-	// lwz r12,-8(r1)
-	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
-	// mtlr r12
-	ctx.lr = ctx.r12.u64;
-	// ld r31,-16(r1)
-	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4DD4C"))) PPC_WEAK_FUNC(sub_82F4DD4C);
-PPC_FUNC_IMPL(__imp__sub_82F4DD4C) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4DD50"))) PPC_WEAK_FUNC(sub_82F4DD50);
-PPC_FUNC_IMPL(__imp__sub_82F4DD50) {
-	PPC_FUNC_PROLOGUE();
-	PPCRegister ctr{};
-	PPCXERRegister xer{};
-	PPCCRRegister cr6{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// stw r12,-8(r1)
-	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
-	// std r30,-24(r1)
-	PPC_STORE_U64(ctx.r1.u32 + -24, ctx.r30.u64);
-	// std r31,-16(r1)
-	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
-	// stwu r1,-112(r1)
-	ea = -112 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// li r30,0
-	ctx.r30.s64 = 0;
-	// mr r31,r3
-	ctx.r31.u64 = ctx.r3.u64;
-	// stw r30,0(r4)
-	PPC_STORE_U32(ctx.r4.u32 + 0, ctx.r30.u32);
-	// lwz r11,56(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 56);
-	// cmpwi cr6,r11,0
-	cr6.compare<int32_t>(ctx.r11.s32, 0, xer);
-	// beq cr6,0x82f4dda0
-	if (cr6.eq) goto loc_82F4DDA0;
-	// lwz r11,52(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 52);
-	// cmpwi cr6,r11,1
-	cr6.compare<int32_t>(ctx.r11.s32, 1, xer);
-	// ble cr6,0x82f4dda0
-	if (!cr6.gt) goto loc_82F4DDA0;
-	// lis r11,-32245
-	ctx.r11.s64 = -2113208320;
-	// li r3,1
-	ctx.r3.s64 = 1;
-	// addi r4,r11,32028
-	ctx.r4.s64 = ctx.r11.s64 + 32028;
-	// bl 0x82f68e08
-	ctx.lr = 0x82F4DD98;
-	sub_82F68E08(ctx, base);
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// bl 0x82f448e0
-	ctx.lr = 0x82F4DDA0;
-	sub_82F448E0(ctx, base);
-loc_82F4DDA0:
-	// lwz r11,56(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 56);
-	// cmpwi cr6,r11,0
-	cr6.compare<int32_t>(ctx.r11.s32, 0, xer);
-	// beq cr6,0x82f4ddbc
-	if (cr6.eq) goto loc_82F4DDBC;
-	// lis r11,-31944
-	ctx.r11.s64 = -2093481984;
-	// addi r4,r31,12
-	ctx.r4.s64 = ctx.r31.s64 + 12;
-	// addi r3,r11,-23496
-	ctx.r3.s64 = ctx.r11.s64 + -23496;
-	// bl 0x82f3e620
-	ctx.lr = 0x82F4DDBC;
-	sub_82F3E620(ctx, base);
-loc_82F4DDBC:
-	// lwz r3,44(r31)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 44);
-	// cmplwi cr6,r3,0
-	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
-	// beq cr6,0x82f4ddd8
-	if (cr6.eq) goto loc_82F4DDD8;
-	// lwz r11,0(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 0);
-	// lwz r10,180(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 180);
-	// mtctr r10
-	ctr.u64 = ctx.r10.u64;
-	// bctrl 
-	ctx.lr = 0x82F4DDD8;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-loc_82F4DDD8:
-	// lwz r3,48(r31)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 48);
-	// cmplwi cr6,r3,0
-	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
-	// beq cr6,0x82f4ddf8
-	if (cr6.eq) goto loc_82F4DDF8;
-	// lwz r11,0(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 0);
-	// lwz r10,0(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 0);
-	// mtctr r10
-	ctr.u64 = ctx.r10.u64;
-	// bctrl 
-	ctx.lr = 0x82F4DDF4;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-	// stw r30,48(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 48, ctx.r30.u32);
-loc_82F4DDF8:
-	// lwz r11,0(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
-	// li r4,1
-	ctx.r4.s64 = 1;
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// lwz r10,4(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
-	// mtctr r10
-	ctr.u64 = ctx.r10.u64;
-	// bctrl 
-	ctx.lr = 0x82F4DE10;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-	// addi r1,r1,112
-	ctx.r1.s64 = ctx.r1.s64 + 112;
-	// lwz r12,-8(r1)
-	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
-	// mtlr r12
-	ctx.lr = ctx.r12.u64;
-	// ld r30,-24(r1)
-	ctx.r30.u64 = PPC_LOAD_U64(ctx.r1.u32 + -24);
-	// ld r31,-16(r1)
-	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4DE28"))) PPC_WEAK_FUNC(sub_82F4DE28);
-PPC_FUNC_IMPL(__imp__sub_82F4DE28) {
-	PPC_FUNC_PROLOGUE();
-	PPCRegister ctr{};
-	PPCXERRegister xer{};
-	PPCCRRegister cr6{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// bl 0x82a0fb68
-	ctx.lr = 0x82F4DE30;
-	__savegprlr_28(ctx, base);
-	// stwu r1,-496(r1)
-	ea = -496 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// li r10,8
-	ctx.r10.s64 = 8;
-	// li r31,0
-	ctx.r31.s64 = 0;
-	// addi r11,r1,236
-	ctx.r11.s64 = ctx.r1.s64 + 236;
-	// mr r30,r3
-	ctx.r30.u64 = ctx.r3.u64;
-	// stw r31,96(r1)
-	PPC_STORE_U32(ctx.r1.u32 + 96, ctx.r31.u32);
-	// mr r29,r4
-	ctx.r29.u64 = ctx.r4.u64;
-	// stw r31,108(r1)
-	PPC_STORE_U32(ctx.r1.u32 + 108, ctx.r31.u32);
-	// mr r28,r5
-	ctx.r28.u64 = ctx.r5.u64;
-	// stw r31,112(r1)
-	PPC_STORE_U32(ctx.r1.u32 + 112, ctx.r31.u32);
-	// mr r9,r31
-	ctx.r9.u64 = ctx.r31.u64;
-	// mtctr r10
-	ctr.u64 = ctx.r10.u64;
-loc_82F4DE60:
-	// stwu r9,4(r11)
-	ea = 4 + ctx.r11.u32;
-	PPC_STORE_U32(ea, ctx.r9.u32);
-	ctx.r11.u32 = ea;
-	// bdnz 0x82f4de60
-	--ctr.u64;
-	if (ctr.u32 != 0) goto loc_82F4DE60;
-	// li r10,8
-	ctx.r10.s64 = 8;
-	// addi r11,r1,268
-	ctx.r11.s64 = ctx.r1.s64 + 268;
-	// mr r9,r31
-	ctx.r9.u64 = ctx.r31.u64;
-	// mtctr r10
-	ctr.u64 = ctx.r10.u64;
-loc_82F4DE78:
-	// stwu r9,4(r11)
-	ea = 4 + ctx.r11.u32;
-	PPC_STORE_U32(ea, ctx.r9.u32);
-	ctx.r11.u32 = ea;
-	// bdnz 0x82f4de78
-	--ctr.u64;
-	if (ctr.u32 != 0) goto loc_82F4DE78;
-	// li r10,8
-	ctx.r10.s64 = 8;
-	// stw r31,304(r1)
-	PPC_STORE_U32(ctx.r1.u32 + 304, ctx.r31.u32);
-	// addi r11,r1,308
-	ctx.r11.s64 = ctx.r1.s64 + 308;
-	// stw r31,308(r1)
-	PPC_STORE_U32(ctx.r1.u32 + 308, ctx.r31.u32);
-	// mr r9,r31
-	ctx.r9.u64 = ctx.r31.u64;
-	// mtctr r10
-	ctr.u64 = ctx.r10.u64;
-loc_82F4DE98:
-	// stwu r9,4(r11)
-	ea = 4 + ctx.r11.u32;
-	PPC_STORE_U32(ea, ctx.r9.u32);
-	ctx.r11.u32 = ea;
-	// bdnz 0x82f4de98
-	--ctr.u64;
-	if (ctr.u32 != 0) goto loc_82F4DE98;
-	// li r10,8
-	ctx.r10.s64 = 8;
-	// addi r11,r1,340
-	ctx.r11.s64 = ctx.r1.s64 + 340;
-	// mr r9,r31
-	ctx.r9.u64 = ctx.r31.u64;
-	// mtctr r10
-	ctr.u64 = ctx.r10.u64;
-loc_82F4DEB0:
-	// stwu r9,4(r11)
-	ea = 4 + ctx.r11.u32;
-	PPC_STORE_U32(ea, ctx.r9.u32);
-	ctx.r11.u32 = ea;
-	// bdnz 0x82f4deb0
-	--ctr.u64;
-	if (ctr.u32 != 0) goto loc_82F4DEB0;
-	// li r10,8
-	ctx.r10.s64 = 8;
-	// addi r11,r1,376
-	ctx.r11.s64 = ctx.r1.s64 + 376;
-	// stw r31,376(r1)
-	PPC_STORE_U32(ctx.r1.u32 + 376, ctx.r31.u32);
-	// mr r9,r31
-	ctx.r9.u64 = ctx.r31.u64;
-	// mtctr r10
-	ctr.u64 = ctx.r10.u64;
-loc_82F4DECC:
-	// stwu r9,4(r11)
-	ea = 4 + ctx.r11.u32;
-	PPC_STORE_U32(ea, ctx.r9.u32);
-	ctx.r11.u32 = ea;
-	// bdnz 0x82f4decc
-	--ctr.u64;
-	if (ctr.u32 != 0) goto loc_82F4DECC;
-	// addi r5,r1,96
-	ctx.r5.s64 = ctx.r1.s64 + 96;
-	// lwz r4,8(r28)
-	ctx.r4.u64 = PPC_LOAD_U32(ctx.r28.u32 + 8);
-	// mr r3,r29
-	ctx.r3.u64 = ctx.r29.u64;
-	// bl 0x82f48f60
-	ctx.lr = 0x82F4DEE4;
-	sub_82F48F60(ctx, base);
-	// cmpwi cr6,r3,0
-	cr6.compare<int32_t>(ctx.r3.s32, 0, xer);
-	// bne cr6,0x82f4df10
-	if (!cr6.eq) goto loc_82F4DF10;
-	// lis r11,-32245
-	ctx.r11.s64 = -2113208320;
-	// lwz r5,8(r28)
-	ctx.r5.u64 = PPC_LOAD_U32(ctx.r28.u32 + 8);
-	// addi r4,r11,32148
-	ctx.r4.s64 = ctx.r11.s64 + 32148;
-	// bl 0x82f68e18
-	ctx.lr = 0x82F4DEFC;
-	sub_82F68E18(ctx, base);
-	// mr r3,r30
-	ctx.r3.u64 = ctx.r30.u64;
-	// bl 0x82f4dc58
-	ctx.lr = 0x82F4DF04;
-	sub_82F4DC58(ctx, base);
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// addi r1,r1,496
-	ctx.r1.s64 = ctx.r1.s64 + 496;
-	// b 0x82a0fbb8
-	__restgprlr_28(ctx, base);
-	return;
-loc_82F4DF10:
-	// lwz r11,108(r1)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r1.u32 + 108);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// bne cr6,0x82f4df44
-	if (!cr6.eq) goto loc_82F4DF44;
-	// lis r11,-32245
-	ctx.r11.s64 = -2113208320;
-	// lwz r5,8(r28)
-	ctx.r5.u64 = PPC_LOAD_U32(ctx.r28.u32 + 8);
-	// li r3,1
-	ctx.r3.s64 = 1;
-	// addi r4,r11,32100
-	ctx.r4.s64 = ctx.r11.s64 + 32100;
-	// bl 0x82f68e18
-	ctx.lr = 0x82F4DF30;
-	sub_82F68E18(ctx, base);
-	// mr r3,r30
-	ctx.r3.u64 = ctx.r30.u64;
-	// bl 0x82f4dc58
-	ctx.lr = 0x82F4DF38;
-	sub_82F4DC58(ctx, base);
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// addi r1,r1,496
-	ctx.r1.s64 = ctx.r1.s64 + 496;
-	// b 0x82a0fbb8
-	__restgprlr_28(ctx, base);
-	return;
-loc_82F4DF44:
-	// lwz r11,4(r30)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r30.u32 + 4);
-	// addi r10,r1,96
-	ctx.r10.s64 = ctx.r1.s64 + 96;
-	// stw r29,84(r1)
-	PPC_STORE_U32(ctx.r1.u32 + 84, ctx.r29.u32);
-	// addi r3,r1,80
-	ctx.r3.s64 = ctx.r1.s64 + 80;
-	// stw r10,88(r1)
-	PPC_STORE_U32(ctx.r1.u32 + 88, ctx.r10.u32);
-	// stw r31,92(r1)
-	PPC_STORE_U32(ctx.r1.u32 + 92, ctx.r31.u32);
-	// stw r11,80(r1)
-	PPC_STORE_U32(ctx.r1.u32 + 80, ctx.r11.u32);
-	// bl 0x82f5a910
-	ctx.lr = 0x82F4DF64;
-	sub_82F5A910(ctx, base);
-	// stw r3,48(r30)
-	PPC_STORE_U32(ctx.r30.u32 + 48, ctx.r3.u32);
-	// cmplwi cr6,r3,0
-	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
-	// bne cr6,0x82f4df90
-	if (!cr6.eq) goto loc_82F4DF90;
-	// lis r11,-32245
-	ctx.r11.s64 = -2113208320;
-	// addi r4,r11,32064
-	ctx.r4.s64 = ctx.r11.s64 + 32064;
-	// bl 0x82f68e08
-	ctx.lr = 0x82F4DF7C;
-	sub_82F68E08(ctx, base);
-	// mr r3,r30
-	ctx.r3.u64 = ctx.r30.u64;
-	// bl 0x82f4dc58
-	ctx.lr = 0x82F4DF84;
-	sub_82F4DC58(ctx, base);
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// addi r1,r1,496
-	ctx.r1.s64 = ctx.r1.s64 + 496;
-	// b 0x82a0fbb8
-	__restgprlr_28(ctx, base);
-	return;
-loc_82F4DF90:
-	// li r9,5
-	ctx.r9.s64 = 5;
-	// stw r29,44(r30)
-	PPC_STORE_U32(ctx.r30.u32 + 44, ctx.r29.u32);
-	// addi r10,r30,20
-	ctx.r10.s64 = ctx.r30.s64 + 20;
-	// addi r11,r28,-4
-	ctx.r11.s64 = ctx.r28.s64 + -4;
-	// mtctr r9
-	ctr.u64 = ctx.r9.u64;
-loc_82F4DFA4:
-	// lwzu r9,4(r11)
-	ea = 4 + ctx.r11.u32;
-	ctx.r9.u64 = PPC_LOAD_U32(ea);
-	ctx.r11.u32 = ea;
-	// stwu r9,4(r10)
-	ea = 4 + ctx.r10.u32;
-	PPC_STORE_U32(ea, ctx.r9.u32);
-	ctx.r10.u32 = ea;
-	// bdnz 0x82f4dfa4
-	--ctr.u64;
-	if (ctr.u32 != 0) goto loc_82F4DFA4;
-	// lwz r11,0(r29)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r29.u32 + 0);
-	// mr r3,r29
-	ctx.r3.u64 = ctx.r29.u64;
-	// lwz r10,176(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 176);
-	// mtctr r10
-	ctr.u64 = ctx.r10.u64;
-	// bctrl 
-	ctx.lr = 0x82F4DFC4;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-	// li r3,1
-	ctx.r3.s64 = 1;
-	// addi r1,r1,496
-	ctx.r1.s64 = ctx.r1.s64 + 496;
-	// b 0x82a0fbb8
-	__restgprlr_28(ctx, base);
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4DFD0"))) PPC_WEAK_FUNC(sub_82F4DFD0);
-PPC_FUNC_IMPL(__imp__sub_82F4DFD0) {
-	PPC_FUNC_PROLOGUE();
-	PPCXERRegister xer{};
-	PPCCRRegister cr6{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// stw r12,-8(r1)
-	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
-	// std r31,-16(r1)
-	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
-	// stwu r1,-96(r1)
-	ea = -96 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// lis r11,-32245
-	ctx.r11.s64 = -2113208320;
-	// clrlwi r10,r4,31
-	ctx.r10.u64 = ctx.r4.u32 & 0x1;
-	// addi r9,r11,31992
-	ctx.r9.s64 = ctx.r11.s64 + 31992;
-	// mr r31,r3
-	ctx.r31.u64 = ctx.r3.u64;
-	// cmplwi cr6,r10,0
-	cr6.compare<uint32_t>(ctx.r10.u32, 0, xer);
-	// stw r9,0(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 0, ctx.r9.u32);
-	// beq cr6,0x82f4e008
-	if (cr6.eq) goto loc_82F4E008;
-	// li r4,60
-	ctx.r4.s64 = 60;
-	// bl 0x82f69f18
-	ctx.lr = 0x82F4E004;
-	sub_82F69F18(ctx, base);
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-loc_82F4E008:
-	// addi r1,r1,96
-	ctx.r1.s64 = ctx.r1.s64 + 96;
-	// lwz r12,-8(r1)
-	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
-	// mtlr r12
-	ctx.lr = ctx.r12.u64;
-	// ld r31,-16(r1)
-	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4E01C"))) PPC_WEAK_FUNC(sub_82F4E01C);
-PPC_FUNC_IMPL(__imp__sub_82F4E01C) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4E020"))) PPC_WEAK_FUNC(sub_82F4E020);
-PPC_FUNC_IMPL(__imp__sub_82F4E020) {
-	PPC_FUNC_PROLOGUE();
-	PPCRegister ctr{};
-	PPCXERRegister xer{};
-	PPCCRRegister cr6{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// bl 0x82a0fb60
-	ctx.lr = 0x82F4E028;
-	__savegprlr_26(ctx, base);
-	// stwu r1,-144(r1)
-	ea = -144 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// li r30,0
-	ctx.r30.s64 = 0;
-	// mr r27,r5
-	ctx.r27.u64 = ctx.r5.u64;
-	// stw r30,0(r7)
-	PPC_STORE_U32(ctx.r7.u32 + 0, ctx.r30.u32);
-	// lis r11,-32245
-	ctx.r11.s64 = -2113208320;
-	// mr r5,r4
-	ctx.r5.u64 = ctx.r4.u64;
-	// mr r29,r3
-	ctx.r29.u64 = ctx.r3.u64;
-	// mr r26,r6
-	ctx.r26.u64 = ctx.r6.u64;
-	// mr r28,r7
-	ctx.r28.u64 = ctx.r7.u64;
-	// mr r4,r3
-	ctx.r4.u64 = ctx.r3.u64;
-	// addi r6,r11,32188
-	ctx.r6.s64 = ctx.r11.s64 + 32188;
-	// li r7,4
-	ctx.r7.s64 = 4;
-	// li r3,60
-	ctx.r3.s64 = 60;
-	// bl 0x82f69eb0
-	ctx.lr = 0x82F4E060;
-	sub_82F69EB0(ctx, base);
-	// mr r31,r3
-	ctx.r31.u64 = ctx.r3.u64;
-	// cmplwi cr6,r3,0
-	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
-	// beq cr6,0x82f4e0ec
-	if (cr6.eq) goto loc_82F4E0EC;
-	// lis r11,-32245
-	ctx.r11.s64 = -2113208320;
-	// stw r29,4(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 4, ctx.r29.u32);
-	// stw r30,8(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 8, ctx.r30.u32);
-	// li r10,1
-	ctx.r10.s64 = 1;
-	// addi r9,r11,32000
-	ctx.r9.s64 = ctx.r11.s64 + 32000;
-	// stw r30,12(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 12, ctx.r30.u32);
-	// stw r30,16(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 16, ctx.r30.u32);
-	// mr r5,r26
-	ctx.r5.u64 = ctx.r26.u64;
-	// stw r30,20(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 20, ctx.r30.u32);
-	// mr r4,r27
-	ctx.r4.u64 = ctx.r27.u64;
-	// stw r9,0(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 0, ctx.r9.u32);
-	// stw r30,24(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 24, ctx.r30.u32);
-	// stw r30,28(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 28, ctx.r30.u32);
-	// stw r30,32(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 32, ctx.r30.u32);
-	// stw r30,36(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 36, ctx.r30.u32);
-	// stb r30,40(r3)
-	PPC_STORE_U8(ctx.r3.u32 + 40, ctx.r30.u8);
-	// stw r30,44(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 44, ctx.r30.u32);
-	// stw r30,48(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 48, ctx.r30.u32);
-	// stw r10,52(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 52, ctx.r10.u32);
-	// stw r30,56(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 56, ctx.r30.u32);
-	// bl 0x82f4de28
-	ctx.lr = 0x82F4E0C0;
-	sub_82F4DE28(ctx, base);
-	// cmpwi cr6,r3,0
-	cr6.compare<int32_t>(ctx.r3.s32, 0, xer);
-	// bne cr6,0x82f4e114
-	if (!cr6.eq) goto loc_82F4E114;
-	// lwz r11,0(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
-	// li r4,1
-	ctx.r4.s64 = 1;
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// lwz r10,4(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
-	// mtctr r10
-	ctr.u64 = ctx.r10.u64;
-	// bctrl 
-	ctx.lr = 0x82F4E0E0;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// addi r1,r1,144
-	ctx.r1.s64 = ctx.r1.s64 + 144;
-	// b 0x82a0fbb0
-	__restgprlr_26(ctx, base);
-	return;
-loc_82F4E0EC:
-	// li r11,-3
-	ctx.r11.s64 = -3;
-	// lis r10,-32245
-	ctx.r10.s64 = -2113208320;
-	// stw r11,0(r28)
-	PPC_STORE_U32(ctx.r28.u32 + 0, ctx.r11.u32);
-	// li r5,-3
-	ctx.r5.s64 = -3;
-	// addi r4,r10,32196
-	ctx.r4.s64 = ctx.r10.s64 + 32196;
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// bl 0x82f68e30
-	ctx.lr = 0x82F4E108;
-	sub_82F68E30(ctx, base);
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// addi r1,r1,144
-	ctx.r1.s64 = ctx.r1.s64 + 144;
-	// b 0x82a0fbb0
-	__restgprlr_26(ctx, base);
-	return;
-loc_82F4E114:
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// addi r1,r1,144
-	ctx.r1.s64 = ctx.r1.s64 + 144;
-	// b 0x82a0fbb0
-	__restgprlr_26(ctx, base);
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4E120"))) PPC_WEAK_FUNC(sub_82F4E120);
-PPC_FUNC_IMPL(__imp__sub_82F4E120) {
-	PPC_FUNC_PROLOGUE();
-	// lis r11,-32245
-	ctx.r11.s64 = -2113208320;
-	// addi r10,r11,26280
-	ctx.r10.s64 = ctx.r11.s64 + 26280;
-	// stw r10,0(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 0, ctx.r10.u32);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4E130"))) PPC_WEAK_FUNC(sub_82F4E130);
-PPC_FUNC_IMPL(__imp__sub_82F4E130) {
-	PPC_FUNC_PROLOGUE();
-	PPCXERRegister xer{};
-	PPCCRRegister cr6{};
-	// lwz r11,16(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 16);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4e14c
-	if (cr6.eq) goto loc_82F4E14C;
-loc_82F4E13C:
-	// lwz r3,16(r3)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r3.u32 + 16);
-	// lwz r11,16(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 16);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// bne cr6,0x82f4e13c
-	if (!cr6.eq) goto loc_82F4E13C;
-loc_82F4E14C:
-	// lwz r11,8(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 8);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4e15c
-	if (cr6.eq) goto loc_82F4E15C;
-	// stw r11,4(r4)
-	PPC_STORE_U32(ctx.r4.u32 + 4, ctx.r11.u32);
-loc_82F4E15C:
-	// stw r4,8(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 8, ctx.r4.u32);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4E164"))) PPC_WEAK_FUNC(sub_82F4E164);
-PPC_FUNC_IMPL(__imp__sub_82F4E164) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4E168"))) PPC_WEAK_FUNC(sub_82F4E168);
-PPC_FUNC_IMPL(__imp__sub_82F4E168) {
-	PPC_FUNC_PROLOGUE();
-	PPCXERRegister xer{};
-	PPCCRRegister cr6{};
-	// cmplwi cr6,r4,0
-	cr6.compare<uint32_t>(ctx.r4.u32, 0, xer);
-	// beqlr cr6
-	if (cr6.eq) return;
-loc_82F4E170:
-	// lwz r11,16(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 16);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4e184
-	if (cr6.eq) goto loc_82F4E184;
-	// mr r3,r11
-	ctx.r3.u64 = ctx.r11.u64;
-	// b 0x82f4e170
-	goto loc_82F4E170;
-loc_82F4E184:
-	// lwz r11,8(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 8);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beqlr cr6
-	if (cr6.eq) return;
-	// cmplw cr6,r11,r4
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r4.u32, xer);
-	// bne cr6,0x82f4e1a4
-	if (!cr6.eq) goto loc_82F4E1A4;
-	// lwz r11,4(r11)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
-	// stw r11,8(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 8, ctx.r11.u32);
-	// blr 
-	return;
-loc_82F4E1A4:
-	// addi r11,r11,4
-	ctx.r11.s64 = ctx.r11.s64 + 4;
-	// lwz r10,0(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 0);
-	// cmplw cr6,r10,r4
-	cr6.compare<uint32_t>(ctx.r10.u32, ctx.r4.u32, xer);
-	// beq cr6,0x82f4e1c8
-	if (cr6.eq) goto loc_82F4E1C8;
-loc_82F4E1B4:
-	// lwz r11,0(r11)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r11.u32 + 0);
-	// addi r11,r11,4
-	ctx.r11.s64 = ctx.r11.s64 + 4;
-	// lwz r10,0(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 0);
-	// cmplw cr6,r10,r4
-	cr6.compare<uint32_t>(ctx.r10.u32, ctx.r4.u32, xer);
-	// bne cr6,0x82f4e1b4
-	if (!cr6.eq) goto loc_82F4E1B4;
-loc_82F4E1C8:
-	// lwz r10,4(r4)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r4.u32 + 4);
-	// stw r10,0(r11)
-	PPC_STORE_U32(ctx.r11.u32 + 0, ctx.r10.u32);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4E1D4"))) PPC_WEAK_FUNC(sub_82F4E1D4);
-PPC_FUNC_IMPL(__imp__sub_82F4E1D4) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4E1D8"))) PPC_WEAK_FUNC(sub_82F4E1D8);
-PPC_FUNC_IMPL(__imp__sub_82F4E1D8) {
-	PPC_FUNC_PROLOGUE();
-	PPCXERRegister xer{};
-	PPCCRRegister cr6{};
-	// lwz r11,20(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 20);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4e1f4
-	if (cr6.eq) goto loc_82F4E1F4;
-loc_82F4E1E4:
-	// lwz r3,20(r3)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r3.u32 + 20);
-	// lwz r11,20(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 20);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// bne cr6,0x82f4e1e4
-	if (!cr6.eq) goto loc_82F4E1E4;
-loc_82F4E1F4:
-	// lwz r11,12(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 12);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4e204
-	if (cr6.eq) goto loc_82F4E204;
-	// stw r11,8(r4)
-	PPC_STORE_U32(ctx.r4.u32 + 8, ctx.r11.u32);
-loc_82F4E204:
-	// stw r4,12(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 12, ctx.r4.u32);
-	// stw r3,0(r4)
-	PPC_STORE_U32(ctx.r4.u32 + 0, ctx.r3.u32);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4E210"))) PPC_WEAK_FUNC(sub_82F4E210);
-PPC_FUNC_IMPL(__imp__sub_82F4E210) {
-	PPC_FUNC_PROLOGUE();
-	PPCXERRegister xer{};
-	PPCCRRegister cr6{};
-	// cmplwi cr6,r4,0
-	cr6.compare<uint32_t>(ctx.r4.u32, 0, xer);
-	// beqlr cr6
-	if (cr6.eq) return;
-loc_82F4E218:
-	// lwz r11,20(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 20);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4e22c
-	if (cr6.eq) goto loc_82F4E22C;
-	// mr r3,r11
-	ctx.r3.u64 = ctx.r11.u64;
-	// b 0x82f4e218
-	goto loc_82F4E218;
-loc_82F4E22C:
-	// lwz r11,12(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 12);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beqlr cr6
-	if (cr6.eq) return;
-	// cmplw cr6,r11,r4
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r4.u32, xer);
-	// bne cr6,0x82f4e24c
-	if (!cr6.eq) goto loc_82F4E24C;
-	// lwz r11,8(r11)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r11.u32 + 8);
-	// stw r11,12(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 12, ctx.r11.u32);
-	// blr 
-	return;
-loc_82F4E24C:
-	// addi r11,r11,8
-	ctx.r11.s64 = ctx.r11.s64 + 8;
-	// lwz r10,0(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 0);
-	// cmplw cr6,r10,r4
-	cr6.compare<uint32_t>(ctx.r10.u32, ctx.r4.u32, xer);
-	// beq cr6,0x82f4e270
-	if (cr6.eq) goto loc_82F4E270;
-loc_82F4E25C:
-	// lwz r11,0(r11)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r11.u32 + 0);
-	// addi r11,r11,8
-	ctx.r11.s64 = ctx.r11.s64 + 8;
-	// lwz r10,0(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 0);
-	// cmplw cr6,r10,r4
-	cr6.compare<uint32_t>(ctx.r10.u32, ctx.r4.u32, xer);
-	// bne cr6,0x82f4e25c
-	if (!cr6.eq) goto loc_82F4E25C;
-loc_82F4E270:
-	// lwz r10,8(r4)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r4.u32 + 8);
-	// stw r10,0(r11)
-	PPC_STORE_U32(ctx.r11.u32 + 0, ctx.r10.u32);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4E27C"))) PPC_WEAK_FUNC(sub_82F4E27C);
-PPC_FUNC_IMPL(__imp__sub_82F4E27C) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4E280"))) PPC_WEAK_FUNC(sub_82F4E280);
-PPC_FUNC_IMPL(__imp__sub_82F4E280) {
-	PPC_FUNC_PROLOGUE();
-	PPCXERRegister xer{};
-	PPCCRRegister cr6{};
-	// mr r10,r3
-	ctx.r10.u64 = ctx.r3.u64;
-	// lwz r11,20(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 20);
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// lwz r10,12(r10)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r10.u32 + 12);
-	// beq cr6,0x82f4e2a8
-	if (cr6.eq) goto loc_82F4E2A8;
-loc_82F4E298:
-	// lwz r10,12(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 12);
-	// lwz r11,20(r11)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r11.u32 + 20);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// bne cr6,0x82f4e298
-	if (!cr6.eq) goto loc_82F4E298;
-loc_82F4E2A8:
-	// cmplwi cr6,r10,0
-	cr6.compare<uint32_t>(ctx.r10.u32, 0, xer);
-	// beqlr cr6
-	if (cr6.eq) return;
-loc_82F4E2B0:
-	// lwz r10,8(r10)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r10.u32 + 8);
-	// addi r3,r3,1
-	ctx.r3.s64 = ctx.r3.s64 + 1;
-	// cmplwi cr6,r10,0
-	cr6.compare<uint32_t>(ctx.r10.u32, 0, xer);
-	// bne cr6,0x82f4e2b0
-	if (!cr6.eq) goto loc_82F4E2B0;
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4E2C4"))) PPC_WEAK_FUNC(sub_82F4E2C4);
-PPC_FUNC_IMPL(__imp__sub_82F4E2C4) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4E2C8"))) PPC_WEAK_FUNC(sub_82F4E2C8);
-PPC_FUNC_IMPL(__imp__sub_82F4E2C8) {
-	PPC_FUNC_PROLOGUE();
-	PPCXERRegister xer{};
-	PPCCRRegister cr6{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// stw r12,-8(r1)
-	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
-	// std r30,-24(r1)
-	PPC_STORE_U64(ctx.r1.u32 + -24, ctx.r30.u64);
-	// std r31,-16(r1)
-	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
-	// stwu r1,-112(r1)
-	ea = -112 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// mr r31,r3
-	ctx.r31.u64 = ctx.r3.u64;
-	// mr r30,r4
-	ctx.r30.u64 = ctx.r4.u64;
-	// cmplwi cr6,r4,0
-	cr6.compare<uint32_t>(ctx.r4.u32, 0, xer);
-	// bne cr6,0x82f4e2f4
-	if (!cr6.eq) goto loc_82F4E2F4;
-loc_82F4E2EC:
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// b 0x82f4e36c
-	goto loc_82F4E36C;
-loc_82F4E2F4:
-	// lis r11,-32236
-	ctx.r11.s64 = -2112618496;
-	// lwz r3,24(r31)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 24);
-	// li r4,8
-	ctx.r4.s64 = 8;
-	// addi r5,r11,-31824
-	ctx.r5.s64 = ctx.r11.s64 + -31824;
-	// bl 0x82f40338
-	ctx.lr = 0x82F4E308;
-	sub_82F40338(ctx, base);
-	// mr r4,r3
-	ctx.r4.u64 = ctx.r3.u64;
-	// cmplwi cr6,r3,0
-	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
-	// beq cr6,0x82f4e2ec
-	if (cr6.eq) goto loc_82F4E2EC;
-	// lwz r3,20(r31)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 20);
-	// cmplwi cr6,r3,0
-	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
-	// beq cr6,0x82f4e328
-	if (cr6.eq) goto loc_82F4E328;
-	// bl 0x82f4e1d8
-	ctx.lr = 0x82F4E324;
-	sub_82F4E1D8(ctx, base);
-	// b 0x82f4e340
-	goto loc_82F4E340;
-loc_82F4E328:
-	// lwz r11,12(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 12);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4e338
-	if (cr6.eq) goto loc_82F4E338;
-	// stw r11,8(r4)
-	PPC_STORE_U32(ctx.r4.u32 + 8, ctx.r11.u32);
-loc_82F4E338:
-	// stw r4,12(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 12, ctx.r4.u32);
-	// stw r31,0(r4)
-	PPC_STORE_U32(ctx.r4.u32 + 0, ctx.r31.u32);
-loc_82F4E340:
-	// lwz r3,16(r30)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r30.u32 + 16);
-	// cmplwi cr6,r3,0
-	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
-	// beq cr6,0x82f4e354
-	if (cr6.eq) goto loc_82F4E354;
-	// bl 0x82f4e130
-	ctx.lr = 0x82F4E350;
-	sub_82F4E130(ctx, base);
-	// b 0x82f4e368
-	goto loc_82F4E368;
-loc_82F4E354:
-	// lwz r11,8(r30)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r30.u32 + 8);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4e364
-	if (cr6.eq) goto loc_82F4E364;
-	// stw r11,4(r4)
-	PPC_STORE_U32(ctx.r4.u32 + 4, ctx.r11.u32);
-loc_82F4E364:
-	// stw r4,8(r30)
-	PPC_STORE_U32(ctx.r30.u32 + 8, ctx.r4.u32);
-loc_82F4E368:
-	// mr r3,r4
-	ctx.r3.u64 = ctx.r4.u64;
-loc_82F4E36C:
-	// addi r1,r1,112
-	ctx.r1.s64 = ctx.r1.s64 + 112;
-	// lwz r12,-8(r1)
-	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
-	// mtlr r12
-	ctx.lr = ctx.r12.u64;
-	// ld r30,-24(r1)
-	ctx.r30.u64 = PPC_LOAD_U64(ctx.r1.u32 + -24);
-	// ld r31,-16(r1)
-	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4E384"))) PPC_WEAK_FUNC(sub_82F4E384);
-PPC_FUNC_IMPL(__imp__sub_82F4E384) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4E388"))) PPC_WEAK_FUNC(sub_82F4E388);
-PPC_FUNC_IMPL(__imp__sub_82F4E388) {
-	PPC_FUNC_PROLOGUE();
-	PPCXERRegister xer{};
-	PPCCRRegister cr6{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// stw r12,-8(r1)
-	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
-	// stwu r1,-96(r1)
-	ea = -96 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// mr r9,r4
-	ctx.r9.u64 = ctx.r4.u64;
-	// cmplwi cr6,r5,0
-	cr6.compare<uint32_t>(ctx.r5.u32, 0, xer);
-	// beq cr6,0x82f4e3c4
-	if (cr6.eq) goto loc_82F4E3C4;
-	// mr r4,r5
-	ctx.r4.u64 = ctx.r5.u64;
-	// bl 0x82f4e210
-	ctx.lr = 0x82F4E3A8;
-	sub_82F4E210(ctx, base);
-	// cmplwi cr6,r9,0
-	cr6.compare<uint32_t>(ctx.r9.u32, 0, xer);
-	// beq cr6,0x82f4e3b8
-	if (cr6.eq) goto loc_82F4E3B8;
-	// mr r3,r9
-	ctx.r3.u64 = ctx.r9.u64;
-	// bl 0x82f4e168
-	ctx.lr = 0x82F4E3B8;
-	sub_82F4E168(ctx, base);
-loc_82F4E3B8:
-	// li r4,12
-	ctx.r4.s64 = 12;
-	// mr r3,r5
-	ctx.r3.u64 = ctx.r5.u64;
-	// bl 0x82f69f18
-	ctx.lr = 0x82F4E3C4;
-	sub_82F69F18(ctx, base);
-loc_82F4E3C4:
-	// addi r1,r1,96
-	ctx.r1.s64 = ctx.r1.s64 + 96;
-	// lwz r12,-8(r1)
-	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
-	// mtlr r12
-	ctx.lr = ctx.r12.u64;
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4E3D4"))) PPC_WEAK_FUNC(sub_82F4E3D4);
-PPC_FUNC_IMPL(__imp__sub_82F4E3D4) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4E3D8"))) PPC_WEAK_FUNC(sub_82F4E3D8);
-PPC_FUNC_IMPL(__imp__sub_82F4E3D8) {
-	PPC_FUNC_PROLOGUE();
-	// lis r11,-32245
-	ctx.r11.s64 = -2113208320;
-	// lis r10,-31944
-	ctx.r10.s64 = -2093481984;
-	// addi r9,r11,32216
-	ctx.r9.s64 = ctx.r11.s64 + 32216;
-	// lis r8,-32245
-	ctx.r8.s64 = -2113208320;
-	// addi r3,r8,32316
-	ctx.r3.s64 = ctx.r8.s64 + 32316;
-	// stw r9,-23484(r10)
-	PPC_STORE_U32(ctx.r10.u32 + -23484, ctx.r9.u32);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4E3F4"))) PPC_WEAK_FUNC(sub_82F4E3F4);
-PPC_FUNC_IMPL(__imp__sub_82F4E3F4) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4E3F8"))) PPC_WEAK_FUNC(sub_82F4E3F8);
-PPC_FUNC_IMPL(__imp__sub_82F4E3F8) {
-	PPC_FUNC_PROLOGUE();
-	PPCXERRegister xer{};
-	PPCCRRegister cr0{};
-	PPCCRRegister cr6{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// bl 0x82a0fb60
-	ctx.lr = 0x82F4E400;
-	__savegprlr_26(ctx, base);
-	// stfd f31,-64(r1)
-	ctx.fpscr.disableFlushMode();
-	PPC_STORE_U64(ctx.r1.u32 + -64, ctx.f31.u64);
-	// stwu r1,-176(r1)
-	ea = -176 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// mr r31,r5
-	ctx.r31.u64 = ctx.r5.u64;
-	// addi r11,r4,1
-	ctx.r11.s64 = ctx.r4.s64 + 1;
-	// mr r29,r3
-	ctx.r29.u64 = ctx.r3.u64;
-	// mr r26,r4
-	ctx.r26.u64 = ctx.r4.u64;
-	// li r4,0
-	ctx.r4.s64 = 0;
-	// rlwinm r5,r11,4,0,27
-	ctx.r5.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 4) & 0xFFFFFFF0;
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// bl 0x82a0fbe0
-	ctx.lr = 0x82F4E428;
-	sub_82A0FBE0(ctx, base);
-	// lis r10,-32256
-	ctx.r10.s64 = -2113929216;
-	// lis r9,-32256
-	ctx.r9.s64 = -2113929216;
-	// li r28,1
-	ctx.r28.s64 = 1;
-	// cmplwi cr6,r26,1
-	cr6.compare<uint32_t>(ctx.r26.u32, 1, xer);
-	// lfd f0,4960(r10)
-	ctx.fpscr.disableFlushMode();
-	ctx.f0.u64 = PPC_LOAD_U64(ctx.r10.u32 + 4960);
-	// lfd f13,5088(r9)
-	ctx.f13.u64 = PPC_LOAD_U64(ctx.r9.u32 + 5088);
-	// stfd f0,0(r31)
-	PPC_STORE_U64(ctx.r31.u32 + 0, ctx.f0.u64);
-	// stfd f13,8(r31)
-	PPC_STORE_U64(ctx.r31.u32 + 8, ctx.f13.u64);
-	// blt cr6,0x82f4e4b8
-	if (cr6.lt) goto loc_82F4E4B8;
-	// lis r11,-32256
-	ctx.r11.s64 = -2113929216;
-	// addi r27,r31,16
-	ctx.r27.s64 = ctx.r31.s64 + 16;
-	// lfd f31,5472(r11)
-	ctx.f31.u64 = PPC_LOAD_U64(ctx.r11.u32 + 5472);
-loc_82F4E458:
-	// mr r30,r28
-	ctx.r30.u64 = ctx.r28.u64;
-	// cmplwi cr6,r28,0
-	cr6.compare<uint32_t>(ctx.r28.u32, 0, xer);
-	// beq cr6,0x82f4e4a4
-	if (cr6.eq) goto loc_82F4E4A4;
-	// mr r31,r27
-	ctx.r31.u64 = ctx.r27.u64;
-loc_82F4E468:
-	// mr r4,r29
-	ctx.r4.u64 = ctx.r29.u64;
-	// fmr f1,f31
-	ctx.fpscr.disableFlushMode();
-	ctx.f1.f64 = ctx.f31.f64;
-	// addi r3,r1,80
-	ctx.r3.s64 = ctx.r1.s64 + 80;
-	// bl 0x82f5ae28
-	ctx.lr = 0x82F4E478;
-	sub_82F5AE28(ctx, base);
-	// addi r5,r1,80
-	ctx.r5.s64 = ctx.r1.s64 + 80;
-	// addi r4,r31,-16
-	ctx.r4.s64 = ctx.r31.s64 + -16;
-	// addi r3,r1,96
-	ctx.r3.s64 = ctx.r1.s64 + 96;
-	// bl 0x82f5ad88
-	ctx.lr = 0x82F4E488;
-	sub_82F5AD88(ctx, base);
-	// addi r5,r1,96
-	ctx.r5.s64 = ctx.r1.s64 + 96;
-	// mr r4,r31
-	ctx.r4.u64 = ctx.r31.u64;
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// bl 0x82f5ad50
-	ctx.lr = 0x82F4E498;
-	sub_82F5AD50(ctx, base);
-	// addic. r30,r30,-1
-	xer.ca = ctx.r30.u32 > 0;
-	ctx.r30.s64 = ctx.r30.s64 + -1;
-	cr0.compare<int32_t>(ctx.r30.s32, 0, xer);
-	// addi r31,r31,-16
-	ctx.r31.s64 = ctx.r31.s64 + -16;
-	// bne 0x82f4e468
-	if (!cr0.eq) goto loc_82F4E468;
-loc_82F4E4A4:
-	// addi r28,r28,1
-	ctx.r28.s64 = ctx.r28.s64 + 1;
-	// addi r29,r29,16
-	ctx.r29.s64 = ctx.r29.s64 + 16;
-	// addi r27,r27,16
-	ctx.r27.s64 = ctx.r27.s64 + 16;
-	// cmplw cr6,r28,r26
-	cr6.compare<uint32_t>(ctx.r28.u32, ctx.r26.u32, xer);
-	// ble cr6,0x82f4e458
-	if (!cr6.gt) goto loc_82F4E458;
-loc_82F4E4B8:
-	// addi r1,r1,176
-	ctx.r1.s64 = ctx.r1.s64 + 176;
-	// lfd f31,-64(r1)
-	ctx.fpscr.disableFlushMode();
-	ctx.f31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -64);
-	// b 0x82a0fbb0
-	__restgprlr_26(ctx, base);
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4E4C4"))) PPC_WEAK_FUNC(sub_82F4E4C4);
-PPC_FUNC_IMPL(__imp__sub_82F4E4C4) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4E4C8"))) PPC_WEAK_FUNC(sub_82F4E4C8);
-PPC_FUNC_IMPL(__imp__sub_82F4E4C8) {
-	PPC_FUNC_PROLOGUE();
-	PPCRegister ctr{};
-	PPCXERRegister xer{};
-	PPCCRRegister cr0{};
-	PPCCRRegister cr6{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// bl 0x82a0fb58
-	ctx.lr = 0x82F4E4D0;
-	__savegprlr_24(ctx, base);
-	// stfd f31,-80(r1)
-	ctx.fpscr.disableFlushMode();
-	PPC_STORE_U64(ctx.r1.u32 + -80, ctx.f31.u64);
-	// stwu r1,-336(r1)
-	ea = -336 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// mr r29,r3
-	ctx.r29.u64 = ctx.r3.u64;
-	// mr r31,r4
-	ctx.r31.u64 = ctx.r4.u64;
-	// mr r26,r5
-	ctx.r26.u64 = ctx.r5.u64;
-	// mr r25,r6
-	ctx.r25.u64 = ctx.r6.u64;
-	// mr r30,r7
-	ctx.r30.u64 = ctx.r7.u64;
-	// mr r24,r8
-	ctx.r24.u64 = ctx.r8.u64;
-	// cmplwi cr6,r4,8
-	cr6.compare<uint32_t>(ctx.r4.u32, 8, xer);
-	// ble cr6,0x82f4e508
-	if (!cr6.gt) goto loc_82F4E508;
-loc_82F4E4F8:
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// addi r1,r1,336
-	ctx.r1.s64 = ctx.r1.s64 + 336;
-	// lfd f31,-80(r1)
-	ctx.fpscr.disableFlushMode();
-	ctx.f31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -80);
-	// b 0x82a0fba8
-	__restgprlr_24(ctx, base);
-	return;
-loc_82F4E508:
-	// addi r11,r31,1
-	ctx.r11.s64 = ctx.r31.s64 + 1;
-	// li r4,0
-	ctx.r4.s64 = 0;
-	// rlwinm r5,r11,3,0,28
-	ctx.r5.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 3) & 0xFFFFFFF8;
-	// mr r3,r30
-	ctx.r3.u64 = ctx.r30.u64;
-	// bl 0x82a0fbe0
-	ctx.lr = 0x82F4E51C;
-	sub_82A0FBE0(ctx, base);
-	// addi r10,r25,1
-	ctx.r10.s64 = ctx.r25.s64 + 1;
-	// li r4,0
-	ctx.r4.s64 = 0;
-	// rlwinm r5,r10,3,0,28
-	ctx.r5.u64 = __builtin_rotateleft64(ctx.r10.u32 | (ctx.r10.u64 << 32), 3) & 0xFFFFFFF8;
-	// mr r3,r24
-	ctx.r3.u64 = ctx.r24.u64;
-	// bl 0x82a0fbe0
-	ctx.lr = 0x82F4E530;
-	sub_82A0FBE0(ctx, base);
-	// lis r9,-32256
-	ctx.r9.s64 = -2113929216;
-	// addi r5,r1,112
-	ctx.r5.s64 = ctx.r1.s64 + 112;
-	// mr r4,r31
-	ctx.r4.u64 = ctx.r31.u64;
-	// mr r3,r29
-	ctx.r3.u64 = ctx.r29.u64;
-	// lfd f31,4960(r9)
-	ctx.fpscr.disableFlushMode();
-	ctx.f31.u64 = PPC_LOAD_U64(ctx.r9.u32 + 4960);
-	// stfd f31,0(r30)
-	PPC_STORE_U64(ctx.r30.u32 + 0, ctx.f31.u64);
-	// bl 0x82f4e3f8
-	ctx.lr = 0x82F4E54C;
-	sub_82F4E3F8(ctx, base);
-	// addi r8,r31,1
-	ctx.r8.s64 = ctx.r31.s64 + 1;
-	// li r11,0
-	ctx.r11.s64 = 0;
-	// cmpwi cr6,r8,4
-	cr6.compare<int32_t>(ctx.r8.s32, 4, xer);
-	// blt cr6,0x82f4e59c
-	if (cr6.lt) goto loc_82F4E59C;
-	// addi r10,r1,96
-	ctx.r10.s64 = ctx.r1.s64 + 96;
-	// addi r8,r31,-3
-	ctx.r8.s64 = ctx.r31.s64 + -3;
-	// addi r9,r30,-8
-	ctx.r9.s64 = ctx.r30.s64 + -8;
-loc_82F4E568:
-	// addi r11,r11,4
-	ctx.r11.s64 = ctx.r11.s64 + 4;
-	// lfd f13,16(r10)
-	ctx.fpscr.disableFlushMode();
-	ctx.f13.u64 = PPC_LOAD_U64(ctx.r10.u32 + 16);
-	// lfd f12,32(r10)
-	ctx.f12.u64 = PPC_LOAD_U64(ctx.r10.u32 + 32);
-	// lfd f11,48(r10)
-	ctx.f11.u64 = PPC_LOAD_U64(ctx.r10.u32 + 48);
-	// cmplw cr6,r11,r8
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r8.u32, xer);
-	// lfdu f0,64(r10)
-	ea = 64 + ctx.r10.u32;
-	ctx.f0.u64 = PPC_LOAD_U64(ea);
-	ctx.r10.u32 = ea;
-	// stfd f13,8(r9)
-	PPC_STORE_U64(ctx.r9.u32 + 8, ctx.f13.u64);
-	// stfd f12,16(r9)
-	PPC_STORE_U64(ctx.r9.u32 + 16, ctx.f12.u64);
-	// stfd f11,24(r9)
-	PPC_STORE_U64(ctx.r9.u32 + 24, ctx.f11.u64);
-	// stfdu f0,32(r9)
-	ea = 32 + ctx.r9.u32;
-	PPC_STORE_U64(ea, ctx.f0.u64);
-	ctx.r9.u32 = ea;
-	// ble cr6,0x82f4e568
-	if (!cr6.gt) goto loc_82F4E568;
-	// cmplw cr6,r11,r31
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r31.u32, xer);
-	// bgt cr6,0x82f4e5d0
-	if (cr6.gt) goto loc_82F4E5D0;
-loc_82F4E59C:
-	// subf r10,r11,r31
-	ctx.r10.s64 = ctx.r31.s64 - ctx.r11.s64;
-	// rlwinm r9,r11,3,0,28
-	ctx.r9.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 3) & 0xFFFFFFF8;
-	// rlwinm r7,r11,4,0,27
-	ctx.r7.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 4) & 0xFFFFFFF0;
-	// addi r11,r10,1
-	ctx.r11.s64 = ctx.r10.s64 + 1;
-	// addi r8,r1,112
-	ctx.r8.s64 = ctx.r1.s64 + 112;
-	// add r10,r9,r30
-	ctx.r10.u64 = ctx.r9.u64 + ctx.r30.u64;
-	// add r9,r7,r8
-	ctx.r9.u64 = ctx.r7.u64 + ctx.r8.u64;
-	// addi r8,r10,-8
-	ctx.r8.s64 = ctx.r10.s64 + -8;
-	// addi r10,r9,-16
-	ctx.r10.s64 = ctx.r9.s64 + -16;
-	// mtctr r11
-	ctr.u64 = ctx.r11.u64;
-loc_82F4E5C4:
-	// lfdu f0,16(r10)
-	ctx.fpscr.disableFlushMode();
-	ea = 16 + ctx.r10.u32;
-	ctx.f0.u64 = PPC_LOAD_U64(ea);
-	ctx.r10.u32 = ea;
-	// stfdu f0,8(r8)
-	ea = 8 + ctx.r8.u32;
-	PPC_STORE_U64(ea, ctx.f0.u64);
-	ctx.r8.u32 = ea;
-	// bdnz 0x82f4e5c4
-	--ctr.u64;
-	if (ctr.u32 != 0) goto loc_82F4E5C4;
-loc_82F4E5D0:
-	// cmplwi cr6,r25,8
-	cr6.compare<uint32_t>(ctx.r25.u32, 8, xer);
-	// bgt cr6,0x82f4e4f8
-	if (cr6.gt) goto loc_82F4E4F8;
-	// addi r11,r25,1
-	ctx.r11.s64 = ctx.r25.s64 + 1;
-	// li r4,0
-	ctx.r4.s64 = 0;
-	// rlwinm r5,r11,4,0,27
-	ctx.r5.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 4) & 0xFFFFFFF0;
-	// addi r3,r1,112
-	ctx.r3.s64 = ctx.r1.s64 + 112;
-	// bl 0x82a0fbe0
-	ctx.lr = 0x82F4E5EC;
-	sub_82A0FBE0(ctx, base);
-	// lis r10,-32256
-	ctx.r10.s64 = -2113929216;
-	// stfd f31,112(r1)
-	ctx.fpscr.disableFlushMode();
-	PPC_STORE_U64(ctx.r1.u32 + 112, ctx.f31.u64);
-	// li r27,1
-	ctx.r27.s64 = 1;
-	// cmplwi cr6,r25,1
-	cr6.compare<uint32_t>(ctx.r25.u32, 1, xer);
-	// lfd f0,5088(r10)
-	ctx.f0.u64 = PPC_LOAD_U64(ctx.r10.u32 + 5088);
-	// stfd f0,120(r1)
-	PPC_STORE_U64(ctx.r1.u32 + 120, ctx.f0.u64);
-	// blt cr6,0x82f4e67c
-	if (cr6.lt) goto loc_82F4E67C;
-	// addi r11,r1,128
-	ctx.r11.s64 = ctx.r1.s64 + 128;
-	// addi r28,r1,128
-	ctx.r28.s64 = ctx.r1.s64 + 128;
-	// subf r26,r11,r26
-	ctx.r26.s64 = ctx.r26.s64 - ctx.r11.s64;
-	// lis r11,-32256
-	ctx.r11.s64 = -2113929216;
-	// lfd f31,5472(r11)
-	ctx.f31.u64 = PPC_LOAD_U64(ctx.r11.u32 + 5472);
-loc_82F4E61C:
-	// mr r30,r27
-	ctx.r30.u64 = ctx.r27.u64;
-	// cmplwi cr6,r27,0
-	cr6.compare<uint32_t>(ctx.r27.u32, 0, xer);
-	// beq cr6,0x82f4e66c
-	if (cr6.eq) goto loc_82F4E66C;
-	// add r29,r26,r28
-	ctx.r29.u64 = ctx.r26.u64 + ctx.r28.u64;
-	// mr r31,r28
-	ctx.r31.u64 = ctx.r28.u64;
-loc_82F4E630:
-	// mr r4,r29
-	ctx.r4.u64 = ctx.r29.u64;
-	// fmr f1,f31
-	ctx.fpscr.disableFlushMode();
-	ctx.f1.f64 = ctx.f31.f64;
-	// addi r3,r1,96
-	ctx.r3.s64 = ctx.r1.s64 + 96;
-	// bl 0x82f5ae28
-	ctx.lr = 0x82F4E640;
-	sub_82F5AE28(ctx, base);
-	// addi r5,r1,96
-	ctx.r5.s64 = ctx.r1.s64 + 96;
-	// addi r4,r31,-16
-	ctx.r4.s64 = ctx.r31.s64 + -16;
-	// addi r3,r1,80
-	ctx.r3.s64 = ctx.r1.s64 + 80;
-	// bl 0x82f5ad88
-	ctx.lr = 0x82F4E650;
-	sub_82F5AD88(ctx, base);
-	// addi r5,r1,80
-	ctx.r5.s64 = ctx.r1.s64 + 80;
-	// mr r4,r31
-	ctx.r4.u64 = ctx.r31.u64;
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// bl 0x82f5ad50
-	ctx.lr = 0x82F4E660;
-	sub_82F5AD50(ctx, base);
-	// addic. r30,r30,-1
-	xer.ca = ctx.r30.u32 > 0;
-	ctx.r30.s64 = ctx.r30.s64 + -1;
-	cr0.compare<int32_t>(ctx.r30.s32, 0, xer);
-	// addi r31,r31,-16
-	ctx.r31.s64 = ctx.r31.s64 + -16;
-	// bne 0x82f4e630
-	if (!cr0.eq) goto loc_82F4E630;
-loc_82F4E66C:
-	// addi r27,r27,1
-	ctx.r27.s64 = ctx.r27.s64 + 1;
-	// addi r28,r28,16
-	ctx.r28.s64 = ctx.r28.s64 + 16;
-	// cmplw cr6,r27,r25
-	cr6.compare<uint32_t>(ctx.r27.u32, ctx.r25.u32, xer);
-	// ble cr6,0x82f4e61c
-	if (!cr6.gt) goto loc_82F4E61C;
-loc_82F4E67C:
-	// addi r10,r25,1
-	ctx.r10.s64 = ctx.r25.s64 + 1;
-	// li r11,0
-	ctx.r11.s64 = 0;
-	// cmpwi cr6,r10,4
-	cr6.compare<int32_t>(ctx.r10.s32, 4, xer);
-	// blt cr6,0x82f4e6cc
-	if (cr6.lt) goto loc_82F4E6CC;
-	// addi r10,r1,96
-	ctx.r10.s64 = ctx.r1.s64 + 96;
-	// addi r8,r25,-3
-	ctx.r8.s64 = ctx.r25.s64 + -3;
-	// addi r9,r24,-8
-	ctx.r9.s64 = ctx.r24.s64 + -8;
-loc_82F4E698:
-	// addi r11,r11,4
-	ctx.r11.s64 = ctx.r11.s64 + 4;
-	// lfd f13,16(r10)
-	ctx.fpscr.disableFlushMode();
-	ctx.f13.u64 = PPC_LOAD_U64(ctx.r10.u32 + 16);
-	// lfd f12,32(r10)
-	ctx.f12.u64 = PPC_LOAD_U64(ctx.r10.u32 + 32);
-	// lfd f11,48(r10)
-	ctx.f11.u64 = PPC_LOAD_U64(ctx.r10.u32 + 48);
-	// cmplw cr6,r11,r8
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r8.u32, xer);
-	// lfdu f0,64(r10)
-	ea = 64 + ctx.r10.u32;
-	ctx.f0.u64 = PPC_LOAD_U64(ea);
-	ctx.r10.u32 = ea;
-	// stfd f13,8(r9)
-	PPC_STORE_U64(ctx.r9.u32 + 8, ctx.f13.u64);
-	// stfd f12,16(r9)
-	PPC_STORE_U64(ctx.r9.u32 + 16, ctx.f12.u64);
-	// stfd f11,24(r9)
-	PPC_STORE_U64(ctx.r9.u32 + 24, ctx.f11.u64);
-	// stfdu f0,32(r9)
-	ea = 32 + ctx.r9.u32;
-	PPC_STORE_U64(ea, ctx.f0.u64);
-	ctx.r9.u32 = ea;
-	// ble cr6,0x82f4e698
-	if (!cr6.gt) goto loc_82F4E698;
-	// cmplw cr6,r11,r25
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r25.u32, xer);
-	// bgt cr6,0x82f4e700
-	if (cr6.gt) goto loc_82F4E700;
-loc_82F4E6CC:
-	// subf r10,r11,r25
-	ctx.r10.s64 = ctx.r25.s64 - ctx.r11.s64;
-	// rlwinm r9,r11,3,0,28
-	ctx.r9.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 3) & 0xFFFFFFF8;
-	// rlwinm r7,r11,4,0,27
-	ctx.r7.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 4) & 0xFFFFFFF0;
-	// addi r11,r10,1
-	ctx.r11.s64 = ctx.r10.s64 + 1;
-	// addi r8,r1,112
-	ctx.r8.s64 = ctx.r1.s64 + 112;
-	// add r10,r9,r24
-	ctx.r10.u64 = ctx.r9.u64 + ctx.r24.u64;
-	// add r9,r7,r8
-	ctx.r9.u64 = ctx.r7.u64 + ctx.r8.u64;
-	// addi r8,r10,-8
-	ctx.r8.s64 = ctx.r10.s64 + -8;
-	// addi r10,r9,-16
-	ctx.r10.s64 = ctx.r9.s64 + -16;
-	// mtctr r11
-	ctr.u64 = ctx.r11.u64;
-loc_82F4E6F4:
-	// lfdu f0,16(r10)
-	ctx.fpscr.disableFlushMode();
-	ea = 16 + ctx.r10.u32;
-	ctx.f0.u64 = PPC_LOAD_U64(ea);
-	ctx.r10.u32 = ea;
-	// stfdu f0,8(r8)
-	ea = 8 + ctx.r8.u32;
-	PPC_STORE_U64(ea, ctx.f0.u64);
-	ctx.r8.u32 = ea;
-	// bdnz 0x82f4e6f4
-	--ctr.u64;
-	if (ctr.u32 != 0) goto loc_82F4E6F4;
-loc_82F4E700:
-	// li r3,1
-	ctx.r3.s64 = 1;
-	// addi r1,r1,336
-	ctx.r1.s64 = ctx.r1.s64 + 336;
-	// lfd f31,-80(r1)
-	ctx.fpscr.disableFlushMode();
-	ctx.f31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -80);
-	// b 0x82a0fba8
-	__restgprlr_24(ctx, base);
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4E710"))) PPC_WEAK_FUNC(sub_82F4E710);
-PPC_FUNC_IMPL(__imp__sub_82F4E710) {
-	PPC_FUNC_PROLOGUE();
-	PPCRegister ctr{};
-	PPCXERRegister xer{};
-	PPCCRRegister cr0{};
-	PPCCRRegister cr6{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// bl 0x82a0fb54
-	ctx.lr = 0x82F4E718;
-	__savegprlr_23(ctx, base);
-	// addi r12,r1,-80
-	ctx.r12.s64 = ctx.r1.s64 + -80;
-	// bl 0x82a158c8
-	ctx.lr = 0x82F4E720;
-	__savefpr_28(ctx, base);
-	// stwu r1,-528(r1)
-	ea = -528 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// lis r11,-32256
-	ctx.r11.s64 = -2113929216;
-	// mr r24,r10
-	ctx.r24.u64 = ctx.r10.u64;
-	// add r10,r5,r7
-	ctx.r10.u64 = ctx.r5.u64 + ctx.r7.u64;
-	// mr r26,r5
-	ctx.r26.u64 = ctx.r5.u64;
-	// mr r31,r6
-	ctx.r31.u64 = ctx.r6.u64;
-	// lfd f28,4960(r11)
-	ctx.fpscr.disableFlushMode();
-	ctx.f28.u64 = PPC_LOAD_U64(ctx.r11.u32 + 4960);
-	// mr r27,r7
-	ctx.r27.u64 = ctx.r7.u64;
-	// mr r23,r9
-	ctx.r23.u64 = ctx.r9.u64;
-	// fdiv f31,f28,f2
-	ctx.f31.f64 = ctx.f28.f64 / ctx.f2.f64;
-	// cmplwi cr6,r10,16
-	cr6.compare<uint32_t>(ctx.r10.u32, 16, xer);
-	// ble cr6,0x82f4e764
-	if (!cr6.gt) goto loc_82F4E764;
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// addi r1,r1,528
-	ctx.r1.s64 = ctx.r1.s64 + 528;
-	// addi r12,r1,-80
-	ctx.r12.s64 = ctx.r1.s64 + -80;
-	// bl 0x82a15914
-	ctx.lr = 0x82F4E760;
-	__restfpr_28(ctx, base);
-	// b 0x82a0fba4
-	__restgprlr_23(ctx, base);
-	return;
-loc_82F4E764:
-	// lis r11,-32256
-	ctx.r11.s64 = -2113929216;
-	// stfd f1,96(r1)
-	ctx.fpscr.disableFlushMode();
-	PPC_STORE_U64(ctx.r1.u32 + 96, ctx.f1.u64);
-	// lis r10,-32256
-	ctx.r10.s64 = -2113929216;
-	// stfd f31,144(r1)
-	PPC_STORE_U64(ctx.r1.u32 + 144, ctx.f31.u64);
-	// cmplwi cr6,r26,0
-	cr6.compare<uint32_t>(ctx.r26.u32, 0, xer);
-	// lfd f30,5088(r11)
-	ctx.f30.u64 = PPC_LOAD_U64(ctx.r11.u32 + 5088);
-	// lfd f29,5456(r10)
-	ctx.f29.u64 = PPC_LOAD_U64(ctx.r10.u32 + 5456);
-	// stfd f30,104(r1)
-	PPC_STORE_U64(ctx.r1.u32 + 104, ctx.f30.u64);
-	// stfd f30,152(r1)
-	PPC_STORE_U64(ctx.r1.u32 + 152, ctx.f30.u64);
-	// beq cr6,0x82f4e828
-	if (cr6.eq) goto loc_82F4E828;
-	// addi r11,r1,160
-	ctx.r11.s64 = ctx.r1.s64 + 160;
-	// mr r30,r4
-	ctx.r30.u64 = ctx.r4.u64;
-	// subf r28,r4,r11
-	ctx.r28.s64 = ctx.r11.s64 - ctx.r4.s64;
-	// subf r25,r4,r24
-	ctx.r25.s64 = ctx.r24.s64 - ctx.r4.s64;
-	// mr r29,r26
-	ctx.r29.u64 = ctx.r26.u64;
-loc_82F4E7A0:
-	// lfd f0,8(r30)
-	ctx.fpscr.disableFlushMode();
-	ctx.f0.u64 = PPC_LOAD_U64(ctx.r30.u32 + 8);
-	// addi r5,r1,80
-	ctx.r5.s64 = ctx.r1.s64 + 80;
-	// fmul f13,f0,f31
-	ctx.f13.f64 = ctx.f0.f64 * ctx.f31.f64;
-	// lfd f12,0(r30)
-	ctx.f12.u64 = PPC_LOAD_U64(ctx.r30.u32 + 0);
-	// fnmsub f11,f12,f31,f29
-	ctx.f11.f64 = -(ctx.f12.f64 * ctx.f31.f64 - ctx.f29.f64);
-	// stfd f11,80(r1)
-	PPC_STORE_U64(ctx.r1.u32 + 80, ctx.f11.u64);
-	// addi r4,r1,144
-	ctx.r4.s64 = ctx.r1.s64 + 144;
-	// addi r3,r1,112
-	ctx.r3.s64 = ctx.r1.s64 + 112;
-	// fneg f10,f13
-	ctx.f10.u64 = ctx.f13.u64 ^ 0x8000000000000000;
-	// stfd f10,88(r1)
-	PPC_STORE_U64(ctx.r1.u32 + 88, ctx.f10.u64);
-	// bl 0x82f5adc8
-	ctx.lr = 0x82F4E7CC;
-	sub_82F5ADC8(ctx, base);
-	// addi r11,r1,112
-	ctx.r11.s64 = ctx.r1.s64 + 112;
-	// add r10,r28,r30
-	ctx.r10.u64 = ctx.r28.u64 + ctx.r30.u64;
-	// addi r5,r1,112
-	ctx.r5.s64 = ctx.r1.s64 + 112;
-	// addi r4,r1,96
-	ctx.r4.s64 = ctx.r1.s64 + 96;
-	// addi r3,r1,96
-	ctx.r3.s64 = ctx.r1.s64 + 96;
-	// ld r9,0(r11)
-	ctx.r9.u64 = PPC_LOAD_U64(ctx.r11.u32 + 0);
-	// ld r8,8(r11)
-	ctx.r8.u64 = PPC_LOAD_U64(ctx.r11.u32 + 8);
-	// stdx r9,r28,r30
-	PPC_STORE_U64(ctx.r28.u32 + ctx.r30.u32, ctx.r9.u64);
-	// std r8,8(r10)
-	PPC_STORE_U64(ctx.r10.u32 + 8, ctx.r8.u64);
-	// bl 0x82f5ad88
-	ctx.lr = 0x82F4E7F4;
-	sub_82F5AD88(ctx, base);
-	// lfd f9,0(r30)
-	ctx.fpscr.disableFlushMode();
-	ctx.f9.u64 = PPC_LOAD_U64(ctx.r30.u32 + 0);
-	// addi r5,r1,80
-	ctx.r5.s64 = ctx.r1.s64 + 80;
-	// lfd f8,8(r30)
-	ctx.f8.u64 = PPC_LOAD_U64(ctx.r30.u32 + 8);
-	// fmadd f7,f9,f31,f29
-	ctx.f7.f64 = ctx.f9.f64 * ctx.f31.f64 + ctx.f29.f64;
-	// fmul f6,f8,f31
-	ctx.f6.f64 = ctx.f8.f64 * ctx.f31.f64;
-	// stfd f7,128(r1)
-	PPC_STORE_U64(ctx.r1.u32 + 128, ctx.f7.u64);
-	// stfd f6,136(r1)
-	PPC_STORE_U64(ctx.r1.u32 + 136, ctx.f6.u64);
-	// addi r4,r1,128
-	ctx.r4.s64 = ctx.r1.s64 + 128;
-	// add r3,r25,r30
-	ctx.r3.u64 = ctx.r25.u64 + ctx.r30.u64;
-	// bl 0x82f5adc8
-	ctx.lr = 0x82F4E81C;
-	sub_82F5ADC8(ctx, base);
-	// addic. r29,r29,-1
-	xer.ca = ctx.r29.u32 > 0;
-	ctx.r29.s64 = ctx.r29.s64 + -1;
-	cr0.compare<int32_t>(ctx.r29.s32, 0, xer);
-	// addi r30,r30,16
-	ctx.r30.s64 = ctx.r30.s64 + 16;
-	// bne 0x82f4e7a0
-	if (!cr0.eq) goto loc_82F4E7A0;
-loc_82F4E828:
-	// lwz r25,620(r1)
-	ctx.r25.u64 = PPC_LOAD_U32(ctx.r1.u32 + 620);
-	// cmplwi cr6,r27,0
-	cr6.compare<uint32_t>(ctx.r27.u32, 0, xer);
-	// beq cr6,0x82f4e8cc
-	if (cr6.eq) goto loc_82F4E8CC;
-	// addi r11,r1,160
-	ctx.r11.s64 = ctx.r1.s64 + 160;
-	// subf r28,r31,r25
-	ctx.r28.s64 = ctx.r25.s64 - ctx.r31.s64;
-	// subf r29,r31,r11
-	ctx.r29.s64 = ctx.r11.s64 - ctx.r31.s64;
-	// mr r30,r27
-	ctx.r30.u64 = ctx.r27.u64;
-loc_82F4E844:
-	// lfd f0,8(r31)
-	ctx.fpscr.disableFlushMode();
-	ctx.f0.u64 = PPC_LOAD_U64(ctx.r31.u32 + 8);
-	// addi r5,r1,144
-	ctx.r5.s64 = ctx.r1.s64 + 144;
-	// fmul f13,f0,f31
-	ctx.f13.f64 = ctx.f0.f64 * ctx.f31.f64;
-	// lfd f12,0(r31)
-	ctx.f12.u64 = PPC_LOAD_U64(ctx.r31.u32 + 0);
-	// fnmsub f11,f12,f31,f29
-	ctx.f11.f64 = -(ctx.f12.f64 * ctx.f31.f64 - ctx.f29.f64);
-	// stfd f11,80(r1)
-	PPC_STORE_U64(ctx.r1.u32 + 80, ctx.f11.u64);
-	// addi r4,r1,80
-	ctx.r4.s64 = ctx.r1.s64 + 80;
-	// addi r3,r1,112
-	ctx.r3.s64 = ctx.r1.s64 + 112;
-	// fneg f10,f13
-	ctx.f10.u64 = ctx.f13.u64 ^ 0x8000000000000000;
-	// stfd f10,88(r1)
-	PPC_STORE_U64(ctx.r1.u32 + 88, ctx.f10.u64);
-	// bl 0x82f5adc8
-	ctx.lr = 0x82F4E870;
-	sub_82F5ADC8(ctx, base);
-	// addi r11,r1,112
-	ctx.r11.s64 = ctx.r1.s64 + 112;
-	// add r10,r29,r31
-	ctx.r10.u64 = ctx.r29.u64 + ctx.r31.u64;
-	// addi r5,r1,112
-	ctx.r5.s64 = ctx.r1.s64 + 112;
-	// addi r4,r1,96
-	ctx.r4.s64 = ctx.r1.s64 + 96;
-	// addi r3,r1,96
-	ctx.r3.s64 = ctx.r1.s64 + 96;
-	// ld r9,0(r11)
-	ctx.r9.u64 = PPC_LOAD_U64(ctx.r11.u32 + 0);
-	// ld r8,8(r11)
-	ctx.r8.u64 = PPC_LOAD_U64(ctx.r11.u32 + 8);
-	// stdx r9,r29,r31
-	PPC_STORE_U64(ctx.r29.u32 + ctx.r31.u32, ctx.r9.u64);
-	// std r8,8(r10)
-	PPC_STORE_U64(ctx.r10.u32 + 8, ctx.r8.u64);
-	// bl 0x82f5ad88
-	ctx.lr = 0x82F4E898;
-	sub_82F5AD88(ctx, base);
-	// lfd f9,0(r31)
-	ctx.fpscr.disableFlushMode();
-	ctx.f9.u64 = PPC_LOAD_U64(ctx.r31.u32 + 0);
-	// addi r5,r1,80
-	ctx.r5.s64 = ctx.r1.s64 + 80;
-	// lfd f8,8(r31)
-	ctx.f8.u64 = PPC_LOAD_U64(ctx.r31.u32 + 8);
-	// fmadd f7,f9,f31,f29
-	ctx.f7.f64 = ctx.f9.f64 * ctx.f31.f64 + ctx.f29.f64;
-	// fmul f6,f8,f31
-	ctx.f6.f64 = ctx.f8.f64 * ctx.f31.f64;
-	// stfd f7,128(r1)
-	PPC_STORE_U64(ctx.r1.u32 + 128, ctx.f7.u64);
-	// stfd f6,136(r1)
-	PPC_STORE_U64(ctx.r1.u32 + 136, ctx.f6.u64);
-	// addi r4,r1,128
-	ctx.r4.s64 = ctx.r1.s64 + 128;
-	// add r3,r28,r31
-	ctx.r3.u64 = ctx.r28.u64 + ctx.r31.u64;
-	// bl 0x82f5adc8
-	ctx.lr = 0x82F4E8C0;
-	sub_82F5ADC8(ctx, base);
-	// addic. r30,r30,-1
-	xer.ca = ctx.r30.u32 > 0;
-	ctx.r30.s64 = ctx.r30.s64 + -1;
-	cr0.compare<int32_t>(ctx.r30.s32, 0, xer);
-	// addi r31,r31,16
-	ctx.r31.s64 = ctx.r31.s64 + 16;
-	// bne 0x82f4e844
-	if (!cr0.eq) goto loc_82F4E844;
-loc_82F4E8CC:
-	// lwz r6,612(r1)
-	ctx.r6.u64 = PPC_LOAD_U32(ctx.r1.u32 + 612);
-	// lfd f0,96(r1)
-	ctx.fpscr.disableFlushMode();
-	ctx.f0.u64 = PPC_LOAD_U64(ctx.r1.u32 + 96);
-	// lwz r7,628(r1)
-	ctx.r7.u64 = PPC_LOAD_U32(ctx.r1.u32 + 628);
-	// stfd f0,0(r23)
-	PPC_STORE_U64(ctx.r23.u32 + 0, ctx.f0.u64);
-	// cmplw cr6,r26,r27
-	cr6.compare<uint32_t>(ctx.r26.u32, ctx.r27.u32, xer);
-	// stw r26,0(r6)
-	PPC_STORE_U32(ctx.r6.u32 + 0, ctx.r26.u32);
-	// stw r27,0(r7)
-	PPC_STORE_U32(ctx.r7.u32 + 0, ctx.r27.u32);
-	// ble cr6,0x82f4e950
-	if (!cr6.gt) goto loc_82F4E950;
-	// subf. r8,r27,r26
-	ctx.r8.s64 = ctx.r26.s64 - ctx.r27.s64;
-	cr0.compare<int32_t>(ctx.r8.s32, 0, xer);
-	// beq 0x82f4e930
-	if (cr0.eq) goto loc_82F4E930;
-	// lis r6,-32256
-	ctx.r6.s64 = -2113929216;
-	// mtctr r8
-	ctr.u64 = ctx.r8.u64;
-	// rlwinm r11,r27,4,0,27
-	ctx.r11.u64 = __builtin_rotateleft64(ctx.r27.u32 | (ctx.r27.u64 << 32), 4) & 0xFFFFFFF0;
-	// addi r10,r1,160
-	ctx.r10.s64 = ctx.r1.s64 + 160;
-	// addi r9,r1,168
-	ctx.r9.s64 = ctx.r1.s64 + 168;
-	// add r11,r11,r25
-	ctx.r11.u64 = ctx.r11.u64 + ctx.r25.u64;
-	// lfd f0,5472(r6)
-	ctx.f0.u64 = PPC_LOAD_U64(ctx.r6.u32 + 5472);
-	// subf r10,r25,r10
-	ctx.r10.s64 = ctx.r10.s64 - ctx.r25.s64;
-	// subf r9,r25,r9
-	ctx.r9.s64 = ctx.r9.s64 - ctx.r25.s64;
-loc_82F4E918:
-	// stfd f0,0(r11)
-	ctx.fpscr.disableFlushMode();
-	PPC_STORE_U64(ctx.r11.u32 + 0, ctx.f0.u64);
-	// stfd f30,8(r11)
-	PPC_STORE_U64(ctx.r11.u32 + 8, ctx.f30.u64);
-	// stfdx f28,r10,r11
-	PPC_STORE_U64(ctx.r10.u32 + ctx.r11.u32, ctx.f28.u64);
-	// stfdx f30,r9,r11
-	PPC_STORE_U64(ctx.r9.u32 + ctx.r11.u32, ctx.f30.u64);
-	// addi r11,r11,16
-	ctx.r11.s64 = ctx.r11.s64 + 16;
-	// bdnz 0x82f4e918
-	--ctr.u64;
-	if (ctr.u32 != 0) goto loc_82F4E918;
-loc_82F4E930:
-	// lwz r11,0(r7)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r7.u32 + 0);
-	// li r3,1
-	ctx.r3.s64 = 1;
-	// add r11,r11,r8
-	ctx.r11.u64 = ctx.r11.u64 + ctx.r8.u64;
-	// stw r11,0(r7)
-	PPC_STORE_U32(ctx.r7.u32 + 0, ctx.r11.u32);
-	// addi r1,r1,528
-	ctx.r1.s64 = ctx.r1.s64 + 528;
-	// addi r12,r1,-80
-	ctx.r12.s64 = ctx.r1.s64 + -80;
-	// bl 0x82a15914
-	ctx.lr = 0x82F4E94C;
-	__restfpr_28(ctx, base);
-	// b 0x82a0fba4
-	__restgprlr_23(ctx, base);
-	return;
-loc_82F4E950:
-	// bge cr6,0x82f4e9a4
-	if (!cr6.lt) goto loc_82F4E9A4;
-	// subf. r8,r26,r27
-	ctx.r8.s64 = ctx.r27.s64 - ctx.r26.s64;
-	cr0.compare<int32_t>(ctx.r8.s32, 0, xer);
-	// beq 0x82f4e998
-	if (cr0.eq) goto loc_82F4E998;
-	// lis r7,-32256
-	ctx.r7.s64 = -2113929216;
-	// mtctr r8
-	ctr.u64 = ctx.r8.u64;
-	// rlwinm r11,r26,4,0,27
-	ctx.r11.u64 = __builtin_rotateleft64(ctx.r26.u32 | (ctx.r26.u64 << 32), 4) & 0xFFFFFFF0;
-	// addi r10,r1,160
-	ctx.r10.s64 = ctx.r1.s64 + 160;
-	// addi r9,r1,168
-	ctx.r9.s64 = ctx.r1.s64 + 168;
-	// add r11,r11,r24
-	ctx.r11.u64 = ctx.r11.u64 + ctx.r24.u64;
-	// lfd f0,5472(r7)
-	ctx.fpscr.disableFlushMode();
-	ctx.f0.u64 = PPC_LOAD_U64(ctx.r7.u32 + 5472);
-	// subf r10,r24,r10
-	ctx.r10.s64 = ctx.r10.s64 - ctx.r24.s64;
-	// subf r9,r24,r9
-	ctx.r9.s64 = ctx.r9.s64 - ctx.r24.s64;
-loc_82F4E980:
-	// stfd f0,0(r11)
-	ctx.fpscr.disableFlushMode();
-	PPC_STORE_U64(ctx.r11.u32 + 0, ctx.f0.u64);
-	// stfd f30,8(r11)
-	PPC_STORE_U64(ctx.r11.u32 + 8, ctx.f30.u64);
-	// stfdx f28,r10,r11
-	PPC_STORE_U64(ctx.r10.u32 + ctx.r11.u32, ctx.f28.u64);
-	// stfdx f30,r9,r11
-	PPC_STORE_U64(ctx.r9.u32 + ctx.r11.u32, ctx.f30.u64);
-	// addi r11,r11,16
-	ctx.r11.s64 = ctx.r11.s64 + 16;
-	// bdnz 0x82f4e980
-	--ctr.u64;
-	if (ctr.u32 != 0) goto loc_82F4E980;
-loc_82F4E998:
-	// lwz r11,0(r6)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r6.u32 + 0);
-	// add r11,r11,r8
-	ctx.r11.u64 = ctx.r11.u64 + ctx.r8.u64;
-	// stw r11,0(r6)
-	PPC_STORE_U32(ctx.r6.u32 + 0, ctx.r11.u32);
-loc_82F4E9A4:
-	// li r3,1
-	ctx.r3.s64 = 1;
-	// addi r1,r1,528
-	ctx.r1.s64 = ctx.r1.s64 + 528;
-	// addi r12,r1,-80
-	ctx.r12.s64 = ctx.r1.s64 + -80;
-	// bl 0x82a15914
-	ctx.lr = 0x82F4E9B4;
-	__restfpr_28(ctx, base);
-	// b 0x82a0fba4
-	__restgprlr_23(ctx, base);
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4E9B8"))) PPC_WEAK_FUNC(sub_82F4E9B8);
-PPC_FUNC_IMPL(__imp__sub_82F4E9B8) {
-	PPC_FUNC_PROLOGUE();
-	PPCCRRegister cr6{};
-	// lis r11,-32255
-	ctx.r11.s64 = -2113863680;
-	// lis r10,-32245
-	ctx.r10.s64 = -2113208320;
-	// lis r4,-32256
-	ctx.r4.s64 = -2113929216;
-	// li r3,2
-	ctx.r3.s64 = 2;
-	// lfd f0,3224(r11)
-	ctx.fpscr.disableFlushMode();
-	ctx.f0.u64 = PPC_LOAD_U64(ctx.r11.u32 + 3224);
-	// fmul f11,f1,f0
-	ctx.f11.f64 = ctx.f1.f64 * ctx.f0.f64;
-	// lfd f13,32328(r10)
-	ctx.f13.u64 = PPC_LOAD_U64(ctx.r10.u32 + 32328);
-	// fmul f10,f2,f0
-	ctx.f10.f64 = ctx.f2.f64 * ctx.f0.f64;
-	// lfd f12,5088(r4)
-	ctx.f12.u64 = PPC_LOAD_U64(ctx.r4.u32 + 5088);
-	// fmul f9,f10,f11
-	ctx.f9.f64 = ctx.f10.f64 * ctx.f11.f64;
-	// fsub f0,f10,f11
-	ctx.f0.f64 = ctx.f10.f64 - ctx.f11.f64;
-	// stfd f0,0(r5)
-	PPC_STORE_U64(ctx.r5.u32 + 0, ctx.f0.u64);
-	// stw r3,0(r7)
-	PPC_STORE_U32(ctx.r7.u32 + 0, ctx.r3.u32);
-	// fsqrt f8,f9
-	ctx.f8.f64 = sqrt(ctx.f9.f64);
-	// fmul f7,f8,f8
-	ctx.f7.f64 = ctx.f8.f64 * ctx.f8.f64;
-	// fmul f6,f7,f13
-	ctx.f6.f64 = ctx.f7.f64 * ctx.f13.f64;
-	// fmsub f13,f0,f0,f6
-	ctx.f13.f64 = ctx.f0.f64 * ctx.f0.f64 - ctx.f6.f64;
-	// fcmpu cr6,f13,f12
-	cr6.compare(ctx.f13.f64, ctx.f12.f64);
-	// ble cr6,0x82f4ea48
-	if (!cr6.gt) goto loc_82F4EA48;
-	// fsqrt f11,f13
-	ctx.f11.f64 = sqrt(ctx.f13.f64);
-	// lis r11,-32256
-	ctx.r11.s64 = -2113929216;
-	// stfd f12,8(r6)
-	PPC_STORE_U64(ctx.r6.u32 + 8, ctx.f12.u64);
-	// stfd f12,24(r6)
-	PPC_STORE_U64(ctx.r6.u32 + 24, ctx.f12.u64);
-	// lfd f13,5432(r11)
-	ctx.f13.u64 = PPC_LOAD_U64(ctx.r11.u32 + 5432);
-	// li r11,1
-	ctx.r11.s64 = 1;
-	// fneg f10,f0
-	ctx.f10.u64 = ctx.f0.u64 ^ 0x8000000000000000;
-	// fsub f9,f11,f0
-	ctx.f9.f64 = ctx.f11.f64 - ctx.f0.f64;
-	// fsub f8,f10,f11
-	ctx.f8.f64 = ctx.f10.f64 - ctx.f11.f64;
-	// fmul f7,f9,f13
-	ctx.f7.f64 = ctx.f9.f64 * ctx.f13.f64;
-	// stfd f7,0(r6)
-	PPC_STORE_U64(ctx.r6.u32 + 0, ctx.f7.u64);
-	// fmul f6,f8,f13
-	ctx.f6.f64 = ctx.f8.f64 * ctx.f13.f64;
-	// stfd f6,16(r6)
-	PPC_STORE_U64(ctx.r6.u32 + 16, ctx.f6.u64);
-	// stw r11,0(r9)
-	PPC_STORE_U32(ctx.r9.u32 + 0, ctx.r11.u32);
-	// stfd f12,0(r8)
-	PPC_STORE_U64(ctx.r8.u32 + 0, ctx.f12.u64);
-	// stfd f12,8(r8)
-	PPC_STORE_U64(ctx.r8.u32 + 8, ctx.f12.u64);
-	// blr 
-	return;
-loc_82F4EA48:
-	// fneg f10,f13
-	ctx.fpscr.disableFlushMode();
-	ctx.f10.u64 = ctx.f13.u64 ^ 0x8000000000000000;
-	// lis r11,-32254
-	ctx.r11.s64 = -2113798144;
-	// lis r10,-32256
-	ctx.r10.s64 = -2113929216;
-	// lfd f11,-10912(r11)
-	ctx.f11.u64 = PPC_LOAD_U64(ctx.r11.u32 + -10912);
-	// li r11,1
-	ctx.r11.s64 = 1;
-	// lfd f13,5432(r10)
-	ctx.f13.u64 = PPC_LOAD_U64(ctx.r10.u32 + 5432);
-	// fmul f9,f0,f11
-	ctx.f9.f64 = ctx.f0.f64 * ctx.f11.f64;
-	// stfd f9,0(r6)
-	PPC_STORE_U64(ctx.r6.u32 + 0, ctx.f9.u64);
-	// stfd f9,16(r6)
-	PPC_STORE_U64(ctx.r6.u32 + 16, ctx.f9.u64);
-	// fsqrts f8,f10
-	ctx.f8.f64 = double(float(sqrt(ctx.f10.f64)));
-	// fneg f7,f8
-	ctx.f7.u64 = ctx.f8.u64 ^ 0x8000000000000000;
-	// fmul f6,f8,f13
-	ctx.f6.f64 = ctx.f8.f64 * ctx.f13.f64;
-	// stfd f6,8(r6)
-	PPC_STORE_U64(ctx.r6.u32 + 8, ctx.f6.u64);
-	// fmul f5,f7,f13
-	ctx.f5.f64 = ctx.f7.f64 * ctx.f13.f64;
-	// stfd f5,24(r6)
-	PPC_STORE_U64(ctx.r6.u32 + 24, ctx.f5.u64);
-	// stw r11,0(r9)
-	PPC_STORE_U32(ctx.r9.u32 + 0, ctx.r11.u32);
-	// stfd f12,0(r8)
-	PPC_STORE_U64(ctx.r8.u32 + 0, ctx.f12.u64);
-	// stfd f12,8(r8)
-	PPC_STORE_U64(ctx.r8.u32 + 8, ctx.f12.u64);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4EA94"))) PPC_WEAK_FUNC(sub_82F4EA94);
-PPC_FUNC_IMPL(__imp__sub_82F4EA94) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4EA98"))) PPC_WEAK_FUNC(sub_82F4EA98);
-PPC_FUNC_IMPL(__imp__sub_82F4EA98) {
-	PPC_FUNC_PROLOGUE();
-	PPCXERRegister xer{};
-	PPCCRRegister cr6{};
-	PPCRegister temp{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// bl 0x82a0fb6c
-	ctx.lr = 0x82F4EAA0;
-	__savegprlr_29(ctx, base);
-	// addi r12,r1,-32
-	ctx.r12.s64 = ctx.r1.s64 + -32;
-	// bl 0x82a158bc
-	ctx.lr = 0x82F4EAA8;
-	__savefpr_25(ctx, base);
-	// stwu r1,-496(r1)
-	ea = -496 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// lis r11,-32256
-	ctx.r11.s64 = -2113929216;
-	// fmr f29,f1
-	ctx.fpscr.disableFlushMode();
-	ctx.f29.f64 = ctx.f1.f64;
-	// lis r10,-32245
-	ctx.r10.s64 = -2113208320;
-	// fmr f27,f2
-	ctx.f27.f64 = ctx.f2.f64;
-	// mr r31,r3
-	ctx.r31.u64 = ctx.r3.u64;
-	// fmr f26,f3
-	ctx.f26.f64 = ctx.f3.f64;
-	// addi r9,r10,26296
-	ctx.r9.s64 = ctx.r10.s64 + 26296;
-	// li r30,0
-	ctx.r30.s64 = 0;
-	// li r5,128
-	ctx.r5.s64 = 128;
-	// lfd f30,4960(r11)
-	ctx.f30.u64 = PPC_LOAD_U64(ctx.r11.u32 + 4960);
-	// li r4,0
-	ctx.r4.s64 = 0;
-	// stfd f30,120(r1)
-	PPC_STORE_U64(ctx.r1.u32 + 120, ctx.f30.u64);
-	// addi r3,r1,272
-	ctx.r3.s64 = ctx.r1.s64 + 272;
-	// stw r30,264(r1)
-	PPC_STORE_U32(ctx.r1.u32 + 264, ctx.r30.u32);
-	// stw r9,112(r1)
-	PPC_STORE_U32(ctx.r1.u32 + 112, ctx.r9.u32);
-	// bl 0x82a0fbe0
-	ctx.lr = 0x82F4EAEC;
-	sub_82A0FBE0(ctx, base);
-	// li r5,128
-	ctx.r5.s64 = 128;
-	// li r4,0
-	ctx.r4.s64 = 0;
-	// stw r30,128(r1)
-	PPC_STORE_U32(ctx.r1.u32 + 128, ctx.r30.u32);
-	// addi r3,r1,136
-	ctx.r3.s64 = ctx.r1.s64 + 136;
-	// bl 0x82a0fbe0
-	ctx.lr = 0x82F4EB00;
-	sub_82A0FBE0(ctx, base);
-	// fdiv f25,f30,f29
-	ctx.fpscr.disableFlushMode();
-	ctx.f25.f64 = ctx.f30.f64 / ctx.f29.f64;
-	// lis r8,-32255
-	ctx.r8.s64 = -2113863680;
-	// lfd f31,2672(r8)
-	ctx.f31.u64 = PPC_LOAD_U64(ctx.r8.u32 + 2672);
-	// fmul f0,f25,f27
-	ctx.f0.f64 = ctx.f25.f64 * ctx.f27.f64;
-	// fmul f1,f0,f31
-	ctx.f1.f64 = ctx.f0.f64 * ctx.f31.f64;
-	// bl 0x82a10ad8
-	ctx.lr = 0x82F4EB18;
-	sub_82A10AD8(ctx, base);
-	// fmul f13,f25,f31
-	ctx.fpscr.disableFlushMode();
-	ctx.f13.f64 = ctx.f25.f64 * ctx.f31.f64;
-	// fmul f12,f25,f26
-	ctx.f12.f64 = ctx.f25.f64 * ctx.f26.f64;
-	// fdiv f28,f1,f13
-	ctx.f28.f64 = ctx.f1.f64 / ctx.f13.f64;
-	// fmul f1,f12,f31
-	ctx.f1.f64 = ctx.f12.f64 * ctx.f31.f64;
-	// bl 0x82a10ad8
-	ctx.lr = 0x82F4EB2C;
-	sub_82A10AD8(ctx, base);
-	// fmul f11,f25,f31
-	ctx.fpscr.disableFlushMode();
-	ctx.f11.f64 = ctx.f25.f64 * ctx.f31.f64;
-	// fcmpu cr6,f27,f26
-	cr6.compare(ctx.f27.f64, ctx.f26.f64);
-	// fdiv f2,f1,f11
-	ctx.f2.f64 = ctx.f1.f64 / ctx.f11.f64;
-	// bne cr6,0x82f4eb64
-	if (!cr6.eq) goto loc_82F4EB64;
-	// li r11,3
-	ctx.r11.s64 = 3;
-	// stfd f30,296(r31)
-	PPC_STORE_U64(ctx.r31.u32 + 296, ctx.f30.u64);
-	// stfd f30,384(r31)
-	PPC_STORE_U64(ctx.r31.u32 + 384, ctx.f30.u64);
-	// li r3,1
-	ctx.r3.s64 = 1;
-	// stw r11,304(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 304, ctx.r11.u32);
-	// stw r11,376(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 376, ctx.r11.u32);
-	// addi r1,r1,496
-	ctx.r1.s64 = ctx.r1.s64 + 496;
-	// addi r12,r1,-32
-	ctx.r12.s64 = ctx.r1.s64 + -32;
-	// bl 0x82a15908
-	ctx.lr = 0x82F4EB60;
-	__restfpr_25(ctx, base);
-	// b 0x82a0fbbc
-	__restgprlr_29(ctx, base);
-	return;
-loc_82F4EB64:
-	// addi r9,r1,128
-	ctx.r9.s64 = ctx.r1.s64 + 128;
-	// fmr f1,f28
-	ctx.fpscr.disableFlushMode();
-	ctx.f1.f64 = ctx.f28.f64;
-	// addi r8,r1,136
-	ctx.r8.s64 = ctx.r1.s64 + 136;
-	// addi r7,r1,264
-	ctx.r7.s64 = ctx.r1.s64 + 264;
-	// addi r6,r1,272
-	ctx.r6.s64 = ctx.r1.s64 + 272;
-	// addi r5,r1,120
-	ctx.r5.s64 = ctx.r1.s64 + 120;
-	// bl 0x82f4e9b8
-	ctx.lr = 0x82F4EB80;
-	sub_82F4E9B8(ctx, base);
-	// addi r30,r31,168
-	ctx.r30.s64 = ctx.r31.s64 + 168;
-	// addi r11,r31,24
-	ctx.r11.s64 = ctx.r31.s64 + 24;
-	// fmr f2,f29
-	ctx.fpscr.disableFlushMode();
-	ctx.f2.f64 = ctx.f29.f64;
-	// addi r8,r31,160
-	ctx.r8.s64 = ctx.r31.s64 + 160;
-	// addi r29,r31,32
-	ctx.r29.s64 = ctx.r31.s64 + 32;
-	// stw r11,100(r1)
-	PPC_STORE_U32(ctx.r1.u32 + 100, ctx.r11.u32);
-	// addi r9,r31,16
-	ctx.r9.s64 = ctx.r31.s64 + 16;
-	// stw r8,84(r1)
-	PPC_STORE_U32(ctx.r1.u32 + 84, ctx.r8.u32);
-	// mr r10,r30
-	ctx.r10.u64 = ctx.r30.u64;
-	// stw r29,92(r1)
-	PPC_STORE_U32(ctx.r1.u32 + 92, ctx.r29.u32);
-	// addi r6,r1,136
-	ctx.r6.s64 = ctx.r1.s64 + 136;
-	// addi r4,r1,272
-	ctx.r4.s64 = ctx.r1.s64 + 272;
-	// lwz r7,128(r1)
-	ctx.r7.u64 = PPC_LOAD_U32(ctx.r1.u32 + 128);
-	// lfd f1,120(r1)
-	ctx.f1.u64 = PPC_LOAD_U64(ctx.r1.u32 + 120);
-	// lwz r5,264(r1)
-	ctx.r5.u64 = PPC_LOAD_U32(ctx.r1.u32 + 264);
-	// bl 0x82f4e710
-	ctx.lr = 0x82F4EBC0;
-	sub_82F4E710(ctx, base);
-	// lwz r4,160(r31)
-	ctx.r4.u64 = PPC_LOAD_U32(ctx.r31.u32 + 160);
-	// lfd f0,16(r31)
-	ctx.fpscr.disableFlushMode();
-	ctx.f0.u64 = PPC_LOAD_U64(ctx.r31.u32 + 16);
-	// lwz r6,24(r31)
-	ctx.r6.u64 = PPC_LOAD_U32(ctx.r31.u32 + 24);
-	// stfd f0,296(r31)
-	PPC_STORE_U64(ctx.r31.u32 + 296, ctx.f0.u64);
-	// addi r11,r4,1
-	ctx.r11.s64 = ctx.r4.s64 + 1;
-	// addi r10,r6,1
-	ctx.r10.s64 = ctx.r6.s64 + 1;
-	// stw r11,304(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 304, ctx.r11.u32);
-	// addi r8,r31,384
-	ctx.r8.s64 = ctx.r31.s64 + 384;
-	// stw r10,376(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 376, ctx.r10.u32);
-	// addi r7,r31,312
-	ctx.r7.s64 = ctx.r31.s64 + 312;
-	// mr r5,r29
-	ctx.r5.u64 = ctx.r29.u64;
-	// mr r3,r30
-	ctx.r3.u64 = ctx.r30.u64;
-	// bl 0x82f4e4c8
-	ctx.lr = 0x82F4EBF4;
-	sub_82F4E4C8(ctx, base);
-	// addic r9,r3,-1
-	xer.ca = ctx.r3.u32 > 0;
-	ctx.r9.s64 = ctx.r3.s64 + -1;
-	// subfe r3,r9,r3
-	temp.u8 = (~ctx.r9.u32 + ctx.r3.u32 < ~ctx.r9.u32) | (~ctx.r9.u32 + ctx.r3.u32 + xer.ca < xer.ca);
-	ctx.r3.u64 = ~ctx.r9.u64 + ctx.r3.u64 + xer.ca;
-	xer.ca = temp.u8;
-	// addi r1,r1,496
-	ctx.r1.s64 = ctx.r1.s64 + 496;
-	// addi r12,r1,-32
-	ctx.r12.s64 = ctx.r1.s64 + -32;
-	// bl 0x82a15908
-	ctx.lr = 0x82F4EC08;
-	__restfpr_25(ctx, base);
-	// b 0x82a0fbbc
-	__restgprlr_29(ctx, base);
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4EC0C"))) PPC_WEAK_FUNC(sub_82F4EC0C);
-PPC_FUNC_IMPL(__imp__sub_82F4EC0C) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4EC10"))) PPC_WEAK_FUNC(sub_82F4EC10);
-PPC_FUNC_IMPL(__imp__sub_82F4EC10) {
-	PPC_FUNC_PROLOGUE();
-	PPCXERRegister xer{};
-	PPCCRRegister cr6{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// stw r12,-8(r1)
-	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
-	// std r30,-24(r1)
-	PPC_STORE_U64(ctx.r1.u32 + -24, ctx.r30.u64);
-	// std r31,-16(r1)
-	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
-	// stwu r1,-112(r1)
-	ea = -112 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// lwz r11,0(r4)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r4.u32 + 0);
-	// mr r30,r3
-	ctx.r30.u64 = ctx.r3.u64;
-	// mr r31,r4
-	ctx.r31.u64 = ctx.r4.u64;
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// bne cr6,0x82f4ec44
-	if (!cr6.eq) goto loc_82F4EC44;
-	// lwz r11,4(r4)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r4.u32 + 4);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4ec54
-	if (cr6.eq) goto loc_82F4EC54;
-loc_82F4EC44:
-	// lis r11,-32245
-	ctx.r11.s64 = -2113208320;
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// addi r4,r11,32348
-	ctx.r4.s64 = ctx.r11.s64 + 32348;
-	// bl 0x82f68e08
-	ctx.lr = 0x82F4EC54;
-	sub_82F68E08(ctx, base);
-loc_82F4EC54:
-	// stw r30,0(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 0, ctx.r30.u32);
-	// lwz r11,4(r30)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r30.u32 + 4);
-	// stw r11,4(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 4, ctx.r11.u32);
-	// stw r31,4(r30)
-	PPC_STORE_U32(ctx.r30.u32 + 4, ctx.r31.u32);
-	// addi r1,r1,112
-	ctx.r1.s64 = ctx.r1.s64 + 112;
-	// lwz r12,-8(r1)
-	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
-	// mtlr r12
-	ctx.lr = ctx.r12.u64;
-	// ld r30,-24(r1)
-	ctx.r30.u64 = PPC_LOAD_U64(ctx.r1.u32 + -24);
-	// ld r31,-16(r1)
-	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4EC7C"))) PPC_WEAK_FUNC(sub_82F4EC7C);
-PPC_FUNC_IMPL(__imp__sub_82F4EC7C) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4EC80"))) PPC_WEAK_FUNC(sub_82F4EC80);
-PPC_FUNC_IMPL(__imp__sub_82F4EC80) {
-	PPC_FUNC_PROLOGUE();
-	PPCXERRegister xer{};
-	PPCCRRegister cr6{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// stw r12,-8(r1)
-	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
-	// std r31,-16(r1)
-	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
-	// stwu r1,-96(r1)
-	ea = -96 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// lis r11,-32245
-	ctx.r11.s64 = -2113208320;
-	// clrlwi r10,r4,31
-	ctx.r10.u64 = ctx.r4.u32 & 0x1;
-	// addi r9,r11,32388
-	ctx.r9.s64 = ctx.r11.s64 + 32388;
-	// mr r31,r3
-	ctx.r31.u64 = ctx.r3.u64;
-	// cmplwi cr6,r10,0
-	cr6.compare<uint32_t>(ctx.r10.u32, 0, xer);
-	// stw r9,0(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 0, ctx.r9.u32);
-	// beq cr6,0x82f4ecb8
-	if (cr6.eq) goto loc_82F4ECB8;
-	// li r4,12
-	ctx.r4.s64 = 12;
-	// bl 0x82f69f18
-	ctx.lr = 0x82F4ECB4;
-	sub_82F69F18(ctx, base);
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-loc_82F4ECB8:
-	// addi r1,r1,96
-	ctx.r1.s64 = ctx.r1.s64 + 96;
-	// lwz r12,-8(r1)
-	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
-	// mtlr r12
-	ctx.lr = ctx.r12.u64;
-	// ld r31,-16(r1)
-	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4ECCC"))) PPC_WEAK_FUNC(sub_82F4ECCC);
-PPC_FUNC_IMPL(__imp__sub_82F4ECCC) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4ECD0"))) PPC_WEAK_FUNC(sub_82F4ECD0);
-PPC_FUNC_IMPL(__imp__sub_82F4ECD0) {
-	PPC_FUNC_PROLOGUE();
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// stw r12,-8(r1)
-	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
-	// std r30,-24(r1)
-	PPC_STORE_U64(ctx.r1.u32 + -24, ctx.r30.u64);
-	// std r31,-16(r1)
-	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
-	// stwu r1,-112(r1)
-	ea = -112 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// mr r30,r5
-	ctx.r30.u64 = ctx.r5.u64;
-	// li r5,1
-	ctx.r5.s64 = 1;
-	// mr r31,r3
-	ctx.r31.u64 = ctx.r3.u64;
-	// bl 0x82f5ae48
-	ctx.lr = 0x82F4ECF4;
-	sub_82F5AE48(ctx, base);
-	// lis r10,-32245
-	ctx.r10.s64 = -2113208320;
-	// li r11,0
-	ctx.r11.s64 = 0;
-	// addi r9,r10,32396
-	ctx.r9.s64 = ctx.r10.s64 + 32396;
-	// stw r11,44(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 44, ctx.r11.u32);
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// stw r11,48(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 48, ctx.r11.u32);
-	// stw r11,52(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 52, ctx.r11.u32);
-	// stw r9,0(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 0, ctx.r9.u32);
-	// stw r11,56(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 56, ctx.r11.u32);
-	// stw r11,60(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 60, ctx.r11.u32);
-	// stw r11,64(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 64, ctx.r11.u32);
-	// stw r11,68(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 68, ctx.r11.u32);
-	// stw r11,72(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 72, ctx.r11.u32);
-	// stw r11,76(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 76, ctx.r11.u32);
-	// stw r11,80(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 80, ctx.r11.u32);
-	// stw r30,84(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 84, ctx.r30.u32);
-	// addi r1,r1,112
-	ctx.r1.s64 = ctx.r1.s64 + 112;
-	// lwz r12,-8(r1)
-	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
-	// mtlr r12
-	ctx.lr = ctx.r12.u64;
-	// ld r30,-24(r1)
-	ctx.r30.u64 = PPC_LOAD_U64(ctx.r1.u32 + -24);
-	// ld r31,-16(r1)
-	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4ED4C"))) PPC_WEAK_FUNC(sub_82F4ED4C);
-PPC_FUNC_IMPL(__imp__sub_82F4ED4C) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4ED50"))) PPC_WEAK_FUNC(sub_82F4ED50);
-PPC_FUNC_IMPL(__imp__sub_82F4ED50) {
-	PPC_FUNC_PROLOGUE();
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// bl 0x82a0fb64
-	ctx.lr = 0x82F4ED58;
-	__savegprlr_27(ctx, base);
-	// stwu r1,-128(r1)
-	ea = -128 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// mr r31,r3
-	ctx.r31.u64 = ctx.r3.u64;
-	// lwz r3,20(r3)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r3.u32 + 20);
-	// li r5,108
-	ctx.r5.s64 = 108;
-	// li r4,0
-	ctx.r4.s64 = 0;
-	// lwz r30,84(r3)
-	ctx.r30.u64 = PPC_LOAD_U32(ctx.r3.u32 + 84);
-	// lwz r29,88(r3)
-	ctx.r29.u64 = PPC_LOAD_U32(ctx.r3.u32 + 88);
-	// lwz r28,92(r3)
-	ctx.r28.u64 = PPC_LOAD_U32(ctx.r3.u32 + 92);
-	// lwz r27,96(r3)
-	ctx.r27.u64 = PPC_LOAD_U32(ctx.r3.u32 + 96);
-	// bl 0x82a0fbe0
-	ctx.lr = 0x82F4ED80;
-	sub_82A0FBE0(ctx, base);
-	// lwz r9,20(r31)
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r31.u32 + 20);
-	// li r11,0
-	ctx.r11.s64 = 0;
-	// li r10,1
-	ctx.r10.s64 = 1;
-	// stw r30,84(r9)
-	PPC_STORE_U32(ctx.r9.u32 + 84, ctx.r30.u32);
-	// lwz r8,20(r31)
-	ctx.r8.u64 = PPC_LOAD_U32(ctx.r31.u32 + 20);
-	// stw r29,88(r8)
-	PPC_STORE_U32(ctx.r8.u32 + 88, ctx.r29.u32);
-	// lwz r7,20(r31)
-	ctx.r7.u64 = PPC_LOAD_U32(ctx.r31.u32 + 20);
-	// stw r28,92(r7)
-	PPC_STORE_U32(ctx.r7.u32 + 92, ctx.r28.u32);
-	// lwz r6,20(r31)
-	ctx.r6.u64 = PPC_LOAD_U32(ctx.r31.u32 + 20);
-	// stw r27,96(r6)
-	PPC_STORE_U32(ctx.r6.u32 + 96, ctx.r27.u32);
-	// lwz r5,20(r31)
-	ctx.r5.u64 = PPC_LOAD_U32(ctx.r31.u32 + 20);
-	// stw r11,68(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 68, ctx.r11.u32);
-	// stw r11,72(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 72, ctx.r11.u32);
-	// stw r11,0(r5)
-	PPC_STORE_U32(ctx.r5.u32 + 0, ctx.r11.u32);
-	// lwz r4,20(r31)
-	ctx.r4.u64 = PPC_LOAD_U32(ctx.r31.u32 + 20);
-	// stw r11,4(r4)
-	PPC_STORE_U32(ctx.r4.u32 + 4, ctx.r11.u32);
-	// lwz r3,20(r31)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 20);
-	// stw r10,72(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 72, ctx.r10.u32);
-	// lwz r9,20(r31)
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r31.u32 + 20);
-	// stw r10,76(r9)
-	PPC_STORE_U32(ctx.r9.u32 + 76, ctx.r10.u32);
-	// lwz r8,20(r31)
-	ctx.r8.u64 = PPC_LOAD_U32(ctx.r31.u32 + 20);
-	// stw r11,80(r8)
-	PPC_STORE_U32(ctx.r8.u32 + 80, ctx.r11.u32);
-	// stw r11,56(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 56, ctx.r11.u32);
-	// stw r11,60(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 60, ctx.r11.u32);
-	// stw r11,80(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 80, ctx.r11.u32);
-	// addi r1,r1,128
-	ctx.r1.s64 = ctx.r1.s64 + 128;
-	// b 0x82a0fbb4
-	__restgprlr_27(ctx, base);
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4EDEC"))) PPC_WEAK_FUNC(sub_82F4EDEC);
-PPC_FUNC_IMPL(__imp__sub_82F4EDEC) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4EDF0"))) PPC_WEAK_FUNC(sub_82F4EDF0);
-PPC_FUNC_IMPL(__imp__sub_82F4EDF0) {
-	PPC_FUNC_PROLOGUE();
-	PPCXERRegister xer{};
-	PPCCRRegister cr6{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// bl 0x82a0fb68
-	ctx.lr = 0x82F4EDF8;
-	__savegprlr_28(ctx, base);
-	// stwu r1,-128(r1)
-	ea = -128 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// li r29,0
-	ctx.r29.s64 = 0;
-	// lwz r31,20(r3)
-	ctx.r31.u64 = PPC_LOAD_U32(ctx.r3.u32 + 20);
-	// mr r30,r3
-	ctx.r30.u64 = ctx.r3.u64;
-	// mr r28,r29
-	ctx.r28.u64 = ctx.r29.u64;
-loc_82F4EE0C:
-	// lwz r11,72(r30)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r30.u32 + 72);
-	// addi r10,r11,14
-	ctx.r10.s64 = ctx.r11.s64 + 14;
-	// rlwinm r10,r10,2,0,29
-	ctx.r10.u64 = __builtin_rotateleft64(ctx.r10.u32 | (ctx.r10.u64 << 32), 2) & 0xFFFFFFFC;
-	// lwzx r9,r10,r31
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r10.u32 + ctx.r31.u32);
-	// cmplwi cr6,r9,0
-	cr6.compare<uint32_t>(ctx.r9.u32, 0, xer);
-	// ble cr6,0x82f4ee68
-	if (!cr6.gt) goto loc_82F4EE68;
-	// addi r11,r11,10
-	ctx.r11.s64 = ctx.r11.s64 + 10;
-	// lwz r3,56(r30)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r30.u32 + 56);
-	// addi r4,r1,80
-	ctx.r4.s64 = ctx.r1.s64 + 80;
-	// rlwinm r9,r11,2,0,29
-	ctx.r9.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 2) & 0xFFFFFFFC;
-	// lwzx r8,r9,r31
-	ctx.r8.u64 = PPC_LOAD_U32(ctx.r9.u32 + ctx.r31.u32);
-	// stw r8,80(r1)
-	PPC_STORE_U32(ctx.r1.u32 + 80, ctx.r8.u32);
-	// lwzx r5,r10,r31
-	ctx.r5.u64 = PPC_LOAD_U32(ctx.r10.u32 + ctx.r31.u32);
-	// stw r5,84(r1)
-	PPC_STORE_U32(ctx.r1.u32 + 84, ctx.r5.u32);
-	// bl 0x82f6bb30
-	ctx.lr = 0x82F4EE48;
-	sub_82F6BB30(ctx, base);
-	// lwz r11,72(r30)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r30.u32 + 72);
-	// addi r7,r11,10
-	ctx.r7.s64 = ctx.r11.s64 + 10;
-	// rlwinm r6,r7,2,0,29
-	ctx.r6.u64 = __builtin_rotateleft64(ctx.r7.u32 | (ctx.r7.u64 << 32), 2) & 0xFFFFFFFC;
-	// stwx r29,r6,r31
-	PPC_STORE_U32(ctx.r6.u32 + ctx.r31.u32, ctx.r29.u32);
-	// lwz r11,72(r30)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r30.u32 + 72);
-	// addi r5,r11,14
-	ctx.r5.s64 = ctx.r11.s64 + 14;
-	// rlwinm r4,r5,2,0,29
-	ctx.r4.u64 = __builtin_rotateleft64(ctx.r5.u32 | (ctx.r5.u64 << 32), 2) & 0xFFFFFFFC;
-	// stwx r29,r4,r31
-	PPC_STORE_U32(ctx.r4.u32 + ctx.r31.u32, ctx.r29.u32);
-loc_82F4EE68:
-	// lwz r11,72(r30)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r30.u32 + 72);
-	// addi r11,r11,1
-	ctx.r11.s64 = ctx.r11.s64 + 1;
-	// clrlwi r11,r11,30
-	ctx.r11.u64 = ctx.r11.u32 & 0x3;
-	// addi r10,r11,10
-	ctx.r10.s64 = ctx.r11.s64 + 10;
-	// rlwinm r9,r10,2,0,29
-	ctx.r9.u64 = __builtin_rotateleft64(ctx.r10.u32 | (ctx.r10.u64 << 32), 2) & 0xFFFFFFFC;
-	// lwzx r8,r9,r31
-	ctx.r8.u64 = PPC_LOAD_U32(ctx.r9.u32 + ctx.r31.u32);
-	// cmplwi cr6,r8,0
-	cr6.compare<uint32_t>(ctx.r8.u32, 0, xer);
-	// beq cr6,0x82f4eea4
-	if (cr6.eq) goto loc_82F4EEA4;
-	// stw r11,72(r30)
-	PPC_STORE_U32(ctx.r30.u32 + 72, ctx.r11.u32);
-	// addi r28,r28,1
-	ctx.r28.s64 = ctx.r28.s64 + 1;
-	// lwz r11,76(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 76);
-	// addi r11,r11,-1
-	ctx.r11.s64 = ctx.r11.s64 + -1;
-	// cmplwi cr6,r28,4
-	cr6.compare<uint32_t>(ctx.r28.u32, 4, xer);
-	// stw r11,76(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 76, ctx.r11.u32);
-	// blt cr6,0x82f4ee0c
-	if (cr6.lt) goto loc_82F4EE0C;
-loc_82F4EEA4:
-	// li r28,-1
-	ctx.r28.s64 = -1;
-loc_82F4EEA8:
-	// addi r6,r1,80
-	ctx.r6.s64 = ctx.r1.s64 + 80;
-	// lwz r3,56(r30)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r30.u32 + 56);
-	// mr r5,r28
-	ctx.r5.u64 = ctx.r28.u64;
-	// li r4,1
-	ctx.r4.s64 = 1;
-	// bl 0x82cc97c0
-	ctx.lr = 0x82F4EEBC;
-	sub_82CC97C0(ctx, base);
-	// lwz r6,84(r1)
-	ctx.r6.u64 = PPC_LOAD_U32(ctx.r1.u32 + 84);
-	// cmplwi cr6,r6,0
-	cr6.compare<uint32_t>(ctx.r6.u32, 0, xer);
-	// beq cr6,0x82f4ef74
-	if (cr6.eq) goto loc_82F4EF74;
-	// lwz r11,68(r30)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r30.u32 + 68);
-	// lwz r7,80(r1)
-	ctx.r7.u64 = PPC_LOAD_U32(ctx.r1.u32 + 80);
-	// addi r9,r11,2
-	ctx.r9.s64 = ctx.r11.s64 + 2;
-	// addi r10,r11,6
-	ctx.r10.s64 = ctx.r11.s64 + 6;
-	// rlwinm r5,r9,2,0,29
-	ctx.r5.u64 = __builtin_rotateleft64(ctx.r9.u32 | (ctx.r9.u64 << 32), 2) & 0xFFFFFFFC;
-	// rlwinm r10,r10,2,0,29
-	ctx.r10.u64 = __builtin_rotateleft64(ctx.r10.u32 | (ctx.r10.u64 << 32), 2) & 0xFFFFFFFC;
-	// lwzx r9,r5,r31
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r5.u32 + ctx.r31.u32);
-	// lwzx r8,r10,r31
-	ctx.r8.u64 = PPC_LOAD_U32(ctx.r10.u32 + ctx.r31.u32);
-	// add r4,r9,r8
-	ctx.r4.u64 = ctx.r9.u64 + ctx.r8.u64;
-	// cmplw cr6,r7,r4
-	cr6.compare<uint32_t>(ctx.r7.u32, ctx.r4.u32, xer);
-	// bne cr6,0x82f4ef04
-	if (!cr6.eq) goto loc_82F4EF04;
-	// rotlwi r11,r8,0
-	ctx.r11.u64 = __builtin_rotateleft32(ctx.r8.u32, 0);
-	// add r11,r11,r6
-	ctx.r11.u64 = ctx.r11.u64 + ctx.r6.u64;
-	// stwx r11,r10,r31
-	PPC_STORE_U32(ctx.r10.u32 + ctx.r31.u32, ctx.r11.u32);
-	// b 0x82f4ef68
-	goto loc_82F4EF68;
-loc_82F4EF04:
-	// lwz r10,72(r31)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r31.u32 + 72);
-	// cmplwi cr6,r10,4
-	cr6.compare<uint32_t>(ctx.r10.u32, 4, xer);
-	// bge cr6,0x82f4ef68
-	if (!cr6.lt) goto loc_82F4EF68;
-	// addi r11,r11,1
-	ctx.r11.s64 = ctx.r11.s64 + 1;
-	// clrlwi r11,r11,30
-	ctx.r11.u64 = ctx.r11.u32 & 0x3;
-	// addi r10,r11,2
-	ctx.r10.s64 = ctx.r11.s64 + 2;
-	// rlwinm r10,r10,2,0,29
-	ctx.r10.u64 = __builtin_rotateleft64(ctx.r10.u32 | (ctx.r10.u64 << 32), 2) & 0xFFFFFFFC;
-	// lwzx r9,r10,r31
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r10.u32 + ctx.r31.u32);
-	// cmplwi cr6,r9,0
-	cr6.compare<uint32_t>(ctx.r9.u32, 0, xer);
-	// bne cr6,0x82f4ef58
-	if (!cr6.eq) goto loc_82F4EF58;
-	// stw r11,68(r30)
-	PPC_STORE_U32(ctx.r30.u32 + 68, ctx.r11.u32);
-	// stwx r7,r10,r31
-	PPC_STORE_U32(ctx.r10.u32 + ctx.r31.u32, ctx.r7.u32);
-	// lwz r10,84(r1)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r1.u32 + 84);
-	// lwz r11,68(r30)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r30.u32 + 68);
-	// addi r11,r11,6
-	ctx.r11.s64 = ctx.r11.s64 + 6;
-	// rlwinm r9,r11,2,0,29
-	ctx.r9.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 2) & 0xFFFFFFFC;
-	// stwx r10,r9,r31
-	PPC_STORE_U32(ctx.r9.u32 + ctx.r31.u32, ctx.r10.u32);
-	// lwz r11,72(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 72);
-	// addi r8,r11,1
-	ctx.r8.s64 = ctx.r11.s64 + 1;
-	// stw r8,72(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 72, ctx.r8.u32);
-	// b 0x82f4ef68
-	goto loc_82F4EF68;
-loc_82F4EF58:
-	// addi r5,r1,80
-	ctx.r5.s64 = ctx.r1.s64 + 80;
-	// lwz r3,56(r30)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r30.u32 + 56);
-	// li r4,1
-	ctx.r4.s64 = 1;
-	// bl 0x830d3af0
-	ctx.lr = 0x82F4EF68;
-	sub_830D3AF0(ctx, base);
-loc_82F4EF68:
-	// addi r29,r29,1
-	ctx.r29.s64 = ctx.r29.s64 + 1;
-	// cmplwi cr6,r29,4
-	cr6.compare<uint32_t>(ctx.r29.u32, 4, xer);
-	// blt cr6,0x82f4eea8
-	if (cr6.lt) goto loc_82F4EEA8;
-loc_82F4EF74:
-	// lwz r11,80(r30)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r30.u32 + 80);
-	// cmpwi cr6,r11,1
-	cr6.compare<int32_t>(ctx.r11.s32, 1, xer);
-	// bne cr6,0x82f4ef9c
-	if (!cr6.eq) goto loc_82F4EF9C;
-	// li r4,1
-	ctx.r4.s64 = 1;
-	// lwz r3,56(r30)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r30.u32 + 56);
-	// bl 0x82def0a0
-	ctx.lr = 0x82F4EF8C;
-	sub_82DEF0A0(ctx, base);
-	// cmplwi cr6,r3,0
-	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
-	// bne cr6,0x82f4ef9c
-	if (!cr6.eq) goto loc_82F4EF9C;
-	// li r11,1
-	ctx.r11.s64 = 1;
-	// stw r11,104(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 104, ctx.r11.u32);
-loc_82F4EF9C:
-	// addi r1,r1,128
-	ctx.r1.s64 = ctx.r1.s64 + 128;
-	// b 0x82a0fbb8
-	__restgprlr_28(ctx, base);
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4EFA4"))) PPC_WEAK_FUNC(sub_82F4EFA4);
-PPC_FUNC_IMPL(__imp__sub_82F4EFA4) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4EFA8"))) PPC_WEAK_FUNC(sub_82F4EFA8);
-PPC_FUNC_IMPL(__imp__sub_82F4EFA8) {
-	PPC_FUNC_PROLOGUE();
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// bl 0x82a0fb60
-	ctx.lr = 0x82F4EFB0;
-	__savegprlr_26(ctx, base);
-	// stwu r1,-144(r1)
-	ea = -144 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// mr r31,r3
-	ctx.r31.u64 = ctx.r3.u64;
-	// lwz r3,60(r3)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r3.u32 + 60);
-	// bl 0x82f56f60
-	ctx.lr = 0x82F4EFC0;
-	sub_82F56F60(ctx, base);
-	// lwz r3,20(r31)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 20);
-	// li r5,108
-	ctx.r5.s64 = 108;
-	// li r4,0
-	ctx.r4.s64 = 0;
-	// lwz r30,0(r3)
-	ctx.r30.u64 = PPC_LOAD_U32(ctx.r3.u32 + 0);
-	// lwz r29,84(r3)
-	ctx.r29.u64 = PPC_LOAD_U32(ctx.r3.u32 + 84);
-	// lwz r28,88(r3)
-	ctx.r28.u64 = PPC_LOAD_U32(ctx.r3.u32 + 88);
-	// lwz r27,92(r3)
-	ctx.r27.u64 = PPC_LOAD_U32(ctx.r3.u32 + 92);
-	// lwz r26,96(r3)
-	ctx.r26.u64 = PPC_LOAD_U32(ctx.r3.u32 + 96);
-	// bl 0x82a0fbe0
-	ctx.lr = 0x82F4EFE4;
-	sub_82A0FBE0(ctx, base);
-	// lwz r9,20(r31)
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r31.u32 + 20);
-	// li r11,0
-	ctx.r11.s64 = 0;
-	// li r10,1
-	ctx.r10.s64 = 1;
-	// stw r29,84(r9)
-	PPC_STORE_U32(ctx.r9.u32 + 84, ctx.r29.u32);
-	// lwz r8,20(r31)
-	ctx.r8.u64 = PPC_LOAD_U32(ctx.r31.u32 + 20);
-	// stw r28,88(r8)
-	PPC_STORE_U32(ctx.r8.u32 + 88, ctx.r28.u32);
-	// lwz r7,20(r31)
-	ctx.r7.u64 = PPC_LOAD_U32(ctx.r31.u32 + 20);
-	// stw r27,92(r7)
-	PPC_STORE_U32(ctx.r7.u32 + 92, ctx.r27.u32);
-	// lwz r6,20(r31)
-	ctx.r6.u64 = PPC_LOAD_U32(ctx.r31.u32 + 20);
-	// stw r26,96(r6)
-	PPC_STORE_U32(ctx.r6.u32 + 96, ctx.r26.u32);
-	// lwz r5,20(r31)
-	ctx.r5.u64 = PPC_LOAD_U32(ctx.r31.u32 + 20);
-	// stw r11,68(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 68, ctx.r11.u32);
-	// stw r11,72(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 72, ctx.r11.u32);
-	// stw r11,0(r5)
-	PPC_STORE_U32(ctx.r5.u32 + 0, ctx.r11.u32);
-	// lwz r4,20(r31)
-	ctx.r4.u64 = PPC_LOAD_U32(ctx.r31.u32 + 20);
-	// stw r11,4(r4)
-	PPC_STORE_U32(ctx.r4.u32 + 4, ctx.r11.u32);
-	// lwz r3,20(r31)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 20);
-	// stw r10,72(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 72, ctx.r10.u32);
-	// lwz r9,20(r31)
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r31.u32 + 20);
-	// stw r10,76(r9)
-	PPC_STORE_U32(ctx.r9.u32 + 76, ctx.r10.u32);
-	// lwz r8,20(r31)
-	ctx.r8.u64 = PPC_LOAD_U32(ctx.r31.u32 + 20);
-	// stw r11,80(r8)
-	PPC_STORE_U32(ctx.r8.u32 + 80, ctx.r11.u32);
-	// lwz r7,20(r31)
-	ctx.r7.u64 = PPC_LOAD_U32(ctx.r31.u32 + 20);
-	// stw r11,56(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 56, ctx.r11.u32);
-	// stw r11,60(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 60, ctx.r11.u32);
-	// stw r11,80(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 80, ctx.r11.u32);
-	// stw r30,0(r7)
-	PPC_STORE_U32(ctx.r7.u32 + 0, ctx.r30.u32);
-	// addi r1,r1,144
-	ctx.r1.s64 = ctx.r1.s64 + 144;
-	// b 0x82a0fbb0
-	__restgprlr_26(ctx, base);
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4F058"))) PPC_WEAK_FUNC(sub_82F4F058);
-PPC_FUNC_IMPL(__imp__sub_82F4F058) {
-	PPC_FUNC_PROLOGUE();
-	// lwz r11,20(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 20);
-	// lwz r3,0(r11)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r11.u32 + 0);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4F064"))) PPC_WEAK_FUNC(sub_82F4F064);
-PPC_FUNC_IMPL(__imp__sub_82F4F064) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4F068"))) PPC_WEAK_FUNC(sub_82F4F068);
-PPC_FUNC_IMPL(__imp__sub_82F4F068) {
-	PPC_FUNC_PROLOGUE();
-	// li r11,1
-	ctx.r11.s64 = 1;
-	// stw r11,80(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 80, ctx.r11.u32);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4F074"))) PPC_WEAK_FUNC(sub_82F4F074);
-PPC_FUNC_IMPL(__imp__sub_82F4F074) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4F078"))) PPC_WEAK_FUNC(sub_82F4F078);
-PPC_FUNC_IMPL(__imp__sub_82F4F078) {
-	PPC_FUNC_PROLOGUE();
-	// lwz r11,20(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 20);
-	// lwz r3,80(r11)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r11.u32 + 80);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4F084"))) PPC_WEAK_FUNC(sub_82F4F084);
-PPC_FUNC_IMPL(__imp__sub_82F4F084) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4F088"))) PPC_WEAK_FUNC(sub_82F4F088);
-PPC_FUNC_IMPL(__imp__sub_82F4F088) {
-	PPC_FUNC_PROLOGUE();
-	// lwz r11,20(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 20);
-	// lwz r3,100(r11)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r11.u32 + 100);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4F094"))) PPC_WEAK_FUNC(sub_82F4F094);
-PPC_FUNC_IMPL(__imp__sub_82F4F094) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4F098"))) PPC_WEAK_FUNC(sub_82F4F098);
-PPC_FUNC_IMPL(__imp__sub_82F4F098) {
-	PPC_FUNC_PROLOGUE();
-	PPCRegister temp{};
-	// lwz r11,24(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 24);
-	// stb r4,0(r11)
-	PPC_STORE_U8(ctx.r11.u32 + 0, ctx.r4.u8);
-	// lwz r9,24(r3)
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r3.u32 + 24);
-	// stfs f1,4(r9)
-	ctx.fpscr.disableFlushMode();
-	temp.f32 = float(ctx.f1.f64);
-	PPC_STORE_U32(ctx.r9.u32 + 4, temp.u32);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4F0AC"))) PPC_WEAK_FUNC(sub_82F4F0AC);
-PPC_FUNC_IMPL(__imp__sub_82F4F0AC) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4F0B0"))) PPC_WEAK_FUNC(sub_82F4F0B0);
-PPC_FUNC_IMPL(__imp__sub_82F4F0B0) {
-	PPC_FUNC_PROLOGUE();
-	PPCRegister temp{};
-	// lwz r11,24(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 24);
-	// stfs f1,8(r11)
-	ctx.fpscr.disableFlushMode();
-	temp.f32 = float(ctx.f1.f64);
-	PPC_STORE_U32(ctx.r11.u32 + 8, temp.u32);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4F0BC"))) PPC_WEAK_FUNC(sub_82F4F0BC);
-PPC_FUNC_IMPL(__imp__sub_82F4F0BC) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4F0C0"))) PPC_WEAK_FUNC(sub_82F4F0C0);
-PPC_FUNC_IMPL(__imp__sub_82F4F0C0) {
-	PPC_FUNC_PROLOGUE();
-	PPCRegister temp{};
-	// lwz r11,24(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 24);
-	// stfs f1,12(r11)
-	ctx.fpscr.disableFlushMode();
-	temp.f32 = float(ctx.f1.f64);
-	PPC_STORE_U32(ctx.r11.u32 + 12, temp.u32);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4F0CC"))) PPC_WEAK_FUNC(sub_82F4F0CC);
-PPC_FUNC_IMPL(__imp__sub_82F4F0CC) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4F0D0"))) PPC_WEAK_FUNC(sub_82F4F0D0);
-PPC_FUNC_IMPL(__imp__sub_82F4F0D0) {
-	PPC_FUNC_PROLOGUE();
-	PPCRegister temp{};
-	// lwz r11,24(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 24);
-	// stfs f1,16(r11)
-	ctx.fpscr.disableFlushMode();
-	temp.f32 = float(ctx.f1.f64);
-	PPC_STORE_U32(ctx.r11.u32 + 16, temp.u32);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4F0DC"))) PPC_WEAK_FUNC(sub_82F4F0DC);
-PPC_FUNC_IMPL(__imp__sub_82F4F0DC) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4F0E0"))) PPC_WEAK_FUNC(sub_82F4F0E0);
-PPC_FUNC_IMPL(__imp__sub_82F4F0E0) {
-	PPC_FUNC_PROLOGUE();
-	PPCRegister temp{};
-	// lwz r11,24(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 24);
-	// stfs f1,20(r11)
-	ctx.fpscr.disableFlushMode();
-	temp.f32 = float(ctx.f1.f64);
-	PPC_STORE_U32(ctx.r11.u32 + 20, temp.u32);
-	// lwz r10,24(r3)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r3.u32 + 24);
-	// stfs f2,24(r10)
-	temp.f32 = float(ctx.f2.f64);
-	PPC_STORE_U32(ctx.r10.u32 + 24, temp.u32);
-	// lwz r9,24(r3)
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r3.u32 + 24);
-	// stfs f3,28(r9)
-	temp.f32 = float(ctx.f3.f64);
-	PPC_STORE_U32(ctx.r9.u32 + 28, temp.u32);
-	// lwz r8,24(r3)
-	ctx.r8.u64 = PPC_LOAD_U32(ctx.r3.u32 + 24);
-	// stfs f4,32(r8)
-	temp.f32 = float(ctx.f4.f64);
-	PPC_STORE_U32(ctx.r8.u32 + 32, temp.u32);
-	// lwz r7,24(r3)
-	ctx.r7.u64 = PPC_LOAD_U32(ctx.r3.u32 + 24);
-	// stfs f5,36(r7)
-	temp.f32 = float(ctx.f5.f64);
-	PPC_STORE_U32(ctx.r7.u32 + 36, temp.u32);
-	// lwz r6,24(r3)
-	ctx.r6.u64 = PPC_LOAD_U32(ctx.r3.u32 + 24);
-	// stfs f6,40(r6)
-	temp.f32 = float(ctx.f6.f64);
-	PPC_STORE_U32(ctx.r6.u32 + 40, temp.u32);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4F114"))) PPC_WEAK_FUNC(sub_82F4F114);
-PPC_FUNC_IMPL(__imp__sub_82F4F114) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4F118"))) PPC_WEAK_FUNC(sub_82F4F118);
-PPC_FUNC_IMPL(__imp__sub_82F4F118) {
-	PPC_FUNC_PROLOGUE();
-	PPCRegister temp{};
-	// addi r11,r4,19
-	ctx.r11.s64 = ctx.r4.s64 + 19;
-	// lwz r10,24(r3)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r3.u32 + 24);
-	// rlwinm r9,r11,2,0,29
-	ctx.r9.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 2) & 0xFFFFFFFC;
-	// stfsx f1,r9,r10
-	ctx.fpscr.disableFlushMode();
-	temp.f32 = float(ctx.f1.f64);
-	PPC_STORE_U32(ctx.r9.u32 + ctx.r10.u32, temp.u32);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4F12C"))) PPC_WEAK_FUNC(sub_82F4F12C);
-PPC_FUNC_IMPL(__imp__sub_82F4F12C) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4F130"))) PPC_WEAK_FUNC(sub_82F4F130);
-PPC_FUNC_IMPL(__imp__sub_82F4F130) {
-	PPC_FUNC_PROLOGUE();
-	PPCRegister temp{};
-	// rlwinm r11,r4,3,0,28
-	ctx.r11.u64 = __builtin_rotateleft64(ctx.r4.u32 | (ctx.r4.u64 << 32), 3) & 0xFFFFFFF8;
-	// lwz r10,24(r3)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r3.u32 + 24);
-	// add r11,r11,r5
-	ctx.r11.u64 = ctx.r11.u64 + ctx.r5.u64;
-	// addi r11,r11,27
-	ctx.r11.s64 = ctx.r11.s64 + 27;
-	// rlwinm r9,r11,2,0,29
-	ctx.r9.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 2) & 0xFFFFFFFC;
-	// stfsx f1,r9,r10
-	ctx.fpscr.disableFlushMode();
-	temp.f32 = float(ctx.f1.f64);
-	PPC_STORE_U32(ctx.r9.u32 + ctx.r10.u32, temp.u32);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4F14C"))) PPC_WEAK_FUNC(sub_82F4F14C);
-PPC_FUNC_IMPL(__imp__sub_82F4F14C) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4F150"))) PPC_WEAK_FUNC(sub_82F4F150);
-PPC_FUNC_IMPL(__imp__sub_82F4F150) {
-	PPC_FUNC_PROLOGUE();
-	PPCRegister temp{};
-	// addi r11,r4,91
-	ctx.r11.s64 = ctx.r4.s64 + 91;
-	// lwz r10,24(r3)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r3.u32 + 24);
-	// rlwinm r9,r11,2,0,29
-	ctx.r9.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 2) & 0xFFFFFFFC;
-	// stfsx f1,r9,r10
-	ctx.fpscr.disableFlushMode();
-	temp.f32 = float(ctx.f1.f64);
-	PPC_STORE_U32(ctx.r9.u32 + ctx.r10.u32, temp.u32);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4F164"))) PPC_WEAK_FUNC(sub_82F4F164);
-PPC_FUNC_IMPL(__imp__sub_82F4F164) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4F168"))) PPC_WEAK_FUNC(sub_82F4F168);
-PPC_FUNC_IMPL(__imp__sub_82F4F168) {
-	PPC_FUNC_PROLOGUE();
-	PPCRegister temp{};
-	// lwz r11,24(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 24);
-	// stfs f1,48(r11)
-	ctx.fpscr.disableFlushMode();
-	temp.f32 = float(ctx.f1.f64);
-	PPC_STORE_U32(ctx.r11.u32 + 48, temp.u32);
-	// lwz r10,24(r3)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r3.u32 + 24);
-	// stfs f2,56(r10)
-	temp.f32 = float(ctx.f2.f64);
-	PPC_STORE_U32(ctx.r10.u32 + 56, temp.u32);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4F17C"))) PPC_WEAK_FUNC(sub_82F4F17C);
-PPC_FUNC_IMPL(__imp__sub_82F4F17C) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4F180"))) PPC_WEAK_FUNC(sub_82F4F180);
-PPC_FUNC_IMPL(__imp__sub_82F4F180) {
-	PPC_FUNC_PROLOGUE();
-	// lwz r11,24(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 24);
-	// stw r4,396(r11)
-	PPC_STORE_U32(ctx.r11.u32 + 396, ctx.r4.u32);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4F18C"))) PPC_WEAK_FUNC(sub_82F4F18C);
-PPC_FUNC_IMPL(__imp__sub_82F4F18C) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4F190"))) PPC_WEAK_FUNC(sub_82F4F190);
-PPC_FUNC_IMPL(__imp__sub_82F4F190) {
-	PPC_FUNC_PROLOGUE();
-	// lwz r11,24(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 24);
-	// stw r4,400(r11)
-	PPC_STORE_U32(ctx.r11.u32 + 400, ctx.r4.u32);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4F19C"))) PPC_WEAK_FUNC(sub_82F4F19C);
-PPC_FUNC_IMPL(__imp__sub_82F4F19C) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4F1A0"))) PPC_WEAK_FUNC(sub_82F4F1A0);
-PPC_FUNC_IMPL(__imp__sub_82F4F1A0) {
-	PPC_FUNC_PROLOGUE();
-	// lwz r11,24(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 24);
-	// stw r4,404(r11)
-	PPC_STORE_U32(ctx.r11.u32 + 404, ctx.r4.u32);
-	// stw r4,64(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 64, ctx.r4.u32);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4F1B0"))) PPC_WEAK_FUNC(sub_82F4F1B0);
-PPC_FUNC_IMPL(__imp__sub_82F4F1B0) {
-	PPC_FUNC_PROLOGUE();
-	// lwz r3,64(r3)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r3.u32 + 64);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4F1B8"))) PPC_WEAK_FUNC(sub_82F4F1B8);
-PPC_FUNC_IMPL(__imp__sub_82F4F1B8) {
-	PPC_FUNC_PROLOGUE();
-	// stw r4,76(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 76, ctx.r4.u32);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4F1C0"))) PPC_WEAK_FUNC(sub_82F4F1C0);
-PPC_FUNC_IMPL(__imp__sub_82F4F1C0) {
-	PPC_FUNC_PROLOGUE();
-	// lwz r11,24(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 24);
-	// stw r4,408(r11)
-	PPC_STORE_U32(ctx.r11.u32 + 408, ctx.r4.u32);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4F1CC"))) PPC_WEAK_FUNC(sub_82F4F1CC);
-PPC_FUNC_IMPL(__imp__sub_82F4F1CC) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4F1D0"))) PPC_WEAK_FUNC(sub_82F4F1D0);
-PPC_FUNC_IMPL(__imp__sub_82F4F1D0) {
-	PPC_FUNC_PROLOGUE();
-	// lwz r11,24(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 24);
-	// stw r4,412(r11)
-	PPC_STORE_U32(ctx.r11.u32 + 412, ctx.r4.u32);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4F1DC"))) PPC_WEAK_FUNC(sub_82F4F1DC);
-PPC_FUNC_IMPL(__imp__sub_82F4F1DC) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4F1E0"))) PPC_WEAK_FUNC(sub_82F4F1E0);
-PPC_FUNC_IMPL(__imp__sub_82F4F1E0) {
-	PPC_FUNC_PROLOGUE();
-	// lwz r11,24(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 24);
-	// stb r4,1(r11)
-	PPC_STORE_U8(ctx.r11.u32 + 1, ctx.r4.u8);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4F1EC"))) PPC_WEAK_FUNC(sub_82F4F1EC);
-PPC_FUNC_IMPL(__imp__sub_82F4F1EC) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4F1F0"))) PPC_WEAK_FUNC(sub_82F4F1F0);
-PPC_FUNC_IMPL(__imp__sub_82F4F1F0) {
-	PPC_FUNC_PROLOGUE();
-	PPCRegister ctr{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// stw r12,-8(r1)
-	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
-	// std r31,-16(r1)
-	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
-	// stwu r1,-96(r1)
-	ea = -96 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// lwz r11,0(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 0);
-	// mr r31,r3
-	ctx.r31.u64 = ctx.r3.u64;
-	// lwz r10,12(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 12);
-	// mtctr r10
-	ctr.u64 = ctx.r10.u64;
-	// bctrl 
-	ctx.lr = 0x82F4F214;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-	// lwz r9,0(r31)
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
-	// li r4,1
-	ctx.r4.s64 = 1;
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// lwz r8,0(r9)
-	ctx.r8.u64 = PPC_LOAD_U32(ctx.r9.u32 + 0);
-	// mtctr r8
-	ctr.u64 = ctx.r8.u64;
-	// bctrl 
-	ctx.lr = 0x82F4F22C;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-	// addi r1,r1,96
-	ctx.r1.s64 = ctx.r1.s64 + 96;
-	// lwz r12,-8(r1)
-	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
-	// mtlr r12
-	ctx.lr = ctx.r12.u64;
-	// ld r31,-16(r1)
-	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4F240"))) PPC_WEAK_FUNC(sub_82F4F240);
-PPC_FUNC_IMPL(__imp__sub_82F4F240) {
-	PPC_FUNC_PROLOGUE();
-	PPCRegister ctr{};
-	PPCXERRegister xer{};
-	PPCCRRegister cr6{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// bl 0x82a0fb64
-	ctx.lr = 0x82F4F248;
-	__savegprlr_27(ctx, base);
-	// stwu r1,-128(r1)
-	ea = -128 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// mr r28,r5
-	ctx.r28.u64 = ctx.r5.u64;
-	// lis r11,-32245
-	ctx.r11.s64 = -2113208320;
-	// mr r27,r4
-	ctx.r27.u64 = ctx.r4.u64;
-	// li r6,8
-	ctx.r6.s64 = 8;
-	// addi r5,r11,32468
-	ctx.r5.s64 = ctx.r11.s64 + 32468;
-	// rlwinm r4,r28,2,0,29
-	ctx.r4.u64 = __builtin_rotateleft64(ctx.r28.u32 | (ctx.r28.u64 << 32), 2) & 0xFFFFFFFC;
-	// mr r31,r3
-	ctx.r31.u64 = ctx.r3.u64;
-	// lwz r3,12(r3)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r3.u32 + 12);
-	// bl 0x82f69a70
-	ctx.lr = 0x82F4F270;
-	sub_82F69A70(ctx, base);
-	// cmplwi cr6,r3,0
-	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
-	// stw r3,16(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 16, ctx.r3.u32);
-	// bne cr6,0x82f4f2b0
-	if (!cr6.eq) goto loc_82F4F2B0;
-	// lis r11,-32245
-	ctx.r11.s64 = -2113208320;
-	// li r5,-3
-	ctx.r5.s64 = -3;
-	// addi r4,r11,32456
-	ctx.r4.s64 = ctx.r11.s64 + 32456;
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// bl 0x82f68e30
-	ctx.lr = 0x82F4F290;
-	sub_82F68E30(ctx, base);
-	// lwz r10,0(r31)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// lwz r9,12(r10)
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r10.u32 + 12);
-	// mtctr r9
-	ctr.u64 = ctx.r9.u64;
-	// bctrl 
-	ctx.lr = 0x82F4F2A4;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// addi r1,r1,128
-	ctx.r1.s64 = ctx.r1.s64 + 128;
-	// b 0x82a0fbb4
-	__restgprlr_27(ctx, base);
-	return;
-loc_82F4F2B0:
-	// stw r28,20(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 20, ctx.r28.u32);
-	// li r30,0
-	ctx.r30.s64 = 0;
-	// cmplwi cr6,r28,0
-	cr6.compare<uint32_t>(ctx.r28.u32, 0, xer);
-	// beq cr6,0x82f4f2d8
-	if (cr6.eq) goto loc_82F4F2D8;
-	// mr r11,r30
-	ctx.r11.u64 = ctx.r30.u64;
-	// mtctr r28
-	ctr.u64 = ctx.r28.u64;
-loc_82F4F2C8:
-	// lwz r10,16(r31)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r31.u32 + 16);
-	// stwx r30,r11,r10
-	PPC_STORE_U32(ctx.r11.u32 + ctx.r10.u32, ctx.r30.u32);
-	// addi r11,r11,4
-	ctx.r11.s64 = ctx.r11.s64 + 4;
-	// bdnz 0x82f4f2c8
-	--ctr.u64;
-	if (ctr.u32 != 0) goto loc_82F4F2C8;
-loc_82F4F2D8:
-	// mr r29,r30
-	ctx.r29.u64 = ctx.r30.u64;
-	// cmplwi cr6,r28,0
-	cr6.compare<uint32_t>(ctx.r28.u32, 0, xer);
-	// beq cr6,0x82f4f32c
-	if (cr6.eq) goto loc_82F4F32C;
-loc_82F4F2E4:
-	// lwz r11,0(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
-	// mr r6,r29
-	ctx.r6.u64 = ctx.r29.u64;
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// lwzx r5,r30,r27
-	ctx.r5.u64 = PPC_LOAD_U32(ctx.r30.u32 + ctx.r27.u32);
-	// lwz r4,12(r31)
-	ctx.r4.u64 = PPC_LOAD_U32(ctx.r31.u32 + 12);
-	// lwz r10,16(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 16);
-	// mtctr r10
-	ctr.u64 = ctx.r10.u64;
-	// bctrl 
-	ctx.lr = 0x82F4F304;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-	// lwz r9,16(r31)
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r31.u32 + 16);
-	// stwx r3,r30,r9
-	PPC_STORE_U32(ctx.r30.u32 + ctx.r9.u32, ctx.r3.u32);
-	// lwz r8,16(r31)
-	ctx.r8.u64 = PPC_LOAD_U32(ctx.r31.u32 + 16);
-	// lwzx r7,r30,r8
-	ctx.r7.u64 = PPC_LOAD_U32(ctx.r30.u32 + ctx.r8.u32);
-	// cmplwi cr6,r7,0
-	cr6.compare<uint32_t>(ctx.r7.u32, 0, xer);
-	// beq cr6,0x82f4f338
-	if (cr6.eq) goto loc_82F4F338;
-	// addi r29,r29,1
-	ctx.r29.s64 = ctx.r29.s64 + 1;
-	// addi r30,r30,4
-	ctx.r30.s64 = ctx.r30.s64 + 4;
-	// cmplw cr6,r29,r28
-	cr6.compare<uint32_t>(ctx.r29.u32, ctx.r28.u32, xer);
-	// blt cr6,0x82f4f2e4
-	if (cr6.lt) goto loc_82F4F2E4;
-loc_82F4F32C:
-	// li r3,1
-	ctx.r3.s64 = 1;
-	// addi r1,r1,128
-	ctx.r1.s64 = ctx.r1.s64 + 128;
-	// b 0x82a0fbb4
-	__restgprlr_27(ctx, base);
-	return;
-loc_82F4F338:
-	// lwz r11,0(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// lwz r10,12(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 12);
-	// mtctr r10
-	ctr.u64 = ctx.r10.u64;
-	// bctrl 
-	ctx.lr = 0x82F4F34C;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// addi r1,r1,128
-	ctx.r1.s64 = ctx.r1.s64 + 128;
-	// b 0x82a0fbb4
-	__restgprlr_27(ctx, base);
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4F358"))) PPC_WEAK_FUNC(sub_82F4F358);
-PPC_FUNC_IMPL(__imp__sub_82F4F358) {
-	PPC_FUNC_PROLOGUE();
-	// lwz r11,16(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 16);
-	// rlwinm r10,r4,2,0,29
-	ctx.r10.u64 = __builtin_rotateleft64(ctx.r4.u32 | (ctx.r4.u64 << 32), 2) & 0xFFFFFFFC;
-	// lwzx r9,r10,r11
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r10.u32 + ctx.r11.u32);
-	// lwz r3,72(r9)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r9.u32 + 72);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4F36C"))) PPC_WEAK_FUNC(sub_82F4F36C);
-PPC_FUNC_IMPL(__imp__sub_82F4F36C) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4F370"))) PPC_WEAK_FUNC(sub_82F4F370);
-PPC_FUNC_IMPL(__imp__sub_82F4F370) {
-	PPC_FUNC_PROLOGUE();
-	// li r3,8
-	ctx.r3.s64 = 8;
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4F378"))) PPC_WEAK_FUNC(sub_82F4F378);
-PPC_FUNC_IMPL(__imp__sub_82F4F378) {
-	PPC_FUNC_PROLOGUE();
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// stw r12,-8(r1)
-	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
-	// std r30,-24(r1)
-	PPC_STORE_U64(ctx.r1.u32 + -24, ctx.r30.u64);
-	// std r31,-16(r1)
-	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
-	// stwu r1,-112(r1)
-	ea = -112 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// lis r11,-32245
-	ctx.r11.s64 = -2113208320;
-	// stw r4,4(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 4, ctx.r4.u32);
-	// li r31,0
-	ctx.r31.s64 = 0;
-	// stw r5,8(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 8, ctx.r5.u32);
-	// addi r10,r11,32500
-	ctx.r10.s64 = ctx.r11.s64 + 32500;
-	// stw r31,12(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 12, ctx.r31.u32);
-	// mr r30,r3
-	ctx.r30.u64 = ctx.r3.u64;
-	// stw r10,0(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 0, ctx.r10.u32);
-	// stw r31,16(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 16, ctx.r31.u32);
-	// stw r31,20(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 20, ctx.r31.u32);
-	// stw r31,24(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 24, ctx.r31.u32);
-	// stw r31,28(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 28, ctx.r31.u32);
-	// stw r31,32(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 32, ctx.r31.u32);
-	// stw r31,36(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 36, ctx.r31.u32);
-	// stw r31,40(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 40, ctx.r31.u32);
-	// stw r31,44(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 44, ctx.r31.u32);
-	// stw r31,48(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 48, ctx.r31.u32);
-	// stw r31,52(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 52, ctx.r31.u32);
-	// stw r31,56(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 56, ctx.r31.u32);
-	// stw r31,60(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 60, ctx.r31.u32);
-	// stw r31,64(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 64, ctx.r31.u32);
-	// bl 0x82f54a00
-	ctx.lr = 0x82F4F3E4;
-	sub_82F54A00(ctx, base);
-	// stw r3,68(r30)
-	PPC_STORE_U32(ctx.r30.u32 + 68, ctx.r3.u32);
-	// stw r31,72(r30)
-	PPC_STORE_U32(ctx.r30.u32 + 72, ctx.r31.u32);
-	// mr r3,r30
-	ctx.r3.u64 = ctx.r30.u64;
-	// addi r1,r1,112
-	ctx.r1.s64 = ctx.r1.s64 + 112;
-	// lwz r12,-8(r1)
-	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
-	// mtlr r12
-	ctx.lr = ctx.r12.u64;
-	// ld r30,-24(r1)
-	ctx.r30.u64 = PPC_LOAD_U64(ctx.r1.u32 + -24);
-	// ld r31,-16(r1)
-	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4F408"))) PPC_WEAK_FUNC(sub_82F4F408);
-PPC_FUNC_IMPL(__imp__sub_82F4F408) {
-	PPC_FUNC_PROLOGUE();
-	PPCRegister ctr{};
-	PPCXERRegister xer{};
-	PPCCRRegister cr6{};
-	// cmplwi cr6,r4,0
-	cr6.compare<uint32_t>(ctx.r4.u32, 0, xer);
-	// beqlr cr6
-	if (cr6.eq) return;
-	// lwz r11,0(r4)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r4.u32 + 0);
-	// mr r3,r4
-	ctx.r3.u64 = ctx.r4.u64;
-	// lwz r10,0(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 0);
-	// mtctr r10
-	ctr.u64 = ctx.r10.u64;
-	// bctr 
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4F424"))) PPC_WEAK_FUNC(sub_82F4F424);
-PPC_FUNC_IMPL(__imp__sub_82F4F424) {
-	PPC_FUNC_PROLOGUE();
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4F428"))) PPC_WEAK_FUNC(sub_82F4F428);
-PPC_FUNC_IMPL(__imp__sub_82F4F428) {
-	PPC_FUNC_PROLOGUE();
-	PPCXERRegister xer{};
-	PPCRegister temp{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// stw r12,-8(r1)
-	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
-	// std r31,-16(r1)
-	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
-	// stwu r1,-96(r1)
-	ea = -96 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// mr r31,r3
-	ctx.r31.u64 = ctx.r3.u64;
-	// li r4,72
-	ctx.r4.s64 = 72;
-	// addi r3,r3,76
-	ctx.r3.s64 = ctx.r3.s64 + 76;
-	// bl 0x82f6a418
-	ctx.lr = 0x82F4F448;
-	sub_82F6A418(ctx, base);
-	// addic r11,r3,-1
-	xer.ca = ctx.r3.u32 > 0;
-	ctx.r11.s64 = ctx.r3.s64 + -1;
-	// stw r3,72(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 72, ctx.r3.u32);
-	// subfe r3,r11,r3
-	temp.u8 = (~ctx.r11.u32 + ctx.r3.u32 < ~ctx.r11.u32) | (~ctx.r11.u32 + ctx.r3.u32 + xer.ca < xer.ca);
-	ctx.r3.u64 = ~ctx.r11.u64 + ctx.r3.u64 + xer.ca;
-	xer.ca = temp.u8;
-	// addi r1,r1,96
-	ctx.r1.s64 = ctx.r1.s64 + 96;
-	// lwz r12,-8(r1)
-	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
-	// mtlr r12
-	ctx.lr = ctx.r12.u64;
-	// ld r31,-16(r1)
-	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4F468"))) PPC_WEAK_FUNC(sub_82F4F468);
-PPC_FUNC_IMPL(__imp__sub_82F4F468) {
-	PPC_FUNC_PROLOGUE();
-	PPCXERRegister xer{};
-	PPCCRRegister cr6{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// stw r12,-8(r1)
-	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
-	// std r31,-16(r1)
-	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
-	// stwu r1,-96(r1)
-	ea = -96 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// mr r31,r3
-	ctx.r31.u64 = ctx.r3.u64;
-	// lwz r3,72(r3)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r3.u32 + 72);
-	// cmplwi cr6,r3,0
-	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
-	// beq cr6,0x82f4f494
-	if (cr6.eq) goto loc_82F4F494;
-	// bl 0x82f6a490
-	ctx.lr = 0x82F4F48C;
-	sub_82F6A490(ctx, base);
-	// li r11,0
-	ctx.r11.s64 = 0;
-	// stw r11,72(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 72, ctx.r11.u32);
-loc_82F4F494:
-	// addi r1,r1,96
-	ctx.r1.s64 = ctx.r1.s64 + 96;
-	// lwz r12,-8(r1)
-	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
-	// mtlr r12
-	ctx.lr = ctx.r12.u64;
-	// ld r31,-16(r1)
-	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4F4A8"))) PPC_WEAK_FUNC(sub_82F4F4A8);
-PPC_FUNC_IMPL(__imp__sub_82F4F4A8) {
-	PPC_FUNC_PROLOGUE();
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// bl 0x82a0fb6c
-	ctx.lr = 0x82F4F4B0;
-	__savegprlr_29(ctx, base);
-	// stwu r1,-112(r1)
-	ea = -112 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// li r3,4
-	ctx.r3.s64 = 4;
-	// mr r31,r4
-	ctx.r31.u64 = ctx.r4.u64;
-	// bl 0x82f69f28
-	ctx.lr = 0x82F4F4C0;
-	sub_82F69F28(ctx, base);
-	// mr r30,r3
-	ctx.r30.u64 = ctx.r3.u64;
-	// li r3,4
-	ctx.r3.s64 = 4;
-	// bl 0x82f69f28
-	ctx.lr = 0x82F4F4CC;
-	sub_82F69F28(ctx, base);
-	// addi r29,r3,88
-	ctx.r29.s64 = ctx.r3.s64 + 88;
-	// li r3,4
-	ctx.r3.s64 = 4;
-	// bl 0x82f5aed8
-	ctx.lr = 0x82F4F4D8;
-	sub_82F5AED8(ctx, base);
-	// add r10,r3,r29
-	ctx.r10.u64 = ctx.r3.u64 + ctx.r29.u64;
-	// rlwinm r11,r30,1,0,30
-	ctx.r11.u64 = __builtin_rotateleft64(ctx.r30.u32 | (ctx.r30.u64 << 32), 1) & 0xFFFFFFFE;
-	// mullw r10,r10,r31
-	ctx.r10.s64 = int64_t(ctx.r10.s32) * int64_t(ctx.r31.s32);
-	// add r3,r10,r11
-	ctx.r3.u64 = ctx.r10.u64 + ctx.r11.u64;
-	// addi r1,r1,112
-	ctx.r1.s64 = ctx.r1.s64 + 112;
-	// b 0x82a0fbbc
-	__restgprlr_29(ctx, base);
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4F4F0"))) PPC_WEAK_FUNC(sub_82F4F4F0);
-PPC_FUNC_IMPL(__imp__sub_82F4F4F0) {
-	PPC_FUNC_PROLOGUE();
-	// b 0x82f5b430
-	sub_82F5B430(ctx, base);
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4F4F4"))) PPC_WEAK_FUNC(sub_82F4F4F4);
-PPC_FUNC_IMPL(__imp__sub_82F4F4F4) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4F4F8"))) PPC_WEAK_FUNC(sub_82F4F4F8);
-PPC_FUNC_IMPL(__imp__sub_82F4F4F8) {
-	PPC_FUNC_PROLOGUE();
-	// mr r3,r4
-	ctx.r3.u64 = ctx.r4.u64;
-	// mr r4,r5
-	ctx.r4.u64 = ctx.r5.u64;
-	// b 0x82f5b478
-	sub_82F5B478(ctx, base);
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4F504"))) PPC_WEAK_FUNC(sub_82F4F504);
-PPC_FUNC_IMPL(__imp__sub_82F4F504) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4F508"))) PPC_WEAK_FUNC(sub_82F4F508);
-PPC_FUNC_IMPL(__imp__sub_82F4F508) {
-	PPC_FUNC_PROLOGUE();
-	PPCXERRegister xer{};
-	PPCCRRegister cr6{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// stw r12,-8(r1)
-	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
-	// std r30,-24(r1)
-	PPC_STORE_U64(ctx.r1.u32 + -24, ctx.r30.u64);
-	// std r31,-16(r1)
-	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
-	// stwu r1,-112(r1)
-	ea = -112 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// mr r31,r3
-	ctx.r31.u64 = ctx.r3.u64;
-	// lwz r3,4(r3)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r3.u32 + 4);
-	// mr r30,r4
-	ctx.r30.u64 = ctx.r4.u64;
-	// cmplwi cr6,r3,0
-	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
-	// beq cr6,0x82f4f53c
-	if (cr6.eq) goto loc_82F4F53C;
-	// bl 0x82f4ec10
-	ctx.lr = 0x82F4F534;
-	sub_82F4EC10(ctx, base);
-	// stw r30,4(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 4, ctx.r30.u32);
-	// b 0x82f4f560
-	goto loc_82F4F560;
-loc_82F4F53C:
-	// lwz r11,0(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
-	// stw r30,4(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 4, ctx.r30.u32);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4f55c
-	if (cr6.eq) goto loc_82F4F55C;
-	// lis r11,-32245
-	ctx.r11.s64 = -2113208320;
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// addi r4,r11,32536
-	ctx.r4.s64 = ctx.r11.s64 + 32536;
-	// bl 0x82f68e08
-	ctx.lr = 0x82F4F55C;
-	sub_82F68E08(ctx, base);
-loc_82F4F55C:
-	// stw r30,0(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 0, ctx.r30.u32);
-loc_82F4F560:
-	// lwz r11,8(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 8);
-	// addi r11,r11,1
-	ctx.r11.s64 = ctx.r11.s64 + 1;
-	// stw r11,8(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 8, ctx.r11.u32);
-	// addi r1,r1,112
-	ctx.r1.s64 = ctx.r1.s64 + 112;
-	// lwz r12,-8(r1)
-	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
-	// mtlr r12
-	ctx.lr = ctx.r12.u64;
-	// ld r30,-24(r1)
-	ctx.r30.u64 = PPC_LOAD_U64(ctx.r1.u32 + -24);
-	// ld r31,-16(r1)
-	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4F584"))) PPC_WEAK_FUNC(sub_82F4F584);
-PPC_FUNC_IMPL(__imp__sub_82F4F584) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4F588"))) PPC_WEAK_FUNC(sub_82F4F588);
-PPC_FUNC_IMPL(__imp__sub_82F4F588) {
-	PPC_FUNC_PROLOGUE();
-	PPCRegister ctr{};
-	PPCXERRegister xer{};
-	PPCCRRegister cr6{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// stw r12,-8(r1)
-	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
-	// std r30,-24(r1)
-	PPC_STORE_U64(ctx.r1.u32 + -24, ctx.r30.u64);
-	// std r31,-16(r1)
-	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
-	// stwu r1,-112(r1)
-	ea = -112 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// lis r11,-32245
-	ctx.r11.s64 = -2113208320;
-	// mr r30,r4
-	ctx.r30.u64 = ctx.r4.u64;
-	// mr r31,r3
-	ctx.r31.u64 = ctx.r3.u64;
-	// mr r4,r3
-	ctx.r4.u64 = ctx.r3.u64;
-	// li r6,4
-	ctx.r6.s64 = 4;
-	// addi r5,r11,32588
-	ctx.r5.s64 = ctx.r11.s64 + 32588;
-	// li r3,88
-	ctx.r3.s64 = 88;
-	// bl 0x82f69f50
-	ctx.lr = 0x82F4F5BC;
-	sub_82F69F50(ctx, base);
-	// cmplwi cr6,r3,0
-	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
-	// beq cr6,0x82f4f5dc
-	if (cr6.eq) goto loc_82F4F5DC;
-	// mr r5,r30
-	ctx.r5.u64 = ctx.r30.u64;
-	// mr r4,r31
-	ctx.r4.u64 = ctx.r31.u64;
-	// bl 0x82f4ecd0
-	ctx.lr = 0x82F4F5D0;
-	sub_82F4ECD0(ctx, base);
-	// mr r31,r3
-	ctx.r31.u64 = ctx.r3.u64;
-	// cmplwi cr6,r3,0
-	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
-	// bne cr6,0x82f4f5f8
-	if (!cr6.eq) goto loc_82F4F5F8;
-loc_82F4F5DC:
-	// lis r11,-32245
-	ctx.r11.s64 = -2113208320;
-	// li r5,-3
-	ctx.r5.s64 = -3;
-	// addi r4,r11,32576
-	ctx.r4.s64 = ctx.r11.s64 + 32576;
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// bl 0x82f68e30
-	ctx.lr = 0x82F4F5F0;
-	sub_82F68E30(ctx, base);
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// b 0x82f4f638
-	goto loc_82F4F638;
-loc_82F4F5F8:
-	// lwz r11,0(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// lwz r10,24(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 24);
-	// mtctr r10
-	ctr.u64 = ctx.r10.u64;
-	// bctrl 
-	ctx.lr = 0x82F4F60C;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-	// cmpwi cr6,r3,0
-	cr6.compare<int32_t>(ctx.r3.s32, 0, xer);
-	// bne cr6,0x82f4f634
-	if (!cr6.eq) goto loc_82F4F634;
-	// lwz r11,0(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
-	// li r4,1
-	ctx.r4.s64 = 1;
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// lwz r10,20(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 20);
-	// mtctr r10
-	ctr.u64 = ctx.r10.u64;
-	// bctrl 
-	ctx.lr = 0x82F4F62C;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// b 0x82f4f638
-	goto loc_82F4F638;
-loc_82F4F634:
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-loc_82F4F638:
-	// addi r1,r1,112
-	ctx.r1.s64 = ctx.r1.s64 + 112;
-	// lwz r12,-8(r1)
-	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
-	// mtlr r12
-	ctx.lr = ctx.r12.u64;
-	// ld r30,-24(r1)
-	ctx.r30.u64 = PPC_LOAD_U64(ctx.r1.u32 + -24);
-	// ld r31,-16(r1)
-	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4F650"))) PPC_WEAK_FUNC(sub_82F4F650);
-PPC_FUNC_IMPL(__imp__sub_82F4F650) {
-	PPC_FUNC_PROLOGUE();
-	PPCXERRegister xer{};
-	PPCCRRegister cr6{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// stw r12,-8(r1)
-	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
-	// std r30,-24(r1)
-	PPC_STORE_U64(ctx.r1.u32 + -24, ctx.r30.u64);
-	// std r31,-16(r1)
-	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
-	// stwu r1,-112(r1)
-	ea = -112 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// lis r11,-32245
-	ctx.r11.s64 = -2113208320;
-	// mr r31,r3
-	ctx.r31.u64 = ctx.r3.u64;
-	// addi r10,r11,32396
-	ctx.r10.s64 = ctx.r11.s64 + 32396;
-	// mr r30,r4
-	ctx.r30.u64 = ctx.r4.u64;
-	// stw r10,0(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 0, ctx.r10.u32);
-	// bl 0x82f5aec8
-	ctx.lr = 0x82F4F67C;
-	sub_82F5AEC8(ctx, base);
-	// clrlwi r9,r30,31
-	ctx.r9.u64 = ctx.r30.u32 & 0x1;
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// cmplwi cr6,r9,0
-	cr6.compare<uint32_t>(ctx.r9.u32, 0, xer);
-	// beq cr6,0x82f4f698
-	if (cr6.eq) goto loc_82F4F698;
-	// li r4,88
-	ctx.r4.s64 = 88;
-	// bl 0x82f69f18
-	ctx.lr = 0x82F4F694;
-	sub_82F69F18(ctx, base);
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-loc_82F4F698:
-	// addi r1,r1,112
-	ctx.r1.s64 = ctx.r1.s64 + 112;
-	// lwz r12,-8(r1)
-	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
-	// mtlr r12
-	ctx.lr = ctx.r12.u64;
-	// ld r30,-24(r1)
-	ctx.r30.u64 = PPC_LOAD_U64(ctx.r1.u32 + -24);
-	// ld r31,-16(r1)
-	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4F6B0"))) PPC_WEAK_FUNC(sub_82F4F6B0);
-PPC_FUNC_IMPL(__imp__sub_82F4F6B0) {
-	PPC_FUNC_PROLOGUE();
-	PPCXERRegister xer{};
-	PPCCRRegister cr6{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// stw r12,-8(r1)
-	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
-	// std r31,-16(r1)
-	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
-	// stwu r1,-96(r1)
-	ea = -96 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// mr r31,r3
-	ctx.r31.u64 = ctx.r3.u64;
-	// bl 0x82f5b320
-	ctx.lr = 0x82F4F6C8;
-	sub_82F5B320(ctx, base);
-	// cmpwi cr6,r3,0
-	cr6.compare<int32_t>(ctx.r3.s32, 0, xer);
-	// bne cr6,0x82f4f6e4
-	if (!cr6.eq) goto loc_82F4F6E4;
-	// addi r1,r1,96
-	ctx.r1.s64 = ctx.r1.s64 + 96;
-	// lwz r12,-8(r1)
-	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
-	// mtlr r12
-	ctx.lr = ctx.r12.u64;
-	// ld r31,-16(r1)
-	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
-	// blr 
-	return;
-loc_82F4F6E4:
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// bl 0x82f4ed50
-	ctx.lr = 0x82F4F6EC;
-	sub_82F4ED50(ctx, base);
-	// li r3,1
-	ctx.r3.s64 = 1;
-	// addi r1,r1,96
-	ctx.r1.s64 = ctx.r1.s64 + 96;
-	// lwz r12,-8(r1)
-	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
-	// mtlr r12
-	ctx.lr = ctx.r12.u64;
-	// ld r31,-16(r1)
-	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4F704"))) PPC_WEAK_FUNC(sub_82F4F704);
-PPC_FUNC_IMPL(__imp__sub_82F4F704) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4F708"))) PPC_WEAK_FUNC(sub_82F4F708);
-PPC_FUNC_IMPL(__imp__sub_82F4F708) {
-	PPC_FUNC_PROLOGUE();
-	// lwz r11,20(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 20);
-	// lwz r10,4(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
-	// rlwinm r9,r10,0,30,28
-	ctx.r9.u64 = __builtin_rotateleft64(ctx.r10.u32 | (ctx.r10.u64 << 32), 0) & 0xFFFFFFFFFFFFFFFB;
-	// stw r9,4(r11)
-	PPC_STORE_U32(ctx.r11.u32 + 4, ctx.r9.u32);
-	// lwz r11,20(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 20);
-	// lwz r8,4(r11)
-	ctx.r8.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
-	// rlwinm r7,r8,0,31,29
-	ctx.r7.u64 = __builtin_rotateleft64(ctx.r8.u32 | (ctx.r8.u64 << 32), 0) & 0xFFFFFFFFFFFFFFFD;
-	// stw r7,4(r11)
-	PPC_STORE_U32(ctx.r11.u32 + 4, ctx.r7.u32);
-	// lwz r11,20(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 20);
-	// lwz r6,4(r11)
-	ctx.r6.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
-	// ori r5,r6,1
-	ctx.r5.u64 = ctx.r6.u64 | 1;
-	// stw r5,4(r11)
-	PPC_STORE_U32(ctx.r11.u32 + 4, ctx.r5.u32);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4F73C"))) PPC_WEAK_FUNC(sub_82F4F73C);
-PPC_FUNC_IMPL(__imp__sub_82F4F73C) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4F740"))) PPC_WEAK_FUNC(sub_82F4F740);
-PPC_FUNC_IMPL(__imp__sub_82F4F740) {
-	PPC_FUNC_PROLOGUE();
-	// lwz r11,20(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 20);
-	// lwz r10,4(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
-	// rlwinm r9,r10,0,0,30
-	ctx.r9.u64 = __builtin_rotateleft64(ctx.r10.u32 | (ctx.r10.u64 << 32), 0) & 0xFFFFFFFE;
-	// stw r9,4(r11)
-	PPC_STORE_U32(ctx.r11.u32 + 4, ctx.r9.u32);
-	// lwz r11,20(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 20);
-	// lwz r8,4(r11)
-	ctx.r8.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
-	// rlwinm r7,r8,0,30,28
-	ctx.r7.u64 = __builtin_rotateleft64(ctx.r8.u32 | (ctx.r8.u64 << 32), 0) & 0xFFFFFFFFFFFFFFFB;
-	// stw r7,4(r11)
-	PPC_STORE_U32(ctx.r11.u32 + 4, ctx.r7.u32);
-	// lwz r11,20(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 20);
-	// lwz r6,4(r11)
-	ctx.r6.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
-	// ori r5,r6,2
-	ctx.r5.u64 = ctx.r6.u64 | 2;
-	// stw r5,4(r11)
-	PPC_STORE_U32(ctx.r11.u32 + 4, ctx.r5.u32);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4F774"))) PPC_WEAK_FUNC(sub_82F4F774);
-PPC_FUNC_IMPL(__imp__sub_82F4F774) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4F778"))) PPC_WEAK_FUNC(sub_82F4F778);
-PPC_FUNC_IMPL(__imp__sub_82F4F778) {
-	PPC_FUNC_PROLOGUE();
-	// lwz r11,20(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 20);
-	// lwz r10,4(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
-	// rlwinm r9,r10,0,0,30
-	ctx.r9.u64 = __builtin_rotateleft64(ctx.r10.u32 | (ctx.r10.u64 << 32), 0) & 0xFFFFFFFE;
-	// stw r9,4(r11)
-	PPC_STORE_U32(ctx.r11.u32 + 4, ctx.r9.u32);
-	// lwz r11,20(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 20);
-	// lwz r8,4(r11)
-	ctx.r8.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
-	// rlwinm r7,r8,0,31,29
-	ctx.r7.u64 = __builtin_rotateleft64(ctx.r8.u32 | (ctx.r8.u64 << 32), 0) & 0xFFFFFFFFFFFFFFFD;
-	// stw r7,4(r11)
-	PPC_STORE_U32(ctx.r11.u32 + 4, ctx.r7.u32);
-	// lwz r11,20(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 20);
-	// lwz r6,4(r11)
-	ctx.r6.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
-	// ori r5,r6,4
-	ctx.r5.u64 = ctx.r6.u64 | 4;
-	// stw r5,4(r11)
-	PPC_STORE_U32(ctx.r11.u32 + 4, ctx.r5.u32);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4F7AC"))) PPC_WEAK_FUNC(sub_82F4F7AC);
-PPC_FUNC_IMPL(__imp__sub_82F4F7AC) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4F7B0"))) PPC_WEAK_FUNC(sub_82F4F7B0);
-PPC_FUNC_IMPL(__imp__sub_82F4F7B0) {
-	PPC_FUNC_PROLOGUE();
-	// lwz r11,20(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 20);
-	// lwz r10,4(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
-	// ori r9,r10,32
-	ctx.r9.u64 = ctx.r10.u64 | 32;
-	// stw r9,4(r11)
-	PPC_STORE_U32(ctx.r11.u32 + 4, ctx.r9.u32);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4F7C4"))) PPC_WEAK_FUNC(sub_82F4F7C4);
-PPC_FUNC_IMPL(__imp__sub_82F4F7C4) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4F7C8"))) PPC_WEAK_FUNC(sub_82F4F7C8);
-PPC_FUNC_IMPL(__imp__sub_82F4F7C8) {
-	PPC_FUNC_PROLOGUE();
-	PPCXERRegister xer{};
-	PPCCRRegister cr6{};
-	// lwz r11,20(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 20);
-	// cmpwi cr6,r4,1
-	cr6.compare<int32_t>(ctx.r4.s32, 1, xer);
-	// lwz r10,4(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
-	// bne cr6,0x82f4f7f4
-	if (!cr6.eq) goto loc_82F4F7F4;
-	// ori r9,r10,8
-	ctx.r9.u64 = ctx.r10.u64 | 8;
-	// stw r9,4(r11)
-	PPC_STORE_U32(ctx.r11.u32 + 4, ctx.r9.u32);
-	// lwz r11,20(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 20);
-	// lwz r8,4(r11)
-	ctx.r8.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
-	// rlwinm r7,r8,0,28,26
-	ctx.r7.u64 = __builtin_rotateleft64(ctx.r8.u32 | (ctx.r8.u64 << 32), 0) & 0xFFFFFFFFFFFFFFEF;
-	// stw r7,4(r11)
-	PPC_STORE_U32(ctx.r11.u32 + 4, ctx.r7.u32);
-	// blr 
-	return;
-loc_82F4F7F4:
-	// rlwinm r9,r10,0,29,27
-	ctx.r9.u64 = __builtin_rotateleft64(ctx.r10.u32 | (ctx.r10.u64 << 32), 0) & 0xFFFFFFFFFFFFFFF7;
-	// stw r9,4(r11)
-	PPC_STORE_U32(ctx.r11.u32 + 4, ctx.r9.u32);
-	// lwz r11,20(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 20);
-	// lwz r8,4(r11)
-	ctx.r8.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
-	// ori r7,r8,16
-	ctx.r7.u64 = ctx.r8.u64 | 16;
-	// stw r7,4(r11)
-	PPC_STORE_U32(ctx.r11.u32 + 4, ctx.r7.u32);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4F810"))) PPC_WEAK_FUNC(sub_82F4F810);
-PPC_FUNC_IMPL(__imp__sub_82F4F810) {
-	PPC_FUNC_PROLOGUE();
-	PPCRegister ctr{};
-	PPCXERRegister xer{};
-	PPCCRRegister cr6{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// bl 0x82a0fb54
-	ctx.lr = 0x82F4F818;
-	__savegprlr_23(ctx, base);
-	// stwu r1,-160(r1)
-	ea = -160 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// li r23,0
-	ctx.r23.s64 = 0;
-	// mr r26,r3
-	ctx.r26.u64 = ctx.r3.u64;
-	// mr r24,r4
-	ctx.r24.u64 = ctx.r4.u64;
-	// mr r25,r5
-	ctx.r25.u64 = ctx.r5.u64;
-	// mr r28,r6
-	ctx.r28.u64 = ctx.r6.u64;
-	// cmpwi cr6,r6,2
-	cr6.compare<int32_t>(ctx.r6.s32, 2, xer);
-	// mr r30,r23
-	ctx.r30.u64 = ctx.r23.u64;
-	// mr r29,r23
-	ctx.r29.u64 = ctx.r23.u64;
-	// mr r27,r23
-	ctx.r27.u64 = ctx.r23.u64;
-	// mr r11,r23
-	ctx.r11.u64 = ctx.r23.u64;
-	// blt cr6,0x82f4f86c
-	if (cr6.lt) goto loc_82F4F86C;
-	// addi r7,r6,-1
-	ctx.r7.s64 = ctx.r6.s64 + -1;
-	// addi r10,r5,-4
-	ctx.r10.s64 = ctx.r5.s64 + -4;
-loc_82F4F850:
-	// lwz r8,4(r10)
-	ctx.r8.u64 = PPC_LOAD_U32(ctx.r10.u32 + 4);
-	// addi r11,r11,2
-	ctx.r11.s64 = ctx.r11.s64 + 2;
-	// lwzu r9,8(r10)
-	ea = 8 + ctx.r10.u32;
-	ctx.r9.u64 = PPC_LOAD_U32(ea);
-	ctx.r10.u32 = ea;
-	// add r30,r8,r30
-	ctx.r30.u64 = ctx.r8.u64 + ctx.r30.u64;
-	// add r29,r9,r29
-	ctx.r29.u64 = ctx.r9.u64 + ctx.r29.u64;
-	// cmplw cr6,r11,r7
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r7.u32, xer);
-	// blt cr6,0x82f4f850
-	if (cr6.lt) goto loc_82F4F850;
-loc_82F4F86C:
-	// cmplw cr6,r11,r28
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r28.u32, xer);
-	// bge cr6,0x82f4f87c
-	if (!cr6.lt) goto loc_82F4F87C;
-	// rlwinm r11,r11,2,0,29
-	ctx.r11.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 2) & 0xFFFFFFFC;
-	// lwzx r27,r11,r25
-	ctx.r27.u64 = PPC_LOAD_U32(ctx.r11.u32 + ctx.r25.u32);
-loc_82F4F87C:
-	// lis r11,-32245
-	ctx.r11.s64 = -2113208320;
-	// li r6,8
-	ctx.r6.s64 = 8;
-	// addi r5,r11,32620
-	ctx.r5.s64 = ctx.r11.s64 + 32620;
-	// mr r4,r26
-	ctx.r4.u64 = ctx.r26.u64;
-	// li r3,28
-	ctx.r3.s64 = 28;
-	// bl 0x82f69f50
-	ctx.lr = 0x82F4F894;
-	sub_82F69F50(ctx, base);
-	// mr r31,r3
-	ctx.r31.u64 = ctx.r3.u64;
-	// cmplwi cr6,r3,0
-	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
-	// beq cr6,0x82f4f914
-	if (cr6.eq) goto loc_82F4F914;
-	// add r11,r30,r29
-	ctx.r11.u64 = ctx.r30.u64 + ctx.r29.u64;
-	// stw r24,8(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 8, ctx.r24.u32);
-	// lis r10,-32245
-	ctx.r10.s64 = -2113208320;
-	// stw r26,12(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 12, ctx.r26.u32);
-	// add r9,r11,r27
-	ctx.r9.u64 = ctx.r11.u64 + ctx.r27.u64;
-	// stw r23,16(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 16, ctx.r23.u32);
-	// addi r8,r10,32432
-	ctx.r8.s64 = ctx.r10.s64 + 32432;
-	// stw r23,20(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 20, ctx.r23.u32);
-	// li r7,256
-	ctx.r7.s64 = 256;
-	// stw r9,4(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 4, ctx.r9.u32);
-	// stw r8,0(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 0, ctx.r8.u32);
-	// rotlwi r11,r8,0
-	ctx.r11.u64 = __builtin_rotateleft32(ctx.r8.u32, 0);
-	// stw r7,24(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 24, ctx.r7.u32);
-	// mr r5,r28
-	ctx.r5.u64 = ctx.r28.u64;
-	// mr r4,r25
-	ctx.r4.u64 = ctx.r25.u64;
-	// lwz r10,8(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 8);
-	// mtctr r10
-	ctr.u64 = ctx.r10.u64;
-	// bctrl 
-	ctx.lr = 0x82F4F8E8;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-	// cmpwi cr6,r3,0
-	cr6.compare<int32_t>(ctx.r3.s32, 0, xer);
-	// bne cr6,0x82f4f934
-	if (!cr6.eq) goto loc_82F4F934;
-	// lwz r11,0(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
-	// li r4,1
-	ctx.r4.s64 = 1;
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// lwz r10,0(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 0);
-	// mtctr r10
-	ctr.u64 = ctx.r10.u64;
-	// bctrl 
-	ctx.lr = 0x82F4F908;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// addi r1,r1,160
-	ctx.r1.s64 = ctx.r1.s64 + 160;
-	// b 0x82a0fba4
-	__restgprlr_23(ctx, base);
-	return;
-loc_82F4F914:
-	// lis r11,-32245
-	ctx.r11.s64 = -2113208320;
-	// li r5,-3
-	ctx.r5.s64 = -3;
-	// addi r4,r11,32608
-	ctx.r4.s64 = ctx.r11.s64 + 32608;
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// bl 0x82f68e30
-	ctx.lr = 0x82F4F928;
-	sub_82F68E30(ctx, base);
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// addi r1,r1,160
-	ctx.r1.s64 = ctx.r1.s64 + 160;
-	// b 0x82a0fba4
-	__restgprlr_23(ctx, base);
-	return;
-loc_82F4F934:
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// addi r1,r1,160
-	ctx.r1.s64 = ctx.r1.s64 + 160;
-	// b 0x82a0fba4
-	__restgprlr_23(ctx, base);
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4F940"))) PPC_WEAK_FUNC(sub_82F4F940);
-PPC_FUNC_IMPL(__imp__sub_82F4F940) {
-	PPC_FUNC_PROLOGUE();
-	PPCXERRegister xer{};
-	PPCCRRegister cr6{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// stw r12,-8(r1)
-	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
-	// std r31,-16(r1)
-	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
-	// stwu r1,-96(r1)
-	ea = -96 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// lis r11,-32245
-	ctx.r11.s64 = -2113208320;
-	// clrlwi r10,r4,31
-	ctx.r10.u64 = ctx.r4.u32 & 0x1;
-	// addi r9,r11,32388
-	ctx.r9.s64 = ctx.r11.s64 + 32388;
-	// mr r31,r3
-	ctx.r31.u64 = ctx.r3.u64;
-	// cmplwi cr6,r10,0
-	cr6.compare<uint32_t>(ctx.r10.u32, 0, xer);
-	// stw r9,0(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 0, ctx.r9.u32);
-	// beq cr6,0x82f4f978
-	if (cr6.eq) goto loc_82F4F978;
-	// li r4,28
-	ctx.r4.s64 = 28;
-	// bl 0x82f69f18
-	ctx.lr = 0x82F4F974;
-	sub_82F69F18(ctx, base);
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-loc_82F4F978:
-	// addi r1,r1,96
-	ctx.r1.s64 = ctx.r1.s64 + 96;
-	// lwz r12,-8(r1)
-	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
-	// mtlr r12
-	ctx.lr = ctx.r12.u64;
-	// ld r31,-16(r1)
-	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4F98C"))) PPC_WEAK_FUNC(sub_82F4F98C);
-PPC_FUNC_IMPL(__imp__sub_82F4F98C) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4F990"))) PPC_WEAK_FUNC(sub_82F4F990);
-PPC_FUNC_IMPL(__imp__sub_82F4F990) {
-	PPC_FUNC_PROLOGUE();
-	// lwz r11,16(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 16);
-	// rlwinm r10,r4,2,0,29
-	ctx.r10.u64 = __builtin_rotateleft64(ctx.r4.u32 | (ctx.r4.u64 << 32), 2) & 0xFFFFFFFC;
-	// lwzx r9,r10,r11
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r10.u32 + ctx.r11.u32);
-	// lwz r3,12(r9)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r9.u32 + 12);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4F9A4"))) PPC_WEAK_FUNC(sub_82F4F9A4);
-PPC_FUNC_IMPL(__imp__sub_82F4F9A4) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4F9A8"))) PPC_WEAK_FUNC(sub_82F4F9A8);
-PPC_FUNC_IMPL(__imp__sub_82F4F9A8) {
-	PPC_FUNC_PROLOGUE();
-	// lwz r11,16(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 16);
-	// rlwinm r10,r4,2,0,29
-	ctx.r10.u64 = __builtin_rotateleft64(ctx.r4.u32 | (ctx.r4.u64 << 32), 2) & 0xFFFFFFFC;
-	// lwzx r11,r10,r11
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r10.u32 + ctx.r11.u32);
-	// addi r3,r11,28
-	ctx.r3.s64 = ctx.r11.s64 + 28;
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4F9BC"))) PPC_WEAK_FUNC(sub_82F4F9BC);
-PPC_FUNC_IMPL(__imp__sub_82F4F9BC) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4F9C0"))) PPC_WEAK_FUNC(sub_82F4F9C0);
-PPC_FUNC_IMPL(__imp__sub_82F4F9C0) {
-	PPC_FUNC_PROLOGUE();
-	PPCRegister ctr{};
-	PPCXERRegister xer{};
-	PPCCRRegister cr6{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// stw r12,-8(r1)
-	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
-	// std r31,-16(r1)
-	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
-	// stwu r1,-96(r1)
-	ea = -96 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// lwz r11,20(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 20);
-	// li r9,0
-	ctx.r9.s64 = 0;
-	// li r31,0
-	ctx.r31.s64 = 0;
-	// li r8,0
-	ctx.r8.s64 = 0;
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4fa34
-	if (cr6.eq) goto loc_82F4FA34;
-	// lwz r7,16(r3)
-	ctx.r7.u64 = PPC_LOAD_U32(ctx.r3.u32 + 16);
-	// li r10,0
-	ctx.r10.s64 = 0;
-	// mtctr r11
-	ctr.u64 = ctx.r11.u64;
-loc_82F4F9F4:
-	// lwzx r11,r10,r7
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r10.u32 + ctx.r7.u32);
-	// lwz r11,52(r11)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r11.u32 + 52);
-	// cmplw cr6,r9,r11
-	cr6.compare<uint32_t>(ctx.r9.u32, ctx.r11.u32, xer);
-	// bge cr6,0x82f4fa0c
-	if (!cr6.lt) goto loc_82F4FA0C;
-	// mr r9,r11
-	ctx.r9.u64 = ctx.r11.u64;
-	// mr r31,r8
-	ctx.r31.u64 = ctx.r8.u64;
-loc_82F4FA0C:
-	// addi r8,r8,1
-	ctx.r8.s64 = ctx.r8.s64 + 1;
-	// addi r10,r10,4
-	ctx.r10.s64 = ctx.r10.s64 + 4;
-	// bdnz 0x82f4f9f4
-	--ctr.u64;
-	if (ctr.u32 != 0) goto loc_82F4F9F4;
-	// cmplwi cr6,r31,255
-	cr6.compare<uint32_t>(ctx.r31.u32, 255, xer);
-	// blt cr6,0x82f4fa34
-	if (cr6.lt) goto loc_82F4FA34;
-	// lis r11,-32245
-	ctx.r11.s64 = -2113208320;
-	// li r5,-1
-	ctx.r5.s64 = -1;
-	// addi r4,r11,32648
-	ctx.r4.s64 = ctx.r11.s64 + 32648;
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// bl 0x82f68e30
-	ctx.lr = 0x82F4FA34;
-	sub_82F68E30(ctx, base);
-loc_82F4FA34:
-	// clrlwi r3,r31,24
-	ctx.r3.u64 = ctx.r31.u32 & 0xFF;
-	// addi r1,r1,96
-	ctx.r1.s64 = ctx.r1.s64 + 96;
-	// lwz r12,-8(r1)
-	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
-	// mtlr r12
-	ctx.lr = ctx.r12.u64;
-	// ld r31,-16(r1)
-	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4FA4C"))) PPC_WEAK_FUNC(sub_82F4FA4C);
-PPC_FUNC_IMPL(__imp__sub_82F4FA4C) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4FA50"))) PPC_WEAK_FUNC(sub_82F4FA50);
-PPC_FUNC_IMPL(__imp__sub_82F4FA50) {
-	PPC_FUNC_PROLOGUE();
-	// lwz r11,16(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 16);
-	// rlwinm r10,r4,2,0,29
-	ctx.r10.u64 = __builtin_rotateleft64(ctx.r4.u32 | (ctx.r4.u64 << 32), 2) & 0xFFFFFFFC;
-	// lwzx r9,r10,r11
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r10.u32 + ctx.r11.u32);
-	// lwz r3,52(r9)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r9.u32 + 52);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4FA64"))) PPC_WEAK_FUNC(sub_82F4FA64);
-PPC_FUNC_IMPL(__imp__sub_82F4FA64) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4FA68"))) PPC_WEAK_FUNC(sub_82F4FA68);
-PPC_FUNC_IMPL(__imp__sub_82F4FA68) {
-	PPC_FUNC_PROLOGUE();
-	PPCXERRegister xer{};
-	PPCCRRegister cr6{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// stw r12,-8(r1)
-	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
-	// std r31,-16(r1)
-	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
-	// stwu r1,-96(r1)
-	ea = -96 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// lis r11,-32245
-	ctx.r11.s64 = -2113208320;
-	// clrlwi r10,r4,31
-	ctx.r10.u64 = ctx.r4.u32 & 0x1;
-	// addi r9,r11,32500
-	ctx.r9.s64 = ctx.r11.s64 + 32500;
-	// mr r31,r3
-	ctx.r31.u64 = ctx.r3.u64;
-	// cmplwi cr6,r10,0
-	cr6.compare<uint32_t>(ctx.r10.u32, 0, xer);
-	// stw r9,0(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 0, ctx.r9.u32);
-	// beq cr6,0x82f4faa0
-	if (cr6.eq) goto loc_82F4FAA0;
-	// li r4,148
-	ctx.r4.s64 = 148;
-	// bl 0x82f69f18
-	ctx.lr = 0x82F4FA9C;
-	sub_82F69F18(ctx, base);
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-loc_82F4FAA0:
-	// addi r1,r1,96
-	ctx.r1.s64 = ctx.r1.s64 + 96;
-	// lwz r12,-8(r1)
-	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
-	// mtlr r12
-	ctx.lr = ctx.r12.u64;
-	// ld r31,-16(r1)
-	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
-	// blr 
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4FAB4"))) PPC_WEAK_FUNC(sub_82F4FAB4);
-PPC_FUNC_IMPL(__imp__sub_82F4FAB4) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4FAB8"))) PPC_WEAK_FUNC(sub_82F4FAB8);
-PPC_FUNC_IMPL(__imp__sub_82F4FAB8) {
-	PPC_FUNC_PROLOGUE();
-	PPCRegister ctr{};
-	PPCXERRegister xer{};
-	PPCCRRegister cr6{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// bl 0x82a0fb68
-	ctx.lr = 0x82F4FAC0;
-	__savegprlr_28(ctx, base);
-	// stwu r1,-128(r1)
-	ea = -128 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// lwz r11,0(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 0);
-	// mr r31,r3
-	ctx.r31.u64 = ctx.r3.u64;
-	// lwz r10,16(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 16);
-	// mtctr r10
-	ctr.u64 = ctx.r10.u64;
-	// bctrl 
-	ctx.lr = 0x82F4FAD8;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-	// lwz r3,16(r31)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 16);
-	// li r28,0
-	ctx.r28.s64 = 0;
-	// addi r30,r31,16
-	ctx.r30.s64 = ctx.r31.s64 + 16;
-	// cmplwi cr6,r3,0
-	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
-	// beq cr6,0x82f4fb68
-	if (cr6.eq) goto loc_82F4FB68;
-loc_82F4FAEC:
-	// lwz r10,0(r30)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r30.u32 + 0);
-	// lwz r11,4(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 4);
-	// cmplw cr6,r10,r3
-	cr6.compare<uint32_t>(ctx.r10.u32, ctx.r3.u32, xer);
-	// mr r29,r11
-	ctx.r29.u64 = ctx.r11.u64;
-	// bne cr6,0x82f4fb04
-	if (!cr6.eq) goto loc_82F4FB04;
-	// stw r11,0(r30)
-	PPC_STORE_U32(ctx.r30.u32 + 0, ctx.r11.u32);
-loc_82F4FB04:
-	// lwz r11,4(r30)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r30.u32 + 4);
-	// cmplw cr6,r11,r3
-	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r3.u32, xer);
-	// bne cr6,0x82f4fb18
-	if (!cr6.eq) goto loc_82F4FB18;
-	// lwz r11,0(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 0);
-	// stw r11,4(r30)
-	PPC_STORE_U32(ctx.r30.u32 + 4, ctx.r11.u32);
-loc_82F4FB18:
-	// lwz r11,0(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 0);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4fb2c
-	if (cr6.eq) goto loc_82F4FB2C;
-	// lwz r10,4(r3)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r3.u32 + 4);
-	// stw r10,4(r11)
-	PPC_STORE_U32(ctx.r11.u32 + 4, ctx.r10.u32);
-loc_82F4FB2C:
-	// lwz r11,4(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 4);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4fb40
-	if (cr6.eq) goto loc_82F4FB40;
-	// lwz r10,0(r3)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r3.u32 + 0);
-	// stw r10,0(r11)
-	PPC_STORE_U32(ctx.r11.u32 + 0, ctx.r10.u32);
-loc_82F4FB40:
-	// stw r28,4(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 4, ctx.r28.u32);
-	// li r4,28
-	ctx.r4.s64 = 28;
-	// stw r28,0(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 0, ctx.r28.u32);
-	// lwz r11,8(r30)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r30.u32 + 8);
-	// addi r11,r11,-1
-	ctx.r11.s64 = ctx.r11.s64 + -1;
-	// stw r11,8(r30)
-	PPC_STORE_U32(ctx.r30.u32 + 8, ctx.r11.u32);
-	// bl 0x82f69f18
-	ctx.lr = 0x82F4FB5C;
-	sub_82F69F18(ctx, base);
-	// mr r3,r29
-	ctx.r3.u64 = ctx.r29.u64;
-	// cmplwi cr6,r29,0
-	cr6.compare<uint32_t>(ctx.r29.u32, 0, xer);
-	// bne cr6,0x82f4faec
-	if (!cr6.eq) goto loc_82F4FAEC;
-loc_82F4FB68:
-	// lwz r4,12(r31)
-	ctx.r4.u64 = PPC_LOAD_U32(ctx.r31.u32 + 12);
-	// cmplwi cr6,r4,0
-	cr6.compare<uint32_t>(ctx.r4.u32, 0, xer);
-	// beq cr6,0x82f4fb80
-	if (cr6.eq) goto loc_82F4FB80;
-	// lwz r3,4(r31)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 4);
-	// bl 0x82f69b78
-	ctx.lr = 0x82F4FB7C;
-	sub_82F69B78(ctx, base);
-	// stw r28,12(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 12, ctx.r28.u32);
-loc_82F4FB80:
-	// lwz r11,32(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 32);
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4fbe4
-	if (cr6.eq) goto loc_82F4FBE4;
-	// lwz r11,8(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 8);
-	// mr r29,r28
-	ctx.r29.u64 = ctx.r28.u64;
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// ble cr6,0x82f4fbe4
-	if (!cr6.gt) goto loc_82F4FBE4;
-	// mr r30,r28
-	ctx.r30.u64 = ctx.r28.u64;
-loc_82F4FBA0:
-	// lwz r11,32(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 32);
-	// lwzx r10,r11,r30
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + ctx.r30.u32);
-	// cmplwi cr6,r10,0
-	cr6.compare<uint32_t>(ctx.r10.u32, 0, xer);
-	// beq cr6,0x82f4fbd0
-	if (cr6.eq) goto loc_82F4FBD0;
-	// lwz r10,0(r31)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// lwzx r4,r11,r30
-	ctx.r4.u64 = PPC_LOAD_U32(ctx.r11.u32 + ctx.r30.u32);
-	// lwz r9,8(r10)
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r10.u32 + 8);
-	// mtctr r9
-	ctr.u64 = ctx.r9.u64;
-	// bctrl 
-	ctx.lr = 0x82F4FBC8;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-	// lwz r8,32(r31)
-	ctx.r8.u64 = PPC_LOAD_U32(ctx.r31.u32 + 32);
-	// stwx r28,r8,r30
-	PPC_STORE_U32(ctx.r8.u32 + ctx.r30.u32, ctx.r28.u32);
-loc_82F4FBD0:
-	// lwz r11,8(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 8);
-	// addi r29,r29,1
-	ctx.r29.s64 = ctx.r29.s64 + 1;
-	// addi r30,r30,4
-	ctx.r30.s64 = ctx.r30.s64 + 4;
-	// cmplw cr6,r29,r11
-	cr6.compare<uint32_t>(ctx.r29.u32, ctx.r11.u32, xer);
-	// blt cr6,0x82f4fba0
-	if (cr6.lt) goto loc_82F4FBA0;
-loc_82F4FBE4:
-	// lwz r3,40(r31)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 40);
-	// cmplwi cr6,r3,0
-	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
-	// beq cr6,0x82f4fbf8
-	if (cr6.eq) goto loc_82F4FBF8;
-	// bl 0x82f69cb0
-	ctx.lr = 0x82F4FBF4;
-	sub_82F69CB0(ctx, base);
-	// stw r28,40(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 40, ctx.r28.u32);
-loc_82F4FBF8:
-	// lwz r4,36(r31)
-	ctx.r4.u64 = PPC_LOAD_U32(ctx.r31.u32 + 36);
-	// cmplwi cr6,r4,0
-	cr6.compare<uint32_t>(ctx.r4.u32, 0, xer);
-	// beq cr6,0x82f4fc10
-	if (cr6.eq) goto loc_82F4FC10;
-	// lwz r3,4(r31)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 4);
-	// bl 0x82f69b78
-	ctx.lr = 0x82F4FC0C;
-	sub_82F69B78(ctx, base);
-	// stw r28,36(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 36, ctx.r28.u32);
-loc_82F4FC10:
-	// lwz r4,32(r31)
-	ctx.r4.u64 = PPC_LOAD_U32(ctx.r31.u32 + 32);
-	// cmplwi cr6,r4,0
-	cr6.compare<uint32_t>(ctx.r4.u32, 0, xer);
-	// beq cr6,0x82f4fc28
-	if (cr6.eq) goto loc_82F4FC28;
-	// lwz r3,4(r31)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 4);
-	// bl 0x82f69b78
-	ctx.lr = 0x82F4FC24;
-	sub_82F69B78(ctx, base);
-	// stw r28,32(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 32, ctx.r28.u32);
-loc_82F4FC28:
-	// addi r1,r1,128
-	ctx.r1.s64 = ctx.r1.s64 + 128;
-	// b 0x82a0fbb8
-	__restgprlr_28(ctx, base);
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4FC30"))) PPC_WEAK_FUNC(sub_82F4FC30);
-PPC_FUNC_IMPL(__imp__sub_82F4FC30) {
-	PPC_FUNC_PROLOGUE();
-	PPCRegister ctr{};
-	PPCXERRegister xer{};
-	PPCCRRegister cr6{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// bl 0x82a0fb64
-	ctx.lr = 0x82F4FC38;
-	__savegprlr_27(ctx, base);
-	// stwu r1,-128(r1)
-	ea = -128 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// lwz r11,52(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 52);
-	// mr r31,r3
-	ctx.r31.u64 = ctx.r3.u64;
-	// mr r29,r4
-	ctx.r29.u64 = ctx.r4.u64;
-	// mr r27,r5
-	ctx.r27.u64 = ctx.r5.u64;
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// ble cr6,0x82f4fcb8
-	if (!cr6.gt) goto loc_82F4FCB8;
-	// lwz r11,44(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 44);
-	// addi r28,r3,44
-	ctx.r28.s64 = ctx.r3.s64 + 44;
-	// cmplwi cr6,r11,0
-	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
-	// beq cr6,0x82f4fcc4
-	if (cr6.eq) goto loc_82F4FCC4;
-	// addi r30,r11,-44
-	ctx.r30.s64 = ctx.r11.s64 + -44;
-	// cmplwi cr6,r30,0
-	cr6.compare<uint32_t>(ctx.r30.u32, 0, xer);
-	// beq cr6,0x82f4fd50
-	if (cr6.eq) goto loc_82F4FD50;
-	// lwz r11,0(r3)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 0);
-	// lwz r10,28(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 28);
-	// mtctr r10
-	ctr.u64 = ctx.r10.u64;
-	// bctrl 
-	ctx.lr = 0x82F4FC80;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-	// mr r5,r3
-	ctx.r5.u64 = ctx.r3.u64;
-	// lwz r4,4(r31)
-	ctx.r4.u64 = PPC_LOAD_U32(ctx.r31.u32 + 4);
-	// li r6,0
-	ctx.r6.s64 = 0;
-	// mr r3,r30
-	ctx.r3.u64 = ctx.r30.u64;
-	// bl 0x82f5afe0
-	ctx.lr = 0x82F4FC94;
-	sub_82F5AFE0(ctx, base);
-	// cmpwi cr6,r3,0
-	cr6.compare<int32_t>(ctx.r3.s32, 0, xer);
-	// bne cr6,0x82f4fcd4
-	if (!cr6.eq) goto loc_82F4FCD4;
-	// mr r3,r30
-	ctx.r3.u64 = ctx.r30.u64;
-	// bl 0x82f5b240
-	ctx.lr = 0x82F4FCA4;
-	sub_82F5B240(ctx, base);
-	// lis r11,-32245
-	ctx.r11.s64 = -2113208320;
-	// li r5,-3
-	ctx.r5.s64 = -3;
-	// addi r4,r11,32676
-	ctx.r4.s64 = ctx.r11.s64 + 32676;
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// bl 0x82f68e30
-	ctx.lr = 0x82F4FCB8;
-	sub_82F68E30(ctx, base);
-loc_82F4FCB8:
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// addi r1,r1,128
-	ctx.r1.s64 = ctx.r1.s64 + 128;
-	// b 0x82a0fbb4
-	__restgprlr_27(ctx, base);
-	return;
-loc_82F4FCC4:
-	// li r30,0
-	ctx.r30.s64 = 0;
-	// mr r3,r30
-	ctx.r3.u64 = ctx.r30.u64;
-	// addi r1,r1,128
-	ctx.r1.s64 = ctx.r1.s64 + 128;
-	// b 0x82a0fbb4
-	__restgprlr_27(ctx, base);
-	return;
-loc_82F4FCD4:
-	// lwz r11,0(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
-	// mr r5,r27
-	ctx.r5.u64 = ctx.r27.u64;
-	// mr r4,r29
-	ctx.r4.u64 = ctx.r29.u64;
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// lwz r10,32(r11)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 32);
-	// mtctr r10
-	ctr.u64 = ctx.r10.u64;
-	// bctrl 
-	ctx.lr = 0x82F4FCF0;
-	PPC_CALL_INDIRECT_FUNC(ctr.u32);
-	// mr r5,r3
-	ctx.r5.u64 = ctx.r3.u64;
-	// lwz r4,4(r31)
-	ctx.r4.u64 = PPC_LOAD_U32(ctx.r31.u32 + 4);
-	// li r6,1
-	ctx.r6.s64 = 1;
-	// mr r3,r30
-	ctx.r3.u64 = ctx.r30.u64;
-	// bl 0x82f5afe0
-	ctx.lr = 0x82F4FD04;
-	sub_82F5AFE0(ctx, base);
-	// cmpwi cr6,r3,0
-	cr6.compare<int32_t>(ctx.r3.s32, 0, xer);
-	// bne cr6,0x82f4fd34
-	if (!cr6.eq) goto loc_82F4FD34;
-	// mr r3,r30
-	ctx.r3.u64 = ctx.r30.u64;
-	// bl 0x82f5b240
-	ctx.lr = 0x82F4FD14;
-	sub_82F5B240(ctx, base);
-	// lis r11,-32245
-	ctx.r11.s64 = -2113208320;
-	// li r5,-3
-	ctx.r5.s64 = -3;
-	// addi r4,r11,32660
-	ctx.r4.s64 = ctx.r11.s64 + 32660;
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// bl 0x82f68e30
-	ctx.lr = 0x82F4FD28;
-	sub_82F68E30(ctx, base);
-	// li r3,0
-	ctx.r3.s64 = 0;
-	// addi r1,r1,128
-	ctx.r1.s64 = ctx.r1.s64 + 128;
-	// b 0x82a0fbb4
-	__restgprlr_27(ctx, base);
-	return;
-loc_82F4FD34:
-	// addi r29,r30,44
-	ctx.r29.s64 = ctx.r30.s64 + 44;
-	// mr r3,r28
-	ctx.r3.u64 = ctx.r28.u64;
-	// mr r4,r29
-	ctx.r4.u64 = ctx.r29.u64;
-	// bl 0x82f3e620
-	ctx.lr = 0x82F4FD44;
-	sub_82F3E620(ctx, base);
-	// mr r4,r29
-	ctx.r4.u64 = ctx.r29.u64;
-	// addi r3,r31,56
-	ctx.r3.s64 = ctx.r31.s64 + 56;
-	// bl 0x82f4f508
-	ctx.lr = 0x82F4FD50;
-	sub_82F4F508(ctx, base);
-loc_82F4FD50:
-	// mr r3,r30
-	ctx.r3.u64 = ctx.r30.u64;
-	// addi r1,r1,128
-	ctx.r1.s64 = ctx.r1.s64 + 128;
-	// b 0x82a0fbb4
-	__restgprlr_27(ctx, base);
-	return;
-}
-
-__attribute__((alias("__imp__sub_82F4FD5C"))) PPC_WEAK_FUNC(sub_82F4FD5C);
-PPC_FUNC_IMPL(__imp__sub_82F4FD5C) {
-	PPC_FUNC_PROLOGUE();
-	// .long 0x0
-}
-
-__attribute__((alias("__imp__sub_82F4FD60"))) PPC_WEAK_FUNC(sub_82F4FD60);
-PPC_FUNC_IMPL(__imp__sub_82F4FD60) {
-	PPC_FUNC_PROLOGUE();
-	PPCXERRegister xer{};
-	PPCCRRegister cr6{};
-	uint32_t ea{};
-	// mflr r12
-	ctx.r12.u64 = ctx.lr;
-	// bl 0x82a0fb60
-	ctx.lr = 0x82F4FD68;
-	__savegprlr_26(ctx, base);
-	// stwu r1,-144(r1)
-	ea = -144 + ctx.r1.u32;
-	PPC_STORE_U32(ea, ctx.r1.u32);
-	ctx.r1.u32 = ea;
-	// mr r31,r4
-	ctx.r31.u64 = ctx.r4.u64;
-	// cmplwi cr6,r4,0
-	cr6.compare<uint32_t>(ctx.r4.u32, 0, xer);
-	// mr r29,r3
-	ctx.r29.u64 = ctx.r3.u64;
-	// li r30,0
-	ctx.r30.s64 = 0;
-	// addi r4,r4,44
-	ctx.r4.s64 = ctx.r4.s64 + 44;
-	// bne cr6,0x82f4fd88
-	if (!cr6.eq) goto loc_82F4FD88;
-	// mr r4,r30
-	ctx.r4.u64 = ctx.r30.u64;
-loc_82F4FD88:
-	// addi r3,r29,56
-	ctx.r3.s64 = ctx.r29.s64 + 56;
-	// bl 0x82f3e620
-	ctx.lr = 0x82F4FD90;
-	sub_82F3E620(ctx, base);
-	// cmplwi cr6,r31,0
-	cr6.compare<uint32_t>(ctx.r31.u32, 0, xer);
-	// addi r4,r31,44
-	ctx.r4.s64 = ctx.r31.s64 + 44;
-	// bne cr6,0x82f4fda0
-	if (!cr6.eq) goto loc_82F4FDA0;
-	// mr r4,r30
-	ctx.r4.u64 = ctx.r30.u64;
-loc_82F4FDA0:
-	// addi r3,r29,44
-	ctx.r3.s64 = ctx.r29.s64 + 44;
-	// bl 0x82f4f508
-	ctx.lr = 0x82F4FDA8;
-	sub_82F4F508(ctx, base);
-	// mr r3,r31
-	ctx.r3.u64 = ctx.r31.u64;
-	// bl 0x82f5b240
-	ctx.lr = 0x82F4FDB0;
-	sub_82F5B240(ctx, base);
-	// lwz r3,20(r31)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 20);
-	// li r5,108
-	ctx.r5.s64 = 108;
-	// li r4,0
-	ctx.r4.s64 = 0;
-	// lwz r29,84(r3)
-	ctx.r29.u64 = PPC_LOAD_U32(ctx.r3.u32 + 84);
-	// lwz r28,88(r3)
-	ctx.r28.u64 = PPC_LOAD_U32(ctx.r3.u32 + 88);
-	// lwz r27,92(r3)
-	ctx.r27.u64 = PPC_LOAD_U32(ctx.r3.u32 + 92);
-	// lwz r26,96(r3)
-	ctx.r26.u64 = PPC_LOAD_U32(ctx.r3.u32 + 96);
-	// bl 0x82a0fbe0
-	ctx.lr = 0x82F4FDD0;
-	sub_82A0FBE0(ctx, base);
-	// lwz r10,20(r31)
-	ctx.r10.u64 = PPC_LOAD_U32(ctx.r31.u32 + 20);
-	// li r11,1
-	ctx.r11.s64 = 1;
-	// stw r29,84(r10)
-	PPC_STORE_U32(ctx.r10.u32 + 84, ctx.r29.u32);
-	// lwz r9,20(r31)
-	ctx.r9.u64 = PPC_LOAD_U32(ctx.r31.u32 + 20);
-	// stw r28,88(r9)
-	PPC_STORE_U32(ctx.r9.u32 + 88, ctx.r28.u32);
-	// lwz r8,20(r31)
-	ctx.r8.u64 = PPC_LOAD_U32(ctx.r31.u32 + 20);
-	// stw r27,92(r8)
-	PPC_STORE_U32(ctx.r8.u32 + 92, ctx.r27.u32);
-	// lwz r7,20(r31)
-	ctx.r7.u64 = PPC_LOAD_U32(ctx.r31.u32 + 20);
-	// stw r26,96(r7)
-	PPC_STORE_U32(ctx.r7.u32 + 96, ctx.r26.u32);
-	// lwz r6,20(r31)
-	ctx.r6.u64 = PPC_LOAD_U32(ctx.r31.u32 + 20);
-	// stw r30,68(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 68, ctx.r30.u32);
-	// stw r30,72(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 72, ctx.r30.u32);
-	// stw r30,0(r6)
-	PPC_STORE_U32(ctx.r6.u32 + 0, ctx.r30.u32);
-	// lwz r5,20(r31)
-	ctx.r5.u64 = PPC_LOAD_U32(ctx.r31.u32 + 20);
-	// stw r30,4(r5)
-	PPC_STORE_U32(ctx.r5.u32 + 4, ctx.r30.u32);
-	// lwz r4,20(r31)
-	ctx.r4.u64 = PPC_LOAD_U32(ctx.r31.u32 + 20);
-	// stw r11,72(r4)
-	PPC_STORE_U32(ctx.r4.u32 + 72, ctx.r11.u32);
-	// lwz r3,20(r31)
-	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 20);
-	// stw r11,76(r3)
-	PPC_STORE_U32(ctx.r3.u32 + 76, ctx.r11.u32);
-	// lwz r11,20(r31)
-	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 20);
-	// stw r30,80(r11)
-	PPC_STORE_U32(ctx.r11.u32 + 80, ctx.r30.u32);
-	// stw r30,56(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 56, ctx.r30.u32);
-	// stw r30,60(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 60, ctx.r30.u32);
-	// stw r30,80(r31)
-	PPC_STORE_U32(ctx.r31.u32 + 80, ctx.r30.u32);
-	// addi r1,r1,144
-	ctx.r1.s64 = ctx.r1.s64 + 144;
-	// b 0x82a0fbb0
-	__restgprlr_26(ctx, base);
-	return;
-}
-
 __attribute__((alias("__imp__sub_82F4FE38"))) PPC_WEAK_FUNC(sub_82F4FE38);
 PPC_FUNC_IMPL(__imp__sub_82F4FE38) {
 	PPC_FUNC_PROLOGUE();
@@ -16090,6 +4242,10481 @@ PPC_FUNC_IMPL(__imp__sub_82F518C0) {
 
 __attribute__((alias("__imp__sub_82F518C4"))) PPC_WEAK_FUNC(sub_82F518C4);
 PPC_FUNC_IMPL(__imp__sub_82F518C4) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_82F518C8"))) PPC_WEAK_FUNC(sub_82F518C8);
+PPC_FUNC_IMPL(__imp__sub_82F518C8) {
+	PPC_FUNC_PROLOGUE();
+	PPCXERRegister xer{};
+	PPCCRRegister cr6{};
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// stw r12,-8(r1)
+	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
+	// std r30,-24(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -24, ctx.r30.u64);
+	// std r31,-16(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
+	// stwu r1,-112(r1)
+	ea = -112 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// mr r31,r3
+	ctx.r31.u64 = ctx.r3.u64;
+	// addi r10,r11,-32244
+	ctx.r10.s64 = ctx.r11.s64 + -32244;
+	// mr r30,r4
+	ctx.r30.u64 = ctx.r4.u64;
+	// stw r10,0(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 0, ctx.r10.u32);
+	// bl 0x82f4e120
+	ctx.lr = 0x82F518F4;
+	sub_82F4E120(ctx, base);
+	// clrlwi r9,r30,31
+	ctx.r9.u64 = ctx.r30.u32 & 0x1;
+	// mr r3,r31
+	ctx.r3.u64 = ctx.r31.u64;
+	// cmplwi cr6,r9,0
+	cr6.compare<uint32_t>(ctx.r9.u32, 0, xer);
+	// beq cr6,0x82f51910
+	if (cr6.eq) goto loc_82F51910;
+	// li r4,28
+	ctx.r4.s64 = 28;
+	// bl 0x82f69f18
+	ctx.lr = 0x82F5190C;
+	sub_82F69F18(ctx, base);
+	// mr r3,r31
+	ctx.r3.u64 = ctx.r31.u64;
+loc_82F51910:
+	// addi r1,r1,112
+	ctx.r1.s64 = ctx.r1.s64 + 112;
+	// lwz r12,-8(r1)
+	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
+	// mtlr r12
+	ctx.lr = ctx.r12.u64;
+	// ld r30,-24(r1)
+	ctx.r30.u64 = PPC_LOAD_U64(ctx.r1.u32 + -24);
+	// ld r31,-16(r1)
+	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F51928"))) PPC_WEAK_FUNC(sub_82F51928);
+PPC_FUNC_IMPL(__imp__sub_82F51928) {
+	PPC_FUNC_PROLOGUE();
+	PPCRegister ctr{};
+	PPCXERRegister xer{};
+	PPCCRRegister cr6{};
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// stw r12,-8(r1)
+	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
+	// std r30,-24(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -24, ctx.r30.u64);
+	// std r31,-16(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
+	// stwu r1,-112(r1)
+	ea = -112 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// mr r31,r3
+	ctx.r31.u64 = ctx.r3.u64;
+	// lwz r3,36(r3)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r3.u32 + 36);
+	// li r30,0
+	ctx.r30.s64 = 0;
+	// cmplwi cr6,r3,0
+	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
+	// beq cr6,0x82f5195c
+	if (cr6.eq) goto loc_82F5195C;
+	// li r4,12
+	ctx.r4.s64 = 12;
+	// bl 0x82f69f18
+	ctx.lr = 0x82F51958;
+	sub_82F69F18(ctx, base);
+	// stw r30,36(r31)
+	PPC_STORE_U32(ctx.r31.u32 + 36, ctx.r30.u32);
+loc_82F5195C:
+	// lwz r3,32(r31)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 32);
+	// cmplwi cr6,r3,0
+	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
+	// beq cr6,0x82f51980
+	if (cr6.eq) goto loc_82F51980;
+	// lwz r11,0(r3)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 0);
+	// li r4,1
+	ctx.r4.s64 = 1;
+	// lwz r10,4(r11)
+	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
+	// mtctr r10
+	ctr.u64 = ctx.r10.u64;
+	// bctrl 
+	ctx.lr = 0x82F5197C;
+	PPC_CALL_INDIRECT_FUNC(ctr.u32);
+	// stw r30,32(r31)
+	PPC_STORE_U32(ctx.r31.u32 + 32, ctx.r30.u32);
+loc_82F51980:
+	// lwz r3,28(r31)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 28);
+	// cmplwi cr6,r3,0
+	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
+	// beq cr6,0x82f519a4
+	if (cr6.eq) goto loc_82F519A4;
+	// lwz r11,0(r3)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 0);
+	// li r4,1
+	ctx.r4.s64 = 1;
+	// lwz r10,4(r11)
+	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
+	// mtctr r10
+	ctr.u64 = ctx.r10.u64;
+	// bctrl 
+	ctx.lr = 0x82F519A0;
+	PPC_CALL_INDIRECT_FUNC(ctr.u32);
+	// stw r30,28(r31)
+	PPC_STORE_U32(ctx.r31.u32 + 28, ctx.r30.u32);
+loc_82F519A4:
+	// addi r1,r1,112
+	ctx.r1.s64 = ctx.r1.s64 + 112;
+	// lwz r12,-8(r1)
+	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
+	// mtlr r12
+	ctx.lr = ctx.r12.u64;
+	// ld r30,-24(r1)
+	ctx.r30.u64 = PPC_LOAD_U64(ctx.r1.u32 + -24);
+	// ld r31,-16(r1)
+	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F519BC"))) PPC_WEAK_FUNC(sub_82F519BC);
+PPC_FUNC_IMPL(__imp__sub_82F519BC) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_82F519C0"))) PPC_WEAK_FUNC(sub_82F519C0);
+PPC_FUNC_IMPL(__imp__sub_82F519C0) {
+	PPC_FUNC_PROLOGUE();
+	PPCRegister ctr{};
+	PPCXERRegister xer{};
+	PPCCRRegister cr6{};
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// stw r12,-8(r1)
+	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
+	// std r30,-24(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -24, ctx.r30.u64);
+	// std r31,-16(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
+	// stwu r1,-112(r1)
+	ea = -112 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// mr r31,r3
+	ctx.r31.u64 = ctx.r3.u64;
+	// mr r30,r4
+	ctx.r30.u64 = ctx.r4.u64;
+	// cmplwi cr6,r4,0
+	cr6.compare<uint32_t>(ctx.r4.u32, 0, xer);
+	// bne cr6,0x82f51a00
+	if (!cr6.eq) goto loc_82F51A00;
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// li r5,-2
+	ctx.r5.s64 = -2;
+	// addi r4,r11,-32188
+	ctx.r4.s64 = ctx.r11.s64 + -32188;
+	// li r3,0
+	ctx.r3.s64 = 0;
+	// bl 0x82f68e30
+	ctx.lr = 0x82F519F8;
+	sub_82F68E30(ctx, base);
+	// li r3,0
+	ctx.r3.s64 = 0;
+	// b 0x82f51a84
+	goto loc_82F51A84;
+loc_82F51A00:
+	// lwz r11,40(r31)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 40);
+	// cmplwi cr6,r11,0
+	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
+	// beq cr6,0x82f51a24
+	if (cr6.eq) goto loc_82F51A24;
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// li r3,0
+	ctx.r3.s64 = 0;
+	// addi r4,r11,-32228
+	ctx.r4.s64 = ctx.r11.s64 + -32228;
+	// bl 0x82f68e08
+	ctx.lr = 0x82F51A1C;
+	sub_82F68E08(ctx, base);
+	// li r3,0
+	ctx.r3.s64 = 0;
+	// b 0x82f51a84
+	goto loc_82F51A84;
+loc_82F51A24:
+	// lwz r4,36(r31)
+	ctx.r4.u64 = PPC_LOAD_U32(ctx.r31.u32 + 36);
+	// lwz r3,28(r31)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 28);
+	// bl 0x82f4e210
+	ctx.lr = 0x82F51A30;
+	sub_82F4E210(ctx, base);
+	// lwz r11,0(r30)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r30.u32 + 0);
+	// mr r3,r30
+	ctx.r3.u64 = ctx.r30.u64;
+	// lwz r10,4(r11)
+	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
+	// mtctr r10
+	ctr.u64 = ctx.r10.u64;
+	// bctrl 
+	ctx.lr = 0x82F51A44;
+	PPC_CALL_INDIRECT_FUNC(ctr.u32);
+	// mr r4,r3
+	ctx.r4.u64 = ctx.r3.u64;
+	// lwz r3,28(r31)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 28);
+	// bl 0x82f4e1d8
+	ctx.lr = 0x82F51A50;
+	sub_82F4E1D8(ctx, base);
+	// lwz r4,36(r31)
+	ctx.r4.u64 = PPC_LOAD_U32(ctx.r31.u32 + 36);
+	// lwz r3,32(r31)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 32);
+	// bl 0x82f4e168
+	ctx.lr = 0x82F51A5C;
+	sub_82F4E168(ctx, base);
+	// lwz r9,0(r30)
+	ctx.r9.u64 = PPC_LOAD_U32(ctx.r30.u32 + 0);
+	// mr r3,r30
+	ctx.r3.u64 = ctx.r30.u64;
+	// lwz r8,8(r9)
+	ctx.r8.u64 = PPC_LOAD_U32(ctx.r9.u32 + 8);
+	// mtctr r8
+	ctr.u64 = ctx.r8.u64;
+	// bctrl 
+	ctx.lr = 0x82F51A70;
+	PPC_CALL_INDIRECT_FUNC(ctr.u32);
+	// mr r4,r3
+	ctx.r4.u64 = ctx.r3.u64;
+	// lwz r3,32(r31)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 32);
+	// bl 0x82f4e130
+	ctx.lr = 0x82F51A7C;
+	sub_82F4E130(ctx, base);
+	// stw r30,40(r31)
+	PPC_STORE_U32(ctx.r31.u32 + 40, ctx.r30.u32);
+	// li r3,1
+	ctx.r3.s64 = 1;
+loc_82F51A84:
+	// addi r1,r1,112
+	ctx.r1.s64 = ctx.r1.s64 + 112;
+	// lwz r12,-8(r1)
+	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
+	// mtlr r12
+	ctx.lr = ctx.r12.u64;
+	// ld r30,-24(r1)
+	ctx.r30.u64 = PPC_LOAD_U64(ctx.r1.u32 + -24);
+	// ld r31,-16(r1)
+	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F51A9C"))) PPC_WEAK_FUNC(sub_82F51A9C);
+PPC_FUNC_IMPL(__imp__sub_82F51A9C) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_82F51AA0"))) PPC_WEAK_FUNC(sub_82F51AA0);
+PPC_FUNC_IMPL(__imp__sub_82F51AA0) {
+	PPC_FUNC_PROLOGUE();
+	PPCRegister ctr{};
+	PPCXERRegister xer{};
+	PPCCRRegister cr6{};
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// stw r12,-8(r1)
+	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
+	// std r30,-24(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -24, ctx.r30.u64);
+	// std r31,-16(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
+	// stwu r1,-112(r1)
+	ea = -112 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// mr r31,r3
+	ctx.r31.u64 = ctx.r3.u64;
+	// mr r30,r4
+	ctx.r30.u64 = ctx.r4.u64;
+	// cmplwi cr6,r4,0
+	cr6.compare<uint32_t>(ctx.r4.u32, 0, xer);
+	// bne cr6,0x82f51adc
+	if (!cr6.eq) goto loc_82F51ADC;
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// li r5,-2
+	ctx.r5.s64 = -2;
+	// addi r4,r11,-32176
+	ctx.r4.s64 = ctx.r11.s64 + -32176;
+	// li r3,0
+	ctx.r3.s64 = 0;
+	// bl 0x82f68e30
+	ctx.lr = 0x82F51AD8;
+	sub_82F68E30(ctx, base);
+	// b 0x82f51b48
+	goto loc_82F51B48;
+loc_82F51ADC:
+	// lwz r11,40(r31)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 40);
+	// cmplw cr6,r11,r30
+	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r30.u32, xer);
+	// bne cr6,0x82f51b48
+	if (!cr6.eq) goto loc_82F51B48;
+	// lwz r11,0(r30)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r30.u32 + 0);
+	// mr r3,r30
+	ctx.r3.u64 = ctx.r30.u64;
+	// lwz r10,4(r11)
+	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
+	// mtctr r10
+	ctr.u64 = ctx.r10.u64;
+	// bctrl 
+	ctx.lr = 0x82F51AFC;
+	PPC_CALL_INDIRECT_FUNC(ctr.u32);
+	// mr r4,r3
+	ctx.r4.u64 = ctx.r3.u64;
+	// lwz r3,28(r31)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 28);
+	// bl 0x82f4e210
+	ctx.lr = 0x82F51B08;
+	sub_82F4E210(ctx, base);
+	// lwz r4,36(r31)
+	ctx.r4.u64 = PPC_LOAD_U32(ctx.r31.u32 + 36);
+	// lwz r3,28(r31)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 28);
+	// bl 0x82f4e1d8
+	ctx.lr = 0x82F51B14;
+	sub_82F4E1D8(ctx, base);
+	// lwz r9,0(r30)
+	ctx.r9.u64 = PPC_LOAD_U32(ctx.r30.u32 + 0);
+	// mr r3,r30
+	ctx.r3.u64 = ctx.r30.u64;
+	// lwz r8,8(r9)
+	ctx.r8.u64 = PPC_LOAD_U32(ctx.r9.u32 + 8);
+	// mtctr r8
+	ctr.u64 = ctx.r8.u64;
+	// bctrl 
+	ctx.lr = 0x82F51B28;
+	PPC_CALL_INDIRECT_FUNC(ctr.u32);
+	// mr r4,r3
+	ctx.r4.u64 = ctx.r3.u64;
+	// lwz r3,32(r31)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 32);
+	// bl 0x82f4e168
+	ctx.lr = 0x82F51B34;
+	sub_82F4E168(ctx, base);
+	// lwz r4,36(r31)
+	ctx.r4.u64 = PPC_LOAD_U32(ctx.r31.u32 + 36);
+	// lwz r3,32(r31)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 32);
+	// bl 0x82f4e130
+	ctx.lr = 0x82F51B40;
+	sub_82F4E130(ctx, base);
+	// li r7,0
+	ctx.r7.s64 = 0;
+	// stw r7,40(r31)
+	PPC_STORE_U32(ctx.r31.u32 + 40, ctx.r7.u32);
+loc_82F51B48:
+	// addi r1,r1,112
+	ctx.r1.s64 = ctx.r1.s64 + 112;
+	// lwz r12,-8(r1)
+	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
+	// mtlr r12
+	ctx.lr = ctx.r12.u64;
+	// ld r30,-24(r1)
+	ctx.r30.u64 = PPC_LOAD_U64(ctx.r1.u32 + -24);
+	// ld r31,-16(r1)
+	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F51B60"))) PPC_WEAK_FUNC(sub_82F51B60);
+PPC_FUNC_IMPL(__imp__sub_82F51B60) {
+	PPC_FUNC_PROLOGUE();
+	PPCXERRegister xer{};
+	PPCCRRegister cr6{};
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// stw r12,-8(r1)
+	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
+	// std r30,-24(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -24, ctx.r30.u64);
+	// std r31,-16(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
+	// stwu r1,-112(r1)
+	ea = -112 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// mr r30,r4
+	ctx.r30.u64 = ctx.r4.u64;
+	// mr r31,r3
+	ctx.r31.u64 = ctx.r3.u64;
+	// mr r4,r3
+	ctx.r4.u64 = ctx.r3.u64;
+	// li r6,8
+	ctx.r6.s64 = 8;
+	// addi r5,r11,-32152
+	ctx.r5.s64 = ctx.r11.s64 + -32152;
+	// li r3,28
+	ctx.r3.s64 = 28;
+	// bl 0x82f69f50
+	ctx.lr = 0x82F51B94;
+	sub_82F69F50(ctx, base);
+	// cmplwi cr6,r3,0
+	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
+	// beq cr6,0x82f51bc8
+	if (cr6.eq) goto loc_82F51BC8;
+	// lis r10,-32244
+	ctx.r10.s64 = -2113142784;
+	// stw r30,4(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 4, ctx.r30.u32);
+	// li r11,0
+	ctx.r11.s64 = 0;
+	// stw r31,24(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 24, ctx.r31.u32);
+	// addi r9,r10,-32244
+	ctx.r9.s64 = ctx.r10.s64 + -32244;
+	// stw r11,8(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 8, ctx.r11.u32);
+	// stw r9,0(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 0, ctx.r9.u32);
+	// stw r11,12(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 12, ctx.r11.u32);
+	// stw r11,16(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 16, ctx.r11.u32);
+	// stw r11,20(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 20, ctx.r11.u32);
+	// b 0x82f51be0
+	goto loc_82F51BE0;
+loc_82F51BC8:
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// li r5,-3
+	ctx.r5.s64 = -3;
+	// addi r4,r11,-32164
+	ctx.r4.s64 = ctx.r11.s64 + -32164;
+	// li r3,0
+	ctx.r3.s64 = 0;
+	// bl 0x82f68e30
+	ctx.lr = 0x82F51BDC;
+	sub_82F68E30(ctx, base);
+	// li r3,0
+	ctx.r3.s64 = 0;
+loc_82F51BE0:
+	// addi r1,r1,112
+	ctx.r1.s64 = ctx.r1.s64 + 112;
+	// lwz r12,-8(r1)
+	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
+	// mtlr r12
+	ctx.lr = ctx.r12.u64;
+	// ld r30,-24(r1)
+	ctx.r30.u64 = PPC_LOAD_U64(ctx.r1.u32 + -24);
+	// ld r31,-16(r1)
+	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F51BF8"))) PPC_WEAK_FUNC(sub_82F51BF8);
+PPC_FUNC_IMPL(__imp__sub_82F51BF8) {
+	PPC_FUNC_PROLOGUE();
+	PPCRegister ctr{};
+	PPCXERRegister xer{};
+	PPCCRRegister cr6{};
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// stw r12,-8(r1)
+	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
+	// std r31,-16(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
+	// stwu r1,-96(r1)
+	ea = -96 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// mr r31,r3
+	ctx.r31.u64 = ctx.r3.u64;
+	// bl 0x82f51928
+	ctx.lr = 0x82F51C10;
+	sub_82F51928(ctx, base);
+	// cmplwi cr6,r31,0
+	cr6.compare<uint32_t>(ctx.r31.u32, 0, xer);
+	// beq cr6,0x82f51c30
+	if (cr6.eq) goto loc_82F51C30;
+	// lwz r11,0(r31)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
+	// li r4,1
+	ctx.r4.s64 = 1;
+	// mr r3,r31
+	ctx.r3.u64 = ctx.r31.u64;
+	// lwz r10,4(r11)
+	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
+	// mtctr r10
+	ctr.u64 = ctx.r10.u64;
+	// bctrl 
+	ctx.lr = 0x82F51C30;
+	PPC_CALL_INDIRECT_FUNC(ctr.u32);
+loc_82F51C30:
+	// addi r1,r1,96
+	ctx.r1.s64 = ctx.r1.s64 + 96;
+	// lwz r12,-8(r1)
+	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
+	// mtlr r12
+	ctx.lr = ctx.r12.u64;
+	// ld r31,-16(r1)
+	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F51C44"))) PPC_WEAK_FUNC(sub_82F51C44);
+PPC_FUNC_IMPL(__imp__sub_82F51C44) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_82F51C48"))) PPC_WEAK_FUNC(sub_82F51C48);
+PPC_FUNC_IMPL(__imp__sub_82F51C48) {
+	PPC_FUNC_PROLOGUE();
+	PPCXERRegister xer{};
+	PPCCRRegister cr6{};
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// stw r12,-8(r1)
+	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
+	// std r30,-24(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -24, ctx.r30.u64);
+	// std r31,-16(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
+	// stwu r1,-112(r1)
+	ea = -112 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// mr r31,r3
+	ctx.r31.u64 = ctx.r3.u64;
+	// addi r10,r11,-32236
+	ctx.r10.s64 = ctx.r11.s64 + -32236;
+	// mr r30,r4
+	ctx.r30.u64 = ctx.r4.u64;
+	// stw r10,0(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 0, ctx.r10.u32);
+	// bl 0x82f4e120
+	ctx.lr = 0x82F51C74;
+	sub_82F4E120(ctx, base);
+	// clrlwi r9,r30,31
+	ctx.r9.u64 = ctx.r30.u32 & 0x1;
+	// mr r3,r31
+	ctx.r3.u64 = ctx.r31.u64;
+	// cmplwi cr6,r9,0
+	cr6.compare<uint32_t>(ctx.r9.u32, 0, xer);
+	// beq cr6,0x82f51c90
+	if (cr6.eq) goto loc_82F51C90;
+	// li r4,44
+	ctx.r4.s64 = 44;
+	// bl 0x82f69f18
+	ctx.lr = 0x82F51C8C;
+	sub_82F69F18(ctx, base);
+	// mr r3,r31
+	ctx.r3.u64 = ctx.r31.u64;
+loc_82F51C90:
+	// addi r1,r1,112
+	ctx.r1.s64 = ctx.r1.s64 + 112;
+	// lwz r12,-8(r1)
+	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
+	// mtlr r12
+	ctx.lr = ctx.r12.u64;
+	// ld r30,-24(r1)
+	ctx.r30.u64 = PPC_LOAD_U64(ctx.r1.u32 + -24);
+	// ld r31,-16(r1)
+	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F51CA8"))) PPC_WEAK_FUNC(sub_82F51CA8);
+PPC_FUNC_IMPL(__imp__sub_82F51CA8) {
+	PPC_FUNC_PROLOGUE();
+	PPCXERRegister xer{};
+	PPCCRRegister cr6{};
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// stw r12,-8(r1)
+	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
+	// std r31,-16(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
+	// stwu r1,-96(r1)
+	ea = -96 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// mr r31,r3
+	ctx.r31.u64 = ctx.r3.u64;
+	// lwz r3,24(r3)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r3.u32 + 24);
+	// addi r4,r11,-32112
+	ctx.r4.s64 = ctx.r11.s64 + -32112;
+	// bl 0x82f51b60
+	ctx.lr = 0x82F51CCC;
+	sub_82F51B60(ctx, base);
+	// cmplwi cr6,r3,0
+	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
+	// stw r3,28(r31)
+	PPC_STORE_U32(ctx.r31.u32 + 28, ctx.r3.u32);
+	// bne cr6,0x82f51cf8
+	if (!cr6.eq) goto loc_82F51CF8;
+loc_82F51CD8:
+	// mr r3,r31
+	ctx.r3.u64 = ctx.r31.u64;
+loc_82F51CDC:
+	// bl 0x82f51928
+	ctx.lr = 0x82F51CE0;
+	sub_82F51928(ctx, base);
+	// li r3,0
+	ctx.r3.s64 = 0;
+	// addi r1,r1,96
+	ctx.r1.s64 = ctx.r1.s64 + 96;
+	// lwz r12,-8(r1)
+	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
+	// mtlr r12
+	ctx.lr = ctx.r12.u64;
+	// ld r31,-16(r1)
+	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
+	// blr 
+	return;
+loc_82F51CF8:
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// lwz r3,24(r31)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 24);
+	// addi r4,r11,-32132
+	ctx.r4.s64 = ctx.r11.s64 + -32132;
+	// bl 0x82f51b60
+	ctx.lr = 0x82F51D08;
+	sub_82F51B60(ctx, base);
+	// cmplwi cr6,r3,0
+	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
+	// stw r3,32(r31)
+	PPC_STORE_U32(ctx.r31.u32 + 32, ctx.r3.u32);
+	// beq cr6,0x82f51cd8
+	if (cr6.eq) goto loc_82F51CD8;
+	// lis r11,-32236
+	ctx.r11.s64 = -2112618496;
+	// lwz r3,24(r31)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 24);
+	// li r4,8
+	ctx.r4.s64 = 8;
+	// addi r5,r11,-31824
+	ctx.r5.s64 = ctx.r11.s64 + -31824;
+	// bl 0x82f40338
+	ctx.lr = 0x82F51D28;
+	sub_82F40338(ctx, base);
+	// cmplwi cr6,r3,0
+	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
+	// stw r3,36(r31)
+	PPC_STORE_U32(ctx.r31.u32 + 36, ctx.r3.u32);
+	// mr r3,r31
+	ctx.r3.u64 = ctx.r31.u64;
+	// beq cr6,0x82f51cdc
+	if (cr6.eq) goto loc_82F51CDC;
+	// lwz r4,28(r31)
+	ctx.r4.u64 = PPC_LOAD_U32(ctx.r31.u32 + 28);
+	// bl 0x82f4ad70
+	ctx.lr = 0x82F51D40;
+	sub_82F4AD70(ctx, base);
+	// mr r3,r31
+	ctx.r3.u64 = ctx.r31.u64;
+	// lwz r4,32(r31)
+	ctx.r4.u64 = PPC_LOAD_U32(ctx.r31.u32 + 32);
+	// bl 0x82f4ad80
+	ctx.lr = 0x82F51D4C;
+	sub_82F4AD80(ctx, base);
+	// lwz r4,36(r31)
+	ctx.r4.u64 = PPC_LOAD_U32(ctx.r31.u32 + 36);
+	// lwz r3,28(r31)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 28);
+	// bl 0x82f4e1d8
+	ctx.lr = 0x82F51D58;
+	sub_82F4E1D8(ctx, base);
+	// lwz r4,36(r31)
+	ctx.r4.u64 = PPC_LOAD_U32(ctx.r31.u32 + 36);
+	// lwz r3,32(r31)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 32);
+	// bl 0x82f4e130
+	ctx.lr = 0x82F51D64;
+	sub_82F4E130(ctx, base);
+	// li r3,1
+	ctx.r3.s64 = 1;
+	// addi r1,r1,96
+	ctx.r1.s64 = ctx.r1.s64 + 96;
+	// lwz r12,-8(r1)
+	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
+	// mtlr r12
+	ctx.lr = ctx.r12.u64;
+	// ld r31,-16(r1)
+	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F51D7C"))) PPC_WEAK_FUNC(sub_82F51D7C);
+PPC_FUNC_IMPL(__imp__sub_82F51D7C) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_82F51D80"))) PPC_WEAK_FUNC(sub_82F51D80);
+PPC_FUNC_IMPL(__imp__sub_82F51D80) {
+	PPC_FUNC_PROLOGUE();
+	PPCXERRegister xer{};
+	PPCCRRegister cr6{};
+	PPCRegister temp{};
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// bl 0x82a0fb6c
+	ctx.lr = 0x82F51D88;
+	__savegprlr_29(ctx, base);
+	// stwu r1,-112(r1)
+	ea = -112 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// lis r11,-32245
+	ctx.r11.s64 = -2113208320;
+	// mr r29,r4
+	ctx.r29.u64 = ctx.r4.u64;
+	// mr r30,r3
+	ctx.r30.u64 = ctx.r3.u64;
+	// mr r4,r3
+	ctx.r4.u64 = ctx.r3.u64;
+	// li r6,8
+	ctx.r6.s64 = 8;
+	// addi r5,r11,26724
+	ctx.r5.s64 = ctx.r11.s64 + 26724;
+	// li r3,44
+	ctx.r3.s64 = 44;
+	// bl 0x82f69f50
+	ctx.lr = 0x82F51DAC;
+	sub_82F69F50(ctx, base);
+	// mr r31,r3
+	ctx.r31.u64 = ctx.r3.u64;
+	// cmplwi cr6,r3,0
+	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
+	// beq cr6,0x82f51e08
+	if (cr6.eq) goto loc_82F51E08;
+	// lis r10,-32244
+	ctx.r10.s64 = -2113142784;
+	// stw r29,4(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 4, ctx.r29.u32);
+	// li r11,0
+	ctx.r11.s64 = 0;
+	// stw r30,24(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 24, ctx.r30.u32);
+	// addi r9,r10,-32236
+	ctx.r9.s64 = ctx.r10.s64 + -32236;
+	// stw r11,8(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 8, ctx.r11.u32);
+	// stw r9,0(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 0, ctx.r9.u32);
+	// stw r11,12(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 12, ctx.r11.u32);
+	// stw r11,16(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 16, ctx.r11.u32);
+	// stw r11,20(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 20, ctx.r11.u32);
+	// stw r11,28(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 28, ctx.r11.u32);
+	// stw r11,32(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 32, ctx.r11.u32);
+	// stw r11,36(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 36, ctx.r11.u32);
+	// stw r11,40(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 40, ctx.r11.u32);
+	// bl 0x82f51ca8
+	ctx.lr = 0x82F51DF4;
+	sub_82F51CA8(ctx, base);
+	// subfic r11,r3,0
+	xer.ca = ctx.r3.u32 <= 0;
+	ctx.r11.s64 = 0 - ctx.r3.s64;
+	// subfe r9,r10,r10
+	temp.u8 = (~ctx.r10.u32 + ctx.r10.u32 < ~ctx.r10.u32) | (~ctx.r10.u32 + ctx.r10.u32 + xer.ca < xer.ca);
+	ctx.r9.u64 = ~ctx.r10.u64 + ctx.r10.u64 + xer.ca;
+	xer.ca = temp.u8;
+	// and r3,r9,r31
+	ctx.r3.u64 = ctx.r9.u64 & ctx.r31.u64;
+	// addi r1,r1,112
+	ctx.r1.s64 = ctx.r1.s64 + 112;
+	// b 0x82a0fbbc
+	__restgprlr_29(ctx, base);
+	return;
+loc_82F51E08:
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// li r5,-3
+	ctx.r5.s64 = -3;
+	// addi r4,r11,-32096
+	ctx.r4.s64 = ctx.r11.s64 + -32096;
+	// li r3,0
+	ctx.r3.s64 = 0;
+	// bl 0x82f68e30
+	ctx.lr = 0x82F51E1C;
+	sub_82F68E30(ctx, base);
+	// li r3,0
+	ctx.r3.s64 = 0;
+	// addi r1,r1,112
+	ctx.r1.s64 = ctx.r1.s64 + 112;
+	// b 0x82a0fbbc
+	__restgprlr_29(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F51E28"))) PPC_WEAK_FUNC(sub_82F51E28);
+PPC_FUNC_IMPL(__imp__sub_82F51E28) {
+	PPC_FUNC_PROLOGUE();
+	PPCRegister ctr{};
+	PPCXERRegister xer{};
+	PPCCRRegister cr6{};
+	PPCRegister temp{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// bl 0x82a0fb68
+	ctx.lr = 0x82F51E30;
+	__savegprlr_28(ctx, base);
+	// stfs f1,-64(r1)
+	ctx.fpscr.disableFlushMode();
+	temp.f32 = float(ctx.f1.f64);
+	PPC_STORE_U32(ctx.r1.u32 + -64, temp.u32);
+	// cmplwi cr6,r5,0
+	cr6.compare<uint32_t>(ctx.r5.u32, 0, xer);
+	// stfs f1,-60(r1)
+	temp.f32 = float(ctx.f1.f64);
+	PPC_STORE_U32(ctx.r1.u32 + -60, temp.u32);
+	// stfs f1,-56(r1)
+	temp.f32 = float(ctx.f1.f64);
+	PPC_STORE_U32(ctx.r1.u32 + -56, temp.u32);
+	// stfs f1,-52(r1)
+	temp.f32 = float(ctx.f1.f64);
+	PPC_STORE_U32(ctx.r1.u32 + -52, temp.u32);
+	// beq cr6,0x82f51f1c
+	if (cr6.eq) goto loc_82F51F1C;
+	// addi r11,r5,-1
+	ctx.r11.s64 = ctx.r5.s64 + -1;
+	// addi r28,r1,-64
+	ctx.r28.s64 = ctx.r1.s64 + -64;
+	// rlwinm r9,r11,27,5,31
+	ctx.r9.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 27) & 0x7FFFFFF;
+	// li r30,16
+	ctx.r30.s64 = 16;
+	// addi r9,r9,1
+	ctx.r9.s64 = ctx.r9.s64 + 1;
+	// subf r7,r4,r3
+	ctx.r7.s64 = ctx.r3.s64 - ctx.r4.s64;
+	// addi r11,r3,48
+	ctx.r11.s64 = ctx.r3.s64 + 48;
+	// lvx128 v0,r0,r28
+	simde_mm_store_si128((simde__m128i*)ctx.v0.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r28.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// addi r10,r4,32
+	ctx.r10.s64 = ctx.r4.s64 + 32;
+	// li r31,32
+	ctx.r31.s64 = 32;
+	// mtctr r9
+	ctr.u64 = ctx.r9.u64;
+	// li r5,48
+	ctx.r5.s64 = 48;
+	// li r4,-16
+	ctx.r4.s64 = -16;
+	// mr r3,r30
+	ctx.r3.u64 = ctx.r30.u64;
+	// li r8,64
+	ctx.r8.s64 = 64;
+	// li r29,80
+	ctx.r29.s64 = 80;
+	// li r6,-48
+	ctx.r6.s64 = -48;
+	// li r9,-32
+	ctx.r9.s64 = -32;
+loc_82F51E90:
+	// lvx128 v4,r10,r9
+	simde_mm_store_si128((simde__m128i*)ctx.v4.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r10.u32 + ctx.r9.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// lvx128 v6,r11,r6
+	simde_mm_store_si128((simde__m128i*)ctx.v6.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r11.u32 + ctx.r6.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// lvx128 v13,r10,r4
+	simde_mm_store_si128((simde__m128i*)ctx.v13.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r10.u32 + ctx.r4.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// vmaddfp v3,v4,v0,v6
+	ctx.fpscr.enableFlushMode();
+	simde_mm_store_ps(ctx.v3.f32, simde_mm_add_ps(simde_mm_mul_ps(simde_mm_load_ps(ctx.v4.f32), simde_mm_load_ps(ctx.v0.f32)), simde_mm_load_ps(ctx.v6.f32)));
+	// lvx128 v5,r11,r9
+	simde_mm_store_si128((simde__m128i*)ctx.v5.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r11.u32 + ctx.r9.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// lvx128 v12,r0,r10
+	simde_mm_store_si128((simde__m128i*)ctx.v12.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r10.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// vmaddfp v4,v13,v0,v5
+	simde_mm_store_ps(ctx.v4.f32, simde_mm_add_ps(simde_mm_mul_ps(simde_mm_load_ps(ctx.v13.f32), simde_mm_load_ps(ctx.v0.f32)), simde_mm_load_ps(ctx.v5.f32)));
+	// lvx128 v6,r7,r10
+	simde_mm_store_si128((simde__m128i*)ctx.v6.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r7.u32 + ctx.r10.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// lvx128 v11,r10,r3
+	simde_mm_store_si128((simde__m128i*)ctx.v11.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r10.u32 + ctx.r3.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// vmaddfp v5,v12,v0,v6
+	simde_mm_store_ps(ctx.v5.f32, simde_mm_add_ps(simde_mm_mul_ps(simde_mm_load_ps(ctx.v12.f32), simde_mm_load_ps(ctx.v0.f32)), simde_mm_load_ps(ctx.v6.f32)));
+	// lvx128 v13,r0,r11
+	simde_mm_store_si128((simde__m128i*)ctx.v13.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r11.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// vmaddfp v6,v11,v0,v13
+	simde_mm_store_ps(ctx.v6.f32, simde_mm_add_ps(simde_mm_mul_ps(simde_mm_load_ps(ctx.v11.f32), simde_mm_load_ps(ctx.v0.f32)), simde_mm_load_ps(ctx.v13.f32)));
+	// lvx128 v10,r10,r31
+	simde_mm_store_si128((simde__m128i*)ctx.v10.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r10.u32 + ctx.r31.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// lvx128 v9,r10,r5
+	simde_mm_store_si128((simde__m128i*)ctx.v9.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r10.u32 + ctx.r5.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// lvx128 v12,r11,r30
+	simde_mm_store_si128((simde__m128i*)ctx.v12.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r11.u32 + ctx.r30.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// lvx128 v13,r11,r31
+	simde_mm_store_si128((simde__m128i*)ctx.v13.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r11.u32 + ctx.r31.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// vmaddfp v10,v10,v0,v12
+	simde_mm_store_ps(ctx.v10.f32, simde_mm_add_ps(simde_mm_mul_ps(simde_mm_load_ps(ctx.v10.f32), simde_mm_load_ps(ctx.v0.f32)), simde_mm_load_ps(ctx.v12.f32)));
+	// vmaddfp v11,v9,v0,v13
+	simde_mm_store_ps(ctx.v11.f32, simde_mm_add_ps(simde_mm_mul_ps(simde_mm_load_ps(ctx.v9.f32), simde_mm_load_ps(ctx.v0.f32)), simde_mm_load_ps(ctx.v13.f32)));
+	// lvx128 v8,r10,r8
+	simde_mm_store_si128((simde__m128i*)ctx.v8.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r10.u32 + ctx.r8.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// lvx128 v7,r10,r29
+	simde_mm_store_si128((simde__m128i*)ctx.v7.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r10.u32 + ctx.r29.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// lvx128 v12,r11,r5
+	simde_mm_store_si128((simde__m128i*)ctx.v12.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r11.u32 + ctx.r5.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// lvx128 v13,r11,r8
+	simde_mm_store_si128((simde__m128i*)ctx.v13.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r11.u32 + ctx.r8.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// vmaddfp v12,v8,v0,v12
+	simde_mm_store_ps(ctx.v12.f32, simde_mm_add_ps(simde_mm_mul_ps(simde_mm_load_ps(ctx.v8.f32), simde_mm_load_ps(ctx.v0.f32)), simde_mm_load_ps(ctx.v12.f32)));
+	// vmaddfp v13,v7,v0,v13
+	simde_mm_store_ps(ctx.v13.f32, simde_mm_add_ps(simde_mm_mul_ps(simde_mm_load_ps(ctx.v7.f32), simde_mm_load_ps(ctx.v0.f32)), simde_mm_load_ps(ctx.v13.f32)));
+	// stvx128 v3,r11,r6
+	simde_mm_store_si128((simde__m128i*)(base + ((ctx.r11.u32 + ctx.r6.u32) & ~0xF)), simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)ctx.v3.u8), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// stvx128 v4,r11,r9
+	simde_mm_store_si128((simde__m128i*)(base + ((ctx.r11.u32 + ctx.r9.u32) & ~0xF)), simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)ctx.v4.u8), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// stvx128 v5,r7,r10
+	simde_mm_store_si128((simde__m128i*)(base + ((ctx.r7.u32 + ctx.r10.u32) & ~0xF)), simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)ctx.v5.u8), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// addi r10,r10,128
+	ctx.r10.s64 = ctx.r10.s64 + 128;
+	// stvx128 v6,r0,r11
+	simde_mm_store_si128((simde__m128i*)(base + ((ctx.r11.u32) & ~0xF)), simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)ctx.v6.u8), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// stvx128 v10,r11,r30
+	simde_mm_store_si128((simde__m128i*)(base + ((ctx.r11.u32 + ctx.r30.u32) & ~0xF)), simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)ctx.v10.u8), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// stvx128 v11,r11,r31
+	simde_mm_store_si128((simde__m128i*)(base + ((ctx.r11.u32 + ctx.r31.u32) & ~0xF)), simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)ctx.v11.u8), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// stvx128 v12,r11,r5
+	simde_mm_store_si128((simde__m128i*)(base + ((ctx.r11.u32 + ctx.r5.u32) & ~0xF)), simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)ctx.v12.u8), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// stvx128 v13,r11,r8
+	simde_mm_store_si128((simde__m128i*)(base + ((ctx.r11.u32 + ctx.r8.u32) & ~0xF)), simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)ctx.v13.u8), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// addi r11,r11,128
+	ctx.r11.s64 = ctx.r11.s64 + 128;
+	// bdnz 0x82f51e90
+	--ctr.u64;
+	if (ctr.u32 != 0) goto loc_82F51E90;
+loc_82F51F1C:
+	// b 0x82a0fbb8
+	__restgprlr_28(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F51F20"))) PPC_WEAK_FUNC(sub_82F51F20);
+PPC_FUNC_IMPL(__imp__sub_82F51F20) {
+	PPC_FUNC_PROLOGUE();
+	PPCRegister ctr{};
+	PPCXERRegister xer{};
+	PPCCRRegister cr6{};
+	PPCRegister temp{};
+	uint32_t ea{};
+	// cmplwi cr6,r5,0
+	cr6.compare<uint32_t>(ctx.r5.u32, 0, xer);
+	// beqlr cr6
+	if (cr6.eq) return;
+	// addi r11,r5,-1
+	ctx.r11.s64 = ctx.r5.s64 + -1;
+	// rlwinm r11,r11,29,3,31
+	ctx.r11.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 29) & 0x1FFFFFFF;
+	// addi r11,r11,1
+	ctx.r11.s64 = ctx.r11.s64 + 1;
+	// mtctr r11
+	ctr.u64 = ctx.r11.u64;
+loc_82F51F38:
+	// lfs f0,0(r4)
+	ctx.fpscr.disableFlushMode();
+	temp.u32 = PPC_LOAD_U32(ctx.r4.u32 + 0);
+	ctx.f0.f64 = double(temp.f32);
+	// fmuls f13,f0,f1
+	ctx.f13.f64 = double(float(ctx.f0.f64 * ctx.f1.f64));
+	// stfs f13,0(r3)
+	temp.f32 = float(ctx.f13.f64);
+	PPC_STORE_U32(ctx.r3.u32 + 0, temp.u32);
+	// lfsu f0,4(r4)
+	ea = 4 + ctx.r4.u32;
+	temp.u32 = PPC_LOAD_U32(ea);
+	ctx.f0.f64 = double(temp.f32);
+	ctx.r4.u32 = ea;
+	// fmuls f12,f0,f1
+	ctx.f12.f64 = double(float(ctx.f0.f64 * ctx.f1.f64));
+	// stfsu f12,4(r3)
+	ea = 4 + ctx.r3.u32;
+	temp.f32 = float(ctx.f12.f64);
+	PPC_STORE_U32(ea, temp.u32);
+	ctx.r3.u32 = ea;
+	// lfsu f0,4(r4)
+	ea = 4 + ctx.r4.u32;
+	temp.u32 = PPC_LOAD_U32(ea);
+	ctx.f0.f64 = double(temp.f32);
+	ctx.r4.u32 = ea;
+	// fmuls f11,f0,f1
+	ctx.f11.f64 = double(float(ctx.f0.f64 * ctx.f1.f64));
+	// stfsu f11,4(r3)
+	ea = 4 + ctx.r3.u32;
+	temp.f32 = float(ctx.f11.f64);
+	PPC_STORE_U32(ea, temp.u32);
+	ctx.r3.u32 = ea;
+	// lfsu f0,4(r4)
+	ea = 4 + ctx.r4.u32;
+	temp.u32 = PPC_LOAD_U32(ea);
+	ctx.f0.f64 = double(temp.f32);
+	ctx.r4.u32 = ea;
+	// fmuls f10,f0,f1
+	ctx.f10.f64 = double(float(ctx.f0.f64 * ctx.f1.f64));
+	// stfsu f10,4(r3)
+	ea = 4 + ctx.r3.u32;
+	temp.f32 = float(ctx.f10.f64);
+	PPC_STORE_U32(ea, temp.u32);
+	ctx.r3.u32 = ea;
+	// lfsu f0,4(r4)
+	ea = 4 + ctx.r4.u32;
+	temp.u32 = PPC_LOAD_U32(ea);
+	ctx.f0.f64 = double(temp.f32);
+	ctx.r4.u32 = ea;
+	// fmuls f9,f0,f1
+	ctx.f9.f64 = double(float(ctx.f0.f64 * ctx.f1.f64));
+	// stfsu f9,4(r3)
+	ea = 4 + ctx.r3.u32;
+	temp.f32 = float(ctx.f9.f64);
+	PPC_STORE_U32(ea, temp.u32);
+	ctx.r3.u32 = ea;
+	// lfsu f0,4(r4)
+	ea = 4 + ctx.r4.u32;
+	temp.u32 = PPC_LOAD_U32(ea);
+	ctx.f0.f64 = double(temp.f32);
+	ctx.r4.u32 = ea;
+	// fmuls f8,f0,f1
+	ctx.f8.f64 = double(float(ctx.f0.f64 * ctx.f1.f64));
+	// stfsu f8,4(r3)
+	ea = 4 + ctx.r3.u32;
+	temp.f32 = float(ctx.f8.f64);
+	PPC_STORE_U32(ea, temp.u32);
+	ctx.r3.u32 = ea;
+	// lfsu f0,4(r4)
+	ea = 4 + ctx.r4.u32;
+	temp.u32 = PPC_LOAD_U32(ea);
+	ctx.f0.f64 = double(temp.f32);
+	ctx.r4.u32 = ea;
+	// fmuls f7,f0,f1
+	ctx.f7.f64 = double(float(ctx.f0.f64 * ctx.f1.f64));
+	// stfsu f7,4(r3)
+	ea = 4 + ctx.r3.u32;
+	temp.f32 = float(ctx.f7.f64);
+	PPC_STORE_U32(ea, temp.u32);
+	ctx.r3.u32 = ea;
+	// lfsu f0,4(r4)
+	ea = 4 + ctx.r4.u32;
+	temp.u32 = PPC_LOAD_U32(ea);
+	ctx.f0.f64 = double(temp.f32);
+	ctx.r4.u32 = ea;
+	// fmuls f6,f0,f1
+	ctx.f6.f64 = double(float(ctx.f0.f64 * ctx.f1.f64));
+	// stfsu f6,4(r3)
+	ea = 4 + ctx.r3.u32;
+	temp.f32 = float(ctx.f6.f64);
+	PPC_STORE_U32(ea, temp.u32);
+	ctx.r3.u32 = ea;
+	// addi r4,r4,4
+	ctx.r4.s64 = ctx.r4.s64 + 4;
+	// addi r3,r3,4
+	ctx.r3.s64 = ctx.r3.s64 + 4;
+	// bdnz 0x82f51f38
+	--ctr.u64;
+	if (ctr.u32 != 0) goto loc_82F51F38;
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F51FA8"))) PPC_WEAK_FUNC(sub_82F51FA8);
+PPC_FUNC_IMPL(__imp__sub_82F51FA8) {
+	PPC_FUNC_PROLOGUE();
+	PPCXERRegister xer{};
+	PPCCRRegister cr6{};
+	PPCRegister temp{};
+	// lfs f0,8(r4)
+	ctx.fpscr.disableFlushMode();
+	temp.u32 = PPC_LOAD_U32(ctx.r4.u32 + 8);
+	ctx.f0.f64 = double(temp.f32);
+	// li r10,0
+	ctx.r10.s64 = 0;
+	// stfs f0,8(r3)
+	temp.f32 = float(ctx.f0.f64);
+	PPC_STORE_U32(ctx.r3.u32 + 8, temp.u32);
+	// lwz r11,12(r4)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r4.u32 + 12);
+	// stw r11,12(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 12, ctx.r11.u32);
+	// lwz r9,12(r4)
+	ctx.r9.u64 = PPC_LOAD_U32(ctx.r4.u32 + 12);
+	// cmplwi cr6,r9,0
+	cr6.compare<uint32_t>(ctx.r9.u32, 0, xer);
+	// ble cr6,0x82f51fec
+	if (!cr6.gt) goto loc_82F51FEC;
+	// addi r11,r3,16
+	ctx.r11.s64 = ctx.r3.s64 + 16;
+	// subf r9,r3,r4
+	ctx.r9.s64 = ctx.r4.s64 - ctx.r3.s64;
+loc_82F51FD0:
+	// lfsx f0,r9,r11
+	ctx.fpscr.disableFlushMode();
+	temp.u32 = PPC_LOAD_U32(ctx.r9.u32 + ctx.r11.u32);
+	ctx.f0.f64 = double(temp.f32);
+	// addi r10,r10,1
+	ctx.r10.s64 = ctx.r10.s64 + 1;
+	// stfs f0,0(r11)
+	temp.f32 = float(ctx.f0.f64);
+	PPC_STORE_U32(ctx.r11.u32 + 0, temp.u32);
+	// lwz r8,12(r4)
+	ctx.r8.u64 = PPC_LOAD_U32(ctx.r4.u32 + 12);
+	// addi r11,r11,4
+	ctx.r11.s64 = ctx.r11.s64 + 4;
+	// cmplw cr6,r10,r8
+	cr6.compare<uint32_t>(ctx.r10.u32, ctx.r8.u32, xer);
+	// blt cr6,0x82f51fd0
+	if (cr6.lt) goto loc_82F51FD0;
+loc_82F51FEC:
+	// lwz r11,80(r4)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r4.u32 + 80);
+	// li r10,0
+	ctx.r10.s64 = 0;
+	// stw r11,80(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 80, ctx.r11.u32);
+	// lwz r9,80(r4)
+	ctx.r9.u64 = PPC_LOAD_U32(ctx.r4.u32 + 80);
+	// cmplwi cr6,r9,0
+	cr6.compare<uint32_t>(ctx.r9.u32, 0, xer);
+	// blelr cr6
+	if (!cr6.gt) return;
+	// addi r11,r3,84
+	ctx.r11.s64 = ctx.r3.s64 + 84;
+	// subf r9,r3,r4
+	ctx.r9.s64 = ctx.r4.s64 - ctx.r3.s64;
+loc_82F5200C:
+	// lfsx f0,r11,r9
+	ctx.fpscr.disableFlushMode();
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + ctx.r9.u32);
+	ctx.f0.f64 = double(temp.f32);
+	// addi r10,r10,1
+	ctx.r10.s64 = ctx.r10.s64 + 1;
+	// stfs f0,0(r11)
+	temp.f32 = float(ctx.f0.f64);
+	PPC_STORE_U32(ctx.r11.u32 + 0, temp.u32);
+	// addi r11,r11,4
+	ctx.r11.s64 = ctx.r11.s64 + 4;
+	// lwz r8,80(r4)
+	ctx.r8.u64 = PPC_LOAD_U32(ctx.r4.u32 + 80);
+	// cmplw cr6,r10,r8
+	cr6.compare<uint32_t>(ctx.r10.u32, ctx.r8.u32, xer);
+	// blt cr6,0x82f5200c
+	if (cr6.lt) goto loc_82F5200C;
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F5202C"))) PPC_WEAK_FUNC(sub_82F5202C);
+PPC_FUNC_IMPL(__imp__sub_82F5202C) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_82F52030"))) PPC_WEAK_FUNC(sub_82F52030);
+PPC_FUNC_IMPL(__imp__sub_82F52030) {
+	PPC_FUNC_PROLOGUE();
+	// lwz r3,28(r3)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r3.u32 + 28);
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F52038"))) PPC_WEAK_FUNC(sub_82F52038);
+PPC_FUNC_IMPL(__imp__sub_82F52038) {
+	PPC_FUNC_PROLOGUE();
+	PPCRegister ctr{};
+	PPCXERRegister xer{};
+	PPCCRRegister cr6{};
+	PPCRegister temp{};
+	uint32_t ea{};
+	// lis r11,-32256
+	ctx.r11.s64 = -2113929216;
+	// li r6,0
+	ctx.r6.s64 = 0;
+	// addi r7,r3,60
+	ctx.r7.s64 = ctx.r3.s64 + 60;
+	// mr r10,r6
+	ctx.r10.u64 = ctx.r6.u64;
+	// li r8,2
+	ctx.r8.s64 = 2;
+	// lfs f0,19276(r11)
+	ctx.fpscr.disableFlushMode();
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 19276);
+	ctx.f0.f64 = double(temp.f32);
+	// li r9,-1
+	ctx.r9.s64 = -1;
+loc_82F52054:
+	// mr r11,r6
+	ctx.r11.u64 = ctx.r6.u64;
+	// mtctr r8
+	ctr.u64 = ctx.r8.u64;
+loc_82F5205C:
+	// add r5,r10,r11
+	ctx.r5.u64 = ctx.r10.u64 + ctx.r11.u64;
+	// addi r11,r11,1
+	ctx.r11.s64 = ctx.r11.s64 + 1;
+	// rlwinm r5,r5,2,0,29
+	ctx.r5.u64 = __builtin_rotateleft64(ctx.r5.u32 | (ctx.r5.u64 << 32), 2) & 0xFFFFFFFC;
+	// stwx r9,r5,r3
+	PPC_STORE_U32(ctx.r5.u32 + ctx.r3.u32, ctx.r9.u32);
+	// bdnz 0x82f5205c
+	--ctr.u64;
+	if (ctr.u32 != 0) goto loc_82F5205C;
+	// addi r10,r10,2
+	ctx.r10.s64 = ctx.r10.s64 + 2;
+	// stfsu f0,4(r7)
+	ctx.fpscr.disableFlushMode();
+	ea = 4 + ctx.r7.u32;
+	temp.f32 = float(ctx.f0.f64);
+	PPC_STORE_U32(ea, temp.u32);
+	ctx.r7.u32 = ea;
+	// cmplwi cr6,r10,16
+	cr6.compare<uint32_t>(ctx.r10.u32, 16, xer);
+	// blt cr6,0x82f52054
+	if (cr6.lt) goto loc_82F52054;
+	// lis r7,-32256
+	ctx.r7.s64 = -2113929216;
+	// mr r10,r6
+	ctx.r10.u64 = ctx.r6.u64;
+	// li r11,1
+	ctx.r11.s64 = 1;
+	// li r9,3
+	ctx.r9.s64 = 3;
+	// lfs f0,19736(r7)
+	temp.u32 = PPC_LOAD_U32(ctx.r7.u32 + 19736);
+	ctx.f0.f64 = double(temp.f32);
+loc_82F52094:
+	// cmplwi cr6,r10,7
+	cr6.compare<uint32_t>(ctx.r10.u32, 7, xer);
+	// bgt cr6,0x82f52278
+	if (cr6.gt) goto loc_82F52278;
+	// mtctr r10
+	ctr.u64 = ctx.r10.u64;
+	// cmpwi cr6,r10,0
+	cr6.compare<int32_t>(ctx.r10.s32, 0, xer);
+	// bdzf 4*cr6+eq,0x82f520c0
+	--ctr.u64;
+	if (ctr.u32 == 0 && !cr6.eq) goto loc_82F520C0;
+	// bdzf 4*cr6+eq,0x82f520e4
+	--ctr.u64;
+	if (ctr.u32 == 0 && !cr6.eq) goto loc_82F520E4;
+	// bdzf 4*cr6+eq,0x82f5211c
+	--ctr.u64;
+	if (ctr.u32 == 0 && !cr6.eq) goto loc_82F5211C;
+	// bdzf 4*cr6+eq,0x82f52154
+	--ctr.u64;
+	if (ctr.u32 == 0 && !cr6.eq) goto loc_82F52154;
+	// bdzf 4*cr6+eq,0x82f52188
+	--ctr.u64;
+	if (ctr.u32 == 0 && !cr6.eq) goto loc_82F52188;
+	// bdzf 4*cr6+eq,0x82f521bc
+	--ctr.u64;
+	if (ctr.u32 == 0 && !cr6.eq) goto loc_82F521BC;
+	// bne cr6,0x82f5221c
+	if (!cr6.eq) goto loc_82F5221C;
+loc_82F520C0:
+	// cmpwi cr6,r4,0
+	cr6.compare<int32_t>(ctx.r4.s32, 0, xer);
+	// bne cr6,0x82f52278
+	if (!cr6.eq) goto loc_82F52278;
+	// addi r7,r10,16
+	ctx.r7.s64 = ctx.r10.s64 + 16;
+	// rlwinm r5,r10,3,0,28
+	ctx.r5.u64 = __builtin_rotateleft64(ctx.r10.u32 | (ctx.r10.u64 << 32), 3) & 0xFFFFFFF8;
+	// rlwinm r7,r7,2,0,29
+	ctx.r7.u64 = __builtin_rotateleft64(ctx.r7.u32 | (ctx.r7.u64 << 32), 2) & 0xFFFFFFFC;
+	// stwx r6,r5,r3
+	PPC_STORE_U32(ctx.r5.u32 + ctx.r3.u32, ctx.r6.u32);
+	// lfs f13,96(r3)
+	ctx.fpscr.disableFlushMode();
+	temp.u32 = PPC_LOAD_U32(ctx.r3.u32 + 96);
+	ctx.f13.f64 = double(temp.f32);
+	// stfsx f13,r7,r3
+	temp.f32 = float(ctx.f13.f64);
+	PPC_STORE_U32(ctx.r7.u32 + ctx.r3.u32, temp.u32);
+	// b 0x82f52278
+	goto loc_82F52278;
+loc_82F520E4:
+	// cmpwi cr6,r4,0
+	cr6.compare<int32_t>(ctx.r4.s32, 0, xer);
+	// bne cr6,0x82f52104
+	if (!cr6.eq) goto loc_82F52104;
+	// stw r6,16(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 16, ctx.r6.u32);
+	// lfs f13,100(r3)
+	ctx.fpscr.disableFlushMode();
+	temp.u32 = PPC_LOAD_U32(ctx.r3.u32 + 100);
+	ctx.f13.f64 = double(temp.f32);
+	// lfs f12,96(r3)
+	temp.u32 = PPC_LOAD_U32(ctx.r3.u32 + 96);
+	ctx.f12.f64 = double(temp.f32);
+	// fmuls f11,f13,f12
+	ctx.f11.f64 = double(float(ctx.f13.f64 * ctx.f12.f64));
+	// stfs f11,72(r3)
+	temp.f32 = float(ctx.f11.f64);
+	PPC_STORE_U32(ctx.r3.u32 + 72, temp.u32);
+	// b 0x82f52278
+	goto loc_82F52278;
+loc_82F52104:
+	// cmpwi cr6,r4,1
+	cr6.compare<int32_t>(ctx.r4.s32, 1, xer);
+	// bne cr6,0x82f52278
+	if (!cr6.eq) goto loc_82F52278;
+	// stw r6,16(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 16, ctx.r6.u32);
+	// lfs f13,100(r3)
+	ctx.fpscr.disableFlushMode();
+	temp.u32 = PPC_LOAD_U32(ctx.r3.u32 + 100);
+	ctx.f13.f64 = double(temp.f32);
+	// stfs f13,72(r3)
+	temp.f32 = float(ctx.f13.f64);
+	PPC_STORE_U32(ctx.r3.u32 + 72, temp.u32);
+	// b 0x82f52278
+	goto loc_82F52278;
+loc_82F5211C:
+	// cmpwi cr6,r4,0
+	cr6.compare<int32_t>(ctx.r4.s32, 0, xer);
+	// bne cr6,0x82f5213c
+	if (!cr6.eq) goto loc_82F5213C;
+	// stw r6,24(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 24, ctx.r6.u32);
+	// lfs f13,100(r3)
+	ctx.fpscr.disableFlushMode();
+	temp.u32 = PPC_LOAD_U32(ctx.r3.u32 + 100);
+	ctx.f13.f64 = double(temp.f32);
+	// lfs f12,96(r3)
+	temp.u32 = PPC_LOAD_U32(ctx.r3.u32 + 96);
+	ctx.f12.f64 = double(temp.f32);
+	// fmuls f11,f13,f12
+	ctx.f11.f64 = double(float(ctx.f13.f64 * ctx.f12.f64));
+	// stfs f11,76(r3)
+	temp.f32 = float(ctx.f11.f64);
+	PPC_STORE_U32(ctx.r3.u32 + 76, temp.u32);
+	// b 0x82f52278
+	goto loc_82F52278;
+loc_82F5213C:
+	// cmpwi cr6,r4,1
+	cr6.compare<int32_t>(ctx.r4.s32, 1, xer);
+	// bne cr6,0x82f52278
+	if (!cr6.eq) goto loc_82F52278;
+	// stw r11,24(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 24, ctx.r11.u32);
+	// lfs f13,100(r3)
+	ctx.fpscr.disableFlushMode();
+	temp.u32 = PPC_LOAD_U32(ctx.r3.u32 + 100);
+	ctx.f13.f64 = double(temp.f32);
+	// stfs f13,76(r3)
+	temp.f32 = float(ctx.f13.f64);
+	PPC_STORE_U32(ctx.r3.u32 + 76, temp.u32);
+	// b 0x82f52278
+	goto loc_82F52278;
+loc_82F52154:
+	// cmpwi cr6,r4,0
+	cr6.compare<int32_t>(ctx.r4.s32, 0, xer);
+	// stw r6,32(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 32, ctx.r6.u32);
+	// bne cr6,0x82f52178
+	if (!cr6.eq) goto loc_82F52178;
+	// lfs f13,96(r3)
+	ctx.fpscr.disableFlushMode();
+	temp.u32 = PPC_LOAD_U32(ctx.r3.u32 + 96);
+	ctx.f13.f64 = double(temp.f32);
+	// lfs f12,108(r3)
+	temp.u32 = PPC_LOAD_U32(ctx.r3.u32 + 108);
+	ctx.f12.f64 = double(temp.f32);
+	// fmuls f11,f12,f13
+	ctx.f11.f64 = double(float(ctx.f12.f64 * ctx.f13.f64));
+	// fmuls f10,f11,f0
+	ctx.f10.f64 = double(float(ctx.f11.f64 * ctx.f0.f64));
+	// stfs f10,80(r3)
+	temp.f32 = float(ctx.f10.f64);
+	PPC_STORE_U32(ctx.r3.u32 + 80, temp.u32);
+	// b 0x82f52278
+	goto loc_82F52278;
+loc_82F52178:
+	// stw r11,36(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 36, ctx.r11.u32);
+	// lfs f13,108(r3)
+	ctx.fpscr.disableFlushMode();
+	temp.u32 = PPC_LOAD_U32(ctx.r3.u32 + 108);
+	ctx.f13.f64 = double(temp.f32);
+	// stfs f13,80(r3)
+	temp.f32 = float(ctx.f13.f64);
+	PPC_STORE_U32(ctx.r3.u32 + 80, temp.u32);
+	// b 0x82f52278
+	goto loc_82F52278;
+loc_82F52188:
+	// cmpwi cr6,r4,0
+	cr6.compare<int32_t>(ctx.r4.s32, 0, xer);
+	// stw r6,40(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 40, ctx.r6.u32);
+	// bne cr6,0x82f521ac
+	if (!cr6.eq) goto loc_82F521AC;
+	// lfs f13,112(r3)
+	ctx.fpscr.disableFlushMode();
+	temp.u32 = PPC_LOAD_U32(ctx.r3.u32 + 112);
+	ctx.f13.f64 = double(temp.f32);
+	// lfs f12,96(r3)
+	temp.u32 = PPC_LOAD_U32(ctx.r3.u32 + 96);
+	ctx.f12.f64 = double(temp.f32);
+	// fmuls f11,f13,f12
+	ctx.f11.f64 = double(float(ctx.f13.f64 * ctx.f12.f64));
+	// fmuls f10,f11,f0
+	ctx.f10.f64 = double(float(ctx.f11.f64 * ctx.f0.f64));
+	// stfs f10,84(r3)
+	temp.f32 = float(ctx.f10.f64);
+	PPC_STORE_U32(ctx.r3.u32 + 84, temp.u32);
+	// b 0x82f52278
+	goto loc_82F52278;
+loc_82F521AC:
+	// stw r11,44(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 44, ctx.r11.u32);
+	// lfs f13,112(r3)
+	ctx.fpscr.disableFlushMode();
+	temp.u32 = PPC_LOAD_U32(ctx.r3.u32 + 112);
+	ctx.f13.f64 = double(temp.f32);
+	// stfs f13,84(r3)
+	temp.f32 = float(ctx.f13.f64);
+	PPC_STORE_U32(ctx.r3.u32 + 84, temp.u32);
+	// b 0x82f52278
+	goto loc_82F52278;
+loc_82F521BC:
+	// cmpwi cr6,r4,0
+	cr6.compare<int32_t>(ctx.r4.s32, 0, xer);
+	// bne cr6,0x82f521e4
+	if (!cr6.eq) goto loc_82F521E4;
+	// stw r6,48(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 48, ctx.r6.u32);
+	// lfs f10,96(r3)
+	ctx.fpscr.disableFlushMode();
+	temp.u32 = PPC_LOAD_U32(ctx.r3.u32 + 96);
+	ctx.f10.f64 = double(temp.f32);
+	// lfs f12,100(r3)
+	temp.u32 = PPC_LOAD_U32(ctx.r3.u32 + 100);
+	ctx.f12.f64 = double(temp.f32);
+	// lfs f13,104(r3)
+	temp.u32 = PPC_LOAD_U32(ctx.r3.u32 + 104);
+	ctx.f13.f64 = double(temp.f32);
+	// fmuls f11,f13,f12
+	ctx.f11.f64 = double(float(ctx.f13.f64 * ctx.f12.f64));
+	// fmuls f9,f11,f10
+	ctx.f9.f64 = double(float(ctx.f11.f64 * ctx.f10.f64));
+	// stfs f9,88(r3)
+	temp.f32 = float(ctx.f9.f64);
+	PPC_STORE_U32(ctx.r3.u32 + 88, temp.u32);
+	// b 0x82f52278
+	goto loc_82F52278;
+loc_82F521E4:
+	// cmpwi cr6,r4,1
+	cr6.compare<int32_t>(ctx.r4.s32, 1, xer);
+	// bne cr6,0x82f52204
+	if (!cr6.eq) goto loc_82F52204;
+	// stw r6,48(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 48, ctx.r6.u32);
+	// lfs f13,104(r3)
+	ctx.fpscr.disableFlushMode();
+	temp.u32 = PPC_LOAD_U32(ctx.r3.u32 + 104);
+	ctx.f13.f64 = double(temp.f32);
+	// lfs f12,100(r3)
+	temp.u32 = PPC_LOAD_U32(ctx.r3.u32 + 100);
+	ctx.f12.f64 = double(temp.f32);
+	// fmuls f11,f13,f12
+	ctx.f11.f64 = double(float(ctx.f13.f64 * ctx.f12.f64));
+	// stfs f11,88(r3)
+	temp.f32 = float(ctx.f11.f64);
+	PPC_STORE_U32(ctx.r3.u32 + 88, temp.u32);
+	// b 0x82f52278
+	goto loc_82F52278;
+loc_82F52204:
+	// cmpwi cr6,r4,2
+	cr6.compare<int32_t>(ctx.r4.s32, 2, xer);
+	// bne cr6,0x82f52278
+	if (!cr6.eq) goto loc_82F52278;
+	// stw r8,48(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 48, ctx.r8.u32);
+	// lfs f13,104(r3)
+	ctx.fpscr.disableFlushMode();
+	temp.u32 = PPC_LOAD_U32(ctx.r3.u32 + 104);
+	ctx.f13.f64 = double(temp.f32);
+	// stfs f13,88(r3)
+	temp.f32 = float(ctx.f13.f64);
+	PPC_STORE_U32(ctx.r3.u32 + 88, temp.u32);
+	// b 0x82f52278
+	goto loc_82F52278;
+loc_82F5221C:
+	// cmpwi cr6,r4,0
+	cr6.compare<int32_t>(ctx.r4.s32, 0, xer);
+	// bne cr6,0x82f52244
+	if (!cr6.eq) goto loc_82F52244;
+	// stw r6,56(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 56, ctx.r6.u32);
+	// lfs f12,104(r3)
+	ctx.fpscr.disableFlushMode();
+	temp.u32 = PPC_LOAD_U32(ctx.r3.u32 + 104);
+	ctx.f12.f64 = double(temp.f32);
+	// lfs f11,100(r3)
+	temp.u32 = PPC_LOAD_U32(ctx.r3.u32 + 100);
+	ctx.f11.f64 = double(temp.f32);
+	// fmuls f10,f12,f11
+	ctx.f10.f64 = double(float(ctx.f12.f64 * ctx.f11.f64));
+	// lfs f13,96(r3)
+	temp.u32 = PPC_LOAD_U32(ctx.r3.u32 + 96);
+	ctx.f13.f64 = double(temp.f32);
+	// fmuls f9,f10,f13
+	ctx.f9.f64 = double(float(ctx.f10.f64 * ctx.f13.f64));
+	// stfs f9,92(r3)
+	temp.f32 = float(ctx.f9.f64);
+	PPC_STORE_U32(ctx.r3.u32 + 92, temp.u32);
+	// b 0x82f52278
+	goto loc_82F52278;
+loc_82F52244:
+	// cmpwi cr6,r4,1
+	cr6.compare<int32_t>(ctx.r4.s32, 1, xer);
+	// bne cr6,0x82f52264
+	if (!cr6.eq) goto loc_82F52264;
+	// stw r11,56(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 56, ctx.r11.u32);
+	// lfs f13,104(r3)
+	ctx.fpscr.disableFlushMode();
+	temp.u32 = PPC_LOAD_U32(ctx.r3.u32 + 104);
+	ctx.f13.f64 = double(temp.f32);
+	// lfs f12,100(r3)
+	temp.u32 = PPC_LOAD_U32(ctx.r3.u32 + 100);
+	ctx.f12.f64 = double(temp.f32);
+	// fmuls f11,f13,f12
+	ctx.f11.f64 = double(float(ctx.f13.f64 * ctx.f12.f64));
+	// stfs f11,92(r3)
+	temp.f32 = float(ctx.f11.f64);
+	PPC_STORE_U32(ctx.r3.u32 + 92, temp.u32);
+	// b 0x82f52278
+	goto loc_82F52278;
+loc_82F52264:
+	// cmpwi cr6,r4,2
+	cr6.compare<int32_t>(ctx.r4.s32, 2, xer);
+	// bne cr6,0x82f52278
+	if (!cr6.eq) goto loc_82F52278;
+	// stw r9,56(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 56, ctx.r9.u32);
+	// lfs f13,104(r3)
+	ctx.fpscr.disableFlushMode();
+	temp.u32 = PPC_LOAD_U32(ctx.r3.u32 + 104);
+	ctx.f13.f64 = double(temp.f32);
+	// stfs f13,92(r3)
+	temp.f32 = float(ctx.f13.f64);
+	PPC_STORE_U32(ctx.r3.u32 + 92, temp.u32);
+loc_82F52278:
+	// addi r10,r10,1
+	ctx.r10.s64 = ctx.r10.s64 + 1;
+	// cmplwi cr6,r10,8
+	cr6.compare<uint32_t>(ctx.r10.u32, 8, xer);
+	// blt cr6,0x82f52094
+	if (cr6.lt) goto loc_82F52094;
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F52288"))) PPC_WEAK_FUNC(sub_82F52288);
+PPC_FUNC_IMPL(__imp__sub_82F52288) {
+	PPC_FUNC_PROLOGUE();
+	PPCXERRegister xer{};
+	PPCCRRegister cr6{};
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// stw r12,-8(r1)
+	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
+	// stwu r1,-96(r1)
+	ea = -96 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// cmplwi cr6,r4,8
+	cr6.compare<uint32_t>(ctx.r4.u32, 8, xer);
+	// blt cr6,0x82f522c0
+	if (cr6.lt) goto loc_82F522C0;
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// li r3,0
+	ctx.r3.s64 = 0;
+	// addi r4,r11,-32028
+	ctx.r4.s64 = ctx.r11.s64 + -32028;
+	// bl 0x82f68e08
+	ctx.lr = 0x82F522AC;
+	sub_82F68E08(ctx, base);
+	// li r3,-1
+	ctx.r3.s64 = -1;
+	// addi r1,r1,96
+	ctx.r1.s64 = ctx.r1.s64 + 96;
+	// lwz r12,-8(r1)
+	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
+	// mtlr r12
+	ctx.lr = ctx.r12.u64;
+	// blr 
+	return;
+loc_82F522C0:
+	// cmplwi cr6,r5,2
+	cr6.compare<uint32_t>(ctx.r5.u32, 2, xer);
+	// blt cr6,0x82f522ec
+	if (cr6.lt) goto loc_82F522EC;
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// li r3,0
+	ctx.r3.s64 = 0;
+	// addi r4,r11,-32064
+	ctx.r4.s64 = ctx.r11.s64 + -32064;
+	// bl 0x82f68e08
+	ctx.lr = 0x82F522D8;
+	sub_82F68E08(ctx, base);
+	// li r3,-1
+	ctx.r3.s64 = -1;
+	// addi r1,r1,96
+	ctx.r1.s64 = ctx.r1.s64 + 96;
+	// lwz r12,-8(r1)
+	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
+	// mtlr r12
+	ctx.lr = ctx.r12.u64;
+	// blr 
+	return;
+loc_82F522EC:
+	// rlwinm r11,r4,1,0,30
+	ctx.r11.u64 = __builtin_rotateleft64(ctx.r4.u32 | (ctx.r4.u64 << 32), 1) & 0xFFFFFFFE;
+	// add r11,r11,r5
+	ctx.r11.u64 = ctx.r11.u64 + ctx.r5.u64;
+	// rlwinm r10,r11,2,0,29
+	ctx.r10.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 2) & 0xFFFFFFFC;
+	// lwzx r3,r10,r3
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r10.u32 + ctx.r3.u32);
+	// addi r1,r1,96
+	ctx.r1.s64 = ctx.r1.s64 + 96;
+	// lwz r12,-8(r1)
+	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
+	// mtlr r12
+	ctx.lr = ctx.r12.u64;
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F5230C"))) PPC_WEAK_FUNC(sub_82F5230C);
+PPC_FUNC_IMPL(__imp__sub_82F5230C) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_82F52310"))) PPC_WEAK_FUNC(sub_82F52310);
+PPC_FUNC_IMPL(__imp__sub_82F52310) {
+	PPC_FUNC_PROLOGUE();
+	PPCRegister ctr{};
+	PPCXERRegister xer{};
+	PPCCRRegister cr6{};
+	PPCRegister temp{};
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// bl 0x82a0fb68
+	ctx.lr = 0x82F52318;
+	__savegprlr_28(ctx, base);
+	// stwu r1,-128(r1)
+	ea = -128 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// mr r31,r3
+	ctx.r31.u64 = ctx.r3.u64;
+	// stw r4,28(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 28, ctx.r4.u32);
+	// cmpwi cr6,r4,0
+	cr6.compare<int32_t>(ctx.r4.s32, 0, xer);
+	// beq cr6,0x82f52444
+	if (cr6.eq) goto loc_82F52444;
+	// addi r28,r4,-1
+	ctx.r28.s64 = ctx.r4.s64 + -1;
+	// li r29,3
+	ctx.r29.s64 = 3;
+	// cmplwi cr6,r28,8
+	cr6.compare<uint32_t>(ctx.r28.u32, 8, xer);
+	// bgt cr6,0x82f523b4
+	if (cr6.gt) goto loc_82F523B4;
+	// mtctr r28
+	ctr.u64 = ctx.r28.u64;
+	// cmpwi cr6,r28,0
+	cr6.compare<int32_t>(ctx.r28.s32, 0, xer);
+	// bdzf 4*cr6+eq,0x82f52364
+	--ctr.u64;
+	if (ctr.u32 == 0 && !cr6.eq) goto loc_82F52364;
+	// bdzf 4*cr6+eq,0x82f52384
+	--ctr.u64;
+	if (ctr.u32 == 0 && !cr6.eq) goto loc_82F52384;
+	// bdzf 4*cr6+eq,0x82f52374
+	--ctr.u64;
+	if (ctr.u32 == 0 && !cr6.eq) goto loc_82F52374;
+	// bdzf 4*cr6+eq,0x82f52374
+	--ctr.u64;
+	if (ctr.u32 == 0 && !cr6.eq) goto loc_82F52374;
+	// bdzf 4*cr6+eq,0x82f52384
+	--ctr.u64;
+	if (ctr.u32 == 0 && !cr6.eq) goto loc_82F52384;
+	// bdzf 4*cr6+eq,0x82f52394
+	--ctr.u64;
+	if (ctr.u32 == 0 && !cr6.eq) goto loc_82F52394;
+	// bdzf 4*cr6+eq,0x82f52394
+	--ctr.u64;
+	if (ctr.u32 == 0 && !cr6.eq) goto loc_82F52394;
+	// bne cr6,0x82f523a4
+	if (!cr6.eq) goto loc_82F523A4;
+loc_82F52364:
+	// li r11,1
+	ctx.r11.s64 = 1;
+	// li r29,0
+	ctx.r29.s64 = 0;
+	// stw r11,32(r31)
+	PPC_STORE_U32(ctx.r31.u32 + 32, ctx.r11.u32);
+	// b 0x82f523cc
+	goto loc_82F523CC;
+loc_82F52374:
+	// li r11,2
+	ctx.r11.s64 = 2;
+	// li r29,0
+	ctx.r29.s64 = 0;
+	// stw r11,32(r31)
+	PPC_STORE_U32(ctx.r31.u32 + 32, ctx.r11.u32);
+	// b 0x82f523cc
+	goto loc_82F523CC;
+loc_82F52384:
+	// li r11,6
+	ctx.r11.s64 = 6;
+	// li r29,0
+	ctx.r29.s64 = 0;
+	// stw r11,32(r31)
+	PPC_STORE_U32(ctx.r31.u32 + 32, ctx.r11.u32);
+	// b 0x82f523cc
+	goto loc_82F523CC;
+loc_82F52394:
+	// li r11,2
+	ctx.r11.s64 = 2;
+	// li r29,1
+	ctx.r29.s64 = 1;
+	// stw r11,32(r31)
+	PPC_STORE_U32(ctx.r31.u32 + 32, ctx.r11.u32);
+	// b 0x82f523cc
+	goto loc_82F523CC;
+loc_82F523A4:
+	// li r11,6
+	ctx.r11.s64 = 6;
+	// li r29,1
+	ctx.r29.s64 = 1;
+	// stw r11,32(r31)
+	PPC_STORE_U32(ctx.r31.u32 + 32, ctx.r11.u32);
+	// b 0x82f523cc
+	goto loc_82F523CC;
+loc_82F523B4:
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// li r3,0
+	ctx.r3.s64 = 0;
+	// addi r4,r11,-31908
+	ctx.r4.s64 = ctx.r11.s64 + -31908;
+	// bl 0x82f68e08
+	ctx.lr = 0x82F523C4;
+	sub_82F68E08(ctx, base);
+	// li r10,0
+	ctx.r10.s64 = 0;
+	// stw r10,28(r31)
+	PPC_STORE_U32(ctx.r31.u32 + 28, ctx.r10.u32);
+loc_82F523CC:
+	// lis r30,-32244
+	ctx.r30.s64 = -2113142784;
+	// cmplwi cr6,r28,8
+	cr6.compare<uint32_t>(ctx.r28.u32, 8, xer);
+	// lfs f0,-32080(r30)
+	ctx.fpscr.disableFlushMode();
+	temp.u32 = PPC_LOAD_U32(ctx.r30.u32 + -32080);
+	ctx.f0.f64 = double(temp.f32);
+	// stfs f0,1316(r31)
+	temp.f32 = float(ctx.f0.f64);
+	PPC_STORE_U32(ctx.r31.u32 + 1316, temp.u32);
+	// stfs f0,1320(r31)
+	temp.f32 = float(ctx.f0.f64);
+	PPC_STORE_U32(ctx.r31.u32 + 1320, temp.u32);
+	// stfs f0,1324(r31)
+	temp.f32 = float(ctx.f0.f64);
+	PPC_STORE_U32(ctx.r31.u32 + 1324, temp.u32);
+	// stfs f0,1328(r31)
+	temp.f32 = float(ctx.f0.f64);
+	PPC_STORE_U32(ctx.r31.u32 + 1328, temp.u32);
+	// bgt cr6,0x82f52420
+	if (cr6.gt) goto loc_82F52420;
+	// mtctr r28
+	ctr.u64 = ctx.r28.u64;
+	// cmpwi cr6,r28,0
+	cr6.compare<int32_t>(ctx.r28.s32, 0, xer);
+	// bdzf 4*cr6+eq,0x82f52430
+	--ctr.u64;
+	if (ctr.u32 == 0 && !cr6.eq) goto loc_82F52430;
+	// bdzf 4*cr6+eq,0x82f52414
+	--ctr.u64;
+	if (ctr.u32 == 0 && !cr6.eq) goto loc_82F52414;
+	// bdzf 4*cr6+eq,0x82f52414
+	--ctr.u64;
+	if (ctr.u32 == 0 && !cr6.eq) goto loc_82F52414;
+	// bdzf 4*cr6+eq,0x82f52430
+	--ctr.u64;
+	if (ctr.u32 == 0 && !cr6.eq) goto loc_82F52430;
+	// bdzf 4*cr6+eq,0x82f52414
+	--ctr.u64;
+	if (ctr.u32 == 0 && !cr6.eq) goto loc_82F52414;
+	// bdzf 4*cr6+eq,0x82f52414
+	--ctr.u64;
+	if (ctr.u32 == 0 && !cr6.eq) goto loc_82F52414;
+	// bdzf 4*cr6+eq,0x82f52430
+	--ctr.u64;
+	if (ctr.u32 == 0 && !cr6.eq) goto loc_82F52430;
+	// bne cr6,0x82f52414
+	if (!cr6.eq) goto loc_82F52414;
+loc_82F52414:
+	// lis r11,-32256
+	ctx.r11.s64 = -2113929216;
+	// lfs f0,17968(r11)
+	ctx.fpscr.disableFlushMode();
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 17968);
+	ctx.f0.f64 = double(temp.f32);
+	// b 0x82f52434
+	goto loc_82F52434;
+loc_82F52420:
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// li r3,0
+	ctx.r3.s64 = 0;
+	// addi r4,r11,-31940
+	ctx.r4.s64 = ctx.r11.s64 + -31940;
+	// bl 0x82f68e08
+	ctx.lr = 0x82F52430;
+	sub_82F68E08(ctx, base);
+loc_82F52430:
+	// lfs f0,-32080(r30)
+	ctx.fpscr.disableFlushMode();
+	temp.u32 = PPC_LOAD_U32(ctx.r30.u32 + -32080);
+	ctx.f0.f64 = double(temp.f32);
+loc_82F52434:
+	// stfs f0,1332(r31)
+	ctx.fpscr.disableFlushMode();
+	temp.f32 = float(ctx.f0.f64);
+	PPC_STORE_U32(ctx.r31.u32 + 1332, temp.u32);
+	// mr r4,r29
+	ctx.r4.u64 = ctx.r29.u64;
+	// addi r3,r31,1220
+	ctx.r3.s64 = ctx.r31.s64 + 1220;
+	// bl 0x82f52038
+	ctx.lr = 0x82F52444;
+	sub_82F52038(ctx, base);
+loc_82F52444:
+	// addi r1,r1,128
+	ctx.r1.s64 = ctx.r1.s64 + 128;
+	// b 0x82a0fbb8
+	__restgprlr_28(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F5244C"))) PPC_WEAK_FUNC(sub_82F5244C);
+PPC_FUNC_IMPL(__imp__sub_82F5244C) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_82F52450"))) PPC_WEAK_FUNC(sub_82F52450);
+PPC_FUNC_IMPL(__imp__sub_82F52450) {
+	PPC_FUNC_PROLOGUE();
+	PPCRegister ctr{};
+	PPCXERRegister xer{};
+	PPCCRRegister cr0{};
+	PPCCRRegister cr6{};
+	PPCRegister temp{};
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// bl 0x82a0fb48
+	ctx.lr = 0x82F52458;
+	__savegprlr_20(ctx, base);
+	// stfd f29,-128(r1)
+	ctx.fpscr.disableFlushMode();
+	PPC_STORE_U64(ctx.r1.u32 + -128, ctx.f29.u64);
+	// stfd f30,-120(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -120, ctx.f30.u64);
+	// stfd f31,-112(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -112, ctx.f31.u64);
+	// stwu r1,-208(r1)
+	ea = -208 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// lwz r11,8(r3)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 8);
+	// mr r26,r3
+	ctx.r26.u64 = ctx.r3.u64;
+	// mr r27,r4
+	ctx.r27.u64 = ctx.r4.u64;
+	// lwz r3,0(r11)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r11.u32 + 0);
+	// cmplwi cr6,r3,0
+	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
+	// beq cr6,0x82f52490
+	if (cr6.eq) goto loc_82F52490;
+	// lwz r11,0(r3)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 0);
+	// lwz r10,0(r11)
+	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 0);
+	// mtctr r10
+	ctr.u64 = ctx.r10.u64;
+	// bctrl 
+	ctx.lr = 0x82F52490;
+	PPC_CALL_INDIRECT_FUNC(ctr.u32);
+loc_82F52490:
+	// lwz r11,28(r26)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r26.u32 + 28);
+	// cmpwi cr6,r11,0
+	cr6.compare<int32_t>(ctx.r11.s32, 0, xer);
+	// beq cr6,0x82f528dc
+	if (cr6.eq) goto loc_82F528DC;
+	// lwz r22,68(r27)
+	ctx.r22.u64 = PPC_LOAD_U32(ctx.r27.u32 + 68);
+	// li r24,0
+	ctx.r24.s64 = 0;
+	// li r21,1
+	ctx.r21.s64 = 1;
+	// mr r30,r24
+	ctx.r30.u64 = ctx.r24.u64;
+	// cmplwi cr6,r22,0
+	cr6.compare<uint32_t>(ctx.r22.u32, 0, xer);
+	// beq cr6,0x82f5285c
+	if (cr6.eq) goto loc_82F5285C;
+	// lis r10,-32256
+	ctx.r10.s64 = -2113929216;
+	// lis r9,-32256
+	ctx.r9.s64 = -2113929216;
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// addi r25,r27,80
+	ctx.r25.s64 = ctx.r27.s64 + 80;
+	// li r23,-1
+	ctx.r23.s64 = -1;
+	// lfs f30,19276(r10)
+	ctx.fpscr.disableFlushMode();
+	temp.u32 = PPC_LOAD_U32(ctx.r10.u32 + 19276);
+	ctx.f30.f64 = double(temp.f32);
+	// addi r20,r11,-31988
+	ctx.r20.s64 = ctx.r11.s64 + -31988;
+	// lfs f29,17968(r9)
+	temp.u32 = PPC_LOAD_U32(ctx.r9.u32 + 17968);
+	ctx.f29.f64 = double(temp.f32);
+loc_82F524D4:
+	// lbzx r11,r25,r30
+	ctx.r11.u64 = PPC_LOAD_U8(ctx.r25.u32 + ctx.r30.u32);
+	// cmplwi cr6,r11,0
+	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
+	// beq cr6,0x82f52850
+	if (cr6.eq) goto loc_82F52850;
+	// cmplwi cr6,r30,8
+	cr6.compare<uint32_t>(ctx.r30.u32, 8, xer);
+	// blt cr6,0x82f524f8
+	if (cr6.lt) goto loc_82F524F8;
+	// mr r4,r20
+	ctx.r4.u64 = ctx.r20.u64;
+	// li r3,0
+	ctx.r3.s64 = 0;
+	// bl 0x82f68e08
+	ctx.lr = 0x82F524F4;
+	sub_82F68E08(ctx, base);
+	// b 0x82f52850
+	goto loc_82F52850;
+loc_82F524F8:
+	// rlwinm r11,r30,3,0,28
+	ctx.r11.u64 = __builtin_rotateleft64(ctx.r30.u32 | (ctx.r30.u64 << 32), 3) & 0xFFFFFFF8;
+	// add r11,r11,r26
+	ctx.r11.u64 = ctx.r11.u64 + ctx.r26.u64;
+	// lwz r10,1220(r11)
+	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 1220);
+	// subf r9,r10,r23
+	ctx.r9.s64 = ctx.r23.s64 - ctx.r10.s64;
+	// addic r8,r9,-1
+	xer.ca = ctx.r9.u32 > 0;
+	ctx.r8.s64 = ctx.r9.s64 + -1;
+	// subfe. r11,r8,r9
+	temp.u8 = (~ctx.r8.u32 + ctx.r9.u32 < ~ctx.r8.u32) | (~ctx.r8.u32 + ctx.r9.u32 + xer.ca < xer.ca);
+	ctx.r11.u64 = ~ctx.r8.u64 + ctx.r9.u64 + xer.ca;
+	xer.ca = temp.u8;
+	cr0.compare<int32_t>(ctx.r11.s32, 0, xer);
+	// beq 0x82f52850
+	if (cr0.eq) goto loc_82F52850;
+	// cmplwi cr6,r30,5
+	cr6.compare<uint32_t>(ctx.r30.u32, 5, xer);
+	// bne cr6,0x82f52754
+	if (!cr6.eq) goto loc_82F52754;
+	// lwz r11,28(r26)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r26.u32 + 28);
+	// cmpwi cr6,r11,3
+	cr6.compare<int32_t>(ctx.r11.s32, 3, xer);
+	// beq cr6,0x82f52850
+	if (cr6.eq) goto loc_82F52850;
+	// cmpwi cr6,r11,6
+	cr6.compare<int32_t>(ctx.r11.s32, 6, xer);
+	// beq cr6,0x82f52850
+	if (cr6.eq) goto loc_82F52850;
+	// cmpwi cr6,r11,9
+	cr6.compare<int32_t>(ctx.r11.s32, 9, xer);
+	// beq cr6,0x82f52850
+	if (cr6.eq) goto loc_82F52850;
+	// lwz r11,64(r27)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r27.u32 + 64);
+	// cmplwi cr6,r11,5
+	cr6.compare<uint32_t>(ctx.r11.u32, 5, xer);
+	// ble cr6,0x82f52770
+	if (!cr6.gt) goto loc_82F52770;
+	// lwz r6,20(r27)
+	ctx.r6.u64 = PPC_LOAD_U32(ctx.r27.u32 + 20);
+	// lwz r7,72(r27)
+	ctx.r7.u64 = PPC_LOAD_U32(ctx.r27.u32 + 72);
+	// cmplwi cr6,r6,0
+	cr6.compare<uint32_t>(ctx.r6.u32, 0, xer);
+	// beq cr6,0x82f52770
+	if (cr6.eq) goto loc_82F52770;
+	// mr r9,r24
+	ctx.r9.u64 = ctx.r24.u64;
+	// cmpwi cr6,r7,4
+	cr6.compare<int32_t>(ctx.r7.s32, 4, xer);
+	// blt cr6,0x82f526d8
+	if (cr6.lt) goto loc_82F526D8;
+	// addi r11,r26,776
+	ctx.r11.s64 = ctx.r26.s64 + 776;
+	// addi r8,r7,-3
+	ctx.r8.s64 = ctx.r7.s64 + -3;
+	// addi r10,r6,-4
+	ctx.r10.s64 = ctx.r6.s64 + -4;
+loc_82F5256C:
+	// lfs f0,124(r11)
+	ctx.fpscr.disableFlushMode();
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 124);
+	ctx.f0.f64 = double(temp.f32);
+	// lfs f13,92(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 92);
+	ctx.f13.f64 = double(temp.f32);
+	// fmuls f12,f0,f13
+	ctx.f12.f64 = double(float(ctx.f0.f64 * ctx.f13.f64));
+	// lfs f11,4(r10)
+	temp.u32 = PPC_LOAD_U32(ctx.r10.u32 + 4);
+	ctx.f11.f64 = double(temp.f32);
+	// lfs f10,84(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 84);
+	ctx.f10.f64 = double(temp.f32);
+	// lfs f9,120(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 120);
+	ctx.f9.f64 = double(temp.f32);
+	// lfs f8,88(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 88);
+	ctx.f8.f64 = double(temp.f32);
+	// lfs f7,56(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 56);
+	ctx.f7.f64 = double(temp.f32);
+	// lfs f6,24(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 24);
+	ctx.f6.f64 = double(temp.f32);
+	// lfs f5,52(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 52);
+	ctx.f5.f64 = double(temp.f32);
+	// lfs f4,20(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 20);
+	ctx.f4.f64 = double(temp.f32);
+	// lfs f3,8(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 8);
+	ctx.f3.f64 = double(temp.f32);
+	// stfs f11,120(r11)
+	temp.f32 = float(ctx.f11.f64);
+	PPC_STORE_U32(ctx.r11.u32 + 120, temp.u32);
+	// fmadds f2,f11,f10,f12
+	ctx.f2.f64 = double(float(ctx.f11.f64 * ctx.f10.f64 + ctx.f12.f64));
+	// stfs f9,124(r11)
+	temp.f32 = float(ctx.f9.f64);
+	PPC_STORE_U32(ctx.r11.u32 + 124, temp.u32);
+	// stfs f5,56(r11)
+	temp.f32 = float(ctx.f5.f64);
+	PPC_STORE_U32(ctx.r11.u32 + 56, temp.u32);
+	// fmadds f1,f8,f9,f2
+	ctx.f1.f64 = double(float(ctx.f8.f64 * ctx.f9.f64 + ctx.f2.f64));
+	// fnmsubs f0,f7,f6,f1
+	ctx.f0.f64 = double(float(-(ctx.f7.f64 * ctx.f6.f64 - ctx.f1.f64)));
+	// fnmsubs f13,f4,f5,f0
+	ctx.f13.f64 = double(float(-(ctx.f4.f64 * ctx.f5.f64 - ctx.f0.f64)));
+	// stfs f13,52(r11)
+	temp.f32 = float(ctx.f13.f64);
+	PPC_STORE_U32(ctx.r11.u32 + 52, temp.u32);
+	// lfs f12,8(r10)
+	temp.u32 = PPC_LOAD_U32(ctx.r10.u32 + 8);
+	ctx.f12.f64 = double(temp.f32);
+	// fmuls f11,f3,f13
+	ctx.f11.f64 = double(float(ctx.f3.f64 * ctx.f13.f64));
+	// stfs f11,4(r10)
+	temp.f32 = float(ctx.f11.f64);
+	PPC_STORE_U32(ctx.r10.u32 + 4, temp.u32);
+	// lfs f5,124(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 124);
+	ctx.f5.f64 = double(temp.f32);
+	// lfs f10,92(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 92);
+	ctx.f10.f64 = double(temp.f32);
+	// lfs f9,84(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 84);
+	ctx.f9.f64 = double(temp.f32);
+	// lfs f8,88(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 88);
+	ctx.f8.f64 = double(temp.f32);
+	// lfs f7,56(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 56);
+	ctx.f7.f64 = double(temp.f32);
+	// lfs f6,24(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 24);
+	ctx.f6.f64 = double(temp.f32);
+	// lfs f4,52(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 52);
+	ctx.f4.f64 = double(temp.f32);
+	// lfs f3,20(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 20);
+	ctx.f3.f64 = double(temp.f32);
+	// lfs f2,8(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 8);
+	ctx.f2.f64 = double(temp.f32);
+	// lfs f1,120(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 120);
+	ctx.f1.f64 = double(temp.f32);
+	// stfs f12,120(r11)
+	temp.f32 = float(ctx.f12.f64);
+	PPC_STORE_U32(ctx.r11.u32 + 120, temp.u32);
+	// fmuls f0,f5,f10
+	ctx.f0.f64 = double(float(ctx.f5.f64 * ctx.f10.f64));
+	// stfs f1,124(r11)
+	temp.f32 = float(ctx.f1.f64);
+	PPC_STORE_U32(ctx.r11.u32 + 124, temp.u32);
+	// stfs f4,56(r11)
+	temp.f32 = float(ctx.f4.f64);
+	PPC_STORE_U32(ctx.r11.u32 + 56, temp.u32);
+	// fmadds f13,f12,f9,f0
+	ctx.f13.f64 = double(float(ctx.f12.f64 * ctx.f9.f64 + ctx.f0.f64));
+	// fmadds f12,f8,f1,f13
+	ctx.f12.f64 = double(float(ctx.f8.f64 * ctx.f1.f64 + ctx.f13.f64));
+	// fnmsubs f11,f7,f6,f12
+	ctx.f11.f64 = double(float(-(ctx.f7.f64 * ctx.f6.f64 - ctx.f12.f64)));
+	// fnmsubs f10,f3,f4,f11
+	ctx.f10.f64 = double(float(-(ctx.f3.f64 * ctx.f4.f64 - ctx.f11.f64)));
+	// stfs f10,52(r11)
+	temp.f32 = float(ctx.f10.f64);
+	PPC_STORE_U32(ctx.r11.u32 + 52, temp.u32);
+	// lfs f9,12(r10)
+	temp.u32 = PPC_LOAD_U32(ctx.r10.u32 + 12);
+	ctx.f9.f64 = double(temp.f32);
+	// fmuls f8,f2,f10
+	ctx.f8.f64 = double(float(ctx.f2.f64 * ctx.f10.f64));
+	// stfs f8,8(r10)
+	temp.f32 = float(ctx.f8.f64);
+	PPC_STORE_U32(ctx.r10.u32 + 8, temp.u32);
+	// lfs f2,124(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 124);
+	ctx.f2.f64 = double(temp.f32);
+	// lfs f7,92(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 92);
+	ctx.f7.f64 = double(temp.f32);
+	// lfs f6,84(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 84);
+	ctx.f6.f64 = double(temp.f32);
+	// lfs f5,88(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 88);
+	ctx.f5.f64 = double(temp.f32);
+	// lfs f4,56(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 56);
+	ctx.f4.f64 = double(temp.f32);
+	// lfs f3,24(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 24);
+	ctx.f3.f64 = double(temp.f32);
+	// lfs f1,52(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 52);
+	ctx.f1.f64 = double(temp.f32);
+	// lfs f0,20(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 20);
+	ctx.f0.f64 = double(temp.f32);
+	// lfs f13,8(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 8);
+	ctx.f13.f64 = double(temp.f32);
+	// lfs f12,120(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 120);
+	ctx.f12.f64 = double(temp.f32);
+	// stfs f9,120(r11)
+	temp.f32 = float(ctx.f9.f64);
+	PPC_STORE_U32(ctx.r11.u32 + 120, temp.u32);
+	// fmuls f11,f2,f7
+	ctx.f11.f64 = double(float(ctx.f2.f64 * ctx.f7.f64));
+	// stfs f12,124(r11)
+	temp.f32 = float(ctx.f12.f64);
+	PPC_STORE_U32(ctx.r11.u32 + 124, temp.u32);
+	// stfs f1,56(r11)
+	temp.f32 = float(ctx.f1.f64);
+	PPC_STORE_U32(ctx.r11.u32 + 56, temp.u32);
+	// fmadds f10,f9,f6,f11
+	ctx.f10.f64 = double(float(ctx.f9.f64 * ctx.f6.f64 + ctx.f11.f64));
+	// fmadds f9,f5,f12,f10
+	ctx.f9.f64 = double(float(ctx.f5.f64 * ctx.f12.f64 + ctx.f10.f64));
+	// fnmsubs f8,f4,f3,f9
+	ctx.f8.f64 = double(float(-(ctx.f4.f64 * ctx.f3.f64 - ctx.f9.f64)));
+	// fnmsubs f7,f0,f1,f8
+	ctx.f7.f64 = double(float(-(ctx.f0.f64 * ctx.f1.f64 - ctx.f8.f64)));
+	// stfs f7,52(r11)
+	temp.f32 = float(ctx.f7.f64);
+	PPC_STORE_U32(ctx.r11.u32 + 52, temp.u32);
+	// lfs f6,16(r10)
+	temp.u32 = PPC_LOAD_U32(ctx.r10.u32 + 16);
+	ctx.f6.f64 = double(temp.f32);
+	// fmuls f5,f13,f7
+	ctx.f5.f64 = double(float(ctx.f13.f64 * ctx.f7.f64));
+	// stfs f5,12(r10)
+	temp.f32 = float(ctx.f5.f64);
+	PPC_STORE_U32(ctx.r10.u32 + 12, temp.u32);
+	// lfs f4,92(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 92);
+	ctx.f4.f64 = double(temp.f32);
+	// lfs f3,84(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 84);
+	ctx.f3.f64 = double(temp.f32);
+	// lfs f2,88(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 88);
+	ctx.f2.f64 = double(temp.f32);
+	// lfs f1,56(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 56);
+	ctx.f1.f64 = double(temp.f32);
+	// lfs f0,24(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 24);
+	ctx.f0.f64 = double(temp.f32);
+	// lfs f13,124(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 124);
+	ctx.f13.f64 = double(temp.f32);
+	// lfs f12,120(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 120);
+	ctx.f12.f64 = double(temp.f32);
+	// lfs f11,52(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 52);
+	ctx.f11.f64 = double(temp.f32);
+	// stfs f12,124(r11)
+	temp.f32 = float(ctx.f12.f64);
+	PPC_STORE_U32(ctx.r11.u32 + 124, temp.u32);
+	// fmuls f10,f13,f4
+	ctx.f10.f64 = double(float(ctx.f13.f64 * ctx.f4.f64));
+	// stfs f6,120(r11)
+	temp.f32 = float(ctx.f6.f64);
+	PPC_STORE_U32(ctx.r11.u32 + 120, temp.u32);
+	// fmadds f9,f6,f3,f10
+	ctx.f9.f64 = double(float(ctx.f6.f64 * ctx.f3.f64 + ctx.f10.f64));
+	// fmadds f8,f2,f12,f9
+	ctx.f8.f64 = double(float(ctx.f2.f64 * ctx.f12.f64 + ctx.f9.f64));
+	// fnmsubs f7,f1,f0,f8
+	ctx.f7.f64 = double(float(-(ctx.f1.f64 * ctx.f0.f64 - ctx.f8.f64)));
+	// lfs f6,20(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 20);
+	ctx.f6.f64 = double(temp.f32);
+	// addi r9,r9,4
+	ctx.r9.s64 = ctx.r9.s64 + 4;
+	// fnmsubs f5,f6,f11,f7
+	ctx.f5.f64 = double(float(-(ctx.f6.f64 * ctx.f11.f64 - ctx.f7.f64)));
+	// lfs f4,8(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 8);
+	ctx.f4.f64 = double(temp.f32);
+	// stfs f11,56(r11)
+	temp.f32 = float(ctx.f11.f64);
+	PPC_STORE_U32(ctx.r11.u32 + 56, temp.u32);
+	// cmplw cr6,r9,r8
+	cr6.compare<uint32_t>(ctx.r9.u32, ctx.r8.u32, xer);
+	// stfs f5,52(r11)
+	temp.f32 = float(ctx.f5.f64);
+	PPC_STORE_U32(ctx.r11.u32 + 52, temp.u32);
+	// fmuls f3,f4,f5
+	ctx.f3.f64 = double(float(ctx.f4.f64 * ctx.f5.f64));
+	// stfsu f3,16(r10)
+	ea = 16 + ctx.r10.u32;
+	temp.f32 = float(ctx.f3.f64);
+	PPC_STORE_U32(ea, temp.u32);
+	ctx.r10.u32 = ea;
+	// blt cr6,0x82f5256c
+	if (cr6.lt) goto loc_82F5256C;
+loc_82F526D8:
+	// cmplw cr6,r9,r7
+	cr6.compare<uint32_t>(ctx.r9.u32, ctx.r7.u32, xer);
+	// bge cr6,0x82f52754
+	if (!cr6.lt) goto loc_82F52754;
+	// rlwinm r10,r9,2,0,29
+	ctx.r10.u64 = __builtin_rotateleft64(ctx.r9.u32 | (ctx.r9.u64 << 32), 2) & 0xFFFFFFFC;
+	// subf r9,r9,r7
+	ctx.r9.s64 = ctx.r7.s64 - ctx.r9.s64;
+	// add r10,r10,r6
+	ctx.r10.u64 = ctx.r10.u64 + ctx.r6.u64;
+	// addi r11,r26,776
+	ctx.r11.s64 = ctx.r26.s64 + 776;
+	// addi r10,r10,-4
+	ctx.r10.s64 = ctx.r10.s64 + -4;
+	// mtctr r9
+	ctr.u64 = ctx.r9.u64;
+loc_82F526F8:
+	// lfs f0,124(r11)
+	ctx.fpscr.disableFlushMode();
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 124);
+	ctx.f0.f64 = double(temp.f32);
+	// lfs f13,92(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 92);
+	ctx.f13.f64 = double(temp.f32);
+	// fmuls f12,f0,f13
+	ctx.f12.f64 = double(float(ctx.f0.f64 * ctx.f13.f64));
+	// lfs f11,4(r10)
+	temp.u32 = PPC_LOAD_U32(ctx.r10.u32 + 4);
+	ctx.f11.f64 = double(temp.f32);
+	// lfs f10,84(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 84);
+	ctx.f10.f64 = double(temp.f32);
+	// lfs f9,120(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 120);
+	ctx.f9.f64 = double(temp.f32);
+	// lfs f8,88(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 88);
+	ctx.f8.f64 = double(temp.f32);
+	// lfs f7,56(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 56);
+	ctx.f7.f64 = double(temp.f32);
+	// lfs f6,24(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 24);
+	ctx.f6.f64 = double(temp.f32);
+	// lfs f5,52(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 52);
+	ctx.f5.f64 = double(temp.f32);
+	// lfs f4,20(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 20);
+	ctx.f4.f64 = double(temp.f32);
+	// lfs f3,8(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 8);
+	ctx.f3.f64 = double(temp.f32);
+	// stfs f9,124(r11)
+	temp.f32 = float(ctx.f9.f64);
+	PPC_STORE_U32(ctx.r11.u32 + 124, temp.u32);
+	// fmadds f2,f11,f10,f12
+	ctx.f2.f64 = double(float(ctx.f11.f64 * ctx.f10.f64 + ctx.f12.f64));
+	// stfs f11,120(r11)
+	temp.f32 = float(ctx.f11.f64);
+	PPC_STORE_U32(ctx.r11.u32 + 120, temp.u32);
+	// stfs f5,56(r11)
+	temp.f32 = float(ctx.f5.f64);
+	PPC_STORE_U32(ctx.r11.u32 + 56, temp.u32);
+	// fmadds f1,f8,f9,f2
+	ctx.f1.f64 = double(float(ctx.f8.f64 * ctx.f9.f64 + ctx.f2.f64));
+	// fnmsubs f0,f7,f6,f1
+	ctx.f0.f64 = double(float(-(ctx.f7.f64 * ctx.f6.f64 - ctx.f1.f64)));
+	// fnmsubs f13,f5,f4,f0
+	ctx.f13.f64 = double(float(-(ctx.f5.f64 * ctx.f4.f64 - ctx.f0.f64)));
+	// stfs f13,52(r11)
+	temp.f32 = float(ctx.f13.f64);
+	PPC_STORE_U32(ctx.r11.u32 + 52, temp.u32);
+	// fmuls f12,f3,f13
+	ctx.f12.f64 = double(float(ctx.f3.f64 * ctx.f13.f64));
+	// stfsu f12,4(r10)
+	ea = 4 + ctx.r10.u32;
+	temp.f32 = float(ctx.f12.f64);
+	PPC_STORE_U32(ea, temp.u32);
+	ctx.r10.u32 = ea;
+	// bdnz 0x82f526f8
+	--ctr.u64;
+	if (ctr.u32 != 0) goto loc_82F526F8;
+loc_82F52754:
+	// addi r11,r30,321
+	ctx.r11.s64 = ctx.r30.s64 + 321;
+	// rlwinm r10,r11,2,0,29
+	ctx.r10.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 2) & 0xFFFFFFFC;
+	// lfsx f31,r10,r26
+	ctx.fpscr.disableFlushMode();
+	temp.u32 = PPC_LOAD_U32(ctx.r10.u32 + ctx.r26.u32);
+	ctx.f31.f64 = double(temp.f32);
+	// fcmpu cr6,f31,f29
+	cr6.compare(ctx.f31.f64, ctx.f29.f64);
+	// bne cr6,0x82f52778
+	if (!cr6.eq) goto loc_82F52778;
+	// stbx r24,r25,r30
+	PPC_STORE_U8(ctx.r25.u32 + ctx.r30.u32, ctx.r24.u8);
+	// b 0x82f52850
+	goto loc_82F52850;
+loc_82F52770:
+	// stb r24,5(r25)
+	PPC_STORE_U8(ctx.r25.u32 + 5, ctx.r24.u8);
+	// b 0x82f52850
+	goto loc_82F52850;
+loc_82F52778:
+	// mr r29,r24
+	ctx.r29.u64 = ctx.r24.u64;
+	// addi r28,r26,1220
+	ctx.r28.s64 = ctx.r26.s64 + 1220;
+loc_82F52780:
+	// mr r5,r29
+	ctx.r5.u64 = ctx.r29.u64;
+	// mr r4,r30
+	ctx.r4.u64 = ctx.r30.u64;
+	// mr r3,r28
+	ctx.r3.u64 = ctx.r28.u64;
+	// bl 0x82f52288
+	ctx.lr = 0x82F52790;
+	sub_82F52288(ctx, base);
+	// mr r31,r3
+	ctx.r31.u64 = ctx.r3.u64;
+	// cmpwi cr6,r3,-1
+	cr6.compare<int32_t>(ctx.r3.s32, -1, xer);
+	// beq cr6,0x82f52850
+	if (cr6.eq) goto loc_82F52850;
+	// lwz r11,64(r27)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r27.u32 + 64);
+	// cmplw cr6,r30,r11
+	cr6.compare<uint32_t>(ctx.r30.u32, ctx.r11.u32, xer);
+	// bge cr6,0x82f527bc
+	if (!cr6.lt) goto loc_82F527BC;
+	// cmplwi cr6,r30,16
+	cr6.compare<uint32_t>(ctx.r30.u32, 16, xer);
+	// bge cr6,0x82f527bc
+	if (!cr6.lt) goto loc_82F527BC;
+	// rlwinm r10,r30,2,0,29
+	ctx.r10.u64 = __builtin_rotateleft64(ctx.r30.u32 | (ctx.r30.u64 << 32), 2) & 0xFFFFFFFC;
+	// lwzx r4,r10,r27
+	ctx.r4.u64 = PPC_LOAD_U32(ctx.r10.u32 + ctx.r27.u32);
+	// b 0x82f527c0
+	goto loc_82F527C0;
+loc_82F527BC:
+	// mr r4,r24
+	ctx.r4.u64 = ctx.r24.u64;
+loc_82F527C0:
+	// cmplw cr6,r31,r11
+	cr6.compare<uint32_t>(ctx.r31.u32, ctx.r11.u32, xer);
+	// bge cr6,0x82f527e0
+	if (!cr6.lt) goto loc_82F527E0;
+	// cmplwi cr6,r31,16
+	cr6.compare<uint32_t>(ctx.r31.u32, 16, xer);
+	// bge cr6,0x82f527e0
+	if (!cr6.lt) goto loc_82F527E0;
+	// rlwinm r11,r31,2,0,29
+	ctx.r11.u64 = __builtin_rotateleft64(ctx.r31.u32 | (ctx.r31.u64 << 32), 2) & 0xFFFFFFFC;
+	// lwz r5,72(r27)
+	ctx.r5.u64 = PPC_LOAD_U32(ctx.r27.u32 + 72);
+	// lwzx r3,r11,r27
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r11.u32 + ctx.r27.u32);
+	// b 0x82f527e8
+	goto loc_82F527E8;
+loc_82F527E0:
+	// mr r5,r24
+	ctx.r5.u64 = ctx.r24.u64;
+	// mr r3,r24
+	ctx.r3.u64 = ctx.r24.u64;
+loc_82F527E8:
+	// cmplwi cr6,r4,0
+	cr6.compare<uint32_t>(ctx.r4.u32, 0, xer);
+	// beq cr6,0x82f52844
+	if (cr6.eq) goto loc_82F52844;
+	// cmplwi cr6,r3,0
+	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
+	// beq cr6,0x82f52844
+	if (cr6.eq) goto loc_82F52844;
+	// cmplw cr6,r30,r31
+	cr6.compare<uint32_t>(ctx.r30.u32, ctx.r31.u32, xer);
+	// bne cr6,0x82f52808
+	if (!cr6.eq) goto loc_82F52808;
+	// fcmpu cr6,f31,f30
+	ctx.fpscr.disableFlushMode();
+	cr6.compare(ctx.f31.f64, ctx.f30.f64);
+	// beq cr6,0x82f52830
+	if (cr6.eq) goto loc_82F52830;
+loc_82F52808:
+	// lbzx r11,r25,r31
+	ctx.r11.u64 = PPC_LOAD_U8(ctx.r25.u32 + ctx.r31.u32);
+	// cmplwi cr6,r11,0
+	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
+	// beq cr6,0x82f52828
+	if (cr6.eq) goto loc_82F52828;
+	// cmplw cr6,r30,r31
+	cr6.compare<uint32_t>(ctx.r30.u32, ctx.r31.u32, xer);
+	// beq cr6,0x82f52828
+	if (cr6.eq) goto loc_82F52828;
+	// fmr f1,f31
+	ctx.fpscr.disableFlushMode();
+	ctx.f1.f64 = ctx.f31.f64;
+	// bl 0x82f51e28
+	ctx.lr = 0x82F52824;
+	sub_82F51E28(ctx, base);
+	// b 0x82f52830
+	goto loc_82F52830;
+loc_82F52828:
+	// fmr f1,f31
+	ctx.fpscr.disableFlushMode();
+	ctx.f1.f64 = ctx.f31.f64;
+	// bl 0x82f51f20
+	ctx.lr = 0x82F52830;
+	sub_82F51F20(ctx, base);
+loc_82F52830:
+	// cmplw cr6,r30,r31
+	cr6.compare<uint32_t>(ctx.r30.u32, ctx.r31.u32, xer);
+	// stbx r21,r25,r31
+	PPC_STORE_U8(ctx.r25.u32 + ctx.r31.u32, ctx.r21.u8);
+	// beq cr6,0x82f52844
+	if (cr6.eq) goto loc_82F52844;
+	// add r11,r30,r27
+	ctx.r11.u64 = ctx.r30.u64 + ctx.r27.u64;
+	// stb r24,80(r11)
+	PPC_STORE_U8(ctx.r11.u32 + 80, ctx.r24.u8);
+loc_82F52844:
+	// addi r29,r29,1
+	ctx.r29.s64 = ctx.r29.s64 + 1;
+	// cmplwi cr6,r29,2
+	cr6.compare<uint32_t>(ctx.r29.u32, 2, xer);
+	// blt cr6,0x82f52780
+	if (cr6.lt) goto loc_82F52780;
+loc_82F52850:
+	// addi r30,r30,1
+	ctx.r30.s64 = ctx.r30.s64 + 1;
+	// cmplw cr6,r30,r22
+	cr6.compare<uint32_t>(ctx.r30.u32, ctx.r22.u32, xer);
+	// blt cr6,0x82f524d4
+	if (cr6.lt) goto loc_82F524D4;
+loc_82F5285C:
+	// lwz r11,28(r26)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r26.u32 + 28);
+	// cmpwi cr6,r11,4
+	cr6.compare<int32_t>(ctx.r11.s32, 4, xer);
+	// blt cr6,0x82f528d4
+	if (cr6.lt) goto loc_82F528D4;
+	// cmpwi cr6,r11,6
+	cr6.compare<int32_t>(ctx.r11.s32, 6, xer);
+	// bgt cr6,0x82f528d4
+	if (cr6.gt) goto loc_82F528D4;
+	// lbz r11,80(r27)
+	ctx.r11.u64 = PPC_LOAD_U8(ctx.r27.u32 + 80);
+	// cmplwi cr6,r11,1
+	cr6.compare<uint32_t>(ctx.r11.u32, 1, xer);
+	// bne cr6,0x82f528d0
+	if (!cr6.eq) goto loc_82F528D0;
+	// lwz r11,64(r27)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r27.u32 + 64);
+	// cmplwi cr6,r11,0
+	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
+	// beq cr6,0x82f52890
+	if (cr6.eq) goto loc_82F52890;
+	// lwz r4,0(r27)
+	ctx.r4.u64 = PPC_LOAD_U32(ctx.r27.u32 + 0);
+	// b 0x82f52894
+	goto loc_82F52894;
+loc_82F52890:
+	// mr r4,r24
+	ctx.r4.u64 = ctx.r24.u64;
+loc_82F52894:
+	// cmplwi cr6,r11,1
+	cr6.compare<uint32_t>(ctx.r11.u32, 1, xer);
+	// ble cr6,0x82f528a8
+	if (!cr6.gt) goto loc_82F528A8;
+	// lwz r11,72(r27)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r27.u32 + 72);
+	// lwz r3,4(r27)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r27.u32 + 4);
+	// b 0x82f528b0
+	goto loc_82F528B0;
+loc_82F528A8:
+	// mr r11,r24
+	ctx.r11.u64 = ctx.r24.u64;
+	// mr r3,r24
+	ctx.r3.u64 = ctx.r24.u64;
+loc_82F528B0:
+	// cmplwi cr6,r4,0
+	cr6.compare<uint32_t>(ctx.r4.u32, 0, xer);
+	// beq cr6,0x82f528d0
+	if (cr6.eq) goto loc_82F528D0;
+	// cmplwi cr6,r3,0
+	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
+	// beq cr6,0x82f528d0
+	if (cr6.eq) goto loc_82F528D0;
+	// rlwinm r5,r11,2,0,29
+	ctx.r5.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 2) & 0xFFFFFFFC;
+	// bl 0x82a12c20
+	ctx.lr = 0x82F528C8;
+	sub_82A12C20(ctx, base);
+	// stb r21,81(r27)
+	PPC_STORE_U8(ctx.r27.u32 + 81, ctx.r21.u8);
+	// b 0x82f528d4
+	goto loc_82F528D4;
+loc_82F528D0:
+	// stb r24,81(r27)
+	PPC_STORE_U8(ctx.r27.u32 + 81, ctx.r24.u8);
+loc_82F528D4:
+	// lwz r11,32(r26)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r26.u32 + 32);
+	// stw r11,68(r27)
+	PPC_STORE_U32(ctx.r27.u32 + 68, ctx.r11.u32);
+loc_82F528DC:
+	// addi r1,r1,208
+	ctx.r1.s64 = ctx.r1.s64 + 208;
+	// lfd f29,-128(r1)
+	ctx.fpscr.disableFlushMode();
+	ctx.f29.u64 = PPC_LOAD_U64(ctx.r1.u32 + -128);
+	// lfd f30,-120(r1)
+	ctx.f30.u64 = PPC_LOAD_U64(ctx.r1.u32 + -120);
+	// lfd f31,-112(r1)
+	ctx.f31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -112);
+	// b 0x82a0fb98
+	__restgprlr_20(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F528F0"))) PPC_WEAK_FUNC(sub_82F528F0);
+PPC_FUNC_IMPL(__imp__sub_82F528F0) {
+	PPC_FUNC_PROLOGUE();
+	PPCRegister ctr{};
+	PPCXERRegister xer{};
+	PPCCRRegister cr6{};
+	PPCRegister temp{};
+	uint32_t ea{};
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// li r6,0
+	ctx.r6.s64 = 0;
+	// addi r7,r3,60
+	ctx.r7.s64 = ctx.r3.s64 + 60;
+	// mr r10,r6
+	ctx.r10.u64 = ctx.r6.u64;
+	// li r9,-1
+	ctx.r9.s64 = -1;
+	// lfs f0,-32080(r11)
+	ctx.fpscr.disableFlushMode();
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + -32080);
+	ctx.f0.f64 = double(temp.f32);
+	// lis r11,-32256
+	ctx.r11.s64 = -2113929216;
+	// stfs f0,96(r3)
+	temp.f32 = float(ctx.f0.f64);
+	PPC_STORE_U32(ctx.r3.u32 + 96, temp.u32);
+	// stfs f0,100(r3)
+	temp.f32 = float(ctx.f0.f64);
+	PPC_STORE_U32(ctx.r3.u32 + 100, temp.u32);
+	// stfs f0,104(r3)
+	temp.f32 = float(ctx.f0.f64);
+	PPC_STORE_U32(ctx.r3.u32 + 104, temp.u32);
+	// stfs f0,108(r3)
+	temp.f32 = float(ctx.f0.f64);
+	PPC_STORE_U32(ctx.r3.u32 + 108, temp.u32);
+	// stfs f0,112(r3)
+	temp.f32 = float(ctx.f0.f64);
+	PPC_STORE_U32(ctx.r3.u32 + 112, temp.u32);
+	// lfs f0,19276(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 19276);
+	ctx.f0.f64 = double(temp.f32);
+loc_82F52924:
+	// li r8,2
+	ctx.r8.s64 = 2;
+	// mr r11,r6
+	ctx.r11.u64 = ctx.r6.u64;
+	// mtctr r8
+	ctr.u64 = ctx.r8.u64;
+loc_82F52930:
+	// add r8,r10,r11
+	ctx.r8.u64 = ctx.r10.u64 + ctx.r11.u64;
+	// addi r11,r11,1
+	ctx.r11.s64 = ctx.r11.s64 + 1;
+	// rlwinm r5,r8,2,0,29
+	ctx.r5.u64 = __builtin_rotateleft64(ctx.r8.u32 | (ctx.r8.u64 << 32), 2) & 0xFFFFFFFC;
+	// stwx r9,r5,r3
+	PPC_STORE_U32(ctx.r5.u32 + ctx.r3.u32, ctx.r9.u32);
+	// bdnz 0x82f52930
+	--ctr.u64;
+	if (ctr.u32 != 0) goto loc_82F52930;
+	// addi r10,r10,2
+	ctx.r10.s64 = ctx.r10.s64 + 2;
+	// stfsu f0,4(r7)
+	ctx.fpscr.disableFlushMode();
+	ea = 4 + ctx.r7.u32;
+	temp.f32 = float(ctx.f0.f64);
+	PPC_STORE_U32(ea, temp.u32);
+	ctx.r7.u32 = ea;
+	// cmplwi cr6,r10,16
+	cr6.compare<uint32_t>(ctx.r10.u32, 16, xer);
+	// blt cr6,0x82f52924
+	if (cr6.lt) goto loc_82F52924;
+	// mr r10,r6
+	ctx.r10.u64 = ctx.r6.u64;
+	// li r11,1
+	ctx.r11.s64 = 1;
+loc_82F5295C:
+	// cmplwi cr6,r10,7
+	cr6.compare<uint32_t>(ctx.r10.u32, 7, xer);
+	// bgt cr6,0x82f529b0
+	if (cr6.gt) goto loc_82F529B0;
+	// mtctr r10
+	ctr.u64 = ctx.r10.u64;
+	// cmpwi cr6,r10,0
+	cr6.compare<int32_t>(ctx.r10.s32, 0, xer);
+	// beq cr6,0x82f529b0
+	if (cr6.eq) goto loc_82F529B0;
+	// bdz 0x82f529b0
+	--ctr.u64;
+	if (ctr.u32 == 0) goto loc_82F529B0;
+	// bdz 0x82f529b0
+	--ctr.u64;
+	if (ctr.u32 == 0) goto loc_82F529B0;
+	// bdz 0x82f529b0
+	--ctr.u64;
+	if (ctr.u32 == 0) goto loc_82F529B0;
+	// bdz 0x82f5298c
+	--ctr.u64;
+	if (ctr.u32 == 0) goto loc_82F5298C;
+	// bdz 0x82f529a0
+	--ctr.u64;
+	if (ctr.u32 == 0) goto loc_82F529A0;
+	// bdz 0x82f529b0
+	--ctr.u64;
+	if (ctr.u32 == 0) goto loc_82F529B0;
+	// b 0x82f529b0
+	goto loc_82F529B0;
+loc_82F5298C:
+	// stw r6,32(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 32, ctx.r6.u32);
+	// stw r11,36(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 36, ctx.r11.u32);
+	// lfs f0,108(r3)
+	ctx.fpscr.disableFlushMode();
+	temp.u32 = PPC_LOAD_U32(ctx.r3.u32 + 108);
+	ctx.f0.f64 = double(temp.f32);
+	// stfs f0,80(r3)
+	temp.f32 = float(ctx.f0.f64);
+	PPC_STORE_U32(ctx.r3.u32 + 80, temp.u32);
+	// b 0x82f529b0
+	goto loc_82F529B0;
+loc_82F529A0:
+	// stw r6,40(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 40, ctx.r6.u32);
+	// stw r11,44(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 44, ctx.r11.u32);
+	// lfs f0,112(r3)
+	ctx.fpscr.disableFlushMode();
+	temp.u32 = PPC_LOAD_U32(ctx.r3.u32 + 112);
+	ctx.f0.f64 = double(temp.f32);
+	// stfs f0,84(r3)
+	temp.f32 = float(ctx.f0.f64);
+	PPC_STORE_U32(ctx.r3.u32 + 84, temp.u32);
+loc_82F529B0:
+	// addi r10,r10,1
+	ctx.r10.s64 = ctx.r10.s64 + 1;
+	// cmplwi cr6,r10,8
+	cr6.compare<uint32_t>(ctx.r10.u32, 8, xer);
+	// blt cr6,0x82f5295c
+	if (cr6.lt) goto loc_82F5295C;
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F529C0"))) PPC_WEAK_FUNC(sub_82F529C0);
+PPC_FUNC_IMPL(__imp__sub_82F529C0) {
+	PPC_FUNC_PROLOGUE();
+	PPCRegister ctr{};
+	PPCXERRegister xer{};
+	PPCCRRegister cr0{};
+	PPCRegister temp{};
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// bl 0x82a0fb68
+	ctx.lr = 0x82F529C8;
+	__savegprlr_28(ctx, base);
+	// stwu r1,-128(r1)
+	ea = -128 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// stw r5,4(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 4, ctx.r5.u32);
+	// li r8,0
+	ctx.r8.s64 = 0;
+	// stw r4,24(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 24, ctx.r4.u32);
+	// addi r10,r11,-31948
+	ctx.r10.s64 = ctx.r11.s64 + -31948;
+	// li r9,8
+	ctx.r9.s64 = 8;
+	// stw r8,8(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 8, ctx.r8.u32);
+	// stw r10,0(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 0, ctx.r10.u32);
+	// addi r28,r3,36
+	ctx.r28.s64 = ctx.r3.s64 + 36;
+	// lis r10,-32245
+	ctx.r10.s64 = -2113208320;
+	// stw r8,12(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 12, ctx.r8.u32);
+	// mr r29,r3
+	ctx.r29.u64 = ctx.r3.u64;
+	// stw r8,16(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 16, ctx.r8.u32);
+	// li r6,7
+	ctx.r6.s64 = 7;
+	// stw r8,20(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 20, ctx.r8.u32);
+	// addi r11,r28,80
+	ctx.r11.s64 = ctx.r28.s64 + 80;
+	// stw r8,28(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 28, ctx.r8.u32);
+	// stw r9,32(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 32, ctx.r9.u32);
+	// addi r7,r10,26296
+	ctx.r7.s64 = ctx.r10.s64 + 26296;
+loc_82F52A18:
+	// stw r8,-68(r11)
+	PPC_STORE_U32(ctx.r11.u32 + -68, ctx.r8.u32);
+	// addi r10,r11,-68
+	ctx.r10.s64 = ctx.r11.s64 + -68;
+	// stw r8,0(r11)
+	PPC_STORE_U32(ctx.r11.u32 + 0, ctx.r8.u32);
+	// mtctr r9
+	ctr.u64 = ctx.r9.u64;
+	// stw r7,-80(r11)
+	PPC_STORE_U32(ctx.r11.u32 + -80, ctx.r7.u32);
+loc_82F52A2C:
+	// stwu r8,4(r10)
+	ea = 4 + ctx.r10.u32;
+	PPC_STORE_U32(ea, ctx.r8.u32);
+	ctx.r10.u32 = ea;
+	// bdnz 0x82f52a2c
+	--ctr.u64;
+	if (ctr.u32 != 0) goto loc_82F52A2C;
+	// addi r10,r11,-36
+	ctx.r10.s64 = ctx.r11.s64 + -36;
+	// mtctr r9
+	ctr.u64 = ctx.r9.u64;
+loc_82F52A3C:
+	// stwu r8,4(r10)
+	ea = 4 + ctx.r10.u32;
+	PPC_STORE_U32(ea, ctx.r8.u32);
+	ctx.r10.u32 = ea;
+	// bdnz 0x82f52a3c
+	--ctr.u64;
+	if (ctr.u32 != 0) goto loc_82F52A3C;
+	// mr r10,r11
+	ctx.r10.u64 = ctx.r11.u64;
+	// mtctr r9
+	ctr.u64 = ctx.r9.u64;
+loc_82F52A4C:
+	// stwu r8,4(r10)
+	ea = 4 + ctx.r10.u32;
+	PPC_STORE_U32(ea, ctx.r8.u32);
+	ctx.r10.u32 = ea;
+	// bdnz 0x82f52a4c
+	--ctr.u64;
+	if (ctr.u32 != 0) goto loc_82F52A4C;
+	// addi r10,r11,32
+	ctx.r10.s64 = ctx.r11.s64 + 32;
+	// mtctr r9
+	ctr.u64 = ctx.r9.u64;
+loc_82F52A5C:
+	// stwu r8,4(r10)
+	ea = 4 + ctx.r10.u32;
+	PPC_STORE_U32(ea, ctx.r8.u32);
+	ctx.r10.u32 = ea;
+	// bdnz 0x82f52a5c
+	--ctr.u64;
+	if (ctr.u32 != 0) goto loc_82F52A5C;
+	// addic. r6,r6,-1
+	xer.ca = ctx.r6.u32 > 0;
+	ctx.r6.s64 = ctx.r6.s64 + -1;
+	cr0.compare<int32_t>(ctx.r6.s32, 0, xer);
+	// addi r11,r11,148
+	ctx.r11.s64 = ctx.r11.s64 + 148;
+	// bge 0x82f52a18
+	if (!cr0.lt) goto loc_82F52A18;
+	// addi r3,r29,1220
+	ctx.r3.s64 = ctx.r29.s64 + 1220;
+	// bl 0x82f528f0
+	ctx.lr = 0x82F52A78;
+	sub_82F528F0(ctx, base);
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// lis r10,-32256
+	ctx.r10.s64 = -2113929216;
+	// lis r9,-32244
+	ctx.r9.s64 = -2113142784;
+	// mr r3,r28
+	ctx.r3.u64 = ctx.r28.u64;
+	// lfs f3,-32068(r11)
+	ctx.fpscr.disableFlushMode();
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + -32068);
+	ctx.f3.f64 = double(temp.f32);
+	// lfs f2,19276(r10)
+	temp.u32 = PPC_LOAD_U32(ctx.r10.u32 + 19276);
+	ctx.f2.f64 = double(temp.f32);
+	// lfs f1,-32076(r9)
+	temp.u32 = PPC_LOAD_U32(ctx.r9.u32 + -32076);
+	ctx.f1.f64 = double(temp.f32);
+	// bl 0x82f40a00
+	ctx.lr = 0x82F52A98;
+	sub_82F40A00(ctx, base);
+	// addi r30,r29,184
+	ctx.r30.s64 = ctx.r29.s64 + 184;
+	// li r31,7
+	ctx.r31.s64 = 7;
+loc_82F52AA0:
+	// mr r4,r28
+	ctx.r4.u64 = ctx.r28.u64;
+	// mr r3,r30
+	ctx.r3.u64 = ctx.r30.u64;
+	// bl 0x82f51fa8
+	ctx.lr = 0x82F52AAC;
+	sub_82F51FA8(ctx, base);
+	// addic. r31,r31,-1
+	xer.ca = ctx.r31.u32 > 0;
+	ctx.r31.s64 = ctx.r31.s64 + -1;
+	cr0.compare<int32_t>(ctx.r31.s32, 0, xer);
+	// addi r30,r30,148
+	ctx.r30.s64 = ctx.r30.s64 + 148;
+	// bne 0x82f52aa0
+	if (!cr0.eq) goto loc_82F52AA0;
+	// mr r3,r29
+	ctx.r3.u64 = ctx.r29.u64;
+	// addi r1,r1,128
+	ctx.r1.s64 = ctx.r1.s64 + 128;
+	// b 0x82a0fbb8
+	__restgprlr_28(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F52AC4"))) PPC_WEAK_FUNC(sub_82F52AC4);
+PPC_FUNC_IMPL(__imp__sub_82F52AC4) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_82F52AC8"))) PPC_WEAK_FUNC(sub_82F52AC8);
+PPC_FUNC_IMPL(__imp__sub_82F52AC8) {
+	PPC_FUNC_PROLOGUE();
+	PPCRegister ctr{};
+	PPCXERRegister xer{};
+	PPCCRRegister cr6{};
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// stw r12,-8(r1)
+	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
+	// std r30,-24(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -24, ctx.r30.u64);
+	// std r31,-16(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
+	// stwu r1,-112(r1)
+	ea = -112 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// li r10,8
+	ctx.r10.s64 = 8;
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// mr r31,r3
+	ctx.r31.u64 = ctx.r3.u64;
+	// addi r9,r11,-31948
+	ctx.r9.s64 = ctx.r11.s64 + -31948;
+	// mr r30,r4
+	ctx.r30.u64 = ctx.r4.u64;
+	// mtctr r10
+	ctr.u64 = ctx.r10.u64;
+	// lis r10,-32245
+	ctx.r10.s64 = -2113208320;
+	// addi r11,r3,1220
+	ctx.r11.s64 = ctx.r3.s64 + 1220;
+	// stw r9,0(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 0, ctx.r9.u32);
+	// addi r10,r10,26296
+	ctx.r10.s64 = ctx.r10.s64 + 26296;
+loc_82F52B04:
+	// stwu r10,-148(r11)
+	ea = -148 + ctx.r11.u32;
+	PPC_STORE_U32(ea, ctx.r10.u32);
+	ctx.r11.u32 = ea;
+	// bdnz 0x82f52b04
+	--ctr.u64;
+	if (ctr.u32 != 0) goto loc_82F52B04;
+	// mr r3,r31
+	ctx.r3.u64 = ctx.r31.u64;
+	// bl 0x82f4e120
+	ctx.lr = 0x82F52B14;
+	sub_82F4E120(ctx, base);
+	// clrlwi r11,r30,31
+	ctx.r11.u64 = ctx.r30.u32 & 0x1;
+	// mr r3,r31
+	ctx.r3.u64 = ctx.r31.u64;
+	// cmplwi cr6,r11,0
+	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
+	// beq cr6,0x82f52b30
+	if (cr6.eq) goto loc_82F52B30;
+	// li r4,1336
+	ctx.r4.s64 = 1336;
+	// bl 0x82f69f18
+	ctx.lr = 0x82F52B2C;
+	sub_82F69F18(ctx, base);
+	// mr r3,r31
+	ctx.r3.u64 = ctx.r31.u64;
+loc_82F52B30:
+	// addi r1,r1,112
+	ctx.r1.s64 = ctx.r1.s64 + 112;
+	// lwz r12,-8(r1)
+	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
+	// mtlr r12
+	ctx.lr = ctx.r12.u64;
+	// ld r30,-24(r1)
+	ctx.r30.u64 = PPC_LOAD_U64(ctx.r1.u32 + -24);
+	// ld r31,-16(r1)
+	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F52B48"))) PPC_WEAK_FUNC(sub_82F52B48);
+PPC_FUNC_IMPL(__imp__sub_82F52B48) {
+	PPC_FUNC_PROLOGUE();
+	PPCXERRegister xer{};
+	PPCCRRegister cr6{};
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// stw r12,-8(r1)
+	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
+	// std r30,-24(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -24, ctx.r30.u64);
+	// std r31,-16(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
+	// stwu r1,-112(r1)
+	ea = -112 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// mr r30,r4
+	ctx.r30.u64 = ctx.r4.u64;
+	// mr r31,r3
+	ctx.r31.u64 = ctx.r3.u64;
+	// mr r4,r3
+	ctx.r4.u64 = ctx.r3.u64;
+	// li r6,4
+	ctx.r6.s64 = 4;
+	// addi r5,r11,-31864
+	ctx.r5.s64 = ctx.r11.s64 + -31864;
+	// li r3,1336
+	ctx.r3.s64 = 1336;
+	// bl 0x82f69f50
+	ctx.lr = 0x82F52B7C;
+	sub_82F69F50(ctx, base);
+	// cmplwi cr6,r3,0
+	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
+	// beq cr6,0x82f52b98
+	if (cr6.eq) goto loc_82F52B98;
+	// mr r5,r30
+	ctx.r5.u64 = ctx.r30.u64;
+	// mr r4,r31
+	ctx.r4.u64 = ctx.r31.u64;
+	// bl 0x82f529c0
+	ctx.lr = 0x82F52B90;
+	sub_82F529C0(ctx, base);
+	// cmplwi cr6,r3,0
+	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
+	// bne cr6,0x82f52bb0
+	if (!cr6.eq) goto loc_82F52BB0;
+loc_82F52B98:
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// li r5,-3
+	ctx.r5.s64 = -3;
+	// addi r4,r11,-31876
+	ctx.r4.s64 = ctx.r11.s64 + -31876;
+	// li r3,0
+	ctx.r3.s64 = 0;
+	// bl 0x82f68e30
+	ctx.lr = 0x82F52BAC;
+	sub_82F68E30(ctx, base);
+	// li r3,0
+	ctx.r3.s64 = 0;
+loc_82F52BB0:
+	// addi r1,r1,112
+	ctx.r1.s64 = ctx.r1.s64 + 112;
+	// lwz r12,-8(r1)
+	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
+	// mtlr r12
+	ctx.lr = ctx.r12.u64;
+	// ld r30,-24(r1)
+	ctx.r30.u64 = PPC_LOAD_U64(ctx.r1.u32 + -24);
+	// ld r31,-16(r1)
+	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F52BC8"))) PPC_WEAK_FUNC(sub_82F52BC8);
+PPC_FUNC_IMPL(__imp__sub_82F52BC8) {
+	PPC_FUNC_PROLOGUE();
+	PPCXERRegister xer{};
+	PPCCRRegister cr6{};
+	PPCRegister temp{};
+	uint32_t ea{};
+	// lis r9,-32244
+	ctx.r9.s64 = -2113142784;
+	// stw r5,4(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 4, ctx.r5.u32);
+	// lis r8,-32251
+	ctx.r8.s64 = -2113601536;
+	// stw r4,24(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 24, ctx.r4.u32);
+	// li r10,0
+	ctx.r10.s64 = 0;
+	// addi r7,r9,-31840
+	ctx.r7.s64 = ctx.r9.s64 + -31840;
+	// addi r11,r3,32
+	ctx.r11.s64 = ctx.r3.s64 + 32;
+	// stw r10,8(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 8, ctx.r10.u32);
+	// li r6,16
+	ctx.r6.s64 = 16;
+	// stw r7,0(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 0, ctx.r7.u32);
+	// li r5,128
+	ctx.r5.s64 = 128;
+	// stw r11,28(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 28, ctx.r11.u32);
+	// stw r10,12(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 12, ctx.r10.u32);
+	// lfs f0,24672(r8)
+	ctx.fpscr.disableFlushMode();
+	temp.u32 = PPC_LOAD_U32(ctx.r8.u32 + 24672);
+	ctx.f0.f64 = double(temp.f32);
+	// stw r10,16(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 16, ctx.r10.u32);
+	// mr r9,r10
+	ctx.r9.u64 = ctx.r10.u64;
+	// stw r10,20(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 20, ctx.r10.u32);
+	// stfs f0,108(r3)
+	temp.f32 = float(ctx.f0.f64);
+	PPC_STORE_U32(ctx.r3.u32 + 108, temp.u32);
+	// stw r6,96(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 96, ctx.r6.u32);
+	// stw r10,100(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 100, ctx.r10.u32);
+	// stw r5,104(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 104, ctx.r5.u32);
+	// stw r10,112(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 112, ctx.r10.u32);
+	// stw r10,116(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 116, ctx.r10.u32);
+	// stw r10,120(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 120, ctx.r10.u32);
+	// stw r10,124(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 124, ctx.r10.u32);
+	// lwz r4,96(r3)
+	ctx.r4.u64 = PPC_LOAD_U32(ctx.r3.u32 + 96);
+	// cmplwi cr6,r4,0
+	cr6.compare<uint32_t>(ctx.r4.u32, 0, xer);
+	// blelr cr6
+	if (!cr6.gt) return;
+	// addi r8,r11,-4
+	ctx.r8.s64 = ctx.r11.s64 + -4;
+	// addi r10,r3,128
+	ctx.r10.s64 = ctx.r3.s64 + 128;
+loc_82F52C40:
+	// addi r9,r9,1
+	ctx.r9.s64 = ctx.r9.s64 + 1;
+	// stwu r10,4(r8)
+	ea = 4 + ctx.r8.u32;
+	PPC_STORE_U32(ea, ctx.r10.u32);
+	ctx.r8.u32 = ea;
+	// lwz r7,64(r11)
+	ctx.r7.u64 = PPC_LOAD_U32(ctx.r11.u32 + 64);
+	// addi r10,r10,512
+	ctx.r10.s64 = ctx.r10.s64 + 512;
+	// cmplw cr6,r9,r7
+	cr6.compare<uint32_t>(ctx.r9.u32, ctx.r7.u32, xer);
+	// blt cr6,0x82f52c40
+	if (cr6.lt) goto loc_82F52C40;
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F52C5C"))) PPC_WEAK_FUNC(sub_82F52C5C);
+PPC_FUNC_IMPL(__imp__sub_82F52C5C) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_82F52C60"))) PPC_WEAK_FUNC(sub_82F52C60);
+PPC_FUNC_IMPL(__imp__sub_82F52C60) {
+	PPC_FUNC_PROLOGUE();
+	PPCXERRegister xer{};
+	PPCCRRegister cr6{};
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// stw r12,-8(r1)
+	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
+	// std r30,-24(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -24, ctx.r30.u64);
+	// std r31,-16(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
+	// stwu r1,-112(r1)
+	ea = -112 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// li r8,0
+	ctx.r8.s64 = 0;
+	// addi r9,r11,-31840
+	ctx.r9.s64 = ctx.r11.s64 + -31840;
+	// mr r31,r3
+	ctx.r31.u64 = ctx.r3.u64;
+	// stw r9,0(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 0, ctx.r9.u32);
+	// mr r30,r4
+	ctx.r30.u64 = ctx.r4.u64;
+	// lwz r7,96(r3)
+	ctx.r7.u64 = PPC_LOAD_U32(ctx.r3.u32 + 96);
+	// addi r10,r3,32
+	ctx.r10.s64 = ctx.r3.s64 + 32;
+	// mr r11,r8
+	ctx.r11.u64 = ctx.r8.u64;
+	// cmplwi cr6,r7,0
+	cr6.compare<uint32_t>(ctx.r7.u32, 0, xer);
+	// ble cr6,0x82f52cb8
+	if (!cr6.gt) goto loc_82F52CB8;
+	// addi r9,r10,-4
+	ctx.r9.s64 = ctx.r10.s64 + -4;
+loc_82F52CA4:
+	// addi r11,r11,1
+	ctx.r11.s64 = ctx.r11.s64 + 1;
+	// stwu r8,4(r9)
+	ea = 4 + ctx.r9.u32;
+	PPC_STORE_U32(ea, ctx.r8.u32);
+	ctx.r9.u32 = ea;
+	// lwz r7,64(r10)
+	ctx.r7.u64 = PPC_LOAD_U32(ctx.r10.u32 + 64);
+	// cmplw cr6,r11,r7
+	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r7.u32, xer);
+	// blt cr6,0x82f52ca4
+	if (cr6.lt) goto loc_82F52CA4;
+loc_82F52CB8:
+	// lis r11,-32245
+	ctx.r11.s64 = -2113208320;
+	// stw r8,64(r10)
+	PPC_STORE_U32(ctx.r10.u32 + 64, ctx.r8.u32);
+	// mr r3,r31
+	ctx.r3.u64 = ctx.r31.u64;
+	// addi r10,r11,26412
+	ctx.r10.s64 = ctx.r11.s64 + 26412;
+	// stw r10,0(r31)
+	PPC_STORE_U32(ctx.r31.u32 + 0, ctx.r10.u32);
+	// bl 0x82f4e120
+	ctx.lr = 0x82F52CD0;
+	sub_82F4E120(ctx, base);
+	// clrlwi r9,r30,31
+	ctx.r9.u64 = ctx.r30.u32 & 0x1;
+	// mr r3,r31
+	ctx.r3.u64 = ctx.r31.u64;
+	// cmplwi cr6,r9,0
+	cr6.compare<uint32_t>(ctx.r9.u32, 0, xer);
+	// beq cr6,0x82f52cec
+	if (cr6.eq) goto loc_82F52CEC;
+	// li r4,8320
+	ctx.r4.s64 = 8320;
+	// bl 0x82f69f18
+	ctx.lr = 0x82F52CE8;
+	sub_82F69F18(ctx, base);
+	// mr r3,r31
+	ctx.r3.u64 = ctx.r31.u64;
+loc_82F52CEC:
+	// addi r1,r1,112
+	ctx.r1.s64 = ctx.r1.s64 + 112;
+	// lwz r12,-8(r1)
+	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
+	// mtlr r12
+	ctx.lr = ctx.r12.u64;
+	// ld r30,-24(r1)
+	ctx.r30.u64 = PPC_LOAD_U64(ctx.r1.u32 + -24);
+	// ld r31,-16(r1)
+	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F52D04"))) PPC_WEAK_FUNC(sub_82F52D04);
+PPC_FUNC_IMPL(__imp__sub_82F52D04) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_82F52D08"))) PPC_WEAK_FUNC(sub_82F52D08);
+PPC_FUNC_IMPL(__imp__sub_82F52D08) {
+	PPC_FUNC_PROLOGUE();
+	PPCRegister ctr{};
+	PPCXERRegister xer{};
+	PPCCRRegister cr6{};
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// stw r12,-8(r1)
+	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
+	// std r30,-24(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -24, ctx.r30.u64);
+	// std r31,-16(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
+	// stwu r1,-112(r1)
+	ea = -112 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// mr r31,r3
+	ctx.r31.u64 = ctx.r3.u64;
+	// lwz r3,96(r3)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r3.u32 + 96);
+	// li r30,0
+	ctx.r30.s64 = 0;
+	// cmplwi cr6,r3,0
+	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
+	// beq cr6,0x82f52d38
+	if (cr6.eq) goto loc_82F52D38;
+	// bl 0x82f5e2c8
+	ctx.lr = 0x82F52D34;
+	sub_82F5E2C8(ctx, base);
+	// stw r30,96(r31)
+	PPC_STORE_U32(ctx.r31.u32 + 96, ctx.r30.u32);
+loc_82F52D38:
+	// lwz r3,92(r31)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 92);
+	// cmplwi cr6,r3,0
+	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
+	// beq cr6,0x82f52d58
+	if (cr6.eq) goto loc_82F52D58;
+	// lwz r11,0(r3)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 0);
+	// lwz r10,8(r11)
+	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 8);
+	// mtctr r10
+	ctr.u64 = ctx.r10.u64;
+	// bctrl 
+	ctx.lr = 0x82F52D54;
+	PPC_CALL_INDIRECT_FUNC(ctr.u32);
+	// stw r30,92(r31)
+	PPC_STORE_U32(ctx.r31.u32 + 92, ctx.r30.u32);
+loc_82F52D58:
+	// lwz r11,0(r31)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
+	// li r4,1
+	ctx.r4.s64 = 1;
+	// mr r3,r31
+	ctx.r3.u64 = ctx.r31.u64;
+	// lwz r10,4(r11)
+	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
+	// mtctr r10
+	ctr.u64 = ctx.r10.u64;
+	// bctrl 
+	ctx.lr = 0x82F52D70;
+	PPC_CALL_INDIRECT_FUNC(ctr.u32);
+	// addi r1,r1,112
+	ctx.r1.s64 = ctx.r1.s64 + 112;
+	// lwz r12,-8(r1)
+	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
+	// mtlr r12
+	ctx.lr = ctx.r12.u64;
+	// ld r30,-24(r1)
+	ctx.r30.u64 = PPC_LOAD_U64(ctx.r1.u32 + -24);
+	// ld r31,-16(r1)
+	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F52D88"))) PPC_WEAK_FUNC(sub_82F52D88);
+PPC_FUNC_IMPL(__imp__sub_82F52D88) {
+	PPC_FUNC_PROLOGUE();
+	PPCXERRegister xer{};
+	PPCCRRegister cr6{};
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// stw r12,-8(r1)
+	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
+	// std r31,-16(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
+	// stwu r1,-96(r1)
+	ea = -96 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// clrlwi r10,r4,31
+	ctx.r10.u64 = ctx.r4.u32 & 0x1;
+	// addi r9,r11,-31828
+	ctx.r9.s64 = ctx.r11.s64 + -31828;
+	// mr r31,r3
+	ctx.r31.u64 = ctx.r3.u64;
+	// cmplwi cr6,r10,0
+	cr6.compare<uint32_t>(ctx.r10.u32, 0, xer);
+	// stw r9,0(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 0, ctx.r9.u32);
+	// beq cr6,0x82f52dc0
+	if (cr6.eq) goto loc_82F52DC0;
+	// li r4,100
+	ctx.r4.s64 = 100;
+	// bl 0x82f69f18
+	ctx.lr = 0x82F52DBC;
+	sub_82F69F18(ctx, base);
+	// mr r3,r31
+	ctx.r3.u64 = ctx.r31.u64;
+loc_82F52DC0:
+	// addi r1,r1,96
+	ctx.r1.s64 = ctx.r1.s64 + 96;
+	// lwz r12,-8(r1)
+	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
+	// mtlr r12
+	ctx.lr = ctx.r12.u64;
+	// ld r31,-16(r1)
+	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F52DD4"))) PPC_WEAK_FUNC(sub_82F52DD4);
+PPC_FUNC_IMPL(__imp__sub_82F52DD4) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_82F52DD8"))) PPC_WEAK_FUNC(sub_82F52DD8);
+PPC_FUNC_IMPL(__imp__sub_82F52DD8) {
+	PPC_FUNC_PROLOGUE();
+	PPCXERRegister xer{};
+	PPCCRRegister cr6{};
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// stw r12,-8(r1)
+	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
+	// std r30,-24(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -24, ctx.r30.u64);
+	// std r31,-16(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
+	// stwu r1,-112(r1)
+	ea = -112 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// mr r31,r3
+	ctx.r31.u64 = ctx.r3.u64;
+	// addi r10,r11,-31820
+	ctx.r10.s64 = ctx.r11.s64 + -31820;
+	// mr r30,r4
+	ctx.r30.u64 = ctx.r4.u64;
+	// stw r10,0(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 0, ctx.r10.u32);
+	// bl 0x82f4e120
+	ctx.lr = 0x82F52E04;
+	sub_82F4E120(ctx, base);
+	// clrlwi r9,r30,31
+	ctx.r9.u64 = ctx.r30.u32 & 0x1;
+	// mr r3,r31
+	ctx.r3.u64 = ctx.r31.u64;
+	// cmplwi cr6,r9,0
+	cr6.compare<uint32_t>(ctx.r9.u32, 0, xer);
+	// beq cr6,0x82f52e20
+	if (cr6.eq) goto loc_82F52E20;
+	// li r4,28
+	ctx.r4.s64 = 28;
+	// bl 0x82f69f18
+	ctx.lr = 0x82F52E1C;
+	sub_82F69F18(ctx, base);
+	// mr r3,r31
+	ctx.r3.u64 = ctx.r31.u64;
+loc_82F52E20:
+	// addi r1,r1,112
+	ctx.r1.s64 = ctx.r1.s64 + 112;
+	// lwz r12,-8(r1)
+	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
+	// mtlr r12
+	ctx.lr = ctx.r12.u64;
+	// ld r30,-24(r1)
+	ctx.r30.u64 = PPC_LOAD_U64(ctx.r1.u32 + -24);
+	// ld r31,-16(r1)
+	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F52E38"))) PPC_WEAK_FUNC(sub_82F52E38);
+PPC_FUNC_IMPL(__imp__sub_82F52E38) {
+	PPC_FUNC_PROLOGUE();
+	PPCRegister ctr{};
+	PPCXERRegister xer{};
+	PPCCRRegister cr6{};
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// stw r12,-8(r1)
+	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
+	// std r30,-24(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -24, ctx.r30.u64);
+	// std r31,-16(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
+	// stwu r1,-112(r1)
+	ea = -112 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// lwz r11,28(r3)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 28);
+	// mr r31,r3
+	ctx.r31.u64 = ctx.r3.u64;
+	// li r30,0
+	ctx.r30.s64 = 0;
+	// cmplwi cr6,r11,0
+	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
+	// beq cr6,0x82f52e7c
+	if (cr6.eq) goto loc_82F52E7C;
+	// lwz r5,32(r3)
+	ctx.r5.u64 = PPC_LOAD_U32(ctx.r3.u32 + 32);
+	// cmplwi cr6,r5,0
+	cr6.compare<uint32_t>(ctx.r5.u32, 0, xer);
+	// beq cr6,0x82f52e7c
+	if (cr6.eq) goto loc_82F52E7C;
+	// mr r4,r31
+	ctx.r4.u64 = ctx.r31.u64;
+	// lwz r3,96(r11)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r11.u32 + 96);
+	// bl 0x82f4e388
+	ctx.lr = 0x82F52E78;
+	sub_82F4E388(ctx, base);
+	// stw r30,32(r31)
+	PPC_STORE_U32(ctx.r31.u32 + 32, ctx.r30.u32);
+loc_82F52E7C:
+	// lwz r3,28(r31)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 28);
+	// cmplwi cr6,r3,0
+	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
+	// beq cr6,0x82f52e9c
+	if (cr6.eq) goto loc_82F52E9C;
+	// lwz r11,0(r3)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 0);
+	// lwz r10,0(r11)
+	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 0);
+	// mtctr r10
+	ctr.u64 = ctx.r10.u64;
+	// bctrl 
+	ctx.lr = 0x82F52E98;
+	PPC_CALL_INDIRECT_FUNC(ctr.u32);
+	// stw r30,28(r31)
+	PPC_STORE_U32(ctx.r31.u32 + 28, ctx.r30.u32);
+loc_82F52E9C:
+	// addi r1,r1,112
+	ctx.r1.s64 = ctx.r1.s64 + 112;
+	// lwz r12,-8(r1)
+	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
+	// mtlr r12
+	ctx.lr = ctx.r12.u64;
+	// ld r30,-24(r1)
+	ctx.r30.u64 = PPC_LOAD_U64(ctx.r1.u32 + -24);
+	// ld r31,-16(r1)
+	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F52EB4"))) PPC_WEAK_FUNC(sub_82F52EB4);
+PPC_FUNC_IMPL(__imp__sub_82F52EB4) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_82F52EB8"))) PPC_WEAK_FUNC(sub_82F52EB8);
+PPC_FUNC_IMPL(__imp__sub_82F52EB8) {
+	PPC_FUNC_PROLOGUE();
+	PPCRegister ctr{};
+	PPCXERRegister xer{};
+	PPCCRRegister cr6{};
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// stw r12,-8(r1)
+	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
+	// std r30,-24(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -24, ctx.r30.u64);
+	// std r31,-16(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
+	// stwu r1,-112(r1)
+	ea = -112 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// lwz r11,28(r3)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 28);
+	// mr r31,r3
+	ctx.r31.u64 = ctx.r3.u64;
+	// mr r30,r4
+	ctx.r30.u64 = ctx.r4.u64;
+	// lwz r3,92(r11)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r11.u32 + 92);
+	// lwz r10,0(r3)
+	ctx.r10.u64 = PPC_LOAD_U32(ctx.r3.u32 + 0);
+	// lwz r9,36(r10)
+	ctx.r9.u64 = PPC_LOAD_U32(ctx.r10.u32 + 36);
+	// mtctr r9
+	ctr.u64 = ctx.r9.u64;
+	// bctrl 
+	ctx.lr = 0x82F52EEC;
+	PPC_CALL_INDIRECT_FUNC(ctr.u32);
+	// lwz r8,28(r31)
+	ctx.r8.u64 = PPC_LOAD_U32(ctx.r31.u32 + 28);
+	// lwz r3,92(r8)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r8.u32 + 92);
+	// bl 0x82f5ca98
+	ctx.lr = 0x82F52EF8;
+	sub_82F5CA98(ctx, base);
+	// lwz r7,8(r31)
+	ctx.r7.u64 = PPC_LOAD_U32(ctx.r31.u32 + 8);
+	// lwz r3,0(r7)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r7.u32 + 0);
+	// cmplwi cr6,r3,0
+	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
+	// beq cr6,0x82f52f1c
+	if (cr6.eq) goto loc_82F52F1C;
+	// lwz r11,0(r3)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 0);
+	// mr r4,r30
+	ctx.r4.u64 = ctx.r30.u64;
+	// lwz r10,0(r11)
+	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 0);
+	// mtctr r10
+	ctr.u64 = ctx.r10.u64;
+	// bctrl 
+	ctx.lr = 0x82F52F1C;
+	PPC_CALL_INDIRECT_FUNC(ctr.u32);
+loc_82F52F1C:
+	// lwz r11,28(r31)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 28);
+	// lwz r3,92(r11)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r11.u32 + 92);
+	// lwz r10,0(r3)
+	ctx.r10.u64 = PPC_LOAD_U32(ctx.r3.u32 + 0);
+	// lwz r9,40(r10)
+	ctx.r9.u64 = PPC_LOAD_U32(ctx.r10.u32 + 40);
+	// mtctr r9
+	ctr.u64 = ctx.r9.u64;
+	// bctrl 
+	ctx.lr = 0x82F52F34;
+	PPC_CALL_INDIRECT_FUNC(ctr.u32);
+	// addi r1,r1,112
+	ctx.r1.s64 = ctx.r1.s64 + 112;
+	// lwz r12,-8(r1)
+	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
+	// mtlr r12
+	ctx.lr = ctx.r12.u64;
+	// ld r30,-24(r1)
+	ctx.r30.u64 = PPC_LOAD_U64(ctx.r1.u32 + -24);
+	// ld r31,-16(r1)
+	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F52F4C"))) PPC_WEAK_FUNC(sub_82F52F4C);
+PPC_FUNC_IMPL(__imp__sub_82F52F4C) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_82F52F50"))) PPC_WEAK_FUNC(sub_82F52F50);
+PPC_FUNC_IMPL(__imp__sub_82F52F50) {
+	PPC_FUNC_PROLOGUE();
+	// lis r10,-32244
+	ctx.r10.s64 = -2113142784;
+	// stw r5,4(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 4, ctx.r5.u32);
+	// li r11,0
+	ctx.r11.s64 = 0;
+	// stw r4,24(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 24, ctx.r4.u32);
+	// addi r9,r10,-31796
+	ctx.r9.s64 = ctx.r10.s64 + -31796;
+	// stw r11,8(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 8, ctx.r11.u32);
+	// stw r9,0(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 0, ctx.r9.u32);
+	// stw r11,12(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 12, ctx.r11.u32);
+	// stw r11,16(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 16, ctx.r11.u32);
+	// stw r11,20(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 20, ctx.r11.u32);
+	// stw r11,28(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 28, ctx.r11.u32);
+	// stw r11,32(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 32, ctx.r11.u32);
+	// lwz r8,16(r6)
+	ctx.r8.u64 = PPC_LOAD_U32(ctx.r6.u32 + 16);
+	// stw r8,36(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 36, ctx.r8.u32);
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F52F8C"))) PPC_WEAK_FUNC(sub_82F52F8C);
+PPC_FUNC_IMPL(__imp__sub_82F52F8C) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_82F52F90"))) PPC_WEAK_FUNC(sub_82F52F90);
+PPC_FUNC_IMPL(__imp__sub_82F52F90) {
+	PPC_FUNC_PROLOGUE();
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// addi r10,r11,-31820
+	ctx.r10.s64 = ctx.r11.s64 + -31820;
+	// stw r10,0(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 0, ctx.r10.u32);
+	// b 0x82f4e120
+	sub_82F4E120(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F52FA0"))) PPC_WEAK_FUNC(sub_82F52FA0);
+PPC_FUNC_IMPL(__imp__sub_82F52FA0) {
+	PPC_FUNC_PROLOGUE();
+	PPCRegister ctr{};
+	PPCXERRegister xer{};
+	PPCCRRegister cr6{};
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// bl 0x82a0fb68
+	ctx.lr = 0x82F52FA8;
+	__savegprlr_28(ctx, base);
+	// stwu r1,-128(r1)
+	ea = -128 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// lwz r11,36(r3)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 36);
+	// li r28,0
+	ctx.r28.s64 = 0;
+	// mr r31,r3
+	ctx.r31.u64 = ctx.r3.u64;
+	// mr r29,r28
+	ctx.r29.u64 = ctx.r28.u64;
+	// cmplwi cr6,r11,0
+	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
+	// ble cr6,0x82f53048
+	if (!cr6.gt) goto loc_82F53048;
+	// mr r30,r28
+	ctx.r30.u64 = ctx.r28.u64;
+loc_82F52FC8:
+	// lwz r4,28(r31)
+	ctx.r4.u64 = PPC_LOAD_U32(ctx.r31.u32 + 28);
+	// cmplwi cr6,r4,0
+	cr6.compare<uint32_t>(ctx.r4.u32, 0, xer);
+	// beq cr6,0x82f53000
+	if (cr6.eq) goto loc_82F53000;
+	// lwz r11,32(r31)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 32);
+	// add r11,r30,r11
+	ctx.r11.u64 = ctx.r30.u64 + ctx.r11.u64;
+	// lwz r10,4(r11)
+	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
+	// cmplwi cr6,r10,0
+	cr6.compare<uint32_t>(ctx.r10.u32, 0, xer);
+	// beq cr6,0x82f53000
+	if (cr6.eq) goto loc_82F53000;
+	// lwz r10,0(r11)
+	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 0);
+	// cmplwi cr6,r10,0
+	cr6.compare<uint32_t>(ctx.r10.u32, 0, xer);
+	// beq cr6,0x82f53000
+	if (cr6.eq) goto loc_82F53000;
+	// rotlwi r5,r10,0
+	ctx.r5.u64 = __builtin_rotateleft32(ctx.r10.u32, 0);
+	// lwz r3,4(r11)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
+	// bl 0x82f4e388
+	ctx.lr = 0x82F53000;
+	sub_82F4E388(ctx, base);
+loc_82F53000:
+	// lwz r11,32(r31)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 32);
+	// add r11,r30,r11
+	ctx.r11.u64 = ctx.r30.u64 + ctx.r11.u64;
+	// lwz r4,4(r11)
+	ctx.r4.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
+	// cmplwi cr6,r4,0
+	cr6.compare<uint32_t>(ctx.r4.u32, 0, xer);
+	// beq cr6,0x82f53034
+	if (cr6.eq) goto loc_82F53034;
+	// lwz r11,0(r31)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
+	// mr r3,r31
+	ctx.r3.u64 = ctx.r31.u64;
+	// lwz r10,16(r11)
+	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 16);
+	// mtctr r10
+	ctr.u64 = ctx.r10.u64;
+	// bctrl 
+	ctx.lr = 0x82F53028;
+	PPC_CALL_INDIRECT_FUNC(ctr.u32);
+	// lwz r11,32(r31)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 32);
+	// add r9,r30,r11
+	ctx.r9.u64 = ctx.r30.u64 + ctx.r11.u64;
+	// stw r28,4(r9)
+	PPC_STORE_U32(ctx.r9.u32 + 4, ctx.r28.u32);
+loc_82F53034:
+	// lwz r11,36(r31)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 36);
+	// addi r29,r29,1
+	ctx.r29.s64 = ctx.r29.s64 + 1;
+	// addi r30,r30,8
+	ctx.r30.s64 = ctx.r30.s64 + 8;
+	// cmplw cr6,r29,r11
+	cr6.compare<uint32_t>(ctx.r29.u32, ctx.r11.u32, xer);
+	// blt cr6,0x82f52fc8
+	if (cr6.lt) goto loc_82F52FC8;
+loc_82F53048:
+	// lwz r4,32(r31)
+	ctx.r4.u64 = PPC_LOAD_U32(ctx.r31.u32 + 32);
+	// cmplwi cr6,r4,0
+	cr6.compare<uint32_t>(ctx.r4.u32, 0, xer);
+	// beq cr6,0x82f53064
+	if (cr6.eq) goto loc_82F53064;
+	// lwz r3,24(r31)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 24);
+	// bl 0x82f69b78
+	ctx.lr = 0x82F5305C;
+	sub_82F69B78(ctx, base);
+	// stw r28,32(r31)
+	PPC_STORE_U32(ctx.r31.u32 + 32, ctx.r28.u32);
+	// stw r28,36(r31)
+	PPC_STORE_U32(ctx.r31.u32 + 36, ctx.r28.u32);
+loc_82F53064:
+	// lwz r3,28(r31)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 28);
+	// cmplwi cr6,r3,0
+	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
+	// beq cr6,0x82f53084
+	if (cr6.eq) goto loc_82F53084;
+	// lwz r11,0(r3)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 0);
+	// lwz r10,8(r11)
+	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 8);
+	// mtctr r10
+	ctr.u64 = ctx.r10.u64;
+	// bctrl 
+	ctx.lr = 0x82F53080;
+	PPC_CALL_INDIRECT_FUNC(ctr.u32);
+	// stw r28,28(r31)
+	PPC_STORE_U32(ctx.r31.u32 + 28, ctx.r28.u32);
+loc_82F53084:
+	// addi r1,r1,128
+	ctx.r1.s64 = ctx.r1.s64 + 128;
+	// b 0x82a0fbb8
+	__restgprlr_28(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F5308C"))) PPC_WEAK_FUNC(sub_82F5308C);
+PPC_FUNC_IMPL(__imp__sub_82F5308C) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_82F53090"))) PPC_WEAK_FUNC(sub_82F53090);
+PPC_FUNC_IMPL(__imp__sub_82F53090) {
+	PPC_FUNC_PROLOGUE();
+	PPCRegister temp{};
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// stw r12,-8(r1)
+	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
+	// stwu r1,-128(r1)
+	ea = -128 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// lwz r11,20(r4)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r4.u32 + 20);
+	// rlwinm r10,r5,2,0,29
+	ctx.r10.u64 = __builtin_rotateleft64(ctx.r5.u32 | (ctx.r5.u64 << 32), 2) & 0xFFFFFFFC;
+	// lis r7,-32244
+	ctx.r7.s64 = -2113142784;
+	// lwz r9,12(r4)
+	ctx.r9.u64 = PPC_LOAD_U32(ctx.r4.u32 + 12);
+	// lfs f0,8(r4)
+	ctx.fpscr.disableFlushMode();
+	temp.u32 = PPC_LOAD_U32(ctx.r4.u32 + 8);
+	ctx.f0.f64 = double(temp.f32);
+	// lwz r8,0(r4)
+	ctx.r8.u64 = PPC_LOAD_U32(ctx.r4.u32 + 0);
+	// lwz r6,4(r4)
+	ctx.r6.u64 = PPC_LOAD_U32(ctx.r4.u32 + 4);
+	// addi r4,r7,-31776
+	ctx.r4.s64 = ctx.r7.s64 + -31776;
+	// rlwinm r9,r9,25,7,31
+	ctx.r9.u64 = __builtin_rotateleft64(ctx.r9.u32 | (ctx.r9.u64 << 32), 25) & 0x1FFFFFF;
+	// lwz r3,24(r3)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r3.u32 + 24);
+	// lwzx r7,r11,r10
+	ctx.r7.u64 = PPC_LOAD_U32(ctx.r11.u32 + ctx.r10.u32);
+	// stfs f0,92(r1)
+	temp.f32 = float(ctx.f0.f64);
+	PPC_STORE_U32(ctx.r1.u32 + 92, temp.u32);
+	// stw r5,96(r1)
+	PPC_STORE_U32(ctx.r1.u32 + 96, ctx.r5.u32);
+	// addi r5,r1,80
+	ctx.r5.s64 = ctx.r1.s64 + 80;
+	// stw r8,84(r1)
+	PPC_STORE_U32(ctx.r1.u32 + 84, ctx.r8.u32);
+	// stw r6,88(r1)
+	PPC_STORE_U32(ctx.r1.u32 + 88, ctx.r6.u32);
+	// stw r9,104(r1)
+	PPC_STORE_U32(ctx.r1.u32 + 104, ctx.r9.u32);
+	// stw r7,80(r1)
+	PPC_STORE_U32(ctx.r1.u32 + 80, ctx.r7.u32);
+	// bl 0x82f5eb28
+	ctx.lr = 0x82F530E8;
+	sub_82F5EB28(ctx, base);
+	// addi r1,r1,128
+	ctx.r1.s64 = ctx.r1.s64 + 128;
+	// lwz r12,-8(r1)
+	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
+	// mtlr r12
+	ctx.lr = ctx.r12.u64;
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F530F8"))) PPC_WEAK_FUNC(sub_82F530F8);
+PPC_FUNC_IMPL(__imp__sub_82F530F8) {
+	PPC_FUNC_PROLOGUE();
+	PPCXERRegister xer{};
+	PPCCRRegister cr6{};
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// stw r12,-8(r1)
+	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
+	// std r30,-24(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -24, ctx.r30.u64);
+	// std r31,-16(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
+	// stwu r1,-112(r1)
+	ea = -112 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// mr r30,r4
+	ctx.r30.u64 = ctx.r4.u64;
+	// mr r31,r3
+	ctx.r31.u64 = ctx.r3.u64;
+	// mr r4,r3
+	ctx.r4.u64 = ctx.r3.u64;
+	// li r6,16
+	ctx.r6.s64 = 16;
+	// addi r5,r11,-31752
+	ctx.r5.s64 = ctx.r11.s64 + -31752;
+	// li r3,8320
+	ctx.r3.s64 = 8320;
+	// bl 0x82f69f50
+	ctx.lr = 0x82F5312C;
+	sub_82F69F50(ctx, base);
+	// cmplwi cr6,r3,0
+	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
+	// beq cr6,0x82f53148
+	if (cr6.eq) goto loc_82F53148;
+	// mr r5,r30
+	ctx.r5.u64 = ctx.r30.u64;
+	// mr r4,r31
+	ctx.r4.u64 = ctx.r31.u64;
+	// bl 0x82f52bc8
+	ctx.lr = 0x82F53140;
+	sub_82F52BC8(ctx, base);
+	// cmplwi cr6,r3,0
+	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
+	// bne cr6,0x82f53160
+	if (!cr6.eq) goto loc_82F53160;
+loc_82F53148:
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// li r5,-3
+	ctx.r5.s64 = -3;
+	// addi r4,r11,-31764
+	ctx.r4.s64 = ctx.r11.s64 + -31764;
+	// li r3,0
+	ctx.r3.s64 = 0;
+	// bl 0x82f68e30
+	ctx.lr = 0x82F5315C;
+	sub_82F68E30(ctx, base);
+	// li r3,0
+	ctx.r3.s64 = 0;
+loc_82F53160:
+	// addi r1,r1,112
+	ctx.r1.s64 = ctx.r1.s64 + 112;
+	// lwz r12,-8(r1)
+	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
+	// mtlr r12
+	ctx.lr = ctx.r12.u64;
+	// ld r30,-24(r1)
+	ctx.r30.u64 = PPC_LOAD_U64(ctx.r1.u32 + -24);
+	// ld r31,-16(r1)
+	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F53178"))) PPC_WEAK_FUNC(sub_82F53178);
+PPC_FUNC_IMPL(__imp__sub_82F53178) {
+	PPC_FUNC_PROLOGUE();
+	PPCRegister ctr{};
+	PPCXERRegister xer{};
+	PPCCRRegister cr6{};
+	PPCRegister temp{};
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// bl 0x82a0fb58
+	ctx.lr = 0x82F53180;
+	__savegprlr_24(ctx, base);
+	// stfd f31,-80(r1)
+	ctx.fpscr.disableFlushMode();
+	PPC_STORE_U64(ctx.r1.u32 + -80, ctx.f31.u64);
+	// stwu r1,-160(r1)
+	ea = -160 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// fmr f31,f1
+	ctx.f31.f64 = ctx.f1.f64;
+	// mr r28,r4
+	ctx.r28.u64 = ctx.r4.u64;
+	// mr r30,r3
+	ctx.r30.u64 = ctx.r3.u64;
+	// mr r29,r5
+	ctx.r29.u64 = ctx.r5.u64;
+	// mr r27,r6
+	ctx.r27.u64 = ctx.r6.u64;
+	// mr r4,r3
+	ctx.r4.u64 = ctx.r3.u64;
+	// li r6,4
+	ctx.r6.s64 = 4;
+	// addi r5,r11,-31724
+	ctx.r5.s64 = ctx.r11.s64 + -31724;
+	// li r3,100
+	ctx.r3.s64 = 100;
+	// mr r26,r7
+	ctx.r26.u64 = ctx.r7.u64;
+	// mr r25,r8
+	ctx.r25.u64 = ctx.r8.u64;
+	// mr r24,r10
+	ctx.r24.u64 = ctx.r10.u64;
+	// bl 0x82f69f50
+	ctx.lr = 0x82F531C0;
+	sub_82F69F50(ctx, base);
+	// mr r31,r3
+	ctx.r31.u64 = ctx.r3.u64;
+	// cmplwi cr6,r3,0
+	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
+	// beq cr6,0x82f53250
+	if (cr6.eq) goto loc_82F53250;
+	// lis r10,-32256
+	ctx.r10.s64 = -2113929216;
+	// stw r30,4(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 4, ctx.r30.u32);
+	// lis r9,-32244
+	ctx.r9.s64 = -2113142784;
+	// stw r28,8(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 8, ctx.r28.u32);
+	// li r11,0
+	ctx.r11.s64 = 0;
+	// addi r8,r9,-31828
+	ctx.r8.s64 = ctx.r9.s64 + -31828;
+	// stw r11,92(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 92, ctx.r11.u32);
+	// mr r4,r3
+	ctx.r4.u64 = ctx.r3.u64;
+	// lfs f0,17968(r10)
+	ctx.fpscr.disableFlushMode();
+	temp.u32 = PPC_LOAD_U32(ctx.r10.u32 + 17968);
+	ctx.f0.f64 = double(temp.f32);
+	// stw r8,0(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 0, ctx.r8.u32);
+	// stfs f0,12(r3)
+	temp.f32 = float(ctx.f0.f64);
+	PPC_STORE_U32(ctx.r3.u32 + 12, temp.u32);
+	// stw r11,96(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 96, ctx.r11.u32);
+	// stfs f31,12(r3)
+	temp.f32 = float(ctx.f31.f64);
+	PPC_STORE_U32(ctx.r3.u32 + 12, temp.u32);
+	// mr r9,r24
+	ctx.r9.u64 = ctx.r24.u64;
+	// mr r8,r25
+	ctx.r8.u64 = ctx.r25.u64;
+	// mr r7,r26
+	ctx.r7.u64 = ctx.r26.u64;
+	// mr r6,r27
+	ctx.r6.u64 = ctx.r27.u64;
+	// mr r5,r29
+	ctx.r5.u64 = ctx.r29.u64;
+	// mr r3,r30
+	ctx.r3.u64 = ctx.r30.u64;
+	// bl 0x82f5bec8
+	ctx.lr = 0x82F5321C;
+	sub_82F5BEC8(ctx, base);
+	// mr r6,r3
+	ctx.r6.u64 = ctx.r3.u64;
+	// stw r3,92(r31)
+	PPC_STORE_U32(ctx.r31.u32 + 92, ctx.r3.u32);
+	// cmplwi cr6,r3,0
+	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
+	// bne cr6,0x82f53274
+	if (!cr6.eq) goto loc_82F53274;
+loc_82F5322C:
+	// lwz r11,0(r31)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
+	// mr r3,r31
+	ctx.r3.u64 = ctx.r31.u64;
+	// lwz r10,0(r11)
+	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 0);
+	// mtctr r10
+	ctr.u64 = ctx.r10.u64;
+	// bctrl 
+	ctx.lr = 0x82F53240;
+	PPC_CALL_INDIRECT_FUNC(ctr.u32);
+	// li r3,0
+	ctx.r3.s64 = 0;
+	// addi r1,r1,160
+	ctx.r1.s64 = ctx.r1.s64 + 160;
+	// lfd f31,-80(r1)
+	ctx.fpscr.disableFlushMode();
+	ctx.f31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -80);
+	// b 0x82a0fba8
+	__restgprlr_24(ctx, base);
+	return;
+loc_82F53250:
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// li r5,-3
+	ctx.r5.s64 = -3;
+	// addi r4,r11,-31736
+	ctx.r4.s64 = ctx.r11.s64 + -31736;
+	// li r3,0
+	ctx.r3.s64 = 0;
+	// bl 0x82f68e30
+	ctx.lr = 0x82F53264;
+	sub_82F68E30(ctx, base);
+	// li r3,0
+	ctx.r3.s64 = 0;
+	// addi r1,r1,160
+	ctx.r1.s64 = ctx.r1.s64 + 160;
+	// lfd f31,-80(r1)
+	ctx.fpscr.disableFlushMode();
+	ctx.f31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -80);
+	// b 0x82a0fba8
+	__restgprlr_24(ctx, base);
+	return;
+loc_82F53274:
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// mr r5,r29
+	ctx.r5.u64 = ctx.r29.u64;
+	// addi r4,r11,-31744
+	ctx.r4.s64 = ctx.r11.s64 + -31744;
+	// mr r3,r30
+	ctx.r3.u64 = ctx.r30.u64;
+	// bl 0x82f5e570
+	ctx.lr = 0x82F53288;
+	sub_82F5E570(ctx, base);
+	// stw r3,96(r31)
+	PPC_STORE_U32(ctx.r31.u32 + 96, ctx.r3.u32);
+	// cmplwi cr6,r3,0
+	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
+	// beq cr6,0x82f5322c
+	if (cr6.eq) goto loc_82F5322C;
+	// mr r3,r31
+	ctx.r3.u64 = ctx.r31.u64;
+	// addi r1,r1,160
+	ctx.r1.s64 = ctx.r1.s64 + 160;
+	// lfd f31,-80(r1)
+	ctx.fpscr.disableFlushMode();
+	ctx.f31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -80);
+	// b 0x82a0fba8
+	__restgprlr_24(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F532A4"))) PPC_WEAK_FUNC(sub_82F532A4);
+PPC_FUNC_IMPL(__imp__sub_82F532A4) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_82F532A8"))) PPC_WEAK_FUNC(sub_82F532A8);
+PPC_FUNC_IMPL(__imp__sub_82F532A8) {
+	PPC_FUNC_PROLOGUE();
+	PPCRegister ctr{};
+	PPCXERRegister xer{};
+	PPCCRRegister cr6{};
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// stw r12,-8(r1)
+	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
+	// std r31,-16(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
+	// stwu r1,-96(r1)
+	ea = -96 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// mr r31,r3
+	ctx.r31.u64 = ctx.r3.u64;
+	// bl 0x82f52e38
+	ctx.lr = 0x82F532C0;
+	sub_82F52E38(ctx, base);
+	// cmplwi cr6,r31,0
+	cr6.compare<uint32_t>(ctx.r31.u32, 0, xer);
+	// beq cr6,0x82f532e0
+	if (cr6.eq) goto loc_82F532E0;
+	// lwz r11,0(r31)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
+	// li r4,1
+	ctx.r4.s64 = 1;
+	// mr r3,r31
+	ctx.r3.u64 = ctx.r31.u64;
+	// lwz r10,4(r11)
+	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
+	// mtctr r10
+	ctr.u64 = ctx.r10.u64;
+	// bctrl 
+	ctx.lr = 0x82F532E0;
+	PPC_CALL_INDIRECT_FUNC(ctr.u32);
+loc_82F532E0:
+	// addi r1,r1,96
+	ctx.r1.s64 = ctx.r1.s64 + 96;
+	// lwz r12,-8(r1)
+	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
+	// mtlr r12
+	ctx.lr = ctx.r12.u64;
+	// ld r31,-16(r1)
+	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F532F4"))) PPC_WEAK_FUNC(sub_82F532F4);
+PPC_FUNC_IMPL(__imp__sub_82F532F4) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_82F532F8"))) PPC_WEAK_FUNC(sub_82F532F8);
+PPC_FUNC_IMPL(__imp__sub_82F532F8) {
+	PPC_FUNC_PROLOGUE();
+	PPCXERRegister xer{};
+	PPCCRRegister cr6{};
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// stw r12,-8(r1)
+	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
+	// std r30,-24(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -24, ctx.r30.u64);
+	// std r31,-16(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
+	// stwu r1,-112(r1)
+	ea = -112 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// mr r31,r3
+	ctx.r31.u64 = ctx.r3.u64;
+	// addi r10,r11,-31820
+	ctx.r10.s64 = ctx.r11.s64 + -31820;
+	// mr r30,r4
+	ctx.r30.u64 = ctx.r4.u64;
+	// stw r10,0(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 0, ctx.r10.u32);
+	// bl 0x82f4e120
+	ctx.lr = 0x82F53324;
+	sub_82F4E120(ctx, base);
+	// clrlwi r9,r30,31
+	ctx.r9.u64 = ctx.r30.u32 & 0x1;
+	// mr r3,r31
+	ctx.r3.u64 = ctx.r31.u64;
+	// cmplwi cr6,r9,0
+	cr6.compare<uint32_t>(ctx.r9.u32, 0, xer);
+	// beq cr6,0x82f53340
+	if (cr6.eq) goto loc_82F53340;
+	// li r4,36
+	ctx.r4.s64 = 36;
+	// bl 0x82f69f18
+	ctx.lr = 0x82F5333C;
+	sub_82F69F18(ctx, base);
+	// mr r3,r31
+	ctx.r3.u64 = ctx.r31.u64;
+loc_82F53340:
+	// addi r1,r1,112
+	ctx.r1.s64 = ctx.r1.s64 + 112;
+	// lwz r12,-8(r1)
+	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
+	// mtlr r12
+	ctx.lr = ctx.r12.u64;
+	// ld r30,-24(r1)
+	ctx.r30.u64 = PPC_LOAD_U64(ctx.r1.u32 + -24);
+	// ld r31,-16(r1)
+	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F53358"))) PPC_WEAK_FUNC(sub_82F53358);
+PPC_FUNC_IMPL(__imp__sub_82F53358) {
+	PPC_FUNC_PROLOGUE();
+	PPCXERRegister xer{};
+	PPCCRRegister cr6{};
+	PPCRegister temp{};
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// bl 0x82a0fb68
+	ctx.lr = 0x82F53360;
+	__savegprlr_28(ctx, base);
+	// stfd f31,-48(r1)
+	ctx.fpscr.disableFlushMode();
+	PPC_STORE_U64(ctx.r1.u32 + -48, ctx.f31.u64);
+	// stwu r1,-128(r1)
+	ea = -128 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// mr r30,r4
+	ctx.r30.u64 = ctx.r4.u64;
+	// li r4,0
+	ctx.r4.s64 = 0;
+	// mr r31,r3
+	ctx.r31.u64 = ctx.r3.u64;
+	// lwz r3,8(r30)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r30.u32 + 8);
+	// bl 0x82f4f358
+	ctx.lr = 0x82F5337C;
+	sub_82F4F358(ctx, base);
+	// li r4,0
+	ctx.r4.s64 = 0;
+	// lfs f31,12(r30)
+	ctx.fpscr.disableFlushMode();
+	temp.u32 = PPC_LOAD_U32(ctx.r30.u32 + 12);
+	ctx.f31.f64 = double(temp.f32);
+	// mr r29,r3
+	ctx.r29.u64 = ctx.r3.u64;
+	// lwz r3,8(r30)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r30.u32 + 8);
+	// bl 0x82f4f9a8
+	ctx.lr = 0x82F53390;
+	sub_82F4F9A8(ctx, base);
+	// li r4,0
+	ctx.r4.s64 = 0;
+	// mr r28,r3
+	ctx.r28.u64 = ctx.r3.u64;
+	// lwz r3,8(r30)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r30.u32 + 8);
+	// bl 0x82f4f990
+	ctx.lr = 0x82F533A0;
+	sub_82F4F990(ctx, base);
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// mr r7,r3
+	ctx.r7.u64 = ctx.r3.u64;
+	// lwz r6,4(r30)
+	ctx.r6.u64 = PPC_LOAD_U32(ctx.r30.u32 + 4);
+	// addi r4,r11,-31680
+	ctx.r4.s64 = ctx.r11.s64 + -31680;
+	// lwz r5,0(r30)
+	ctx.r5.u64 = PPC_LOAD_U32(ctx.r30.u32 + 0);
+	// mr r8,r28
+	ctx.r8.u64 = ctx.r28.u64;
+	// lwz r3,24(r31)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 24);
+	// mr r10,r29
+	ctx.r10.u64 = ctx.r29.u64;
+	// fmr f1,f31
+	ctx.fpscr.disableFlushMode();
+	ctx.f1.f64 = ctx.f31.f64;
+	// bl 0x82f53178
+	ctx.lr = 0x82F533C8;
+	sub_82F53178(ctx, base);
+	// stw r3,28(r31)
+	PPC_STORE_U32(ctx.r31.u32 + 28, ctx.r3.u32);
+	// cmplwi cr6,r3,0
+	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
+	// bne cr6,0x82f533fc
+	if (!cr6.eq) goto loc_82F533FC;
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// li r5,-3
+	ctx.r5.s64 = -3;
+	// addi r4,r11,-31696
+	ctx.r4.s64 = ctx.r11.s64 + -31696;
+	// bl 0x82f68e30
+	ctx.lr = 0x82F533E4;
+	sub_82F68E30(ctx, base);
+	// mr r3,r31
+	ctx.r3.u64 = ctx.r31.u64;
+	// bl 0x82f52e38
+	ctx.lr = 0x82F533EC;
+	sub_82F52E38(ctx, base);
+	// li r3,0
+	ctx.r3.s64 = 0;
+	// addi r1,r1,128
+	ctx.r1.s64 = ctx.r1.s64 + 128;
+	// lfd f31,-48(r1)
+	ctx.fpscr.disableFlushMode();
+	ctx.f31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -48);
+	// b 0x82a0fbb8
+	__restgprlr_28(ctx, base);
+	return;
+loc_82F533FC:
+	// mr r4,r31
+	ctx.r4.u64 = ctx.r31.u64;
+	// lwz r3,96(r3)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r3.u32 + 96);
+	// bl 0x82f4e2c8
+	ctx.lr = 0x82F53408;
+	sub_82F4E2C8(ctx, base);
+	// stw r3,32(r31)
+	PPC_STORE_U32(ctx.r31.u32 + 32, ctx.r3.u32);
+	// cmplwi cr6,r3,0
+	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
+	// bne cr6,0x82f5343c
+	if (!cr6.eq) goto loc_82F5343C;
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// li r5,-3
+	ctx.r5.s64 = -3;
+	// addi r4,r11,-31712
+	ctx.r4.s64 = ctx.r11.s64 + -31712;
+	// bl 0x82f68e30
+	ctx.lr = 0x82F53424;
+	sub_82F68E30(ctx, base);
+	// mr r3,r31
+	ctx.r3.u64 = ctx.r31.u64;
+	// bl 0x82f52e38
+	ctx.lr = 0x82F5342C;
+	sub_82F52E38(ctx, base);
+	// li r3,0
+	ctx.r3.s64 = 0;
+	// addi r1,r1,128
+	ctx.r1.s64 = ctx.r1.s64 + 128;
+	// lfd f31,-48(r1)
+	ctx.fpscr.disableFlushMode();
+	ctx.f31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -48);
+	// b 0x82a0fbb8
+	__restgprlr_28(ctx, base);
+	return;
+loc_82F5343C:
+	// li r3,1
+	ctx.r3.s64 = 1;
+	// addi r1,r1,128
+	ctx.r1.s64 = ctx.r1.s64 + 128;
+	// lfd f31,-48(r1)
+	ctx.fpscr.disableFlushMode();
+	ctx.f31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -48);
+	// b 0x82a0fbb8
+	__restgprlr_28(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F5344C"))) PPC_WEAK_FUNC(sub_82F5344C);
+PPC_FUNC_IMPL(__imp__sub_82F5344C) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_82F53450"))) PPC_WEAK_FUNC(sub_82F53450);
+PPC_FUNC_IMPL(__imp__sub_82F53450) {
+	PPC_FUNC_PROLOGUE();
+	PPCRegister ctr{};
+	PPCXERRegister xer{};
+	PPCCRRegister cr6{};
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// stw r12,-8(r1)
+	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
+	// std r31,-16(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
+	// stwu r1,-96(r1)
+	ea = -96 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// mr r31,r3
+	ctx.r31.u64 = ctx.r3.u64;
+	// bl 0x82f52fa0
+	ctx.lr = 0x82F53468;
+	sub_82F52FA0(ctx, base);
+	// cmplwi cr6,r31,0
+	cr6.compare<uint32_t>(ctx.r31.u32, 0, xer);
+	// beq cr6,0x82f53488
+	if (cr6.eq) goto loc_82F53488;
+	// lwz r11,0(r31)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
+	// li r4,1
+	ctx.r4.s64 = 1;
+	// mr r3,r31
+	ctx.r3.u64 = ctx.r31.u64;
+	// lwz r10,4(r11)
+	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
+	// mtctr r10
+	ctr.u64 = ctx.r10.u64;
+	// bctrl 
+	ctx.lr = 0x82F53488;
+	PPC_CALL_INDIRECT_FUNC(ctr.u32);
+loc_82F53488:
+	// addi r1,r1,96
+	ctx.r1.s64 = ctx.r1.s64 + 96;
+	// lwz r12,-8(r1)
+	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
+	// mtlr r12
+	ctx.lr = ctx.r12.u64;
+	// ld r31,-16(r1)
+	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F5349C"))) PPC_WEAK_FUNC(sub_82F5349C);
+PPC_FUNC_IMPL(__imp__sub_82F5349C) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_82F534A0"))) PPC_WEAK_FUNC(sub_82F534A0);
+PPC_FUNC_IMPL(__imp__sub_82F534A0) {
+	PPC_FUNC_PROLOGUE();
+	PPCXERRegister xer{};
+	PPCCRRegister cr6{};
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// stw r12,-8(r1)
+	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
+	// std r30,-24(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -24, ctx.r30.u64);
+	// std r31,-16(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
+	// stwu r1,-112(r1)
+	ea = -112 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// mr r31,r3
+	ctx.r31.u64 = ctx.r3.u64;
+	// addi r10,r11,-31820
+	ctx.r10.s64 = ctx.r11.s64 + -31820;
+	// mr r30,r4
+	ctx.r30.u64 = ctx.r4.u64;
+	// stw r10,0(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 0, ctx.r10.u32);
+	// bl 0x82f4e120
+	ctx.lr = 0x82F534CC;
+	sub_82F4E120(ctx, base);
+	// clrlwi r9,r30,31
+	ctx.r9.u64 = ctx.r30.u32 & 0x1;
+	// mr r3,r31
+	ctx.r3.u64 = ctx.r31.u64;
+	// cmplwi cr6,r9,0
+	cr6.compare<uint32_t>(ctx.r9.u32, 0, xer);
+	// beq cr6,0x82f534e8
+	if (cr6.eq) goto loc_82F534E8;
+	// li r4,40
+	ctx.r4.s64 = 40;
+	// bl 0x82f69f18
+	ctx.lr = 0x82F534E4;
+	sub_82F69F18(ctx, base);
+	// mr r3,r31
+	ctx.r3.u64 = ctx.r31.u64;
+loc_82F534E8:
+	// addi r1,r1,112
+	ctx.r1.s64 = ctx.r1.s64 + 112;
+	// lwz r12,-8(r1)
+	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
+	// mtlr r12
+	ctx.lr = ctx.r12.u64;
+	// ld r30,-24(r1)
+	ctx.r30.u64 = PPC_LOAD_U64(ctx.r1.u32 + -24);
+	// ld r31,-16(r1)
+	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F53500"))) PPC_WEAK_FUNC(sub_82F53500);
+PPC_FUNC_IMPL(__imp__sub_82F53500) {
+	PPC_FUNC_PROLOGUE();
+	PPCRegister ctr{};
+	PPCXERRegister xer{};
+	PPCCRRegister cr6{};
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// bl 0x82a0fb68
+	ctx.lr = 0x82F53508;
+	__savegprlr_28(ctx, base);
+	// stwu r1,-128(r1)
+	ea = -128 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// mr r28,r4
+	ctx.r28.u64 = ctx.r4.u64;
+	// addi r4,r11,-31588
+	ctx.r4.s64 = ctx.r11.s64 + -31588;
+	// mr r31,r3
+	ctx.r31.u64 = ctx.r3.u64;
+	// lwz r3,24(r3)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r3.u32 + 24);
+	// bl 0x82f530f8
+	ctx.lr = 0x82F53524;
+	sub_82F530F8(ctx, base);
+	// mr r4,r3
+	ctx.r4.u64 = ctx.r3.u64;
+	// cmplwi cr6,r3,0
+	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
+	// stw r3,28(r31)
+	PPC_STORE_U32(ctx.r31.u32 + 28, ctx.r3.u32);
+	// bne cr6,0x82f5355c
+	if (!cr6.eq) goto loc_82F5355C;
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// li r5,-3
+	ctx.r5.s64 = -3;
+	// addi r4,r11,-31600
+	ctx.r4.s64 = ctx.r11.s64 + -31600;
+	// li r3,0
+	ctx.r3.s64 = 0;
+	// bl 0x82f68e30
+	ctx.lr = 0x82F53548;
+	sub_82F68E30(ctx, base);
+	// mr r3,r31
+	ctx.r3.u64 = ctx.r31.u64;
+	// bl 0x82f52fa0
+	ctx.lr = 0x82F53550;
+	sub_82F52FA0(ctx, base);
+	// li r3,0
+	ctx.r3.s64 = 0;
+	// addi r1,r1,128
+	ctx.r1.s64 = ctx.r1.s64 + 128;
+	// b 0x82a0fbb8
+	__restgprlr_28(ctx, base);
+	return;
+loc_82F5355C:
+	// mr r3,r31
+	ctx.r3.u64 = ctx.r31.u64;
+	// bl 0x82f4ad80
+	ctx.lr = 0x82F53564;
+	sub_82F4AD80(ctx, base);
+	// lwz r10,36(r31)
+	ctx.r10.u64 = PPC_LOAD_U32(ctx.r31.u32 + 36);
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// lwz r3,24(r31)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 24);
+	// li r6,8
+	ctx.r6.s64 = 8;
+	// addi r5,r11,-31620
+	ctx.r5.s64 = ctx.r11.s64 + -31620;
+	// rlwinm r4,r10,3,0,28
+	ctx.r4.u64 = __builtin_rotateleft64(ctx.r10.u32 | (ctx.r10.u64 << 32), 3) & 0xFFFFFFF8;
+	// bl 0x82f69a70
+	ctx.lr = 0x82F53580;
+	sub_82F69A70(ctx, base);
+	// cmplwi cr6,r3,0
+	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
+	// stw r3,32(r31)
+	PPC_STORE_U32(ctx.r31.u32 + 32, ctx.r3.u32);
+	// bne cr6,0x82f535bc
+	if (!cr6.eq) goto loc_82F535BC;
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// li r5,-3
+	ctx.r5.s64 = -3;
+	// addi r4,r11,-31632
+	ctx.r4.s64 = ctx.r11.s64 + -31632;
+	// li r3,0
+	ctx.r3.s64 = 0;
+	// bl 0x82f68e30
+	ctx.lr = 0x82F535A0;
+	sub_82F68E30(ctx, base);
+	// li r10,0
+	ctx.r10.s64 = 0;
+	// mr r3,r31
+	ctx.r3.u64 = ctx.r31.u64;
+	// stw r10,36(r31)
+	PPC_STORE_U32(ctx.r31.u32 + 36, ctx.r10.u32);
+	// bl 0x82f52fa0
+	ctx.lr = 0x82F535B0;
+	sub_82F52FA0(ctx, base);
+	// li r3,0
+	ctx.r3.s64 = 0;
+	// addi r1,r1,128
+	ctx.r1.s64 = ctx.r1.s64 + 128;
+	// b 0x82a0fbb8
+	__restgprlr_28(ctx, base);
+	return;
+loc_82F535BC:
+	// lwz r11,36(r31)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 36);
+	// li r30,0
+	ctx.r30.s64 = 0;
+	// mr r10,r30
+	ctx.r10.u64 = ctx.r30.u64;
+	// cmplwi cr6,r11,0
+	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
+	// ble cr6,0x82f535fc
+	if (!cr6.gt) goto loc_82F535FC;
+	// mr r11,r30
+	ctx.r11.u64 = ctx.r30.u64;
+loc_82F535D4:
+	// lwz r9,32(r31)
+	ctx.r9.u64 = PPC_LOAD_U32(ctx.r31.u32 + 32);
+	// addi r10,r10,1
+	ctx.r10.s64 = ctx.r10.s64 + 1;
+	// stwx r30,r9,r11
+	PPC_STORE_U32(ctx.r9.u32 + ctx.r11.u32, ctx.r30.u32);
+	// lwz r9,32(r31)
+	ctx.r9.u64 = PPC_LOAD_U32(ctx.r31.u32 + 32);
+	// add r8,r9,r11
+	ctx.r8.u64 = ctx.r9.u64 + ctx.r11.u64;
+	// stw r30,4(r8)
+	PPC_STORE_U32(ctx.r8.u32 + 4, ctx.r30.u32);
+	// addi r11,r11,8
+	ctx.r11.s64 = ctx.r11.s64 + 8;
+	// lwz r7,36(r31)
+	ctx.r7.u64 = PPC_LOAD_U32(ctx.r31.u32 + 36);
+	// cmplw cr6,r10,r7
+	cr6.compare<uint32_t>(ctx.r10.u32, ctx.r7.u32, xer);
+	// blt cr6,0x82f535d4
+	if (cr6.lt) goto loc_82F535D4;
+loc_82F535FC:
+	// lwz r11,36(r31)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 36);
+	// mr r29,r30
+	ctx.r29.u64 = ctx.r30.u64;
+	// cmplwi cr6,r11,0
+	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
+	// ble cr6,0x82f5367c
+	if (!cr6.gt) goto loc_82F5367C;
+loc_82F5360C:
+	// lwz r11,0(r31)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
+	// mr r5,r29
+	ctx.r5.u64 = ctx.r29.u64;
+	// mr r4,r28
+	ctx.r4.u64 = ctx.r28.u64;
+	// mr r3,r31
+	ctx.r3.u64 = ctx.r31.u64;
+	// lwz r10,12(r11)
+	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 12);
+	// mtctr r10
+	ctr.u64 = ctx.r10.u64;
+	// bctrl 
+	ctx.lr = 0x82F53628;
+	PPC_CALL_INDIRECT_FUNC(ctr.u32);
+	// lwz r11,32(r31)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 32);
+	// add r9,r11,r30
+	ctx.r9.u64 = ctx.r11.u64 + ctx.r30.u64;
+	// stw r3,4(r9)
+	PPC_STORE_U32(ctx.r9.u32 + 4, ctx.r3.u32);
+	// lwz r11,32(r31)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 32);
+	// add r8,r11,r30
+	ctx.r8.u64 = ctx.r11.u64 + ctx.r30.u64;
+	// lwz r3,4(r8)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r8.u32 + 4);
+	// cmplwi cr6,r3,0
+	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
+	// beq cr6,0x82f53688
+	if (cr6.eq) goto loc_82F53688;
+	// lwz r4,28(r31)
+	ctx.r4.u64 = PPC_LOAD_U32(ctx.r31.u32 + 28);
+	// bl 0x82f4e2c8
+	ctx.lr = 0x82F53650;
+	sub_82F4E2C8(ctx, base);
+	// lwz r11,32(r31)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 32);
+	// stwx r3,r11,r30
+	PPC_STORE_U32(ctx.r11.u32 + ctx.r30.u32, ctx.r3.u32);
+	// lwz r10,32(r31)
+	ctx.r10.u64 = PPC_LOAD_U32(ctx.r31.u32 + 32);
+	// lwzx r9,r10,r30
+	ctx.r9.u64 = PPC_LOAD_U32(ctx.r10.u32 + ctx.r30.u32);
+	// cmplwi cr6,r9,0
+	cr6.compare<uint32_t>(ctx.r9.u32, 0, xer);
+	// beq cr6,0x82f536b0
+	if (cr6.eq) goto loc_82F536B0;
+	// lwz r11,36(r31)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 36);
+	// addi r29,r29,1
+	ctx.r29.s64 = ctx.r29.s64 + 1;
+	// addi r30,r30,8
+	ctx.r30.s64 = ctx.r30.s64 + 8;
+	// cmplw cr6,r29,r11
+	cr6.compare<uint32_t>(ctx.r29.u32, ctx.r11.u32, xer);
+	// blt cr6,0x82f5360c
+	if (cr6.lt) goto loc_82F5360C;
+loc_82F5367C:
+	// li r3,1
+	ctx.r3.s64 = 1;
+	// addi r1,r1,128
+	ctx.r1.s64 = ctx.r1.s64 + 128;
+	// b 0x82a0fbb8
+	__restgprlr_28(ctx, base);
+	return;
+loc_82F53688:
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// li r5,-3
+	ctx.r5.s64 = -3;
+	// addi r4,r11,-31644
+	ctx.r4.s64 = ctx.r11.s64 + -31644;
+	// li r3,0
+	ctx.r3.s64 = 0;
+	// bl 0x82f68e30
+	ctx.lr = 0x82F5369C;
+	sub_82F68E30(ctx, base);
+	// mr r3,r31
+	ctx.r3.u64 = ctx.r31.u64;
+	// bl 0x82f52fa0
+	ctx.lr = 0x82F536A4;
+	sub_82F52FA0(ctx, base);
+	// li r3,0
+	ctx.r3.s64 = 0;
+	// addi r1,r1,128
+	ctx.r1.s64 = ctx.r1.s64 + 128;
+	// b 0x82a0fbb8
+	__restgprlr_28(ctx, base);
+	return;
+loc_82F536B0:
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// li r5,-3
+	ctx.r5.s64 = -3;
+	// addi r4,r11,-31656
+	ctx.r4.s64 = ctx.r11.s64 + -31656;
+	// li r3,0
+	ctx.r3.s64 = 0;
+	// bl 0x82f68e30
+	ctx.lr = 0x82F536C4;
+	sub_82F68E30(ctx, base);
+	// mr r3,r31
+	ctx.r3.u64 = ctx.r31.u64;
+	// bl 0x82f52fa0
+	ctx.lr = 0x82F536CC;
+	sub_82F52FA0(ctx, base);
+	// li r3,0
+	ctx.r3.s64 = 0;
+	// addi r1,r1,128
+	ctx.r1.s64 = ctx.r1.s64 + 128;
+	// b 0x82a0fbb8
+	__restgprlr_28(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F536D8"))) PPC_WEAK_FUNC(sub_82F536D8);
+PPC_FUNC_IMPL(__imp__sub_82F536D8) {
+	PPC_FUNC_PROLOGUE();
+	PPCRegister ctr{};
+	PPCXERRegister xer{};
+	PPCCRRegister cr6{};
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// bl 0x82a0fb68
+	ctx.lr = 0x82F536E0;
+	__savegprlr_28(ctx, base);
+	// stwu r1,-128(r1)
+	ea = -128 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// lis r11,-32245
+	ctx.r11.s64 = -2113208320;
+	// mr r29,r4
+	ctx.r29.u64 = ctx.r4.u64;
+	// mr r30,r3
+	ctx.r30.u64 = ctx.r3.u64;
+	// mr r28,r5
+	ctx.r28.u64 = ctx.r5.u64;
+	// mr r4,r3
+	ctx.r4.u64 = ctx.r3.u64;
+	// li r6,8
+	ctx.r6.s64 = 8;
+	// addi r5,r11,26832
+	ctx.r5.s64 = ctx.r11.s64 + 26832;
+	// li r3,36
+	ctx.r3.s64 = 36;
+	// bl 0x82f69f50
+	ctx.lr = 0x82F53708;
+	sub_82F69F50(ctx, base);
+	// mr r31,r3
+	ctx.r31.u64 = ctx.r3.u64;
+	// cmplwi cr6,r3,0
+	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
+	// beq cr6,0x82f53778
+	if (cr6.eq) goto loc_82F53778;
+	// lis r10,-32244
+	ctx.r10.s64 = -2113142784;
+	// stw r29,4(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 4, ctx.r29.u32);
+	// li r11,0
+	ctx.r11.s64 = 0;
+	// stw r30,24(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 24, ctx.r30.u32);
+	// addi r9,r10,-31808
+	ctx.r9.s64 = ctx.r10.s64 + -31808;
+	// stw r11,8(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 8, ctx.r11.u32);
+	// mr r4,r28
+	ctx.r4.u64 = ctx.r28.u64;
+	// stw r9,0(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 0, ctx.r9.u32);
+	// stw r11,12(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 12, ctx.r11.u32);
+	// stw r11,16(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 16, ctx.r11.u32);
+	// stw r11,20(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 20, ctx.r11.u32);
+	// stw r11,28(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 28, ctx.r11.u32);
+	// stw r11,32(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 32, ctx.r11.u32);
+	// bl 0x82f53358
+	ctx.lr = 0x82F5374C;
+	sub_82F53358(ctx, base);
+	// cmpwi cr6,r3,0
+	cr6.compare<int32_t>(ctx.r3.s32, 0, xer);
+	// bne cr6,0x82f53798
+	if (!cr6.eq) goto loc_82F53798;
+	// lwz r11,0(r31)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
+	// li r4,1
+	ctx.r4.s64 = 1;
+	// mr r3,r31
+	ctx.r3.u64 = ctx.r31.u64;
+	// lwz r10,4(r11)
+	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
+	// mtctr r10
+	ctr.u64 = ctx.r10.u64;
+	// bctrl 
+	ctx.lr = 0x82F5376C;
+	PPC_CALL_INDIRECT_FUNC(ctr.u32);
+	// li r3,0
+	ctx.r3.s64 = 0;
+	// addi r1,r1,128
+	ctx.r1.s64 = ctx.r1.s64 + 128;
+	// b 0x82a0fbb8
+	__restgprlr_28(ctx, base);
+	return;
+loc_82F53778:
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// li r5,-3
+	ctx.r5.s64 = -3;
+	// addi r4,r11,-31576
+	ctx.r4.s64 = ctx.r11.s64 + -31576;
+	// li r3,0
+	ctx.r3.s64 = 0;
+	// bl 0x82f68e30
+	ctx.lr = 0x82F5378C;
+	sub_82F68E30(ctx, base);
+	// li r3,0
+	ctx.r3.s64 = 0;
+	// addi r1,r1,128
+	ctx.r1.s64 = ctx.r1.s64 + 128;
+	// b 0x82a0fbb8
+	__restgprlr_28(ctx, base);
+	return;
+loc_82F53798:
+	// mr r3,r31
+	ctx.r3.u64 = ctx.r31.u64;
+	// addi r1,r1,128
+	ctx.r1.s64 = ctx.r1.s64 + 128;
+	// b 0x82a0fbb8
+	__restgprlr_28(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F537A4"))) PPC_WEAK_FUNC(sub_82F537A4);
+PPC_FUNC_IMPL(__imp__sub_82F537A4) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_82F537A8"))) PPC_WEAK_FUNC(sub_82F537A8);
+PPC_FUNC_IMPL(__imp__sub_82F537A8) {
+	PPC_FUNC_PROLOGUE();
+	PPCRegister temp{};
+	// li r11,176
+	ctx.r11.s64 = 176;
+	// vspltw128 v63,v1,3
+	simde_mm_store_si128((simde__m128i*)ctx.v63.u32, simde_mm_shuffle_epi32(simde_mm_load_si128((simde__m128i*)ctx.v1.u32), 0x0));
+	// addi r10,r1,32
+	ctx.r10.s64 = ctx.r1.s64 + 32;
+	// stvx128 v1,r0,r10
+	simde_mm_store_si128((simde__m128i*)(base + ((ctx.r10.u32) & ~0xF)), simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)ctx.v1.u8), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// vspltw v4,v1,2
+	simde_mm_store_si128((simde__m128i*)ctx.v4.u32, simde_mm_shuffle_epi32(simde_mm_load_si128((simde__m128i*)ctx.v1.u32), 0x55));
+	// li r9,192
+	ctx.r9.s64 = 192;
+	// vspltw v31,v1,1
+	simde_mm_store_si128((simde__m128i*)ctx.v31.u32, simde_mm_shuffle_epi32(simde_mm_load_si128((simde__m128i*)ctx.v1.u32), 0xAA));
+	// li r8,208
+	ctx.r8.s64 = 208;
+	// vspltw v5,v1,0
+	simde_mm_store_si128((simde__m128i*)ctx.v5.u32, simde_mm_shuffle_epi32(simde_mm_load_si128((simde__m128i*)ctx.v1.u32), 0xFF));
+	// li r7,224
+	ctx.r7.s64 = 224;
+	// lvx128 v62,r4,r11
+	simde_mm_store_si128((simde__m128i*)ctx.v62.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r4.u32 + ctx.r11.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// addi r6,r1,-16
+	ctx.r6.s64 = ctx.r1.s64 + -16;
+	// vmulfp128 v1,v63,v62
+	ctx.fpscr.enableFlushMode();
+	simde_mm_store_ps(ctx.v1.f32, simde_mm_mul_ps(simde_mm_load_ps(ctx.v63.f32), simde_mm_load_ps(ctx.v62.f32)));
+	// lfs f0,120(r4)
+	ctx.fpscr.disableFlushModeUnconditional();
+	temp.u32 = PPC_LOAD_U32(ctx.r4.u32 + 120);
+	ctx.f0.f64 = double(temp.f32);
+	// lvx128 v2,r4,r9
+	simde_mm_store_si128((simde__m128i*)ctx.v2.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r4.u32 + ctx.r9.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// li r5,240
+	ctx.r5.s64 = 240;
+	// lvx128 v3,r4,r8
+	simde_mm_store_si128((simde__m128i*)ctx.v3.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r4.u32 + ctx.r8.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// addi r8,r1,-16
+	ctx.r8.s64 = ctx.r1.s64 + -16;
+	// lvx128 v6,r4,r7
+	simde_mm_store_si128((simde__m128i*)ctx.v6.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r4.u32 + ctx.r7.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// li r11,256
+	ctx.r11.s64 = 256;
+	// lfs f13,124(r4)
+	temp.u32 = PPC_LOAD_U32(ctx.r4.u32 + 124);
+	ctx.f13.f64 = double(temp.f32);
+	// li r10,272
+	ctx.r10.s64 = 272;
+	// lfs f12,52(r4)
+	temp.u32 = PPC_LOAD_U32(ctx.r4.u32 + 52);
+	ctx.f12.f64 = double(temp.f32);
+	// li r9,288
+	ctx.r9.s64 = 288;
+	// lfs f11,56(r4)
+	temp.u32 = PPC_LOAD_U32(ctx.r4.u32 + 56);
+	ctx.f11.f64 = double(temp.f32);
+	// li r7,160
+	ctx.r7.s64 = 160;
+	// stfs f12,-8(r1)
+	temp.f32 = float(ctx.f12.f64);
+	PPC_STORE_U32(ctx.r1.u32 + -8, temp.u32);
+	// stfs f11,-4(r1)
+	temp.f32 = float(ctx.f11.f64);
+	PPC_STORE_U32(ctx.r1.u32 + -4, temp.u32);
+	// stfs f0,-16(r1)
+	temp.f32 = float(ctx.f0.f64);
+	PPC_STORE_U32(ctx.r1.u32 + -16, temp.u32);
+	// stfs f13,-12(r1)
+	temp.f32 = float(ctx.f13.f64);
+	PPC_STORE_U32(ctx.r1.u32 + -12, temp.u32);
+	// lvx128 v63,r0,r6
+	simde_mm_store_si128((simde__m128i*)ctx.v63.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r6.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// vspltw128 v7,v63,0
+	simde_mm_store_si128((simde__m128i*)ctx.v7.u32, simde_mm_shuffle_epi32(simde_mm_load_si128((simde__m128i*)ctx.v63.u32), 0xFF));
+	// vmaddfp v4,v4,v2,v1
+	ctx.fpscr.enableFlushModeUnconditional();
+	simde_mm_store_ps(ctx.v4.f32, simde_mm_add_ps(simde_mm_mul_ps(simde_mm_load_ps(ctx.v4.f32), simde_mm_load_ps(ctx.v2.f32)), simde_mm_load_ps(ctx.v1.f32)));
+	// lvx128 v8,r4,r5
+	simde_mm_store_si128((simde__m128i*)ctx.v8.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r4.u32 + ctx.r5.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// vspltw128 v9,v63,1
+	simde_mm_store_si128((simde__m128i*)ctx.v9.u32, simde_mm_shuffle_epi32(simde_mm_load_si128((simde__m128i*)ctx.v63.u32), 0xAA));
+	// lvx128 v10,r4,r11
+	simde_mm_store_si128((simde__m128i*)ctx.v10.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r4.u32 + ctx.r11.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// vspltw128 v11,v63,2
+	simde_mm_store_si128((simde__m128i*)ctx.v11.u32, simde_mm_shuffle_epi32(simde_mm_load_si128((simde__m128i*)ctx.v63.u32), 0x55));
+	// lvx128 v12,r4,r10
+	simde_mm_store_si128((simde__m128i*)ctx.v12.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r4.u32 + ctx.r10.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// lvx128 v0,r4,r9
+	simde_mm_store_si128((simde__m128i*)ctx.v0.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r4.u32 + ctx.r9.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// vspltw128 v13,v63,3
+	simde_mm_store_si128((simde__m128i*)ctx.v13.u32, simde_mm_shuffle_epi32(simde_mm_load_si128((simde__m128i*)ctx.v63.u32), 0x0));
+	// vor128 v63,v0,v0
+	simde_mm_store_si128((simde__m128i*)ctx.v63.u8, simde_mm_load_si128((simde__m128i*)ctx.v0.u8));
+	// lvx128 v61,r4,r7
+	simde_mm_store_si128((simde__m128i*)ctx.v61.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r4.u32 + ctx.r7.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// lfs f10,40(r1)
+	ctx.fpscr.disableFlushModeUnconditional();
+	temp.u32 = PPC_LOAD_U32(ctx.r1.u32 + 40);
+	ctx.f10.f64 = double(temp.f32);
+	// lfs f9,44(r1)
+	temp.u32 = PPC_LOAD_U32(ctx.r1.u32 + 44);
+	ctx.f9.f64 = double(temp.f32);
+	// stfs f9,120(r4)
+	temp.f32 = float(ctx.f9.f64);
+	PPC_STORE_U32(ctx.r4.u32 + 120, temp.u32);
+	// stfs f10,124(r4)
+	temp.f32 = float(ctx.f10.f64);
+	PPC_STORE_U32(ctx.r4.u32 + 124, temp.u32);
+	// vmaddfp v4,v31,v3,v4
+	ctx.fpscr.enableFlushModeUnconditional();
+	simde_mm_store_ps(ctx.v4.f32, simde_mm_add_ps(simde_mm_mul_ps(simde_mm_load_ps(ctx.v31.f32), simde_mm_load_ps(ctx.v3.f32)), simde_mm_load_ps(ctx.v4.f32)));
+	// vmaddfp v6,v5,v6,v4
+	simde_mm_store_ps(ctx.v6.f32, simde_mm_add_ps(simde_mm_mul_ps(simde_mm_load_ps(ctx.v5.f32), simde_mm_load_ps(ctx.v6.f32)), simde_mm_load_ps(ctx.v4.f32)));
+	// vmaddfp v8,v7,v8,v6
+	simde_mm_store_ps(ctx.v8.f32, simde_mm_add_ps(simde_mm_mul_ps(simde_mm_load_ps(ctx.v7.f32), simde_mm_load_ps(ctx.v8.f32)), simde_mm_load_ps(ctx.v6.f32)));
+	// vmaddfp v10,v9,v10,v8
+	simde_mm_store_ps(ctx.v10.f32, simde_mm_add_ps(simde_mm_mul_ps(simde_mm_load_ps(ctx.v9.f32), simde_mm_load_ps(ctx.v10.f32)), simde_mm_load_ps(ctx.v8.f32)));
+	// vmaddfp v12,v11,v12,v10
+	simde_mm_store_ps(ctx.v12.f32, simde_mm_add_ps(simde_mm_mul_ps(simde_mm_load_ps(ctx.v11.f32), simde_mm_load_ps(ctx.v12.f32)), simde_mm_load_ps(ctx.v10.f32)));
+	// vmaddcfp128 v63,v13,v63,v12
+	simde_mm_store_ps(ctx.v63.f32, simde_mm_add_ps(simde_mm_mul_ps(simde_mm_load_ps(ctx.v13.f32), simde_mm_load_ps(ctx.v63.f32)), simde_mm_load_ps(ctx.v12.f32)));
+	// stvx128 v63,r0,r8
+	simde_mm_store_si128((simde__m128i*)(base + ((ctx.r8.u32) & ~0xF)), simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)ctx.v63.u8), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// vmulfp128 v60,v63,v61
+	simde_mm_store_ps(ctx.v60.f32, simde_mm_mul_ps(simde_mm_load_ps(ctx.v63.f32), simde_mm_load_ps(ctx.v61.f32)));
+	// lfs f7,-4(r1)
+	ctx.fpscr.disableFlushModeUnconditional();
+	temp.u32 = PPC_LOAD_U32(ctx.r1.u32 + -4);
+	ctx.f7.f64 = double(temp.f32);
+	// lfs f8,-8(r1)
+	temp.u32 = PPC_LOAD_U32(ctx.r1.u32 + -8);
+	ctx.f8.f64 = double(temp.f32);
+	// stfs f8,56(r4)
+	temp.f32 = float(ctx.f8.f64);
+	PPC_STORE_U32(ctx.r4.u32 + 56, temp.u32);
+	// stfs f7,52(r4)
+	temp.f32 = float(ctx.f7.f64);
+	PPC_STORE_U32(ctx.r4.u32 + 52, temp.u32);
+	// stvx128 v60,r0,r3
+	simde_mm_store_si128((simde__m128i*)(base + ((ctx.r3.u32) & ~0xF)), simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)ctx.v60.u8), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F53898"))) PPC_WEAK_FUNC(sub_82F53898);
+PPC_FUNC_IMPL(__imp__sub_82F53898) {
+	PPC_FUNC_PROLOGUE();
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// stw r12,-8(r1)
+	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
+	// std r30,-24(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -24, ctx.r30.u64);
+	// std r31,-16(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
+	// li r12,-64
+	ctx.r12.s64 = -64;
+	// stvx128 v126,r1,r12
+	simde_mm_store_si128((simde__m128i*)(base + ((ctx.r1.u32 + ctx.r12.u32) & ~0xF)), simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)ctx.v126.u8), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// li r12,-48
+	ctx.r12.s64 = -48;
+	// stvx128 v127,r1,r12
+	simde_mm_store_si128((simde__m128i*)(base + ((ctx.r1.u32 + ctx.r12.u32) & ~0xF)), simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)ctx.v127.u8), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// stwu r1,-160(r1)
+	ea = -160 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// mr r31,r4
+	ctx.r31.u64 = ctx.r4.u64;
+	// lwz r11,16(r4)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r4.u32 + 16);
+	// vor128 v127,v1,v1
+	simde_mm_store_si128((simde__m128i*)ctx.v127.u8, simde_mm_load_si128((simde__m128i*)ctx.v1.u8));
+	// mr r30,r3
+	ctx.r30.u64 = ctx.r3.u64;
+	// addi r4,r4,48
+	ctx.r4.s64 = ctx.r4.s64 + 48;
+	// addi r3,r1,80
+	ctx.r3.s64 = ctx.r1.s64 + 80;
+	// lwz r10,12(r31)
+	ctx.r10.u64 = PPC_LOAD_U32(ctx.r31.u32 + 12);
+	// lwz r9,20(r31)
+	ctx.r9.u64 = PPC_LOAD_U32(ctx.r31.u32 + 20);
+	// subf r8,r10,r11
+	ctx.r8.s64 = ctx.r11.s64 - ctx.r10.s64;
+	// lwz r7,4(r31)
+	ctx.r7.u64 = PPC_LOAD_U32(ctx.r31.u32 + 4);
+	// and r6,r8,r9
+	ctx.r6.u64 = ctx.r8.u64 & ctx.r9.u64;
+	// rlwinm r5,r6,2,0,29
+	ctx.r5.u64 = __builtin_rotateleft64(ctx.r6.u32 | (ctx.r6.u64 << 32), 2) & 0xFFFFFFFC;
+	// lvx128 v126,r5,r7
+	simde_mm_store_si128((simde__m128i*)ctx.v126.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r5.u32 + ctx.r7.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// vor128 v1,v126,v126
+	simde_mm_store_si128((simde__m128i*)ctx.v1.u8, simde_mm_load_si128((simde__m128i*)ctx.v126.u8));
+	// bl 0x82f537a8
+	ctx.lr = 0x82F538F8;
+	sub_82F537A8(ctx, base);
+	// mr r4,r3
+	ctx.r4.u64 = ctx.r3.u64;
+	// li r11,32
+	ctx.r11.s64 = 32;
+	// lwz r10,16(r31)
+	ctx.r10.u64 = PPC_LOAD_U32(ctx.r31.u32 + 16);
+	// lwz r9,4(r31)
+	ctx.r9.u64 = PPC_LOAD_U32(ctx.r31.u32 + 4);
+	// stvx128 v126,r0,r30
+	simde_mm_store_si128((simde__m128i*)(base + ((ctx.r30.u32) & ~0xF)), simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)ctx.v126.u8), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// rlwinm r8,r10,2,0,29
+	ctx.r8.u64 = __builtin_rotateleft64(ctx.r10.u32 | (ctx.r10.u64 << 32), 2) & 0xFFFFFFFC;
+	// mr r3,r30
+	ctx.r3.u64 = ctx.r30.u64;
+	// lvx128 v0,r0,r4
+	simde_mm_store_si128((simde__m128i*)ctx.v0.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r4.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// lvx128 v13,r31,r11
+	simde_mm_store_si128((simde__m128i*)ctx.v13.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r31.u32 + ctx.r11.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// vmaddcfp128 v0,v13,v0,v127
+	ctx.fpscr.enableFlushMode();
+	simde_mm_store_ps(ctx.v0.f32, simde_mm_add_ps(simde_mm_mul_ps(simde_mm_load_ps(ctx.v13.f32), simde_mm_load_ps(ctx.v0.f32)), simde_mm_load_ps(ctx.v127.f32)));
+	// stvx128 v0,r8,r9
+	simde_mm_store_si128((simde__m128i*)(base + ((ctx.r8.u32 + ctx.r9.u32) & ~0xF)), simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)ctx.v0.u8), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// lwz r7,20(r31)
+	ctx.r7.u64 = PPC_LOAD_U32(ctx.r31.u32 + 20);
+	// lwz r11,16(r31)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 16);
+	// addi r6,r11,4
+	ctx.r6.s64 = ctx.r11.s64 + 4;
+	// and r5,r6,r7
+	ctx.r5.u64 = ctx.r6.u64 & ctx.r7.u64;
+	// stw r5,16(r31)
+	PPC_STORE_U32(ctx.r31.u32 + 16, ctx.r5.u32);
+	// addi r1,r1,160
+	ctx.r1.s64 = ctx.r1.s64 + 160;
+	// lwz r12,-8(r1)
+	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
+	// mtlr r12
+	ctx.lr = ctx.r12.u64;
+	// li r0,-64
+	ctx.r0.s64 = -64;
+	// lvx128 v126,r1,r0
+	simde_mm_store_si128((simde__m128i*)ctx.v126.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r1.u32 + ctx.r0.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// li r0,-48
+	ctx.r0.s64 = -48;
+	// lvx128 v127,r1,r0
+	simde_mm_store_si128((simde__m128i*)ctx.v127.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r1.u32 + ctx.r0.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// ld r30,-24(r1)
+	ctx.r30.u64 = PPC_LOAD_U64(ctx.r1.u32 + -24);
+	// ld r31,-16(r1)
+	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F53960"))) PPC_WEAK_FUNC(sub_82F53960);
+PPC_FUNC_IMPL(__imp__sub_82F53960) {
+	PPC_FUNC_PROLOGUE();
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// bl 0x82a0fb44
+	ctx.lr = 0x82F53968;
+	__savegprlr_19(ctx, base);
+	// addi r12,r1,-112
+	ctx.r12.s64 = ctx.r1.s64 + -112;
+	// bl 0x82f30e34
+	ctx.lr = 0x82F53970;
+	__savevmx_110(ctx, base);
+	// stwu r1,-512(r1)
+	ea = -512 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// lis r10,-32244
+	ctx.r10.s64 = -2113142784;
+	// lwz r9,3712(r4)
+	ctx.r9.u64 = PPC_LOAD_U32(ctx.r4.u32 + 3712);
+	// mr r28,r7
+	ctx.r28.u64 = ctx.r7.u64;
+	// mr r31,r4
+	ctx.r31.u64 = ctx.r4.u64;
+	// addi r7,r10,-31392
+	ctx.r7.s64 = ctx.r10.s64 + -31392;
+	// li r11,32
+	ctx.r11.s64 = 32;
+	// mr r27,r8
+	ctx.r27.u64 = ctx.r8.u64;
+	// lwz r8,3708(r4)
+	ctx.r8.u64 = PPC_LOAD_U32(ctx.r4.u32 + 3708);
+	// mr r30,r5
+	ctx.r30.u64 = ctx.r5.u64;
+	// mr r29,r6
+	ctx.r29.u64 = ctx.r6.u64;
+	// lwz r6,3716(r4)
+	ctx.r6.u64 = PPC_LOAD_U32(ctx.r4.u32 + 3716);
+	// lvx128 v62,r0,r7
+	simde_mm_store_si128((simde__m128i*)ctx.v62.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r7.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// subf r5,r8,r9
+	ctx.r5.s64 = ctx.r9.s64 - ctx.r8.s64;
+	// lvx128 v63,r31,r11
+	simde_mm_store_si128((simde__m128i*)ctx.v63.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r31.u32 + ctx.r11.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// rlwinm r3,r9,2,0,29
+	ctx.r3.u64 = __builtin_rotateleft64(ctx.r9.u32 | (ctx.r9.u64 << 32), 2) & 0xFFFFFFFC;
+	// vmulfp128 v61,v63,v62
+	ctx.fpscr.enableFlushMode();
+	simde_mm_store_ps(ctx.v61.f32, simde_mm_mul_ps(simde_mm_load_ps(ctx.v63.f32), simde_mm_load_ps(ctx.v62.f32)));
+	// and r9,r5,r6
+	ctx.r9.u64 = ctx.r5.u64 & ctx.r6.u64;
+	// lwz r4,3700(r4)
+	ctx.r4.u64 = PPC_LOAD_U32(ctx.r4.u32 + 3700);
+	// lis r7,-32234
+	ctx.r7.s64 = -2112487424;
+	// rlwinm r8,r9,2,0,29
+	ctx.r8.u64 = __builtin_rotateleft64(ctx.r9.u32 | (ctx.r9.u64 << 32), 2) & 0xFFFFFFFC;
+	// lis r5,-32244
+	ctx.r5.s64 = -2113142784;
+	// addi r9,r31,3696
+	ctx.r9.s64 = ctx.r31.s64 + 3696;
+	// lis r9,-32244
+	ctx.r9.s64 = -2113142784;
+	// addi r19,r7,-25552
+	ctx.r19.s64 = ctx.r7.s64 + -25552;
+	// lvx128 v0,r8,r4
+	simde_mm_store_si128((simde__m128i*)ctx.v0.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r8.u32 + ctx.r4.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// lis r8,-32244
+	ctx.r8.s64 = -2113142784;
+	// addi r7,r5,-31408
+	ctx.r7.s64 = ctx.r5.s64 + -31408;
+	// lis r26,-32244
+	ctx.r26.s64 = -2113142784;
+	// addi r5,r9,-31424
+	ctx.r5.s64 = ctx.r9.s64 + -31424;
+	// addi r9,r8,-31440
+	ctx.r9.s64 = ctx.r8.s64 + -31440;
+	// lvx128 v12,r0,r19
+	simde_mm_store_si128((simde__m128i*)ctx.v12.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r19.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// vmulfp128 v60,v1,v61
+	simde_mm_store_ps(ctx.v60.f32, simde_mm_mul_ps(simde_mm_load_ps(ctx.v1.f32), simde_mm_load_ps(ctx.v61.f32)));
+	// addi r8,r26,-31456
+	ctx.r8.s64 = ctx.r26.s64 + -31456;
+	// lis r21,-32244
+	ctx.r21.s64 = -2113142784;
+	// lvx128 v115,r0,r7
+	simde_mm_store_si128((simde__m128i*)ctx.v115.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r7.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// addi r10,r31,3216
+	ctx.r10.s64 = ctx.r31.s64 + 3216;
+	// lis r22,-32244
+	ctx.r22.s64 = -2113142784;
+	// lvx128 v114,r0,r5
+	simde_mm_store_si128((simde__m128i*)ctx.v114.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r5.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// lvx128 v113,r0,r9
+	simde_mm_store_si128((simde__m128i*)ctx.v113.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r9.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// addi r9,r21,-31472
+	ctx.r9.s64 = ctx.r21.s64 + -31472;
+	// lvx128 v112,r0,r8
+	simde_mm_store_si128((simde__m128i*)ctx.v112.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r8.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// addi r5,r22,-31488
+	ctx.r5.s64 = ctx.r22.s64 + -31488;
+	// lis r25,-32244
+	ctx.r25.s64 = -2113142784;
+	// lis r24,-32244
+	ctx.r24.s64 = -2113142784;
+	// lis r23,-32244
+	ctx.r23.s64 = -2113142784;
+	// lvx128 v123,r0,r9
+	simde_mm_store_si128((simde__m128i*)ctx.v123.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r9.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// lis r20,-32244
+	ctx.r20.s64 = -2113142784;
+	// lvx128 v124,r0,r5
+	simde_mm_store_si128((simde__m128i*)ctx.v124.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r5.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// addi r26,r25,-31504
+	ctx.r26.s64 = ctx.r25.s64 + -31504;
+	// addi r25,r24,-31520
+	ctx.r25.s64 = ctx.r24.s64 + -31520;
+	// stvx128 v60,r3,r4
+	simde_mm_store_si128((simde__m128i*)(base + ((ctx.r3.u32 + ctx.r4.u32) & ~0xF)), simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)ctx.v60.u8), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// lwz r4,3716(r31)
+	ctx.r4.u64 = PPC_LOAD_U32(ctx.r31.u32 + 3716);
+	// lwz r8,3712(r31)
+	ctx.r8.u64 = PPC_LOAD_U32(ctx.r31.u32 + 3712);
+	// addi r3,r8,4
+	ctx.r3.s64 = ctx.r8.s64 + 4;
+	// and r8,r3,r4
+	ctx.r8.u64 = ctx.r3.u64 & ctx.r4.u64;
+	// lvx128 v127,r0,r26
+	simde_mm_store_si128((simde__m128i*)ctx.v127.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r26.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// addi r7,r23,-31536
+	ctx.r7.s64 = ctx.r23.s64 + -31536;
+	// lvx128 v126,r0,r25
+	simde_mm_store_si128((simde__m128i*)ctx.v126.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r25.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// stw r8,3712(r31)
+	PPC_STORE_U32(ctx.r31.u32 + 3712, ctx.r8.u32);
+	// lvx128 v11,r10,r11
+	simde_mm_store_si128((simde__m128i*)ctx.v11.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r10.u32 + ctx.r11.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// lwz r4,3228(r31)
+	ctx.r4.u64 = PPC_LOAD_U32(ctx.r31.u32 + 3228);
+	// li r6,80
+	ctx.r6.s64 = 80;
+	// lwz r3,3236(r31)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 3236);
+	// addi r24,r20,-31552
+	ctx.r24.s64 = ctx.r20.s64 + -31552;
+	// lwz r9,3220(r31)
+	ctx.r9.u64 = PPC_LOAD_U32(ctx.r31.u32 + 3220);
+	// lwz r8,3232(r31)
+	ctx.r8.u64 = PPC_LOAD_U32(ctx.r31.u32 + 3232);
+	// rlwinm r5,r8,2,0,29
+	ctx.r5.u64 = __builtin_rotateleft64(ctx.r8.u32 | (ctx.r8.u64 << 32), 2) & 0xFFFFFFFC;
+	// subf r4,r4,r8
+	ctx.r4.s64 = ctx.r8.s64 - ctx.r4.s64;
+	// lvx128 v125,r0,r7
+	simde_mm_store_si128((simde__m128i*)ctx.v125.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r7.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// lvx128 v122,r0,r24
+	simde_mm_store_si128((simde__m128i*)ctx.v122.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r24.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// li r7,64
+	ctx.r7.s64 = 64;
+	// and r3,r4,r3
+	ctx.r3.u64 = ctx.r4.u64 & ctx.r3.u64;
+	// rlwinm r8,r3,2,0,29
+	ctx.r8.u64 = __builtin_rotateleft64(ctx.r3.u32 | (ctx.r3.u64 << 32), 2) & 0xFFFFFFFC;
+	// lvx128 v13,r8,r9
+	simde_mm_store_si128((simde__m128i*)ctx.v13.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r8.u32 + ctx.r9.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// vmaddfp v11,v13,v11,v0
+	simde_mm_store_ps(ctx.v11.f32, simde_mm_add_ps(simde_mm_mul_ps(simde_mm_load_ps(ctx.v13.f32), simde_mm_load_ps(ctx.v11.f32)), simde_mm_load_ps(ctx.v0.f32)));
+	// stvx128 v11,r5,r9
+	simde_mm_store_si128((simde__m128i*)(base + ((ctx.r5.u32 + ctx.r9.u32) & ~0xF)), simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)ctx.v11.u8), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// lwz r5,3236(r31)
+	ctx.r5.u64 = PPC_LOAD_U32(ctx.r31.u32 + 3236);
+	// lwz r9,3232(r31)
+	ctx.r9.u64 = PPC_LOAD_U32(ctx.r31.u32 + 3232);
+	// addi r4,r9,4
+	ctx.r4.s64 = ctx.r9.s64 + 4;
+	// lvx128 v11,r10,r6
+	simde_mm_store_si128((simde__m128i*)ctx.v11.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r10.u32 + ctx.r6.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// and r3,r4,r5
+	ctx.r3.u64 = ctx.r4.u64 & ctx.r5.u64;
+	// stw r3,3232(r31)
+	PPC_STORE_U32(ctx.r31.u32 + 3232, ctx.r3.u32);
+	// vmaddfp v0,v0,v11,v12
+	simde_mm_store_ps(ctx.v0.f32, simde_mm_add_ps(simde_mm_mul_ps(simde_mm_load_ps(ctx.v0.f32), simde_mm_load_ps(ctx.v11.f32)), simde_mm_load_ps(ctx.v12.f32)));
+	// lwz r4,3332(r31)
+	ctx.r4.u64 = PPC_LOAD_U32(ctx.r31.u32 + 3332);
+	// lvx128 v9,r10,r7
+	simde_mm_store_si128((simde__m128i*)ctx.v9.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r10.u32 + ctx.r7.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// lwz r26,3316(r31)
+	ctx.r26.u64 = PPC_LOAD_U32(ctx.r31.u32 + 3316);
+	// addi r5,r31,3312
+	ctx.r5.s64 = ctx.r31.s64 + 3312;
+	// lwz r9,3328(r31)
+	ctx.r9.u64 = PPC_LOAD_U32(ctx.r31.u32 + 3328);
+	// vor v11,v12,v12
+	simde_mm_store_si128((simde__m128i*)ctx.v11.u8, simde_mm_load_si128((simde__m128i*)ctx.v12.u8));
+	// lwz r8,3324(r31)
+	ctx.r8.u64 = PPC_LOAD_U32(ctx.r31.u32 + 3324);
+	// subf r3,r8,r9
+	ctx.r3.s64 = ctx.r9.s64 - ctx.r8.s64;
+	// vmaddfp v13,v13,v9,v0
+	simde_mm_store_ps(ctx.v13.f32, simde_mm_add_ps(simde_mm_mul_ps(simde_mm_load_ps(ctx.v13.f32), simde_mm_load_ps(ctx.v9.f32)), simde_mm_load_ps(ctx.v0.f32)));
+	// and r10,r3,r4
+	ctx.r10.u64 = ctx.r3.u64 & ctx.r4.u64;
+	// lvx128 v8,r5,r11
+	simde_mm_store_si128((simde__m128i*)ctx.v8.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r5.u32 + ctx.r11.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// rlwinm r4,r9,2,0,29
+	ctx.r4.u64 = __builtin_rotateleft64(ctx.r9.u32 | (ctx.r9.u64 << 32), 2) & 0xFFFFFFFC;
+	// rlwinm r3,r10,2,0,29
+	ctx.r3.u64 = __builtin_rotateleft64(ctx.r10.u32 | (ctx.r10.u64 << 32), 2) & 0xFFFFFFFC;
+	// vor v10,v12,v12
+	simde_mm_store_si128((simde__m128i*)ctx.v10.u8, simde_mm_load_si128((simde__m128i*)ctx.v12.u8));
+	// addi r10,r31,3408
+	ctx.r10.s64 = ctx.r31.s64 + 3408;
+	// addi r9,r31,3504
+	ctx.r9.s64 = ctx.r31.s64 + 3504;
+	// addi r8,r31,3600
+	ctx.r8.s64 = ctx.r31.s64 + 3600;
+	// lvx128 v0,r3,r26
+	simde_mm_store_si128((simde__m128i*)ctx.v0.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r3.u32 + ctx.r26.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// vmaddfp v9,v0,v8,v13
+	simde_mm_store_ps(ctx.v9.f32, simde_mm_add_ps(simde_mm_mul_ps(simde_mm_load_ps(ctx.v0.f32), simde_mm_load_ps(ctx.v8.f32)), simde_mm_load_ps(ctx.v13.f32)));
+	// stvx128 v9,r4,r26
+	simde_mm_store_si128((simde__m128i*)(base + ((ctx.r4.u32 + ctx.r26.u32) & ~0xF)), simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)ctx.v9.u8), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// lwz r3,3332(r31)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 3332);
+	// lvx128 v9,r5,r6
+	simde_mm_store_si128((simde__m128i*)ctx.v9.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r5.u32 + ctx.r6.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// lwz r4,3328(r31)
+	ctx.r4.u64 = PPC_LOAD_U32(ctx.r31.u32 + 3328);
+	// addi r4,r4,4
+	ctx.r4.s64 = ctx.r4.s64 + 4;
+	// and r3,r4,r3
+	ctx.r3.u64 = ctx.r4.u64 & ctx.r3.u64;
+	// lvx128 v8,r5,r7
+	simde_mm_store_si128((simde__m128i*)ctx.v8.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r5.u32 + ctx.r7.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// vmaddfp v13,v13,v9,v12
+	simde_mm_store_ps(ctx.v13.f32, simde_mm_add_ps(simde_mm_mul_ps(simde_mm_load_ps(ctx.v13.f32), simde_mm_load_ps(ctx.v9.f32)), simde_mm_load_ps(ctx.v12.f32)));
+	// addi r4,r31,48
+	ctx.r4.s64 = ctx.r31.s64 + 48;
+	// stw r3,3328(r31)
+	PPC_STORE_U32(ctx.r31.u32 + 3328, ctx.r3.u32);
+	// lvx128 v7,r10,r11
+	simde_mm_store_si128((simde__m128i*)ctx.v7.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r10.u32 + ctx.r11.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// lwz r5,3420(r31)
+	ctx.r5.u64 = PPC_LOAD_U32(ctx.r31.u32 + 3420);
+	// lwz r3,3428(r31)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 3428);
+	// lwz r26,3412(r31)
+	ctx.r26.u64 = PPC_LOAD_U32(ctx.r31.u32 + 3412);
+	// lwz r25,3424(r31)
+	ctx.r25.u64 = PPC_LOAD_U32(ctx.r31.u32 + 3424);
+	// rlwinm r24,r25,2,0,29
+	ctx.r24.u64 = __builtin_rotateleft64(ctx.r25.u32 | (ctx.r25.u64 << 32), 2) & 0xFFFFFFFC;
+	// subf r5,r5,r25
+	ctx.r5.s64 = ctx.r25.s64 - ctx.r5.s64;
+	// vmaddfp v13,v0,v8,v13
+	simde_mm_store_ps(ctx.v13.f32, simde_mm_add_ps(simde_mm_mul_ps(simde_mm_load_ps(ctx.v0.f32), simde_mm_load_ps(ctx.v8.f32)), simde_mm_load_ps(ctx.v13.f32)));
+	// and r3,r5,r3
+	ctx.r3.u64 = ctx.r5.u64 & ctx.r3.u64;
+	// rlwinm r5,r3,2,0,29
+	ctx.r5.u64 = __builtin_rotateleft64(ctx.r3.u32 | (ctx.r3.u64 << 32), 2) & 0xFFFFFFFC;
+	// lvx128 v0,r5,r26
+	simde_mm_store_si128((simde__m128i*)ctx.v0.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r5.u32 + ctx.r26.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// vmaddfp v12,v0,v7,v13
+	simde_mm_store_ps(ctx.v12.f32, simde_mm_add_ps(simde_mm_mul_ps(simde_mm_load_ps(ctx.v0.f32), simde_mm_load_ps(ctx.v7.f32)), simde_mm_load_ps(ctx.v13.f32)));
+	// stvx128 v12,r24,r26
+	simde_mm_store_si128((simde__m128i*)(base + ((ctx.r24.u32 + ctx.r26.u32) & ~0xF)), simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)ctx.v12.u8), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// lvx128 v12,r10,r6
+	simde_mm_store_si128((simde__m128i*)ctx.v12.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r10.u32 + ctx.r6.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// lwz r5,3424(r31)
+	ctx.r5.u64 = PPC_LOAD_U32(ctx.r31.u32 + 3424);
+	// addi r5,r5,4
+	ctx.r5.s64 = ctx.r5.s64 + 4;
+	// lwz r3,3428(r31)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 3428);
+	// and r3,r5,r3
+	ctx.r3.u64 = ctx.r5.u64 & ctx.r3.u64;
+	// lvx128 v9,r10,r7
+	simde_mm_store_si128((simde__m128i*)ctx.v9.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r10.u32 + ctx.r7.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// vmaddfp v13,v13,v12,v11
+	simde_mm_store_ps(ctx.v13.f32, simde_mm_add_ps(simde_mm_mul_ps(simde_mm_load_ps(ctx.v13.f32), simde_mm_load_ps(ctx.v12.f32)), simde_mm_load_ps(ctx.v11.f32)));
+	// stw r3,3424(r31)
+	PPC_STORE_U32(ctx.r31.u32 + 3424, ctx.r3.u32);
+	// lvx128 v12,r9,r11
+	simde_mm_store_si128((simde__m128i*)ctx.v12.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r9.u32 + ctx.r11.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// lwz r10,3516(r31)
+	ctx.r10.u64 = PPC_LOAD_U32(ctx.r31.u32 + 3516);
+	// lwz r5,3524(r31)
+	ctx.r5.u64 = PPC_LOAD_U32(ctx.r31.u32 + 3524);
+	// lwz r3,3508(r31)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 3508);
+	// lwz r26,3520(r31)
+	ctx.r26.u64 = PPC_LOAD_U32(ctx.r31.u32 + 3520);
+	// rlwinm r25,r26,2,0,29
+	ctx.r25.u64 = __builtin_rotateleft64(ctx.r26.u32 | (ctx.r26.u64 << 32), 2) & 0xFFFFFFFC;
+	// subf r10,r10,r26
+	ctx.r10.s64 = ctx.r26.s64 - ctx.r10.s64;
+	// vmaddfp v13,v0,v9,v13
+	simde_mm_store_ps(ctx.v13.f32, simde_mm_add_ps(simde_mm_mul_ps(simde_mm_load_ps(ctx.v0.f32), simde_mm_load_ps(ctx.v9.f32)), simde_mm_load_ps(ctx.v13.f32)));
+	// and r5,r10,r5
+	ctx.r5.u64 = ctx.r10.u64 & ctx.r5.u64;
+	// rlwinm r10,r5,2,0,29
+	ctx.r10.u64 = __builtin_rotateleft64(ctx.r5.u32 | (ctx.r5.u64 << 32), 2) & 0xFFFFFFFC;
+	// lvx128 v0,r10,r3
+	simde_mm_store_si128((simde__m128i*)ctx.v0.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r10.u32 + ctx.r3.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// vmaddfp v12,v0,v12,v13
+	simde_mm_store_ps(ctx.v12.f32, simde_mm_add_ps(simde_mm_mul_ps(simde_mm_load_ps(ctx.v0.f32), simde_mm_load_ps(ctx.v12.f32)), simde_mm_load_ps(ctx.v13.f32)));
+	// stvx128 v12,r25,r3
+	simde_mm_store_si128((simde__m128i*)(base + ((ctx.r25.u32 + ctx.r3.u32) & ~0xF)), simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)ctx.v12.u8), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// lwz r5,3524(r31)
+	ctx.r5.u64 = PPC_LOAD_U32(ctx.r31.u32 + 3524);
+	// lwz r10,3520(r31)
+	ctx.r10.u64 = PPC_LOAD_U32(ctx.r31.u32 + 3520);
+	// addi r3,r10,4
+	ctx.r3.s64 = ctx.r10.s64 + 4;
+	// and r10,r3,r5
+	ctx.r10.u64 = ctx.r3.u64 & ctx.r5.u64;
+	// lvx128 v11,r9,r6
+	simde_mm_store_si128((simde__m128i*)ctx.v11.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r9.u32 + ctx.r6.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// lvx128 v9,r9,r7
+	simde_mm_store_si128((simde__m128i*)ctx.v9.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r9.u32 + ctx.r7.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// vor v12,v10,v10
+	simde_mm_store_si128((simde__m128i*)ctx.v12.u8, simde_mm_load_si128((simde__m128i*)ctx.v10.u8));
+	// stw r10,3520(r31)
+	PPC_STORE_U32(ctx.r31.u32 + 3520, ctx.r10.u32);
+	// lvx128 v8,r8,r11
+	simde_mm_store_si128((simde__m128i*)ctx.v8.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r8.u32 + ctx.r11.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// lwz r3,3612(r31)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 3612);
+	// lwz r9,3616(r31)
+	ctx.r9.u64 = PPC_LOAD_U32(ctx.r31.u32 + 3616);
+	// rlwinm r5,r9,2,0,29
+	ctx.r5.u64 = __builtin_rotateleft64(ctx.r9.u32 | (ctx.r9.u64 << 32), 2) & 0xFFFFFFFC;
+	// lwz r11,3620(r31)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 3620);
+	// vmaddfp v13,v13,v11,v10
+	simde_mm_store_ps(ctx.v13.f32, simde_mm_add_ps(simde_mm_mul_ps(simde_mm_load_ps(ctx.v13.f32), simde_mm_load_ps(ctx.v11.f32)), simde_mm_load_ps(ctx.v10.f32)));
+	// lwz r10,3604(r31)
+	ctx.r10.u64 = PPC_LOAD_U32(ctx.r31.u32 + 3604);
+	// subf r9,r3,r9
+	ctx.r9.s64 = ctx.r9.s64 - ctx.r3.s64;
+	// vmaddfp v13,v0,v9,v13
+	simde_mm_store_ps(ctx.v13.f32, simde_mm_add_ps(simde_mm_mul_ps(simde_mm_load_ps(ctx.v0.f32), simde_mm_load_ps(ctx.v9.f32)), simde_mm_load_ps(ctx.v13.f32)));
+	// and r11,r9,r11
+	ctx.r11.u64 = ctx.r9.u64 & ctx.r11.u64;
+	// addi r3,r1,80
+	ctx.r3.s64 = ctx.r1.s64 + 80;
+	// rlwinm r9,r11,2,0,29
+	ctx.r9.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 2) & 0xFFFFFFFC;
+	// lvx128 v0,r9,r10
+	simde_mm_store_si128((simde__m128i*)ctx.v0.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r9.u32 + ctx.r10.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// vmaddfp v11,v0,v8,v13
+	simde_mm_store_ps(ctx.v11.f32, simde_mm_add_ps(simde_mm_mul_ps(simde_mm_load_ps(ctx.v0.f32), simde_mm_load_ps(ctx.v8.f32)), simde_mm_load_ps(ctx.v13.f32)));
+	// stvx128 v11,r5,r10
+	simde_mm_store_si128((simde__m128i*)(base + ((ctx.r5.u32 + ctx.r10.u32) & ~0xF)), simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)ctx.v11.u8), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// lwz r5,3620(r31)
+	ctx.r5.u64 = PPC_LOAD_U32(ctx.r31.u32 + 3620);
+	// lvx128 v10,r8,r7
+	simde_mm_store_si128((simde__m128i*)ctx.v10.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r8.u32 + ctx.r7.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// lwz r11,3616(r31)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 3616);
+	// addi r11,r11,4
+	ctx.r11.s64 = ctx.r11.s64 + 4;
+	// lvx128 v11,r8,r6
+	simde_mm_store_si128((simde__m128i*)ctx.v11.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r8.u32 + ctx.r6.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// and r10,r11,r5
+	ctx.r10.u64 = ctx.r11.u64 & ctx.r5.u64;
+	// vmaddfp v13,v13,v11,v12
+	simde_mm_store_ps(ctx.v13.f32, simde_mm_add_ps(simde_mm_mul_ps(simde_mm_load_ps(ctx.v13.f32), simde_mm_load_ps(ctx.v11.f32)), simde_mm_load_ps(ctx.v12.f32)));
+	// stw r10,3616(r31)
+	PPC_STORE_U32(ctx.r31.u32 + 3616, ctx.r10.u32);
+	// vmaddfp v0,v0,v10,v13
+	simde_mm_store_ps(ctx.v0.f32, simde_mm_add_ps(simde_mm_mul_ps(simde_mm_load_ps(ctx.v0.f32), simde_mm_load_ps(ctx.v10.f32)), simde_mm_load_ps(ctx.v13.f32)));
+	// vor128 v116,v0,v0
+	simde_mm_store_si128((simde__m128i*)ctx.v116.u8, simde_mm_load_si128((simde__m128i*)ctx.v0.u8));
+	// vor128 v1,v116,v116
+	simde_mm_store_si128((simde__m128i*)ctx.v1.u8, simde_mm_load_si128((simde__m128i*)ctx.v116.u8));
+	// bl 0x82f53898
+	ctx.lr = 0x82F53C48;
+	sub_82F53898(ctx, base);
+	// mr r9,r3
+	ctx.r9.u64 = ctx.r3.u64;
+	// vor128 v1,v116,v116
+	simde_mm_store_si128((simde__m128i*)ctx.v1.u8, simde_mm_load_si128((simde__m128i*)ctx.v116.u8));
+	// addi r4,r31,400
+	ctx.r4.s64 = ctx.r31.s64 + 400;
+	// addi r3,r1,96
+	ctx.r3.s64 = ctx.r1.s64 + 96;
+	// lvx128 v111,r0,r9
+	simde_mm_store_si128((simde__m128i*)ctx.v111.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r9.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// bl 0x82f53898
+	ctx.lr = 0x82F53C60;
+	sub_82F53898(ctx, base);
+	// mr r8,r3
+	ctx.r8.u64 = ctx.r3.u64;
+	// vor128 v1,v116,v116
+	simde_mm_store_si128((simde__m128i*)ctx.v1.u8, simde_mm_load_si128((simde__m128i*)ctx.v116.u8));
+	// addi r4,r31,752
+	ctx.r4.s64 = ctx.r31.s64 + 752;
+	// addi r3,r1,80
+	ctx.r3.s64 = ctx.r1.s64 + 80;
+	// lvx128 v121,r0,r8
+	simde_mm_store_si128((simde__m128i*)ctx.v121.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r8.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// bl 0x82f53898
+	ctx.lr = 0x82F53C78;
+	sub_82F53898(ctx, base);
+	// mr r7,r3
+	ctx.r7.u64 = ctx.r3.u64;
+	// vor128 v1,v116,v116
+	simde_mm_store_si128((simde__m128i*)ctx.v1.u8, simde_mm_load_si128((simde__m128i*)ctx.v116.u8));
+	// addi r4,r31,1104
+	ctx.r4.s64 = ctx.r31.s64 + 1104;
+	// addi r3,r1,96
+	ctx.r3.s64 = ctx.r1.s64 + 96;
+	// lvx128 v110,r0,r7
+	simde_mm_store_si128((simde__m128i*)ctx.v110.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r7.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// bl 0x82f53898
+	ctx.lr = 0x82F53C90;
+	sub_82F53898(ctx, base);
+	// mr r6,r3
+	ctx.r6.u64 = ctx.r3.u64;
+	// vor128 v1,v116,v116
+	simde_mm_store_si128((simde__m128i*)ctx.v1.u8, simde_mm_load_si128((simde__m128i*)ctx.v116.u8));
+	// addi r4,r31,1456
+	ctx.r4.s64 = ctx.r31.s64 + 1456;
+	// addi r3,r1,80
+	ctx.r3.s64 = ctx.r1.s64 + 80;
+	// lvx128 v120,r0,r6
+	simde_mm_store_si128((simde__m128i*)ctx.v120.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r6.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// bl 0x82f53898
+	ctx.lr = 0x82F53CA8;
+	sub_82F53898(ctx, base);
+	// mr r5,r3
+	ctx.r5.u64 = ctx.r3.u64;
+	// vor128 v1,v116,v116
+	simde_mm_store_si128((simde__m128i*)ctx.v1.u8, simde_mm_load_si128((simde__m128i*)ctx.v116.u8));
+	// addi r4,r31,1808
+	ctx.r4.s64 = ctx.r31.s64 + 1808;
+	// addi r3,r1,96
+	ctx.r3.s64 = ctx.r1.s64 + 96;
+	// lvx128 v119,r0,r5
+	simde_mm_store_si128((simde__m128i*)ctx.v119.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r5.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// bl 0x82f53898
+	ctx.lr = 0x82F53CC0;
+	sub_82F53898(ctx, base);
+	// mr r11,r3
+	ctx.r11.u64 = ctx.r3.u64;
+	// vor128 v1,v116,v116
+	simde_mm_store_si128((simde__m128i*)ctx.v1.u8, simde_mm_load_si128((simde__m128i*)ctx.v116.u8));
+	// addi r4,r31,2160
+	ctx.r4.s64 = ctx.r31.s64 + 2160;
+	// addi r3,r1,80
+	ctx.r3.s64 = ctx.r1.s64 + 80;
+	// lvx128 v118,r0,r11
+	simde_mm_store_si128((simde__m128i*)ctx.v118.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r11.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// bl 0x82f53898
+	ctx.lr = 0x82F53CD8;
+	sub_82F53898(ctx, base);
+	// mr r10,r3
+	ctx.r10.u64 = ctx.r3.u64;
+	// vor128 v1,v116,v116
+	simde_mm_store_si128((simde__m128i*)ctx.v1.u8, simde_mm_load_si128((simde__m128i*)ctx.v116.u8));
+	// addi r4,r31,2512
+	ctx.r4.s64 = ctx.r31.s64 + 2512;
+	// addi r3,r1,96
+	ctx.r3.s64 = ctx.r1.s64 + 96;
+	// lvx128 v117,r0,r10
+	simde_mm_store_si128((simde__m128i*)ctx.v117.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r10.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// bl 0x82f53898
+	ctx.lr = 0x82F53CF0;
+	sub_82F53898(ctx, base);
+	// mr r9,r3
+	ctx.r9.u64 = ctx.r3.u64;
+	// vor128 v1,v116,v116
+	simde_mm_store_si128((simde__m128i*)ctx.v1.u8, simde_mm_load_si128((simde__m128i*)ctx.v116.u8));
+	// addi r4,r31,2864
+	ctx.r4.s64 = ctx.r31.s64 + 2864;
+	// addi r3,r1,80
+	ctx.r3.s64 = ctx.r1.s64 + 80;
+	// lvx128 v116,r0,r9
+	simde_mm_store_si128((simde__m128i*)ctx.v116.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r9.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// bl 0x82f53898
+	ctx.lr = 0x82F53D08;
+	sub_82F53898(ctx, base);
+	// vmulfp128 v13,v111,v124
+	ctx.fpscr.enableFlushMode();
+	simde_mm_store_ps(ctx.v13.f32, simde_mm_mul_ps(simde_mm_load_ps(ctx.v111.f32), simde_mm_load_ps(ctx.v124.f32)));
+	// vmulfp128 v12,v111,v125
+	simde_mm_store_ps(ctx.v12.f32, simde_mm_mul_ps(simde_mm_load_ps(ctx.v111.f32), simde_mm_load_ps(ctx.v125.f32)));
+	// vspltisw128 v59,-1
+	simde_mm_store_si128((simde__m128i*)ctx.v59.u32, simde_mm_set1_epi32(int(0xFFFFFFFF)));
+	// lvx128 v0,r0,r3
+	simde_mm_store_si128((simde__m128i*)ctx.v0.u8, simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)(base + ((ctx.r3.u32) & ~0xF))), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// vslw128 v58,v59,v59
+	ctx.v58.u32[0] = ctx.v59.u32[0] << (ctx.v59.u8[0] & 0x1F);
+	ctx.v58.u32[1] = ctx.v59.u32[1] << (ctx.v59.u8[4] & 0x1F);
+	ctx.v58.u32[2] = ctx.v59.u32[2] << (ctx.v59.u8[8] & 0x1F);
+	ctx.v58.u32[3] = ctx.v59.u32[3] << (ctx.v59.u8[12] & 0x1F);
+	// vslw128 v57,v59,v59
+	ctx.v57.u32[0] = ctx.v59.u32[0] << (ctx.v59.u8[0] & 0x1F);
+	ctx.v57.u32[1] = ctx.v59.u32[1] << (ctx.v59.u8[4] & 0x1F);
+	ctx.v57.u32[2] = ctx.v59.u32[2] << (ctx.v59.u8[8] & 0x1F);
+	ctx.v57.u32[3] = ctx.v59.u32[3] << (ctx.v59.u8[12] & 0x1F);
+	// vmaddfp128 v13,v121,v114,v13
+	simde_mm_store_ps(ctx.v13.f32, simde_mm_add_ps(simde_mm_mul_ps(simde_mm_load_ps(ctx.v121.f32), simde_mm_load_ps(ctx.v114.f32)), simde_mm_load_ps(ctx.v13.f32)));
+	// vmaddfp128 v12,v121,v113,v12
+	simde_mm_store_ps(ctx.v12.f32, simde_mm_add_ps(simde_mm_mul_ps(simde_mm_load_ps(ctx.v121.f32), simde_mm_load_ps(ctx.v113.f32)), simde_mm_load_ps(ctx.v12.f32)));
+	// vaddfp128 v13,v110,v13
+	simde_mm_store_ps(ctx.v13.f32, simde_mm_add_ps(simde_mm_load_ps(ctx.v110.f32), simde_mm_load_ps(ctx.v13.f32)));
+	// vaddfp128 v12,v110,v12
+	simde_mm_store_ps(ctx.v12.f32, simde_mm_add_ps(simde_mm_load_ps(ctx.v110.f32), simde_mm_load_ps(ctx.v12.f32)));
+	// vmaddfp128 v13,v120,v115,v13
+	simde_mm_store_ps(ctx.v13.f32, simde_mm_add_ps(simde_mm_mul_ps(simde_mm_load_ps(ctx.v120.f32), simde_mm_load_ps(ctx.v115.f32)), simde_mm_load_ps(ctx.v13.f32)));
+	// vmaddfp128 v12,v120,v112,v12
+	simde_mm_store_ps(ctx.v12.f32, simde_mm_add_ps(simde_mm_mul_ps(simde_mm_load_ps(ctx.v120.f32), simde_mm_load_ps(ctx.v112.f32)), simde_mm_load_ps(ctx.v12.f32)));
+	// vmaddfp128 v13,v119,v125,v13
+	simde_mm_store_ps(ctx.v13.f32, simde_mm_add_ps(simde_mm_mul_ps(simde_mm_load_ps(ctx.v119.f32), simde_mm_load_ps(ctx.v125.f32)), simde_mm_load_ps(ctx.v13.f32)));
+	// vmaddfp128 v12,v119,v124,v12
+	simde_mm_store_ps(ctx.v12.f32, simde_mm_add_ps(simde_mm_mul_ps(simde_mm_load_ps(ctx.v119.f32), simde_mm_load_ps(ctx.v124.f32)), simde_mm_load_ps(ctx.v12.f32)));
+	// vmaddfp128 v13,v118,v126,v13
+	simde_mm_store_ps(ctx.v13.f32, simde_mm_add_ps(simde_mm_mul_ps(simde_mm_load_ps(ctx.v118.f32), simde_mm_load_ps(ctx.v126.f32)), simde_mm_load_ps(ctx.v13.f32)));
+	// vmaddfp128 v12,v118,v127,v12
+	simde_mm_store_ps(ctx.v12.f32, simde_mm_add_ps(simde_mm_mul_ps(simde_mm_load_ps(ctx.v118.f32), simde_mm_load_ps(ctx.v127.f32)), simde_mm_load_ps(ctx.v12.f32)));
+	// vmaddfp128 v13,v117,v127,v13
+	simde_mm_store_ps(ctx.v13.f32, simde_mm_add_ps(simde_mm_mul_ps(simde_mm_load_ps(ctx.v117.f32), simde_mm_load_ps(ctx.v127.f32)), simde_mm_load_ps(ctx.v13.f32)));
+	// vmaddfp128 v12,v117,v126,v12
+	simde_mm_store_ps(ctx.v12.f32, simde_mm_add_ps(simde_mm_mul_ps(simde_mm_load_ps(ctx.v117.f32), simde_mm_load_ps(ctx.v126.f32)), simde_mm_load_ps(ctx.v12.f32)));
+	// vmaddfp128 v13,v116,v122,v13
+	simde_mm_store_ps(ctx.v13.f32, simde_mm_add_ps(simde_mm_mul_ps(simde_mm_load_ps(ctx.v116.f32), simde_mm_load_ps(ctx.v122.f32)), simde_mm_load_ps(ctx.v13.f32)));
+	// vmaddfp128 v12,v116,v123,v12
+	simde_mm_store_ps(ctx.v12.f32, simde_mm_add_ps(simde_mm_mul_ps(simde_mm_load_ps(ctx.v116.f32), simde_mm_load_ps(ctx.v123.f32)), simde_mm_load_ps(ctx.v12.f32)));
+	// vmaddfp128 v13,v0,v123,v13
+	simde_mm_store_ps(ctx.v13.f32, simde_mm_add_ps(simde_mm_mul_ps(simde_mm_load_ps(ctx.v0.f32), simde_mm_load_ps(ctx.v123.f32)), simde_mm_load_ps(ctx.v13.f32)));
+	// vmaddcfp128 v0,v122,v0,v12
+	simde_mm_store_ps(ctx.v0.f32, simde_mm_add_ps(simde_mm_mul_ps(simde_mm_load_ps(ctx.v122.f32), simde_mm_load_ps(ctx.v0.f32)), simde_mm_load_ps(ctx.v12.f32)));
+	// vxor128 v56,v13,v58
+	simde_mm_store_si128((simde__m128i*)ctx.v56.u8, simde_mm_xor_si128(simde_mm_load_si128((simde__m128i*)ctx.v13.u8), simde_mm_load_si128((simde__m128i*)ctx.v58.u8)));
+	// vxor128 v55,v0,v57
+	simde_mm_store_si128((simde__m128i*)ctx.v55.u8, simde_mm_xor_si128(simde_mm_load_si128((simde__m128i*)ctx.v0.u8), simde_mm_load_si128((simde__m128i*)ctx.v57.u8)));
+	// stvx128 v0,r0,r30
+	simde_mm_store_si128((simde__m128i*)(base + ((ctx.r30.u32) & ~0xF)), simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)ctx.v0.u8), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// stvx128 v13,r0,r29
+	simde_mm_store_si128((simde__m128i*)(base + ((ctx.r29.u32) & ~0xF)), simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)ctx.v13.u8), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// stvx128 v56,r0,r28
+	simde_mm_store_si128((simde__m128i*)(base + ((ctx.r28.u32) & ~0xF)), simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)ctx.v56.u8), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// stvx128 v55,r0,r27
+	simde_mm_store_si128((simde__m128i*)(base + ((ctx.r27.u32) & ~0xF)), simde_mm_shuffle_epi8(simde_mm_load_si128((simde__m128i*)ctx.v55.u8), simde_mm_load_si128((simde__m128i*)VectorMaskL)));
+	// addi r1,r1,512
+	ctx.r1.s64 = ctx.r1.s64 + 512;
+	// addi r12,r1,-112
+	ctx.r12.s64 = ctx.r1.s64 + -112;
+	// bl 0x82f310cc
+	ctx.lr = 0x82F53D84;
+	__restvmx_110(ctx, base);
+	// b 0x82a0fb94
+	__restgprlr_19(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F53D88"))) PPC_WEAK_FUNC(sub_82F53D88);
+PPC_FUNC_IMPL(__imp__sub_82F53D88) {
+	PPC_FUNC_PROLOGUE();
+	// addi r3,r3,8
+	ctx.r3.s64 = ctx.r3.s64 + 8;
+	// b 0x82f420f8
+	sub_82F420F8(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F53D90"))) PPC_WEAK_FUNC(sub_82F53D90);
+PPC_FUNC_IMPL(__imp__sub_82F53D90) {
+	PPC_FUNC_PROLOGUE();
+	// b 0x82f421e8
+	sub_82F421E8(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F53D94"))) PPC_WEAK_FUNC(sub_82F53D94);
+PPC_FUNC_IMPL(__imp__sub_82F53D94) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_82F53D98"))) PPC_WEAK_FUNC(sub_82F53D98);
+PPC_FUNC_IMPL(__imp__sub_82F53D98) {
+	PPC_FUNC_PROLOGUE();
+	// b 0x82f42528
+	sub_82F42528(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F53D9C"))) PPC_WEAK_FUNC(sub_82F53D9C);
+PPC_FUNC_IMPL(__imp__sub_82F53D9C) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_82F53DA0"))) PPC_WEAK_FUNC(sub_82F53DA0);
+PPC_FUNC_IMPL(__imp__sub_82F53DA0) {
+	PPC_FUNC_PROLOGUE();
+	PPCRegister ctr{};
+	PPCXERRegister xer{};
+	PPCCRRegister cr6{};
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// bl 0x82a0fb6c
+	ctx.lr = 0x82F53DA8;
+	__savegprlr_29(ctx, base);
+	// stwu r1,-112(r1)
+	ea = -112 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// lwz r11,64(r3)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 64);
+	// lis r10,-32244
+	ctx.r10.s64 = -2113142784;
+	// li r6,8
+	ctx.r6.s64 = 8;
+	// addi r5,r10,-31048
+	ctx.r5.s64 = ctx.r10.s64 + -31048;
+	// mr r31,r3
+	ctx.r31.u64 = ctx.r3.u64;
+	// lwz r3,4(r3)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r3.u32 + 4);
+	// lwz r30,16(r11)
+	ctx.r30.u64 = PPC_LOAD_U32(ctx.r11.u32 + 16);
+	// rlwinm r4,r30,2,0,29
+	ctx.r4.u64 = __builtin_rotateleft64(ctx.r30.u32 | (ctx.r30.u64 << 32), 2) & 0xFFFFFFFC;
+	// bl 0x82f69ad0
+	ctx.lr = 0x82F53DD0;
+	sub_82F69AD0(ctx, base);
+	// mr r29,r3
+	ctx.r29.u64 = ctx.r3.u64;
+	// cmplwi cr6,r3,0
+	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
+	// bne cr6,0x82f53df8
+	if (!cr6.eq) goto loc_82F53DF8;
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// li r5,-3
+	ctx.r5.s64 = -3;
+	// addi r4,r11,-31060
+	ctx.r4.s64 = ctx.r11.s64 + -31060;
+	// bl 0x82f68e30
+	ctx.lr = 0x82F53DEC;
+	sub_82F68E30(ctx, base);
+	// li r3,0
+	ctx.r3.s64 = 0;
+	// addi r1,r1,112
+	ctx.r1.s64 = ctx.r1.s64 + 112;
+	// b 0x82a0fbbc
+	__restgprlr_29(ctx, base);
+	return;
+loc_82F53DF8:
+	// lwz r11,64(r31)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 64);
+	// lwz r10,20(r11)
+	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 20);
+	// cmplwi cr6,r10,0
+	cr6.compare<uint32_t>(ctx.r10.u32, 0, xer);
+	// bne cr6,0x82f53e28
+	if (!cr6.eq) goto loc_82F53E28;
+	// cmplwi cr6,r30,0
+	cr6.compare<uint32_t>(ctx.r30.u32, 0, xer);
+	// beq cr6,0x82f53e54
+	if (cr6.eq) goto loc_82F53E54;
+	// mtctr r30
+	ctr.u64 = ctx.r30.u64;
+	// addi r11,r29,-4
+	ctx.r11.s64 = ctx.r29.s64 + -4;
+loc_82F53E18:
+	// lwz r10,20(r31)
+	ctx.r10.u64 = PPC_LOAD_U32(ctx.r31.u32 + 20);
+	// stwu r10,4(r11)
+	ea = 4 + ctx.r11.u32;
+	PPC_STORE_U32(ea, ctx.r10.u32);
+	ctx.r11.u32 = ea;
+	// bdnz 0x82f53e18
+	--ctr.u64;
+	if (ctr.u32 != 0) goto loc_82F53E18;
+	// b 0x82f53e54
+	goto loc_82F53E54;
+loc_82F53E28:
+	// cmplwi cr6,r30,0
+	cr6.compare<uint32_t>(ctx.r30.u32, 0, xer);
+	// beq cr6,0x82f53e54
+	if (cr6.eq) goto loc_82F53E54;
+	// li r11,0
+	ctx.r11.s64 = 0;
+	// mtctr r30
+	ctr.u64 = ctx.r30.u64;
+	// addi r10,r29,-4
+	ctx.r10.s64 = ctx.r29.s64 + -4;
+loc_82F53E3C:
+	// lwz r9,64(r31)
+	ctx.r9.u64 = PPC_LOAD_U32(ctx.r31.u32 + 64);
+	// lwz r8,20(r9)
+	ctx.r8.u64 = PPC_LOAD_U32(ctx.r9.u32 + 20);
+	// lwzx r7,r8,r11
+	ctx.r7.u64 = PPC_LOAD_U32(ctx.r8.u32 + ctx.r11.u32);
+	// addi r11,r11,12
+	ctx.r11.s64 = ctx.r11.s64 + 12;
+	// stwu r7,4(r10)
+	ea = 4 + ctx.r10.u32;
+	PPC_STORE_U32(ea, ctx.r7.u32);
+	ctx.r10.u32 = ea;
+	// bdnz 0x82f53e3c
+	--ctr.u64;
+	if (ctr.u32 != 0) goto loc_82F53E3C;
+loc_82F53E54:
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// lwz r5,24(r31)
+	ctx.r5.u64 = PPC_LOAD_U32(ctx.r31.u32 + 24);
+	// mr r7,r30
+	ctx.r7.u64 = ctx.r30.u64;
+	// lwz r3,4(r31)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 4);
+	// addi r4,r11,-31084
+	ctx.r4.s64 = ctx.r11.s64 + -31084;
+	// mr r6,r29
+	ctx.r6.u64 = ctx.r29.u64;
+	// bl 0x82f5ef78
+	ctx.lr = 0x82F53E70;
+	sub_82F5EF78(ctx, base);
+	// mr r4,r29
+	ctx.r4.u64 = ctx.r29.u64;
+	// mr r30,r3
+	ctx.r30.u64 = ctx.r3.u64;
+	// lwz r3,4(r31)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 4);
+	// bl 0x82f69b78
+	ctx.lr = 0x82F53E80;
+	sub_82F69B78(ctx, base);
+	// mr r3,r30
+	ctx.r3.u64 = ctx.r30.u64;
+	// addi r1,r1,112
+	ctx.r1.s64 = ctx.r1.s64 + 112;
+	// b 0x82a0fbbc
+	__restgprlr_29(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F53E8C"))) PPC_WEAK_FUNC(sub_82F53E8C);
+PPC_FUNC_IMPL(__imp__sub_82F53E8C) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_82F53E90"))) PPC_WEAK_FUNC(sub_82F53E90);
+PPC_FUNC_IMPL(__imp__sub_82F53E90) {
+	PPC_FUNC_PROLOGUE();
+	PPCRegister ctr{};
+	PPCXERRegister xer{};
+	PPCCRRegister cr6{};
+	PPCRegister temp{};
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// bl 0x82a0fb68
+	ctx.lr = 0x82F53E98;
+	__savegprlr_28(ctx, base);
+	// stwu r1,-160(r1)
+	ea = -160 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// lwz r11,64(r3)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 64);
+	// mr r31,r3
+	ctx.r31.u64 = ctx.r3.u64;
+	// lwz r30,16(r11)
+	ctx.r30.u64 = PPC_LOAD_U32(ctx.r11.u32 + 16);
+	// cmplwi cr6,r30,1
+	cr6.compare<uint32_t>(ctx.r30.u32, 1, xer);
+	// ble cr6,0x82f54048
+	if (!cr6.gt) goto loc_82F54048;
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// lwz r3,4(r3)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r3.u32 + 4);
+	// li r6,8
+	ctx.r6.s64 = 8;
+	// addi r5,r11,-31048
+	ctx.r5.s64 = ctx.r11.s64 + -31048;
+	// rlwinm r4,r30,2,0,29
+	ctx.r4.u64 = __builtin_rotateleft64(ctx.r30.u32 | (ctx.r30.u64 << 32), 2) & 0xFFFFFFFC;
+	// bl 0x82f69ad0
+	ctx.lr = 0x82F53EC8;
+	sub_82F69AD0(ctx, base);
+	// mr r28,r3
+	ctx.r28.u64 = ctx.r3.u64;
+	// cmplwi cr6,r3,0
+	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
+	// bne cr6,0x82f53ef0
+	if (!cr6.eq) goto loc_82F53EF0;
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// li r5,-3
+	ctx.r5.s64 = -3;
+	// addi r4,r11,-30988
+	ctx.r4.s64 = ctx.r11.s64 + -30988;
+	// bl 0x82f68e30
+	ctx.lr = 0x82F53EE4;
+	sub_82F68E30(ctx, base);
+	// li r3,0
+	ctx.r3.s64 = 0;
+	// addi r1,r1,160
+	ctx.r1.s64 = ctx.r1.s64 + 160;
+	// b 0x82a0fbb8
+	__restgprlr_28(ctx, base);
+	return;
+loc_82F53EF0:
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// lwz r3,4(r31)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 4);
+	// li r6,8
+	ctx.r6.s64 = 8;
+	// addi r5,r11,-31008
+	ctx.r5.s64 = ctx.r11.s64 + -31008;
+	// rlwinm r4,r30,3,0,28
+	ctx.r4.u64 = __builtin_rotateleft64(ctx.r30.u32 | (ctx.r30.u64 << 32), 3) & 0xFFFFFFF8;
+	// bl 0x82f69ad0
+	ctx.lr = 0x82F53F08;
+	sub_82F69AD0(ctx, base);
+	// mr r29,r3
+	ctx.r29.u64 = ctx.r3.u64;
+	// cmplwi cr6,r3,0
+	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
+	// bne cr6,0x82f53f3c
+	if (!cr6.eq) goto loc_82F53F3C;
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// li r5,-3
+	ctx.r5.s64 = -3;
+	// addi r4,r11,-30988
+	ctx.r4.s64 = ctx.r11.s64 + -30988;
+	// bl 0x82f68e30
+	ctx.lr = 0x82F53F24;
+	sub_82F68E30(ctx, base);
+	// mr r4,r28
+	ctx.r4.u64 = ctx.r28.u64;
+	// lwz r3,4(r31)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 4);
+	// bl 0x82f69b78
+	ctx.lr = 0x82F53F30;
+	sub_82F69B78(ctx, base);
+	// li r3,0
+	ctx.r3.s64 = 0;
+	// addi r1,r1,160
+	ctx.r1.s64 = ctx.r1.s64 + 160;
+	// b 0x82a0fbb8
+	__restgprlr_28(ctx, base);
+	return;
+loc_82F53F3C:
+	// lwz r11,64(r31)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 64);
+	// lwz r10,20(r11)
+	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 20);
+	// cmplwi cr6,r10,0
+	cr6.compare<uint32_t>(ctx.r10.u32, 0, xer);
+	// bne cr6,0x82f53f80
+	if (!cr6.eq) goto loc_82F53F80;
+	// cmplwi cr6,r30,0
+	cr6.compare<uint32_t>(ctx.r30.u32, 0, xer);
+	// beq cr6,0x82f53fd8
+	if (cr6.eq) goto loc_82F53FD8;
+	// mtctr r30
+	ctr.u64 = ctx.r30.u64;
+	// addi r11,r29,-4
+	ctx.r11.s64 = ctx.r29.s64 + -4;
+	// addi r10,r28,-4
+	ctx.r10.s64 = ctx.r28.s64 + -4;
+	// li r8,0
+	ctx.r8.s64 = 0;
+	// li r9,5
+	ctx.r9.s64 = 5;
+loc_82F53F68:
+	// lwz r7,20(r31)
+	ctx.r7.u64 = PPC_LOAD_U32(ctx.r31.u32 + 20);
+	// stwu r7,4(r10)
+	ea = 4 + ctx.r10.u32;
+	PPC_STORE_U32(ea, ctx.r7.u32);
+	ctx.r10.u32 = ea;
+	// stw r8,4(r11)
+	PPC_STORE_U32(ctx.r11.u32 + 4, ctx.r8.u32);
+	// stwu r9,8(r11)
+	ea = 8 + ctx.r11.u32;
+	PPC_STORE_U32(ea, ctx.r9.u32);
+	ctx.r11.u32 = ea;
+	// bdnz 0x82f53f68
+	--ctr.u64;
+	if (ctr.u32 != 0) goto loc_82F53F68;
+	// b 0x82f53fd8
+	goto loc_82F53FD8;
+loc_82F53F80:
+	// cmplwi cr6,r30,0
+	cr6.compare<uint32_t>(ctx.r30.u32, 0, xer);
+	// beq cr6,0x82f53fd8
+	if (cr6.eq) goto loc_82F53FD8;
+	// li r11,0
+	ctx.r11.s64 = 0;
+	// mtctr r30
+	ctr.u64 = ctx.r30.u64;
+	// addi r10,r29,-4
+	ctx.r10.s64 = ctx.r29.s64 + -4;
+	// addi r9,r28,-4
+	ctx.r9.s64 = ctx.r28.s64 + -4;
+loc_82F53F98:
+	// lwz r8,64(r31)
+	ctx.r8.u64 = PPC_LOAD_U32(ctx.r31.u32 + 64);
+	// lwz r7,20(r8)
+	ctx.r7.u64 = PPC_LOAD_U32(ctx.r8.u32 + 20);
+	// lwzx r6,r7,r11
+	ctx.r6.u64 = PPC_LOAD_U32(ctx.r7.u32 + ctx.r11.u32);
+	// stwu r6,4(r9)
+	ea = 4 + ctx.r9.u32;
+	PPC_STORE_U32(ea, ctx.r6.u32);
+	ctx.r9.u32 = ea;
+	// lwz r5,64(r31)
+	ctx.r5.u64 = PPC_LOAD_U32(ctx.r31.u32 + 64);
+	// lwz r8,20(r5)
+	ctx.r8.u64 = PPC_LOAD_U32(ctx.r5.u32 + 20);
+	// add r4,r8,r11
+	ctx.r4.u64 = ctx.r8.u64 + ctx.r11.u64;
+	// lwz r3,4(r4)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r4.u32 + 4);
+	// stw r3,4(r10)
+	PPC_STORE_U32(ctx.r10.u32 + 4, ctx.r3.u32);
+	// lwz r8,64(r31)
+	ctx.r8.u64 = PPC_LOAD_U32(ctx.r31.u32 + 64);
+	// lwz r8,20(r8)
+	ctx.r8.u64 = PPC_LOAD_U32(ctx.r8.u32 + 20);
+	// add r7,r8,r11
+	ctx.r7.u64 = ctx.r8.u64 + ctx.r11.u64;
+	// lwz r6,8(r7)
+	ctx.r6.u64 = PPC_LOAD_U32(ctx.r7.u32 + 8);
+	// addi r11,r11,12
+	ctx.r11.s64 = ctx.r11.s64 + 12;
+	// stwu r6,8(r10)
+	ea = 8 + ctx.r10.u32;
+	PPC_STORE_U32(ea, ctx.r6.u32);
+	ctx.r10.u32 = ea;
+	// bdnz 0x82f53f98
+	--ctr.u64;
+	if (ctr.u32 != 0) goto loc_82F53F98;
+loc_82F53FD8:
+	// lwz r11,24(r31)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 24);
+	// lfs f0,12(r31)
+	ctx.fpscr.disableFlushMode();
+	temp.u32 = PPC_LOAD_U32(ctx.r31.u32 + 12);
+	ctx.f0.f64 = double(temp.f32);
+	// lwz r10,8(r31)
+	ctx.r10.u64 = PPC_LOAD_U32(ctx.r31.u32 + 8);
+	// lis r9,-32244
+	ctx.r9.s64 = -2113142784;
+	// lwz r8,64(r31)
+	ctx.r8.u64 = PPC_LOAD_U32(ctx.r31.u32 + 64);
+	// addi r5,r1,80
+	ctx.r5.s64 = ctx.r1.s64 + 80;
+	// addi r4,r9,-31032
+	ctx.r4.s64 = ctx.r9.s64 + -31032;
+	// lwz r3,4(r31)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 4);
+	// stw r11,80(r1)
+	PPC_STORE_U32(ctx.r1.u32 + 80, ctx.r11.u32);
+	// lwz r7,172(r10)
+	ctx.r7.u64 = PPC_LOAD_U32(ctx.r10.u32 + 172);
+	// stfs f0,88(r1)
+	temp.f32 = float(ctx.f0.f64);
+	PPC_STORE_U32(ctx.r1.u32 + 88, temp.u32);
+	// stw r7,84(r1)
+	PPC_STORE_U32(ctx.r1.u32 + 84, ctx.r7.u32);
+	// lwz r6,24(r8)
+	ctx.r6.u64 = PPC_LOAD_U32(ctx.r8.u32 + 24);
+	// stw r6,92(r1)
+	PPC_STORE_U32(ctx.r1.u32 + 92, ctx.r6.u32);
+	// stw r30,96(r1)
+	PPC_STORE_U32(ctx.r1.u32 + 96, ctx.r30.u32);
+	// stw r28,100(r1)
+	PPC_STORE_U32(ctx.r1.u32 + 100, ctx.r28.u32);
+	// stw r29,104(r1)
+	PPC_STORE_U32(ctx.r1.u32 + 104, ctx.r29.u32);
+	// bl 0x82f5f0f8
+	ctx.lr = 0x82F54020;
+	sub_82F5F0F8(ctx, base);
+	// mr r4,r29
+	ctx.r4.u64 = ctx.r29.u64;
+	// mr r30,r3
+	ctx.r30.u64 = ctx.r3.u64;
+	// lwz r3,4(r31)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 4);
+	// bl 0x82f69b78
+	ctx.lr = 0x82F54030;
+	sub_82F69B78(ctx, base);
+	// mr r4,r28
+	ctx.r4.u64 = ctx.r28.u64;
+	// lwz r3,4(r31)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 4);
+	// bl 0x82f69b78
+	ctx.lr = 0x82F5403C;
+	sub_82F69B78(ctx, base);
+	// mr r3,r30
+	ctx.r3.u64 = ctx.r30.u64;
+	// addi r1,r1,160
+	ctx.r1.s64 = ctx.r1.s64 + 160;
+	// b 0x82a0fbb8
+	__restgprlr_28(ctx, base);
+	return;
+loc_82F54048:
+	// lwz r11,20(r11)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r11.u32 + 20);
+	// cmplwi cr6,r11,0
+	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
+	// beq cr6,0x82f54064
+	if (cr6.eq) goto loc_82F54064;
+	// cmplwi cr6,r30,0
+	cr6.compare<uint32_t>(ctx.r30.u32, 0, xer);
+	// beq cr6,0x82f54064
+	if (cr6.eq) goto loc_82F54064;
+	// lwz r11,0(r11)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r11.u32 + 0);
+	// b 0x82f54068
+	goto loc_82F54068;
+loc_82F54064:
+	// lwz r11,20(r31)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 20);
+loc_82F54068:
+	// stw r11,80(r1)
+	PPC_STORE_U32(ctx.r1.u32 + 80, ctx.r11.u32);
+	// lfs f0,12(r31)
+	ctx.fpscr.disableFlushMode();
+	temp.u32 = PPC_LOAD_U32(ctx.r31.u32 + 12);
+	ctx.f0.f64 = double(temp.f32);
+	// lwz r11,24(r31)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 24);
+	// lis r9,-32245
+	ctx.r9.s64 = -2113208320;
+	// lwz r10,8(r31)
+	ctx.r10.u64 = PPC_LOAD_U32(ctx.r31.u32 + 8);
+	// addi r5,r1,80
+	ctx.r5.s64 = ctx.r1.s64 + 80;
+	// addi r4,r9,26832
+	ctx.r4.s64 = ctx.r9.s64 + 26832;
+	// lwz r3,4(r31)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 4);
+	// stw r11,84(r1)
+	PPC_STORE_U32(ctx.r1.u32 + 84, ctx.r11.u32);
+	// lwz r8,172(r10)
+	ctx.r8.u64 = PPC_LOAD_U32(ctx.r10.u32 + 172);
+	// stfs f0,92(r1)
+	temp.f32 = float(ctx.f0.f64);
+	PPC_STORE_U32(ctx.r1.u32 + 92, temp.u32);
+	// stw r8,88(r1)
+	PPC_STORE_U32(ctx.r1.u32 + 88, ctx.r8.u32);
+	// bl 0x82f536d8
+	ctx.lr = 0x82F5409C;
+	sub_82F536D8(ctx, base);
+	// mr r30,r3
+	ctx.r30.u64 = ctx.r3.u64;
+	// addi r1,r1,160
+	ctx.r1.s64 = ctx.r1.s64 + 160;
+	// b 0x82a0fbb8
+	__restgprlr_28(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F540A8"))) PPC_WEAK_FUNC(sub_82F540A8);
+PPC_FUNC_IMPL(__imp__sub_82F540A8) {
+	PPC_FUNC_PROLOGUE();
+	PPCRegister ctr{};
+	// lwz r11,0(r4)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r4.u32 + 0);
+	// mr r3,r4
+	ctx.r3.u64 = ctx.r4.u64;
+	// lwz r10,8(r11)
+	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 8);
+	// mtctr r10
+	ctr.u64 = ctx.r10.u64;
+	// bctr 
+	PPC_CALL_INDIRECT_FUNC(ctr.u32);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F540BC"))) PPC_WEAK_FUNC(sub_82F540BC);
+PPC_FUNC_IMPL(__imp__sub_82F540BC) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_82F540C0"))) PPC_WEAK_FUNC(sub_82F540C0);
+PPC_FUNC_IMPL(__imp__sub_82F540C0) {
+	PPC_FUNC_PROLOGUE();
+	// addi r3,r3,8
+	ctx.r3.s64 = ctx.r3.s64 + 8;
+	// b 0x82f42700
+	sub_82F42700(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F540C8"))) PPC_WEAK_FUNC(sub_82F540C8);
+PPC_FUNC_IMPL(__imp__sub_82F540C8) {
+	PPC_FUNC_PROLOGUE();
+	// addi r3,r3,8
+	ctx.r3.s64 = ctx.r3.s64 + 8;
+	// b 0x82f42900
+	sub_82F42900(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F540D0"))) PPC_WEAK_FUNC(sub_82F540D0);
+PPC_FUNC_IMPL(__imp__sub_82F540D0) {
+	PPC_FUNC_PROLOGUE();
+	// addi r3,r3,8
+	ctx.r3.s64 = ctx.r3.s64 + 8;
+	// b 0x82f43f18
+	sub_82F43F18(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F540D8"))) PPC_WEAK_FUNC(sub_82F540D8);
+PPC_FUNC_IMPL(__imp__sub_82F540D8) {
+	PPC_FUNC_PROLOGUE();
+	// addi r3,r3,8
+	ctx.r3.s64 = ctx.r3.s64 + 8;
+	// b 0x82f43f90
+	sub_82F43F90(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F540E0"))) PPC_WEAK_FUNC(sub_82F540E0);
+PPC_FUNC_IMPL(__imp__sub_82F540E0) {
+	PPC_FUNC_PROLOGUE();
+	// addi r3,r3,8
+	ctx.r3.s64 = ctx.r3.s64 + 8;
+	// b 0x82f42908
+	sub_82F42908(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F540E8"))) PPC_WEAK_FUNC(sub_82F540E8);
+PPC_FUNC_IMPL(__imp__sub_82F540E8) {
+	PPC_FUNC_PROLOGUE();
+	// addi r3,r3,8
+	ctx.r3.s64 = ctx.r3.s64 + 8;
+	// b 0x82f44008
+	sub_82F44008(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F540F0"))) PPC_WEAK_FUNC(sub_82F540F0);
+PPC_FUNC_IMPL(__imp__sub_82F540F0) {
+	PPC_FUNC_PROLOGUE();
+	// addi r3,r3,8
+	ctx.r3.s64 = ctx.r3.s64 + 8;
+	// b 0x82f42970
+	sub_82F42970(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F540F8"))) PPC_WEAK_FUNC(sub_82F540F8);
+PPC_FUNC_IMPL(__imp__sub_82F540F8) {
+	PPC_FUNC_PROLOGUE();
+	// addi r3,r3,8
+	ctx.r3.s64 = ctx.r3.s64 + 8;
+	// b 0x82f429e0
+	sub_82F429E0(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F54100"))) PPC_WEAK_FUNC(sub_82F54100);
+PPC_FUNC_IMPL(__imp__sub_82F54100) {
+	PPC_FUNC_PROLOGUE();
+	// addi r3,r3,8
+	ctx.r3.s64 = ctx.r3.s64 + 8;
+	// b 0x82f42a68
+	sub_82F42A68(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F54108"))) PPC_WEAK_FUNC(sub_82F54108);
+PPC_FUNC_IMPL(__imp__sub_82F54108) {
+	PPC_FUNC_PROLOGUE();
+	// addi r3,r3,8
+	ctx.r3.s64 = ctx.r3.s64 + 8;
+	// b 0x82f42b00
+	sub_82F42B00(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F54110"))) PPC_WEAK_FUNC(sub_82F54110);
+PPC_FUNC_IMPL(__imp__sub_82F54110) {
+	PPC_FUNC_PROLOGUE();
+	// addi r3,r3,8
+	ctx.r3.s64 = ctx.r3.s64 + 8;
+	// b 0x82f42b70
+	sub_82F42B70(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F54118"))) PPC_WEAK_FUNC(sub_82F54118);
+PPC_FUNC_IMPL(__imp__sub_82F54118) {
+	PPC_FUNC_PROLOGUE();
+	// addi r3,r3,8
+	ctx.r3.s64 = ctx.r3.s64 + 8;
+	// b 0x82f42be8
+	sub_82F42BE8(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F54120"))) PPC_WEAK_FUNC(sub_82F54120);
+PPC_FUNC_IMPL(__imp__sub_82F54120) {
+	PPC_FUNC_PROLOGUE();
+	// addi r3,r3,8
+	ctx.r3.s64 = ctx.r3.s64 + 8;
+	// b 0x82f42c58
+	sub_82F42C58(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F54128"))) PPC_WEAK_FUNC(sub_82F54128);
+PPC_FUNC_IMPL(__imp__sub_82F54128) {
+	PPC_FUNC_PROLOGUE();
+	// addi r3,r3,8
+	ctx.r3.s64 = ctx.r3.s64 + 8;
+	// b 0x82f42cc8
+	sub_82F42CC8(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F54130"))) PPC_WEAK_FUNC(sub_82F54130);
+PPC_FUNC_IMPL(__imp__sub_82F54130) {
+	PPC_FUNC_PROLOGUE();
+	// addi r3,r3,8
+	ctx.r3.s64 = ctx.r3.s64 + 8;
+	// b 0x82f42d38
+	sub_82F42D38(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F54138"))) PPC_WEAK_FUNC(sub_82F54138);
+PPC_FUNC_IMPL(__imp__sub_82F54138) {
+	PPC_FUNC_PROLOGUE();
+	// addi r3,r3,8
+	ctx.r3.s64 = ctx.r3.s64 + 8;
+	// b 0x82f42db8
+	sub_82F42DB8(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F54140"))) PPC_WEAK_FUNC(sub_82F54140);
+PPC_FUNC_IMPL(__imp__sub_82F54140) {
+	PPC_FUNC_PROLOGUE();
+	// addi r3,r3,8
+	ctx.r3.s64 = ctx.r3.s64 + 8;
+	// b 0x82f42e28
+	sub_82F42E28(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F54148"))) PPC_WEAK_FUNC(sub_82F54148);
+PPC_FUNC_IMPL(__imp__sub_82F54148) {
+	PPC_FUNC_PROLOGUE();
+	// li r11,0
+	ctx.r11.s64 = 0;
+	// stw r11,0(r5)
+	PPC_STORE_U32(ctx.r5.u32 + 0, ctx.r11.u32);
+	// lwz r10,16(r3)
+	ctx.r10.u64 = PPC_LOAD_U32(ctx.r3.u32 + 16);
+	// lwz r3,176(r10)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r10.u32 + 176);
+	// b 0x82f508e8
+	sub_82F508E8(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F5415C"))) PPC_WEAK_FUNC(sub_82F5415C);
+PPC_FUNC_IMPL(__imp__sub_82F5415C) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_82F54160"))) PPC_WEAK_FUNC(sub_82F54160);
+PPC_FUNC_IMPL(__imp__sub_82F54160) {
+	PPC_FUNC_PROLOGUE();
+	// li r11,0
+	ctx.r11.s64 = 0;
+	// stw r11,0(r5)
+	PPC_STORE_U32(ctx.r5.u32 + 0, ctx.r11.u32);
+	// lwz r10,16(r3)
+	ctx.r10.u64 = PPC_LOAD_U32(ctx.r3.u32 + 16);
+	// lwz r3,176(r10)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r10.u32 + 176);
+	// b 0x82f50930
+	sub_82F50930(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F54174"))) PPC_WEAK_FUNC(sub_82F54174);
+PPC_FUNC_IMPL(__imp__sub_82F54174) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_82F54178"))) PPC_WEAK_FUNC(sub_82F54178);
+PPC_FUNC_IMPL(__imp__sub_82F54178) {
+	PPC_FUNC_PROLOGUE();
+	// addi r3,r3,-8
+	ctx.r3.s64 = ctx.r3.s64 + -8;
+	// b 0x82f54100
+	sub_82F54100(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F54180"))) PPC_WEAK_FUNC(sub_82F54180);
+PPC_FUNC_IMPL(__imp__sub_82F54180) {
+	PPC_FUNC_PROLOGUE();
+	// addi r3,r3,-8
+	ctx.r3.s64 = ctx.r3.s64 + -8;
+	// b 0x82f540c0
+	sub_82F540C0(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F54188"))) PPC_WEAK_FUNC(sub_82F54188);
+PPC_FUNC_IMPL(__imp__sub_82F54188) {
+	PPC_FUNC_PROLOGUE();
+	// addi r3,r3,-8
+	ctx.r3.s64 = ctx.r3.s64 + -8;
+	// b 0x82f540f0
+	sub_82F540F0(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F54190"))) PPC_WEAK_FUNC(sub_82F54190);
+PPC_FUNC_IMPL(__imp__sub_82F54190) {
+	PPC_FUNC_PROLOGUE();
+	// addi r3,r3,-8
+	ctx.r3.s64 = ctx.r3.s64 + -8;
+	// b 0x82f54130
+	sub_82F54130(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F54198"))) PPC_WEAK_FUNC(sub_82F54198);
+PPC_FUNC_IMPL(__imp__sub_82F54198) {
+	PPC_FUNC_PROLOGUE();
+	// addi r3,r3,-8
+	ctx.r3.s64 = ctx.r3.s64 + -8;
+	// b 0x82f54110
+	sub_82F54110(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F541A0"))) PPC_WEAK_FUNC(sub_82F541A0);
+PPC_FUNC_IMPL(__imp__sub_82F541A0) {
+	PPC_FUNC_PROLOGUE();
+	// addi r3,r3,-8
+	ctx.r3.s64 = ctx.r3.s64 + -8;
+	// b 0x82f540d0
+	sub_82F540D0(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F541A8"))) PPC_WEAK_FUNC(sub_82F541A8);
+PPC_FUNC_IMPL(__imp__sub_82F541A8) {
+	PPC_FUNC_PROLOGUE();
+	// addi r3,r3,-8
+	ctx.r3.s64 = ctx.r3.s64 + -8;
+	// b 0x82f53d88
+	sub_82F53D88(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F541B0"))) PPC_WEAK_FUNC(sub_82F541B0);
+PPC_FUNC_IMPL(__imp__sub_82F541B0) {
+	PPC_FUNC_PROLOGUE();
+	// addi r3,r3,-8
+	ctx.r3.s64 = ctx.r3.s64 + -8;
+	// b 0x82f54120
+	sub_82F54120(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F541B8"))) PPC_WEAK_FUNC(sub_82F541B8);
+PPC_FUNC_IMPL(__imp__sub_82F541B8) {
+	PPC_FUNC_PROLOGUE();
+	// addi r3,r3,-8
+	ctx.r3.s64 = ctx.r3.s64 + -8;
+	// b 0x82f54378
+	sub_82F54378(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F541C0"))) PPC_WEAK_FUNC(sub_82F541C0);
+PPC_FUNC_IMPL(__imp__sub_82F541C0) {
+	PPC_FUNC_PROLOGUE();
+	// addi r3,r3,-8
+	ctx.r3.s64 = ctx.r3.s64 + -8;
+	// b 0x82f54118
+	sub_82F54118(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F541C8"))) PPC_WEAK_FUNC(sub_82F541C8);
+PPC_FUNC_IMPL(__imp__sub_82F541C8) {
+	PPC_FUNC_PROLOGUE();
+	// addi r3,r3,-8
+	ctx.r3.s64 = ctx.r3.s64 + -8;
+	// b 0x82f54108
+	sub_82F54108(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F541D0"))) PPC_WEAK_FUNC(sub_82F541D0);
+PPC_FUNC_IMPL(__imp__sub_82F541D0) {
+	PPC_FUNC_PROLOGUE();
+	// addi r3,r3,-8
+	ctx.r3.s64 = ctx.r3.s64 + -8;
+	// b 0x82f540d8
+	sub_82F540D8(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F541D8"))) PPC_WEAK_FUNC(sub_82F541D8);
+PPC_FUNC_IMPL(__imp__sub_82F541D8) {
+	PPC_FUNC_PROLOGUE();
+	// addi r3,r3,-8
+	ctx.r3.s64 = ctx.r3.s64 + -8;
+	// b 0x82f54140
+	sub_82F54140(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F541E0"))) PPC_WEAK_FUNC(sub_82F541E0);
+PPC_FUNC_IMPL(__imp__sub_82F541E0) {
+	PPC_FUNC_PROLOGUE();
+	// addi r3,r3,-8
+	ctx.r3.s64 = ctx.r3.s64 + -8;
+	// b 0x82f54128
+	sub_82F54128(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F541E8"))) PPC_WEAK_FUNC(sub_82F541E8);
+PPC_FUNC_IMPL(__imp__sub_82F541E8) {
+	PPC_FUNC_PROLOGUE();
+	// addi r3,r3,-8
+	ctx.r3.s64 = ctx.r3.s64 + -8;
+	// b 0x82f540e8
+	sub_82F540E8(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F541F0"))) PPC_WEAK_FUNC(sub_82F541F0);
+PPC_FUNC_IMPL(__imp__sub_82F541F0) {
+	PPC_FUNC_PROLOGUE();
+	// addi r3,r3,-8
+	ctx.r3.s64 = ctx.r3.s64 + -8;
+	// b 0x82f54138
+	sub_82F54138(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F541F8"))) PPC_WEAK_FUNC(sub_82F541F8);
+PPC_FUNC_IMPL(__imp__sub_82F541F8) {
+	PPC_FUNC_PROLOGUE();
+	// addi r3,r3,-8
+	ctx.r3.s64 = ctx.r3.s64 + -8;
+	// b 0x82f540e0
+	sub_82F540E0(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F54200"))) PPC_WEAK_FUNC(sub_82F54200);
+PPC_FUNC_IMPL(__imp__sub_82F54200) {
+	PPC_FUNC_PROLOGUE();
+	// addi r3,r3,-8
+	ctx.r3.s64 = ctx.r3.s64 + -8;
+	// b 0x82f540c8
+	sub_82F540C8(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F54208"))) PPC_WEAK_FUNC(sub_82F54208);
+PPC_FUNC_IMPL(__imp__sub_82F54208) {
+	PPC_FUNC_PROLOGUE();
+	// addi r3,r3,-8
+	ctx.r3.s64 = ctx.r3.s64 + -8;
+	// b 0x82f540f8
+	sub_82F540F8(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F54210"))) PPC_WEAK_FUNC(sub_82F54210);
+PPC_FUNC_IMPL(__imp__sub_82F54210) {
+	PPC_FUNC_PROLOGUE();
+	PPCXERRegister xer{};
+	PPCCRRegister cr6{};
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// stw r12,-8(r1)
+	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
+	// std r30,-24(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -24, ctx.r30.u64);
+	// std r31,-16(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
+	// stwu r1,-112(r1)
+	ea = -112 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// mr r31,r3
+	ctx.r31.u64 = ctx.r3.u64;
+	// addi r10,r11,-31360
+	ctx.r10.s64 = ctx.r11.s64 + -31360;
+	// mr r30,r4
+	ctx.r30.u64 = ctx.r4.u64;
+	// stw r10,0(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 0, ctx.r10.u32);
+	// bl 0x82f420e8
+	ctx.lr = 0x82F5423C;
+	sub_82F420E8(ctx, base);
+	// clrlwi r9,r30,31
+	ctx.r9.u64 = ctx.r30.u32 & 0x1;
+	// mr r3,r31
+	ctx.r3.u64 = ctx.r31.u64;
+	// cmplwi cr6,r9,0
+	cr6.compare<uint32_t>(ctx.r9.u32, 0, xer);
+	// beq cr6,0x82f54258
+	if (cr6.eq) goto loc_82F54258;
+	// li r4,4
+	ctx.r4.s64 = 4;
+	// bl 0x82f69f18
+	ctx.lr = 0x82F54254;
+	sub_82F69F18(ctx, base);
+	// mr r3,r31
+	ctx.r3.u64 = ctx.r31.u64;
+loc_82F54258:
+	// addi r1,r1,112
+	ctx.r1.s64 = ctx.r1.s64 + 112;
+	// lwz r12,-8(r1)
+	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
+	// mtlr r12
+	ctx.lr = ctx.r12.u64;
+	// ld r30,-24(r1)
+	ctx.r30.u64 = PPC_LOAD_U64(ctx.r1.u32 + -24);
+	// ld r31,-16(r1)
+	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F54270"))) PPC_WEAK_FUNC(sub_82F54270);
+PPC_FUNC_IMPL(__imp__sub_82F54270) {
+	PPC_FUNC_PROLOGUE();
+	PPCRegister ctr{};
+	PPCXERRegister xer{};
+	PPCCRRegister cr6{};
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// bl 0x82a0fb64
+	ctx.lr = 0x82F54278;
+	__savegprlr_27(ctx, base);
+	// stwu r1,-128(r1)
+	ea = -128 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// li r11,0
+	ctx.r11.s64 = 0;
+	// lis r10,-32244
+	ctx.r10.s64 = -2113142784;
+	// stw r11,0(r5)
+	PPC_STORE_U32(ctx.r5.u32 + 0, ctx.r11.u32);
+	// mr r28,r4
+	ctx.r28.u64 = ctx.r4.u64;
+	// mr r29,r3
+	ctx.r29.u64 = ctx.r3.u64;
+	// mr r27,r5
+	ctx.r27.u64 = ctx.r5.u64;
+	// mr r4,r3
+	ctx.r4.u64 = ctx.r3.u64;
+	// li r6,8
+	ctx.r6.s64 = 8;
+	// addi r5,r10,-30960
+	ctx.r5.s64 = ctx.r10.s64 + -30960;
+	// li r3,76
+	ctx.r3.s64 = 76;
+	// bl 0x82f69f50
+	ctx.lr = 0x82F542A8;
+	sub_82F69F50(ctx, base);
+	// mr r31,r3
+	ctx.r31.u64 = ctx.r3.u64;
+	// cmplwi cr6,r3,0
+	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
+	// beq cr6,0x82f5434c
+	if (cr6.eq) goto loc_82F5434C;
+	// bl 0x82f420a8
+	ctx.lr = 0x82F542B8;
+	sub_82F420A8(ctx, base);
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// addi r10,r11,-31360
+	ctx.r10.s64 = ctx.r11.s64 + -31360;
+	// stw r10,0(r31)
+	PPC_STORE_U32(ctx.r31.u32 + 0, ctx.r10.u32);
+	// bl 0x82f4e3d8
+	ctx.lr = 0x82F542C8;
+	sub_82F4E3D8(ctx, base);
+	// addi r30,r31,8
+	ctx.r30.s64 = ctx.r31.s64 + 8;
+	// mr r5,r28
+	ctx.r5.u64 = ctx.r28.u64;
+	// mr r4,r29
+	ctx.r4.u64 = ctx.r29.u64;
+	// mr r3,r30
+	ctx.r3.u64 = ctx.r30.u64;
+	// bl 0x82f42150
+	ctx.lr = 0x82F542DC;
+	sub_82F42150(ctx, base);
+	// lis r9,-32244
+	ctx.r9.s64 = -2113142784;
+	// lis r8,-32244
+	ctx.r8.s64 = -2113142784;
+	// stw r28,72(r31)
+	PPC_STORE_U32(ctx.r31.u32 + 72, ctx.r28.u32);
+	// addi r7,r9,-31168
+	ctx.r7.s64 = ctx.r9.s64 + -31168;
+	// addi r6,r8,-31272
+	ctx.r6.s64 = ctx.r8.s64 + -31272;
+	// stw r7,0(r31)
+	PPC_STORE_U32(ctx.r31.u32 + 0, ctx.r7.u32);
+	// li r5,0
+	ctx.r5.s64 = 0;
+	// stw r6,8(r31)
+	PPC_STORE_U32(ctx.r31.u32 + 8, ctx.r6.u32);
+	// mr r6,r27
+	ctx.r6.u64 = ctx.r27.u64;
+	// lwz r11,0(r30)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r30.u32 + 0);
+	// mr r4,r29
+	ctx.r4.u64 = ctx.r29.u64;
+	// mr r3,r30
+	ctx.r3.u64 = ctx.r30.u64;
+	// lwz r10,80(r11)
+	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 80);
+	// mtctr r10
+	ctr.u64 = ctx.r10.u64;
+	// bctrl 
+	ctx.lr = 0x82F54318;
+	PPC_CALL_INDIRECT_FUNC(ctr.u32);
+	// cmpwi cr6,r3,0
+	cr6.compare<int32_t>(ctx.r3.s32, 0, xer);
+	// mr r3,r31
+	ctx.r3.u64 = ctx.r31.u64;
+	// bne cr6,0x82f54344
+	if (!cr6.eq) goto loc_82F54344;
+	// li r11,-1
+	ctx.r11.s64 = -1;
+	// li r4,1
+	ctx.r4.s64 = 1;
+	// stw r11,0(r27)
+	PPC_STORE_U32(ctx.r27.u32 + 0, ctx.r11.u32);
+	// lwz r10,0(r31)
+	ctx.r10.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
+	// lwz r9,8(r10)
+	ctx.r9.u64 = PPC_LOAD_U32(ctx.r10.u32 + 8);
+	// mtctr r9
+	ctr.u64 = ctx.r9.u64;
+	// bctrl 
+	ctx.lr = 0x82F54340;
+	PPC_CALL_INDIRECT_FUNC(ctr.u32);
+	// li r3,0
+	ctx.r3.s64 = 0;
+loc_82F54344:
+	// addi r1,r1,128
+	ctx.r1.s64 = ctx.r1.s64 + 128;
+	// b 0x82a0fbb4
+	__restgprlr_27(ctx, base);
+	return;
+loc_82F5434C:
+	// li r11,-3
+	ctx.r11.s64 = -3;
+	// lis r10,-32244
+	ctx.r10.s64 = -2113142784;
+	// stw r11,0(r27)
+	PPC_STORE_U32(ctx.r27.u32 + 0, ctx.r11.u32);
+	// li r5,-3
+	ctx.r5.s64 = -3;
+	// addi r4,r10,-30976
+	ctx.r4.s64 = ctx.r10.s64 + -30976;
+	// li r3,0
+	ctx.r3.s64 = 0;
+	// bl 0x82f68e30
+	ctx.lr = 0x82F54368;
+	sub_82F68E30(ctx, base);
+	// li r3,0
+	ctx.r3.s64 = 0;
+	// addi r1,r1,128
+	ctx.r1.s64 = ctx.r1.s64 + 128;
+	// b 0x82a0fbb4
+	__restgprlr_27(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F54374"))) PPC_WEAK_FUNC(sub_82F54374);
+PPC_FUNC_IMPL(__imp__sub_82F54374) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_82F54378"))) PPC_WEAK_FUNC(sub_82F54378);
+PPC_FUNC_IMPL(__imp__sub_82F54378) {
+	PPC_FUNC_PROLOGUE();
+	PPCXERRegister xer{};
+	PPCCRRegister cr6{};
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// stw r12,-8(r1)
+	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
+	// std r30,-24(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -24, ctx.r30.u64);
+	// std r31,-16(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
+	// stwu r1,-112(r1)
+	ea = -112 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// mr r31,r3
+	ctx.r31.u64 = ctx.r3.u64;
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// lis r10,-32244
+	ctx.r10.s64 = -2113142784;
+	// addi r9,r11,-31168
+	ctx.r9.s64 = ctx.r11.s64 + -31168;
+	// addi r8,r10,-31272
+	ctx.r8.s64 = ctx.r10.s64 + -31272;
+	// stw r9,0(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 0, ctx.r9.u32);
+	// addi r3,r3,8
+	ctx.r3.s64 = ctx.r3.s64 + 8;
+	// stw r8,8(r31)
+	PPC_STORE_U32(ctx.r31.u32 + 8, ctx.r8.u32);
+	// mr r30,r4
+	ctx.r30.u64 = ctx.r4.u64;
+	// bl 0x82f420e8
+	ctx.lr = 0x82F543B4;
+	sub_82F420E8(ctx, base);
+	// lis r7,-32244
+	ctx.r7.s64 = -2113142784;
+	// mr r3,r31
+	ctx.r3.u64 = ctx.r31.u64;
+	// addi r6,r7,-31360
+	ctx.r6.s64 = ctx.r7.s64 + -31360;
+	// stw r6,0(r31)
+	PPC_STORE_U32(ctx.r31.u32 + 0, ctx.r6.u32);
+	// bl 0x82f420e8
+	ctx.lr = 0x82F543C8;
+	sub_82F420E8(ctx, base);
+	// clrlwi r5,r30,31
+	ctx.r5.u64 = ctx.r30.u32 & 0x1;
+	// mr r3,r31
+	ctx.r3.u64 = ctx.r31.u64;
+	// cmplwi cr6,r5,0
+	cr6.compare<uint32_t>(ctx.r5.u32, 0, xer);
+	// beq cr6,0x82f543e4
+	if (cr6.eq) goto loc_82F543E4;
+	// li r4,76
+	ctx.r4.s64 = 76;
+	// bl 0x82f69f18
+	ctx.lr = 0x82F543E0;
+	sub_82F69F18(ctx, base);
+	// mr r3,r31
+	ctx.r3.u64 = ctx.r31.u64;
+loc_82F543E4:
+	// addi r1,r1,112
+	ctx.r1.s64 = ctx.r1.s64 + 112;
+	// lwz r12,-8(r1)
+	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
+	// mtlr r12
+	ctx.lr = ctx.r12.u64;
+	// ld r30,-24(r1)
+	ctx.r30.u64 = PPC_LOAD_U64(ctx.r1.u32 + -24);
+	// ld r31,-16(r1)
+	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F543FC"))) PPC_WEAK_FUNC(sub_82F543FC);
+PPC_FUNC_IMPL(__imp__sub_82F543FC) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_82F54400"))) PPC_WEAK_FUNC(sub_82F54400);
+PPC_FUNC_IMPL(__imp__sub_82F54400) {
+	PPC_FUNC_PROLOGUE();
+	// b 0x82f54270
+	sub_82F54270(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F54404"))) PPC_WEAK_FUNC(sub_82F54404);
+PPC_FUNC_IMPL(__imp__sub_82F54404) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_82F54408"))) PPC_WEAK_FUNC(sub_82F54408);
+PPC_FUNC_IMPL(__imp__sub_82F54408) {
+	PPC_FUNC_PROLOGUE();
+	// stw r4,24(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 24, ctx.r4.u32);
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F54410"))) PPC_WEAK_FUNC(sub_82F54410);
+PPC_FUNC_IMPL(__imp__sub_82F54410) {
+	PPC_FUNC_PROLOGUE();
+	// lwz r11,24(r3)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 24);
+	// mr r10,r3
+	ctx.r10.u64 = ctx.r3.u64;
+	// add r3,r4,r11
+	ctx.r3.u64 = ctx.r4.u64 + ctx.r11.u64;
+	// stw r3,24(r10)
+	PPC_STORE_U32(ctx.r10.u32 + 24, ctx.r3.u32);
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F54424"))) PPC_WEAK_FUNC(sub_82F54424);
+PPC_FUNC_IMPL(__imp__sub_82F54424) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_82F54428"))) PPC_WEAK_FUNC(sub_82F54428);
+PPC_FUNC_IMPL(__imp__sub_82F54428) {
+	PPC_FUNC_PROLOGUE();
+	PPCXERRegister xer{};
+	PPCCRRegister cr6{};
+	// ld r10,32(r3)
+	ctx.r10.u64 = PPC_LOAD_U64(ctx.r3.u32 + 32);
+	// mr r11,r3
+	ctx.r11.u64 = ctx.r3.u64;
+	// std r4,32(r3)
+	PPC_STORE_U64(ctx.r3.u32 + 32, ctx.r4.u64);
+	// cmpldi cr6,r10,0
+	cr6.compare<uint64_t>(ctx.r10.u64, 0, xer);
+	// beq cr6,0x82f54454
+	if (cr6.eq) goto loc_82F54454;
+	// rotlwi r10,r10,0
+	ctx.r10.u64 = __builtin_rotateleft32(ctx.r10.u32, 0);
+	// lwz r9,24(r3)
+	ctx.r9.u64 = PPC_LOAD_U32(ctx.r3.u32 + 24);
+	// rotlwi r8,r4,0
+	ctx.r8.u64 = __builtin_rotateleft32(ctx.r4.u32, 0);
+	// subf r10,r8,r10
+	ctx.r10.s64 = ctx.r10.s64 - ctx.r8.s64;
+	// add r7,r10,r9
+	ctx.r7.u64 = ctx.r10.u64 + ctx.r9.u64;
+	// stw r7,24(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 24, ctx.r7.u32);
+loc_82F54454:
+	// lwz r3,24(r11)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r11.u32 + 24);
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F5445C"))) PPC_WEAK_FUNC(sub_82F5445C);
+PPC_FUNC_IMPL(__imp__sub_82F5445C) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_82F54460"))) PPC_WEAK_FUNC(sub_82F54460);
+PPC_FUNC_IMPL(__imp__sub_82F54460) {
+	PPC_FUNC_PROLOGUE();
+	PPCXERRegister xer{};
+	PPCCRRegister cr0{};
+	// lwz r11,16(r3)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 16);
+	// std r4,8(r3)
+	PPC_STORE_U64(ctx.r3.u32 + 8, ctx.r4.u64);
+	// addic. r11,r11,1
+	xer.ca = ctx.r11.u32 > 4294967294;
+	ctx.r11.s64 = ctx.r11.s64 + 1;
+	cr0.compare<int32_t>(ctx.r11.s32, 0, xer);
+	// stw r11,16(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 16, ctx.r11.u32);
+	// bnelr 
+	if (!cr0.eq) return;
+	// lwz r11,20(r3)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 20);
+	// addi r11,r11,1
+	ctx.r11.s64 = ctx.r11.s64 + 1;
+	// stw r11,20(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 20, ctx.r11.u32);
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F54484"))) PPC_WEAK_FUNC(sub_82F54484);
+PPC_FUNC_IMPL(__imp__sub_82F54484) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_82F54488"))) PPC_WEAK_FUNC(sub_82F54488);
+PPC_FUNC_IMPL(__imp__sub_82F54488) {
+	PPC_FUNC_PROLOGUE();
+	// ld r3,8(r3)
+	ctx.r3.u64 = PPC_LOAD_U64(ctx.r3.u32 + 8);
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F54490"))) PPC_WEAK_FUNC(sub_82F54490);
+PPC_FUNC_IMPL(__imp__sub_82F54490) {
+	PPC_FUNC_PROLOGUE();
+	PPCXERRegister xer{};
+	PPCCRRegister cr6{};
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// stw r12,-8(r1)
+	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
+	// std r31,-16(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
+	// stwu r1,-96(r1)
+	ea = -96 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// mr r31,r4
+	ctx.r31.u64 = ctx.r4.u64;
+	// mr r4,r3
+	ctx.r4.u64 = ctx.r3.u64;
+	// addi r6,r11,-30904
+	ctx.r6.s64 = ctx.r11.s64 + -30904;
+	// li r7,4
+	ctx.r7.s64 = 4;
+	// li r5,2
+	ctx.r5.s64 = 2;
+	// li r3,40
+	ctx.r3.s64 = 40;
+	// bl 0x82f69eb0
+	ctx.lr = 0x82F544C0;
+	sub_82F69EB0(ctx, base);
+	// cmplwi cr6,r3,0
+	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
+	// beq cr6,0x82f54504
+	if (cr6.eq) goto loc_82F54504;
+	// lis r10,-32244
+	ctx.r10.s64 = -2113142784;
+	// li r11,0
+	ctx.r11.s64 = 0;
+	// addi r9,r10,-30932
+	ctx.r9.s64 = ctx.r10.s64 + -30932;
+	// stw r11,8(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 8, ctx.r11.u32);
+	// stw r11,12(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 12, ctx.r11.u32);
+	// stw r11,16(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 16, ctx.r11.u32);
+	// stw r9,0(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 0, ctx.r9.u32);
+	// stw r31,20(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 20, ctx.r31.u32);
+	// stw r11,24(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 24, ctx.r11.u32);
+	// std r11,32(r3)
+	PPC_STORE_U64(ctx.r3.u32 + 32, ctx.r11.u64);
+	// addi r1,r1,96
+	ctx.r1.s64 = ctx.r1.s64 + 96;
+	// lwz r12,-8(r1)
+	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
+	// mtlr r12
+	ctx.lr = ctx.r12.u64;
+	// ld r31,-16(r1)
+	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
+	// blr 
+	return;
+loc_82F54504:
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// li r5,-3
+	ctx.r5.s64 = -3;
+	// addi r4,r11,-30916
+	ctx.r4.s64 = ctx.r11.s64 + -30916;
+	// li r3,0
+	ctx.r3.s64 = 0;
+	// bl 0x82f68e30
+	ctx.lr = 0x82F54518;
+	sub_82F68E30(ctx, base);
+	// li r3,0
+	ctx.r3.s64 = 0;
+	// addi r1,r1,96
+	ctx.r1.s64 = ctx.r1.s64 + 96;
+	// lwz r12,-8(r1)
+	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
+	// mtlr r12
+	ctx.lr = ctx.r12.u64;
+	// ld r31,-16(r1)
+	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F54530"))) PPC_WEAK_FUNC(sub_82F54530);
+PPC_FUNC_IMPL(__imp__sub_82F54530) {
+	PPC_FUNC_PROLOGUE();
+	PPCXERRegister xer{};
+	PPCCRRegister cr6{};
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// stw r12,-8(r1)
+	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
+	// std r31,-16(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
+	// stwu r1,-96(r1)
+	ea = -96 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// clrlwi r10,r4,31
+	ctx.r10.u64 = ctx.r4.u32 & 0x1;
+	// addi r9,r11,-30932
+	ctx.r9.s64 = ctx.r11.s64 + -30932;
+	// mr r31,r3
+	ctx.r31.u64 = ctx.r3.u64;
+	// cmplwi cr6,r10,0
+	cr6.compare<uint32_t>(ctx.r10.u32, 0, xer);
+	// stw r9,0(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 0, ctx.r9.u32);
+	// beq cr6,0x82f54568
+	if (cr6.eq) goto loc_82F54568;
+	// li r4,40
+	ctx.r4.s64 = 40;
+	// bl 0x82f69f18
+	ctx.lr = 0x82F54564;
+	sub_82F69F18(ctx, base);
+	// mr r3,r31
+	ctx.r3.u64 = ctx.r31.u64;
+loc_82F54568:
+	// addi r1,r1,96
+	ctx.r1.s64 = ctx.r1.s64 + 96;
+	// lwz r12,-8(r1)
+	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
+	// mtlr r12
+	ctx.lr = ctx.r12.u64;
+	// ld r31,-16(r1)
+	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F5457C"))) PPC_WEAK_FUNC(sub_82F5457C);
+PPC_FUNC_IMPL(__imp__sub_82F5457C) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_82F54580"))) PPC_WEAK_FUNC(sub_82F54580);
+PPC_FUNC_IMPL(__imp__sub_82F54580) {
+	PPC_FUNC_PROLOGUE();
+	PPCXERRegister xer{};
+	PPCCRRegister cr6{};
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// stw r12,-8(r1)
+	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
+	// stwu r1,-96(r1)
+	ea = -96 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// mr r4,r3
+	ctx.r4.u64 = ctx.r3.u64;
+	// addi r5,r11,-30880
+	ctx.r5.s64 = ctx.r11.s64 + -30880;
+	// li r6,4
+	ctx.r6.s64 = 4;
+	// li r3,24
+	ctx.r3.s64 = 24;
+	// bl 0x82f69f50
+	ctx.lr = 0x82F545A4;
+	sub_82F69F50(ctx, base);
+	// cmplwi cr6,r3,0
+	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
+	// beq cr6,0x82f545c8
+	if (cr6.eq) goto loc_82F545C8;
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// addi r10,r11,-30924
+	ctx.r10.s64 = ctx.r11.s64 + -30924;
+	// stw r10,0(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 0, ctx.r10.u32);
+	// addi r1,r1,96
+	ctx.r1.s64 = ctx.r1.s64 + 96;
+	// lwz r12,-8(r1)
+	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
+	// mtlr r12
+	ctx.lr = ctx.r12.u64;
+	// blr 
+	return;
+loc_82F545C8:
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// li r5,-3
+	ctx.r5.s64 = -3;
+	// addi r4,r11,-30892
+	ctx.r4.s64 = ctx.r11.s64 + -30892;
+	// li r3,0
+	ctx.r3.s64 = 0;
+	// bl 0x82f68e30
+	ctx.lr = 0x82F545DC;
+	sub_82F68E30(ctx, base);
+	// li r3,0
+	ctx.r3.s64 = 0;
+	// addi r1,r1,96
+	ctx.r1.s64 = ctx.r1.s64 + 96;
+	// lwz r12,-8(r1)
+	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
+	// mtlr r12
+	ctx.lr = ctx.r12.u64;
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F545F0"))) PPC_WEAK_FUNC(sub_82F545F0);
+PPC_FUNC_IMPL(__imp__sub_82F545F0) {
+	PPC_FUNC_PROLOGUE();
+	PPCXERRegister xer{};
+	PPCCRRegister cr6{};
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// stw r12,-8(r1)
+	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
+	// std r31,-16(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
+	// stwu r1,-96(r1)
+	ea = -96 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// clrlwi r10,r4,31
+	ctx.r10.u64 = ctx.r4.u32 & 0x1;
+	// addi r9,r11,-30924
+	ctx.r9.s64 = ctx.r11.s64 + -30924;
+	// mr r31,r3
+	ctx.r31.u64 = ctx.r3.u64;
+	// cmplwi cr6,r10,0
+	cr6.compare<uint32_t>(ctx.r10.u32, 0, xer);
+	// stw r9,0(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 0, ctx.r9.u32);
+	// beq cr6,0x82f54628
+	if (cr6.eq) goto loc_82F54628;
+	// li r4,24
+	ctx.r4.s64 = 24;
+	// bl 0x82f69f18
+	ctx.lr = 0x82F54624;
+	sub_82F69F18(ctx, base);
+	// mr r3,r31
+	ctx.r3.u64 = ctx.r31.u64;
+loc_82F54628:
+	// addi r1,r1,96
+	ctx.r1.s64 = ctx.r1.s64 + 96;
+	// lwz r12,-8(r1)
+	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
+	// mtlr r12
+	ctx.lr = ctx.r12.u64;
+	// ld r31,-16(r1)
+	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F5463C"))) PPC_WEAK_FUNC(sub_82F5463C);
+PPC_FUNC_IMPL(__imp__sub_82F5463C) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_82F54640"))) PPC_WEAK_FUNC(sub_82F54640);
+PPC_FUNC_IMPL(__imp__sub_82F54640) {
+	PPC_FUNC_PROLOGUE();
+	PPCXERRegister xer{};
+	PPCCRRegister cr6{};
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// stw r12,-8(r1)
+	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
+	// std r31,-16(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
+	// stwu r1,-96(r1)
+	ea = -96 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// clrlwi r10,r4,31
+	ctx.r10.u64 = ctx.r4.u32 & 0x1;
+	// addi r9,r11,-30860
+	ctx.r9.s64 = ctx.r11.s64 + -30860;
+	// mr r31,r3
+	ctx.r31.u64 = ctx.r3.u64;
+	// cmplwi cr6,r10,0
+	cr6.compare<uint32_t>(ctx.r10.u32, 0, xer);
+	// stw r9,0(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 0, ctx.r9.u32);
+	// beq cr6,0x82f54674
+	if (cr6.eq) goto loc_82F54674;
+	// bl 0x821b0060
+	ctx.lr = 0x82F54670;
+	sub_821B0060(ctx, base);
+	// mr r3,r31
+	ctx.r3.u64 = ctx.r31.u64;
+loc_82F54674:
+	// addi r1,r1,96
+	ctx.r1.s64 = ctx.r1.s64 + 96;
+	// lwz r12,-8(r1)
+	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
+	// mtlr r12
+	ctx.lr = ctx.r12.u64;
+	// ld r31,-16(r1)
+	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F54688"))) PPC_WEAK_FUNC(sub_82F54688);
+PPC_FUNC_IMPL(__imp__sub_82F54688) {
+	PPC_FUNC_PROLOGUE();
+	// mr r3,r4
+	ctx.r3.u64 = ctx.r4.u64;
+	// mr r4,r5
+	ctx.r4.u64 = ctx.r5.u64;
+	// mr r5,r6
+	ctx.r5.u64 = ctx.r6.u64;
+	// b 0x82f73ac8
+	sub_82F73AC8(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F54698"))) PPC_WEAK_FUNC(sub_82F54698);
+PPC_FUNC_IMPL(__imp__sub_82F54698) {
+	PPC_FUNC_PROLOGUE();
+	// mr r8,r6
+	ctx.r8.u64 = ctx.r6.u64;
+	// lwz r3,4(r3)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r3.u32 + 4);
+	// mr r9,r7
+	ctx.r9.u64 = ctx.r7.u64;
+	// li r6,0
+	ctx.r6.s64 = 0;
+	// b 0x82f721f8
+	sub_82F721F8(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F546AC"))) PPC_WEAK_FUNC(sub_82F546AC);
+PPC_FUNC_IMPL(__imp__sub_82F546AC) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_82F546B0"))) PPC_WEAK_FUNC(sub_82F546B0);
+PPC_FUNC_IMPL(__imp__sub_82F546B0) {
+	PPC_FUNC_PROLOGUE();
+	// lwz r3,4(r3)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r3.u32 + 4);
+	// b 0x82f71cc0
+	sub_82F71CC0(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F546B8"))) PPC_WEAK_FUNC(sub_82F546B8);
+PPC_FUNC_IMPL(__imp__sub_82F546B8) {
+	PPC_FUNC_PROLOGUE();
+	PPCRegister ctr{};
+	PPCXERRegister xer{};
+	PPCCRRegister cr6{};
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// stw r12,-8(r1)
+	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
+	// stwu r1,-96(r1)
+	ea = -96 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// addi r4,r1,80
+	ctx.r4.s64 = ctx.r1.s64 + 80;
+	// lwz r3,4(r3)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r3.u32 + 4);
+	// bl 0x82f716e8
+	ctx.lr = 0x82F546D0;
+	sub_82F716E8(ctx, base);
+	// lwz r11,80(r1)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r1.u32 + 80);
+	// cmplwi cr6,r11,3
+	cr6.compare<uint32_t>(ctx.r11.u32, 3, xer);
+	// bgt cr6,0x82f5472c
+	if (cr6.gt) goto loc_82F5472C;
+	// mtctr r11
+	ctr.u64 = ctx.r11.u64;
+	// cmpwi cr6,r11,0
+	cr6.compare<int32_t>(ctx.r11.s32, 0, xer);
+	// bdzf 4*cr6+eq,0x82f54704
+	--ctr.u64;
+	if (ctr.u32 == 0 && !cr6.eq) goto loc_82F54704;
+	// bdzf 4*cr6+eq,0x82f54718
+	--ctr.u64;
+	if (ctr.u32 == 0 && !cr6.eq) goto loc_82F54718;
+	// bne cr6,0x82f54740
+	if (!cr6.eq) goto loc_82F54740;
+	// li r3,0
+	ctx.r3.s64 = 0;
+	// addi r1,r1,96
+	ctx.r1.s64 = ctx.r1.s64 + 96;
+	// lwz r12,-8(r1)
+	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
+	// mtlr r12
+	ctx.lr = ctx.r12.u64;
+	// blr 
+	return;
+loc_82F54704:
+	// li r3,1
+	ctx.r3.s64 = 1;
+	// addi r1,r1,96
+	ctx.r1.s64 = ctx.r1.s64 + 96;
+	// lwz r12,-8(r1)
+	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
+	// mtlr r12
+	ctx.lr = ctx.r12.u64;
+	// blr 
+	return;
+loc_82F54718:
+	// li r3,2
+	ctx.r3.s64 = 2;
+	// addi r1,r1,96
+	ctx.r1.s64 = ctx.r1.s64 + 96;
+	// lwz r12,-8(r1)
+	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
+	// mtlr r12
+	ctx.lr = ctx.r12.u64;
+	// blr 
+	return;
+loc_82F5472C:
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// li r5,-1
+	ctx.r5.s64 = -1;
+	// addi r4,r11,-30812
+	ctx.r4.s64 = ctx.r11.s64 + -30812;
+	// li r3,0
+	ctx.r3.s64 = 0;
+	// bl 0x82f68e30
+	ctx.lr = 0x82F54740;
+	sub_82F68E30(ctx, base);
+loc_82F54740:
+	// li r3,3
+	ctx.r3.s64 = 3;
+	// addi r1,r1,96
+	ctx.r1.s64 = ctx.r1.s64 + 96;
+	// lwz r12,-8(r1)
+	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
+	// mtlr r12
+	ctx.lr = ctx.r12.u64;
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F54754"))) PPC_WEAK_FUNC(sub_82F54754);
+PPC_FUNC_IMPL(__imp__sub_82F54754) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_82F54758"))) PPC_WEAK_FUNC(sub_82F54758);
+PPC_FUNC_IMPL(__imp__sub_82F54758) {
+	PPC_FUNC_PROLOGUE();
+	PPCRegister ctr{};
+	PPCXERRegister xer{};
+	PPCCRRegister cr6{};
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// stw r12,-8(r1)
+	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
+	// std r31,-16(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
+	// stwu r1,-96(r1)
+	ea = -96 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// mr r31,r3
+	ctx.r31.u64 = ctx.r3.u64;
+	// lwz r3,4(r3)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r3.u32 + 4);
+	// cmplwi cr6,r3,0
+	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
+	// beq cr6,0x82f54784
+	if (cr6.eq) goto loc_82F54784;
+	// bl 0x82f723d8
+	ctx.lr = 0x82F5477C;
+	sub_82F723D8(ctx, base);
+	// li r11,0
+	ctx.r11.s64 = 0;
+	// stw r11,4(r31)
+	PPC_STORE_U32(ctx.r31.u32 + 4, ctx.r11.u32);
+loc_82F54784:
+	// lwz r11,0(r31)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
+	// li r4,1
+	ctx.r4.s64 = 1;
+	// mr r3,r31
+	ctx.r3.u64 = ctx.r31.u64;
+	// lwz r10,20(r11)
+	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 20);
+	// mtctr r10
+	ctr.u64 = ctx.r10.u64;
+	// bctrl 
+	ctx.lr = 0x82F5479C;
+	PPC_CALL_INDIRECT_FUNC(ctr.u32);
+	// addi r1,r1,96
+	ctx.r1.s64 = ctx.r1.s64 + 96;
+	// lwz r12,-8(r1)
+	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
+	// mtlr r12
+	ctx.lr = ctx.r12.u64;
+	// ld r31,-16(r1)
+	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F547B0"))) PPC_WEAK_FUNC(sub_82F547B0);
+PPC_FUNC_IMPL(__imp__sub_82F547B0) {
+	PPC_FUNC_PROLOGUE();
+	PPCXERRegister xer{};
+	PPCCRRegister cr6{};
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// stw r12,-8(r1)
+	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
+	// std r31,-16(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
+	// stwu r1,-96(r1)
+	ea = -96 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// clrlwi r10,r4,31
+	ctx.r10.u64 = ctx.r4.u32 & 0x1;
+	// addi r9,r11,-30860
+	ctx.r9.s64 = ctx.r11.s64 + -30860;
+	// mr r31,r3
+	ctx.r31.u64 = ctx.r3.u64;
+	// cmplwi cr6,r10,0
+	cr6.compare<uint32_t>(ctx.r10.u32, 0, xer);
+	// stw r9,0(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 0, ctx.r9.u32);
+	// beq cr6,0x82f547e8
+	if (cr6.eq) goto loc_82F547E8;
+	// li r4,8
+	ctx.r4.s64 = 8;
+	// bl 0x82f69f18
+	ctx.lr = 0x82F547E4;
+	sub_82F69F18(ctx, base);
+	// mr r3,r31
+	ctx.r3.u64 = ctx.r31.u64;
+loc_82F547E8:
+	// addi r1,r1,96
+	ctx.r1.s64 = ctx.r1.s64 + 96;
+	// lwz r12,-8(r1)
+	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
+	// mtlr r12
+	ctx.lr = ctx.r12.u64;
+	// ld r31,-16(r1)
+	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F547FC"))) PPC_WEAK_FUNC(sub_82F547FC);
+PPC_FUNC_IMPL(__imp__sub_82F547FC) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_82F54800"))) PPC_WEAK_FUNC(sub_82F54800);
+PPC_FUNC_IMPL(__imp__sub_82F54800) {
+	PPC_FUNC_PROLOGUE();
+	PPCXERRegister xer{};
+	PPCCRRegister cr6{};
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// stw r12,-8(r1)
+	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
+	// std r31,-16(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
+	// stwu r1,-96(r1)
+	ea = -96 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// addi r31,r3,4
+	ctx.r31.s64 = ctx.r3.s64 + 4;
+	// mr r3,r31
+	ctx.r3.u64 = ctx.r31.u64;
+	// bl 0x82f72610
+	ctx.lr = 0x82F5481C;
+	sub_82F72610(ctx, base);
+	// cmpwi cr6,r3,0
+	cr6.compare<int32_t>(ctx.r3.s32, 0, xer);
+	// bne cr6,0x82f54848
+	if (!cr6.eq) goto loc_82F54848;
+	// lwz r11,0(r31)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
+	// cmplwi cr6,r11,0
+	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
+	// beq cr6,0x82f54848
+	if (cr6.eq) goto loc_82F54848;
+	// li r3,1
+	ctx.r3.s64 = 1;
+	// addi r1,r1,96
+	ctx.r1.s64 = ctx.r1.s64 + 96;
+	// lwz r12,-8(r1)
+	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
+	// mtlr r12
+	ctx.lr = ctx.r12.u64;
+	// ld r31,-16(r1)
+	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
+	// blr 
+	return;
+loc_82F54848:
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// li r3,0
+	ctx.r3.s64 = 0;
+	// addi r4,r11,-30800
+	ctx.r4.s64 = ctx.r11.s64 + -30800;
+	// bl 0x82f68e08
+	ctx.lr = 0x82F54858;
+	sub_82F68E08(ctx, base);
+	// lwz r3,0(r31)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
+	// cmplwi cr6,r3,0
+	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
+	// beq cr6,0x82f54870
+	if (cr6.eq) goto loc_82F54870;
+	// bl 0x82f723d8
+	ctx.lr = 0x82F54868;
+	sub_82F723D8(ctx, base);
+	// li r11,0
+	ctx.r11.s64 = 0;
+	// stw r11,0(r31)
+	PPC_STORE_U32(ctx.r31.u32 + 0, ctx.r11.u32);
+loc_82F54870:
+	// li r3,0
+	ctx.r3.s64 = 0;
+	// addi r1,r1,96
+	ctx.r1.s64 = ctx.r1.s64 + 96;
+	// lwz r12,-8(r1)
+	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
+	// mtlr r12
+	ctx.lr = ctx.r12.u64;
+	// ld r31,-16(r1)
+	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F54888"))) PPC_WEAK_FUNC(sub_82F54888);
+PPC_FUNC_IMPL(__imp__sub_82F54888) {
+	PPC_FUNC_PROLOGUE();
+	PPCRegister ctr{};
+	PPCXERRegister xer{};
+	PPCCRRegister cr6{};
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// stw r12,-8(r1)
+	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
+	// std r30,-24(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -24, ctx.r30.u64);
+	// std r31,-16(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
+	// stwu r1,-112(r1)
+	ea = -112 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// lwz r5,4(r3)
+	ctx.r5.u64 = PPC_LOAD_U32(ctx.r3.u32 + 4);
+	// lwz r4,0(r3)
+	ctx.r4.u64 = PPC_LOAD_U32(ctx.r3.u32 + 0);
+	// mr r30,r3
+	ctx.r30.u64 = ctx.r3.u64;
+	// li r7,8
+	ctx.r7.s64 = 8;
+	// addi r6,r11,-30744
+	ctx.r6.s64 = ctx.r11.s64 + -30744;
+	// li r3,8
+	ctx.r3.s64 = 8;
+	// bl 0x82f69eb0
+	ctx.lr = 0x82F548BC;
+	sub_82F69EB0(ctx, base);
+	// mr r31,r3
+	ctx.r31.u64 = ctx.r3.u64;
+	// cmplwi cr6,r3,0
+	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
+	// beq cr6,0x82f5490c
+	if (cr6.eq) goto loc_82F5490C;
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// li r10,0
+	ctx.r10.s64 = 0;
+	// addi r9,r11,-30836
+	ctx.r9.s64 = ctx.r11.s64 + -30836;
+	// stw r10,4(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 4, ctx.r10.u32);
+	// mr r4,r30
+	ctx.r4.u64 = ctx.r30.u64;
+	// stw r9,0(r3)
+	PPC_STORE_U32(ctx.r3.u32 + 0, ctx.r9.u32);
+	// bl 0x82f54800
+	ctx.lr = 0x82F548E4;
+	sub_82F54800(ctx, base);
+	// cmpwi cr6,r3,0
+	cr6.compare<int32_t>(ctx.r3.s32, 0, xer);
+	// bne cr6,0x82f54928
+	if (!cr6.eq) goto loc_82F54928;
+	// lwz r11,0(r31)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
+	// li r4,1
+	ctx.r4.s64 = 1;
+	// mr r3,r31
+	ctx.r3.u64 = ctx.r31.u64;
+	// lwz r10,20(r11)
+	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 20);
+	// mtctr r10
+	ctr.u64 = ctx.r10.u64;
+	// bctrl 
+	ctx.lr = 0x82F54904;
+	PPC_CALL_INDIRECT_FUNC(ctr.u32);
+	// li r3,0
+	ctx.r3.s64 = 0;
+	// b 0x82f5492c
+	goto loc_82F5492C;
+loc_82F5490C:
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// li r5,-3
+	ctx.r5.s64 = -3;
+	// addi r4,r11,-30756
+	ctx.r4.s64 = ctx.r11.s64 + -30756;
+	// li r3,0
+	ctx.r3.s64 = 0;
+	// bl 0x82f68e30
+	ctx.lr = 0x82F54920;
+	sub_82F68E30(ctx, base);
+	// li r3,0
+	ctx.r3.s64 = 0;
+	// b 0x82f5492c
+	goto loc_82F5492C;
+loc_82F54928:
+	// mr r3,r31
+	ctx.r3.u64 = ctx.r31.u64;
+loc_82F5492C:
+	// addi r1,r1,112
+	ctx.r1.s64 = ctx.r1.s64 + 112;
+	// lwz r12,-8(r1)
+	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
+	// mtlr r12
+	ctx.lr = ctx.r12.u64;
+	// ld r30,-24(r1)
+	ctx.r30.u64 = PPC_LOAD_U64(ctx.r1.u32 + -24);
+	// ld r31,-16(r1)
+	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F54944"))) PPC_WEAK_FUNC(sub_82F54944);
+PPC_FUNC_IMPL(__imp__sub_82F54944) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_82F54948"))) PPC_WEAK_FUNC(sub_82F54948);
+PPC_FUNC_IMPL(__imp__sub_82F54948) {
+	PPC_FUNC_PROLOGUE();
+	// b 0x82f33400
+	sub_82F33400(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F5494C"))) PPC_WEAK_FUNC(sub_82F5494C);
+PPC_FUNC_IMPL(__imp__sub_82F5494C) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_82F54950"))) PPC_WEAK_FUNC(sub_82F54950);
+PPC_FUNC_IMPL(__imp__sub_82F54950) {
+	PPC_FUNC_PROLOGUE();
+	PPCRegister ctr{};
+	PPCXERRegister xer{};
+	PPCCRRegister cr6{};
+	// lwz r10,0(r3)
+	ctx.r10.u64 = PPC_LOAD_U32(ctx.r3.u32 + 0);
+	// mr r11,r3
+	ctx.r11.u64 = ctx.r3.u64;
+	// cmplwi cr6,r10,0
+	cr6.compare<uint32_t>(ctx.r10.u32, 0, xer);
+	// beqlr cr6
+	if (cr6.eq) return;
+	// mr r3,r4
+	ctx.r3.u64 = ctx.r4.u64;
+	// lwz r4,4(r11)
+	ctx.r4.u64 = PPC_LOAD_U32(ctx.r11.u32 + 4);
+	// mtctr r10
+	ctr.u64 = ctx.r10.u64;
+	// bctr 
+	PPC_CALL_INDIRECT_FUNC(ctr.u32);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F54970"))) PPC_WEAK_FUNC(sub_82F54970);
+PPC_FUNC_IMPL(__imp__sub_82F54970) {
+	PPC_FUNC_PROLOGUE();
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F54974"))) PPC_WEAK_FUNC(sub_82F54974);
+PPC_FUNC_IMPL(__imp__sub_82F54974) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_82F54978"))) PPC_WEAK_FUNC(sub_82F54978);
+PPC_FUNC_IMPL(__imp__sub_82F54978) {
+	PPC_FUNC_PROLOGUE();
+	PPCXERRegister xer{};
+	PPCCRRegister cr6{};
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// stw r12,-8(r1)
+	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
+	// std r31,-16(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
+	// stwu r1,-96(r1)
+	ea = -96 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// lis r8,-31944
+	ctx.r8.s64 = -2093481984;
+	// lwz r11,-23468(r8)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r8.u32 + -23468);
+	// clrlwi r10,r11,31
+	ctx.r10.u64 = ctx.r11.u32 & 0x1;
+	// cmplwi cr6,r10,0
+	cr6.compare<uint32_t>(ctx.r10.u32, 0, xer);
+	// bne cr6,0x82f549e4
+	if (!cr6.eq) goto loc_82F549E4;
+	// lis r7,-31944
+	ctx.r7.s64 = -2093481984;
+	// lis r10,-32011
+	ctx.r10.s64 = -2097872896;
+	// addi r31,r7,-23476
+	ctx.r31.s64 = ctx.r7.s64 + -23476;
+	// ori r11,r11,1
+	ctx.r11.u64 = ctx.r11.u64 | 1;
+	// addi r10,r10,18760
+	ctx.r10.s64 = ctx.r10.s64 + 18760;
+	// li r9,32767
+	ctx.r9.s64 = 32767;
+	// stw r11,-23468(r8)
+	PPC_STORE_U32(ctx.r8.u32 + -23468, ctx.r11.u32);
+	// stw r10,-23476(r7)
+	PPC_STORE_U32(ctx.r7.u32 + -23476, ctx.r10.u32);
+	// lis r6,-31963
+	ctx.r6.s64 = -2094727168;
+	// stw r9,4(r31)
+	PPC_STORE_U32(ctx.r31.u32 + 4, ctx.r9.u32);
+	// addi r3,r6,-28896
+	ctx.r3.s64 = ctx.r6.s64 + -28896;
+	// bl 0x82a10528
+	ctx.lr = 0x82F549CC;
+	sub_82A10528(ctx, base);
+	// mr r3,r31
+	ctx.r3.u64 = ctx.r31.u64;
+	// addi r1,r1,96
+	ctx.r1.s64 = ctx.r1.s64 + 96;
+	// lwz r12,-8(r1)
+	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
+	// mtlr r12
+	ctx.lr = ctx.r12.u64;
+	// ld r31,-16(r1)
+	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
+	// blr 
+	return;
+loc_82F549E4:
+	// lis r11,-31944
+	ctx.r11.s64 = -2093481984;
+	// addi r3,r11,-23476
+	ctx.r3.s64 = ctx.r11.s64 + -23476;
+	// addi r1,r1,96
+	ctx.r1.s64 = ctx.r1.s64 + 96;
+	// lwz r12,-8(r1)
+	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
+	// mtlr r12
+	ctx.lr = ctx.r12.u64;
+	// ld r31,-16(r1)
+	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F54A00"))) PPC_WEAK_FUNC(sub_82F54A00);
+PPC_FUNC_IMPL(__imp__sub_82F54A00) {
+	PPC_FUNC_PROLOGUE();
+	PPCXERRegister xer{};
+	PPCCRRegister cr6{};
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// stw r12,-8(r1)
+	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
+	// std r31,-16(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
+	// stwu r1,-96(r1)
+	ea = -96 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// lis r9,-31944
+	ctx.r9.s64 = -2093481984;
+	// lwz r11,-23456(r9)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r9.u32 + -23456);
+	// clrlwi r10,r11,31
+	ctx.r10.u64 = ctx.r11.u32 & 0x1;
+	// cmplwi cr6,r10,0
+	cr6.compare<uint32_t>(ctx.r10.u32, 0, xer);
+	// bne cr6,0x82f54a64
+	if (!cr6.eq) goto loc_82F54A64;
+	// lis r8,-31944
+	ctx.r8.s64 = -2093481984;
+	// ori r11,r11,1
+	ctx.r11.u64 = ctx.r11.u64 | 1;
+	// addi r31,r8,-23464
+	ctx.r31.s64 = ctx.r8.s64 + -23464;
+	// stw r11,-23456(r9)
+	PPC_STORE_U32(ctx.r9.u32 + -23456, ctx.r11.u32);
+	// li r11,0
+	ctx.r11.s64 = 0;
+	// lis r7,-31963
+	ctx.r7.s64 = -2094727168;
+	// stw r10,-23464(r8)
+	PPC_STORE_U32(ctx.r8.u32 + -23464, ctx.r10.u32);
+	// addi r3,r7,-28888
+	ctx.r3.s64 = ctx.r7.s64 + -28888;
+	// stw r11,4(r31)
+	PPC_STORE_U32(ctx.r31.u32 + 4, ctx.r11.u32);
+	// bl 0x82a10528
+	ctx.lr = 0x82F54A4C;
+	sub_82A10528(ctx, base);
+	// mr r3,r31
+	ctx.r3.u64 = ctx.r31.u64;
+	// addi r1,r1,96
+	ctx.r1.s64 = ctx.r1.s64 + 96;
+	// lwz r12,-8(r1)
+	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
+	// mtlr r12
+	ctx.lr = ctx.r12.u64;
+	// ld r31,-16(r1)
+	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
+	// blr 
+	return;
+loc_82F54A64:
+	// lis r11,-31944
+	ctx.r11.s64 = -2093481984;
+	// addi r3,r11,-23464
+	ctx.r3.s64 = ctx.r11.s64 + -23464;
+	// addi r1,r1,96
+	ctx.r1.s64 = ctx.r1.s64 + 96;
+	// lwz r12,-8(r1)
+	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
+	// mtlr r12
+	ctx.lr = ctx.r12.u64;
+	// ld r31,-16(r1)
+	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F54A80"))) PPC_WEAK_FUNC(sub_82F54A80);
+PPC_FUNC_IMPL(__imp__sub_82F54A80) {
+	PPC_FUNC_PROLOGUE();
+	PPCRegister ctr{};
+	PPCXERRegister xer{};
+	PPCCRRegister cr6{};
+	PPCRegister temp{};
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// bl 0x82a0fb64
+	ctx.lr = 0x82F54A88;
+	__savegprlr_27(ctx, base);
+	// addi r12,r1,-48
+	ctx.r12.s64 = ctx.r1.s64 + -48;
+	// bl 0x82a158ac
+	ctx.lr = 0x82F54A90;
+	__savefpr_21(ctx, base);
+	// stwu r1,-272(r1)
+	ea = -272 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// li r10,8
+	ctx.r10.s64 = 8;
+	// fmr f27,f2
+	ctx.fpscr.disableFlushMode();
+	ctx.f27.f64 = ctx.f2.f64;
+	// mr r30,r3
+	ctx.r30.u64 = ctx.r3.u64;
+	// mr r27,r6
+	ctx.r27.u64 = ctx.r6.u64;
+	// addi r11,r6,-4
+	ctx.r11.s64 = ctx.r6.s64 + -4;
+	// li r9,0
+	ctx.r9.s64 = 0;
+	// mtctr r10
+	ctr.u64 = ctx.r10.u64;
+loc_82F54AB0:
+	// stwu r9,4(r11)
+	ea = 4 + ctx.r11.u32;
+	PPC_STORE_U32(ea, ctx.r9.u32);
+	ctx.r11.u32 = ea;
+	// bdnz 0x82f54ab0
+	--ctr.u64;
+	if (ctr.u32 != 0) goto loc_82F54AB0;
+	// lwz r8,0(r30)
+	ctx.r8.u64 = PPC_LOAD_U32(ctx.r30.u32 + 0);
+	// lis r10,-32256
+	ctx.r10.s64 = -2113929216;
+	// lis r9,-32256
+	ctx.r9.s64 = -2113929216;
+	// lis r7,-32251
+	ctx.r7.s64 = -2113601536;
+	// lis r6,-32251
+	ctx.r6.s64 = -2113601536;
+	// std r8,80(r1)
+	PPC_STORE_U64(ctx.r1.u32 + 80, ctx.r8.u64);
+	// lfd f0,80(r1)
+	ctx.fpscr.disableFlushMode();
+	ctx.f0.u64 = PPC_LOAD_U64(ctx.r1.u32 + 80);
+	// fcfid f13,f0
+	ctx.f13.f64 = double(ctx.f0.s64);
+	// lfs f0,19276(r10)
+	temp.u32 = PPC_LOAD_U32(ctx.r10.u32 + 19276);
+	ctx.f0.f64 = double(temp.f32);
+	// frsp f12,f13
+	ctx.f12.f64 = double(float(ctx.f13.f64));
+	// lfs f25,4684(r7)
+	temp.u32 = PPC_LOAD_U32(ctx.r7.u32 + 4684);
+	ctx.f25.f64 = double(temp.f32);
+	// lfs f24,17968(r9)
+	temp.u32 = PPC_LOAD_U32(ctx.r9.u32 + 17968);
+	ctx.f24.f64 = double(temp.f32);
+	// fcmpu cr6,f27,f0
+	cr6.compare(ctx.f27.f64, ctx.f0.f64);
+	// lfs f30,4712(r6)
+	temp.u32 = PPC_LOAD_U32(ctx.r6.u32 + 4712);
+	ctx.f30.f64 = double(temp.f32);
+	// fdivs f11,f0,f12
+	ctx.f11.f64 = double(float(ctx.f0.f64 / ctx.f12.f64));
+	// fsqrts f22,f11
+	ctx.f22.f64 = double(float(sqrt(ctx.f11.f64)));
+	// ble cr6,0x82f54b04
+	if (!cr6.gt) goto loc_82F54B04;
+	// fmr f27,f0
+	ctx.f27.f64 = ctx.f0.f64;
+	// b 0x82f54b38
+	goto loc_82F54B38;
+loc_82F54B04:
+	// lis r11,-32256
+	ctx.r11.s64 = -2113929216;
+	// lfs f13,26876(r11)
+	ctx.fpscr.disableFlushMode();
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 26876);
+	ctx.f13.f64 = double(temp.f32);
+	// fcmpu cr6,f27,f13
+	cr6.compare(ctx.f27.f64, ctx.f13.f64);
+	// bge cr6,0x82f54b1c
+	if (!cr6.lt) goto loc_82F54B1C;
+	// fmr f27,f13
+	ctx.f27.f64 = ctx.f13.f64;
+	// b 0x82f54b24
+	goto loc_82F54B24;
+loc_82F54B1C:
+	// fcmpu cr6,f27,f24
+	ctx.fpscr.disableFlushMode();
+	cr6.compare(ctx.f27.f64, ctx.f24.f64);
+	// bge cr6,0x82f54b38
+	if (!cr6.lt) goto loc_82F54B38;
+loc_82F54B24:
+	// fadds f1,f1,f30
+	ctx.fpscr.disableFlushMode();
+	ctx.f1.f64 = double(float(ctx.f1.f64 + ctx.f30.f64));
+	// fcmpu cr6,f1,f30
+	cr6.compare(ctx.f1.f64, ctx.f30.f64);
+	// ble cr6,0x82f54b34
+	if (!cr6.gt) goto loc_82F54B34;
+	// fsubs f1,f1,f25
+	ctx.f1.f64 = double(float(ctx.f1.f64 - ctx.f25.f64));
+loc_82F54B34:
+	// fneg f27,f27
+	ctx.fpscr.disableFlushMode();
+	ctx.f27.u64 = ctx.f27.u64 ^ 0x8000000000000000;
+loc_82F54B38:
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// fsubs f23,f0,f27
+	ctx.fpscr.disableFlushMode();
+	ctx.f23.f64 = double(float(ctx.f0.f64 - ctx.f27.f64));
+	// lfd f2,-30680(r11)
+	ctx.f2.u64 = PPC_LOAD_U64(ctx.r11.u32 + -30680);
+	// bl 0x82a11868
+	ctx.lr = 0x82F54B48;
+	sub_82A11868(ctx, base);
+	// frsp f31,f1
+	ctx.fpscr.disableFlushMode();
+	ctx.f31.f64 = double(float(ctx.f1.f64));
+	// lis r10,-32244
+	ctx.r10.s64 = -2113142784;
+	// lfs f0,-30684(r10)
+	temp.u32 = PPC_LOAD_U32(ctx.r10.u32 + -30684);
+	ctx.f0.f64 = double(temp.f32);
+	// fcmpu cr6,f31,f0
+	cr6.compare(ctx.f31.f64, ctx.f0.f64);
+	// bge cr6,0x82f54b60
+	if (!cr6.lt) goto loc_82F54B60;
+	// fadds f31,f31,f25
+	ctx.f31.f64 = double(float(ctx.f31.f64 + ctx.f25.f64));
+loc_82F54B60:
+	// fcmpu cr6,f31,f30
+	ctx.fpscr.disableFlushMode();
+	cr6.compare(ctx.f31.f64, ctx.f30.f64);
+	// ble cr6,0x82f54b6c
+	if (!cr6.gt) goto loc_82F54B6C;
+	// fsubs f31,f31,f25
+	ctx.f31.f64 = double(float(ctx.f31.f64 - ctx.f25.f64));
+loc_82F54B6C:
+	// li r10,8
+	ctx.r10.s64 = 8;
+	// addi r11,r1,92
+	ctx.r11.s64 = ctx.r1.s64 + 92;
+	// li r9,0
+	ctx.r9.s64 = 0;
+	// mtctr r10
+	ctr.u64 = ctx.r10.u64;
+loc_82F54B7C:
+	// stwu r9,4(r11)
+	ea = 4 + ctx.r11.u32;
+	PPC_STORE_U32(ea, ctx.r9.u32);
+	ctx.r11.u32 = ea;
+	// bdnz 0x82f54b7c
+	--ctr.u64;
+	if (ctr.u32 != 0) goto loc_82F54B7C;
+	// lwz r11,0(r30)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r30.u32 + 0);
+	// lwz r31,36(r30)
+	ctx.r31.u64 = PPC_LOAD_U32(ctx.r30.u32 + 36);
+	// add r11,r31,r11
+	ctx.r11.u64 = ctx.r31.u64 + ctx.r11.u64;
+	// addi r29,r11,-1
+	ctx.r29.s64 = ctx.r11.s64 + -1;
+	// cmplwi cr6,r29,8
+	cr6.compare<uint32_t>(ctx.r29.u32, 8, xer);
+	// bge cr6,0x82f54d08
+	if (!cr6.lt) goto loc_82F54D08;
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// lis r10,-32244
+	ctx.r10.s64 = -2113142784;
+	// lis r9,-32244
+	ctx.r9.s64 = -2113142784;
+	// lis r8,-32256
+	ctx.r8.s64 = -2113929216;
+	// cmplw cr6,r31,r29
+	cr6.compare<uint32_t>(ctx.r31.u32, ctx.r29.u32, xer);
+	// lfs f26,-30696(r11)
+	ctx.fpscr.disableFlushMode();
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + -30696);
+	ctx.f26.f64 = double(temp.f32);
+	// lfs f29,-30688(r10)
+	temp.u32 = PPC_LOAD_U32(ctx.r10.u32 + -30688);
+	ctx.f29.f64 = double(temp.f32);
+	// lfs f30,-30692(r9)
+	temp.u32 = PPC_LOAD_U32(ctx.r9.u32 + -30692);
+	ctx.f30.f64 = double(temp.f32);
+	// lfs f28,19284(r8)
+	temp.u32 = PPC_LOAD_U32(ctx.r8.u32 + 19284);
+	ctx.f28.f64 = double(temp.f32);
+	// bge cr6,0x82f54c78
+	if (!cr6.lt) goto loc_82F54C78;
+	// addi r11,r31,2
+	ctx.r11.s64 = ctx.r31.s64 + 2;
+	// rlwinm r11,r11,2,0,29
+	ctx.r11.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 2) & 0xFFFFFFFC;
+	// add r11,r11,r30
+	ctx.r11.u64 = ctx.r11.u64 + ctx.r30.u64;
+loc_82F54BD0:
+	// lfs f0,-4(r11)
+	ctx.fpscr.disableFlushMode();
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + -4);
+	ctx.f0.f64 = double(temp.f32);
+	// fcmpu cr6,f31,f0
+	cr6.compare(ctx.f31.f64, ctx.f0.f64);
+	// blt cr6,0x82f54be8
+	if (cr6.lt) goto loc_82F54BE8;
+	// lfs f0,0(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 0);
+	ctx.f0.f64 = double(temp.f32);
+	// fcmpu cr6,f31,f0
+	cr6.compare(ctx.f31.f64, ctx.f0.f64);
+	// blt cr6,0x82f54bfc
+	if (cr6.lt) goto loc_82F54BFC;
+loc_82F54BE8:
+	// addi r31,r31,1
+	ctx.r31.s64 = ctx.r31.s64 + 1;
+	// addi r11,r11,4
+	ctx.r11.s64 = ctx.r11.s64 + 4;
+	// cmplw cr6,r31,r29
+	cr6.compare<uint32_t>(ctx.r31.u32, ctx.r29.u32, xer);
+	// blt cr6,0x82f54bd0
+	if (cr6.lt) goto loc_82F54BD0;
+	// b 0x82f54c74
+	goto loc_82F54C74;
+loc_82F54BFC:
+	// rlwinm r28,r31,2,0,29
+	ctx.r28.u64 = __builtin_rotateleft64(ctx.r31.u32 | (ctx.r31.u64 << 32), 2) & 0xFFFFFFFC;
+	// addi r11,r31,2
+	ctx.r11.s64 = ctx.r31.s64 + 2;
+	// add r10,r28,r30
+	ctx.r10.u64 = ctx.r28.u64 + ctx.r30.u64;
+	// rlwinm r9,r11,2,0,29
+	ctx.r9.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 2) & 0xFFFFFFFC;
+	// lfs f0,4(r10)
+	ctx.fpscr.disableFlushMode();
+	temp.u32 = PPC_LOAD_U32(ctx.r10.u32 + 4);
+	ctx.f0.f64 = double(temp.f32);
+	// lfsx f13,r9,r30
+	temp.u32 = PPC_LOAD_U32(ctx.r9.u32 + ctx.r30.u32);
+	ctx.f13.f64 = double(temp.f32);
+	// fsubs f12,f31,f0
+	ctx.f12.f64 = double(float(ctx.f31.f64 - ctx.f0.f64));
+	// fsubs f11,f13,f0
+	ctx.f11.f64 = double(float(ctx.f13.f64 - ctx.f0.f64));
+	// fmuls f10,f11,f28
+	ctx.f10.f64 = double(float(ctx.f11.f64 * ctx.f28.f64));
+	// fsubs f9,f12,f10
+	ctx.f9.f64 = double(float(ctx.f12.f64 - ctx.f10.f64));
+	// fdivs f8,f9,f10
+	ctx.f8.f64 = double(float(ctx.f9.f64 / ctx.f10.f64));
+	// fmuls f0,f8,f30
+	ctx.f0.f64 = double(float(ctx.f8.f64 * ctx.f30.f64));
+	// fcmpu cr6,f0,f29
+	cr6.compare(ctx.f0.f64, ctx.f29.f64);
+	// bge cr6,0x82f54c3c
+	if (!cr6.lt) goto loc_82F54C3C;
+	// fmr f0,f29
+	ctx.f0.f64 = ctx.f29.f64;
+	// b 0x82f54c48
+	goto loc_82F54C48;
+loc_82F54C3C:
+	// fcmpu cr6,f0,f30
+	ctx.fpscr.disableFlushMode();
+	cr6.compare(ctx.f0.f64, ctx.f30.f64);
+	// ble cr6,0x82f54c48
+	if (!cr6.gt) goto loc_82F54C48;
+	// fmr f0,f30
+	ctx.f0.f64 = ctx.f30.f64;
+loc_82F54C48:
+	// fadds f21,f0,f30
+	ctx.fpscr.disableFlushMode();
+	ctx.f21.f64 = double(float(ctx.f0.f64 + ctx.f30.f64));
+	// fmuls f1,f21,f26
+	ctx.f1.f64 = double(float(ctx.f21.f64 * ctx.f26.f64));
+	// bl 0x82a11788
+	ctx.lr = 0x82F54C54;
+	sub_82A11788(ctx, base);
+	// addi r11,r1,96
+	ctx.r11.s64 = ctx.r1.s64 + 96;
+	// frsp f0,f1
+	ctx.fpscr.disableFlushMode();
+	ctx.f0.f64 = double(float(ctx.f1.f64));
+	// fmuls f1,f21,f26
+	ctx.f1.f64 = double(float(ctx.f21.f64 * ctx.f26.f64));
+	// stfsx f0,r28,r11
+	temp.f32 = float(ctx.f0.f64);
+	PPC_STORE_U32(ctx.r28.u32 + ctx.r11.u32, temp.u32);
+	// bl 0x82a116a8
+	ctx.lr = 0x82F54C68;
+	sub_82A116A8(ctx, base);
+	// addi r10,r1,100
+	ctx.r10.s64 = ctx.r1.s64 + 100;
+	// frsp f13,f1
+	ctx.fpscr.disableFlushMode();
+	ctx.f13.f64 = double(float(ctx.f1.f64));
+	// stfsx f13,r28,r10
+	temp.f32 = float(ctx.f13.f64);
+	PPC_STORE_U32(ctx.r28.u32 + ctx.r10.u32, temp.u32);
+loc_82F54C74:
+	// cmplw cr6,r31,r29
+	cr6.compare<uint32_t>(ctx.r31.u32, ctx.r29.u32, xer);
+loc_82F54C78:
+	// bne cr6,0x82f54d08
+	if (!cr6.eq) goto loc_82F54D08;
+	// rlwinm r29,r29,2,0,29
+	ctx.r29.u64 = __builtin_rotateleft64(ctx.r29.u32 | (ctx.r29.u64 << 32), 2) & 0xFFFFFFFC;
+	// add r11,r29,r30
+	ctx.r11.u64 = ctx.r29.u64 + ctx.r30.u64;
+	// lfs f13,4(r11)
+	ctx.fpscr.disableFlushMode();
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 4);
+	ctx.f13.f64 = double(temp.f32);
+	// fsubs f0,f31,f13
+	ctx.f0.f64 = double(float(ctx.f31.f64 - ctx.f13.f64));
+	// fcmpu cr6,f0,f24
+	cr6.compare(ctx.f0.f64, ctx.f24.f64);
+	// bge cr6,0x82f54c98
+	if (!cr6.lt) goto loc_82F54C98;
+	// fadds f0,f0,f25
+	ctx.f0.f64 = double(float(ctx.f0.f64 + ctx.f25.f64));
+loc_82F54C98:
+	// lwz r11,36(r30)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r30.u32 + 36);
+	// addi r28,r1,96
+	ctx.r28.s64 = ctx.r1.s64 + 96;
+	// rlwinm r31,r11,2,0,29
+	ctx.r31.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 2) & 0xFFFFFFFC;
+	// add r10,r31,r30
+	ctx.r10.u64 = ctx.r31.u64 + ctx.r30.u64;
+	// lfs f12,4(r10)
+	ctx.fpscr.disableFlushMode();
+	temp.u32 = PPC_LOAD_U32(ctx.r10.u32 + 4);
+	ctx.f12.f64 = double(temp.f32);
+	// fsubs f11,f12,f13
+	ctx.f11.f64 = double(float(ctx.f12.f64 - ctx.f13.f64));
+	// fadds f10,f11,f25
+	ctx.f10.f64 = double(float(ctx.f11.f64 + ctx.f25.f64));
+	// fmuls f9,f10,f28
+	ctx.f9.f64 = double(float(ctx.f10.f64 * ctx.f28.f64));
+	// fsubs f8,f0,f9
+	ctx.f8.f64 = double(float(ctx.f0.f64 - ctx.f9.f64));
+	// fdivs f7,f8,f9
+	ctx.f7.f64 = double(float(ctx.f8.f64 / ctx.f9.f64));
+	// fmuls f0,f7,f30
+	ctx.f0.f64 = double(float(ctx.f7.f64 * ctx.f30.f64));
+	// fcmpu cr6,f0,f29
+	cr6.compare(ctx.f0.f64, ctx.f29.f64);
+	// bge cr6,0x82f54cd4
+	if (!cr6.lt) goto loc_82F54CD4;
+	// fmr f0,f29
+	ctx.f0.f64 = ctx.f29.f64;
+	// b 0x82f54ce0
+	goto loc_82F54CE0;
+loc_82F54CD4:
+	// fcmpu cr6,f0,f30
+	ctx.fpscr.disableFlushMode();
+	cr6.compare(ctx.f0.f64, ctx.f30.f64);
+	// ble cr6,0x82f54ce0
+	if (!cr6.gt) goto loc_82F54CE0;
+	// fmr f0,f30
+	ctx.f0.f64 = ctx.f30.f64;
+loc_82F54CE0:
+	// fadds f31,f0,f30
+	ctx.fpscr.disableFlushMode();
+	ctx.f31.f64 = double(float(ctx.f0.f64 + ctx.f30.f64));
+	// fmuls f1,f31,f26
+	ctx.f1.f64 = double(float(ctx.f31.f64 * ctx.f26.f64));
+	// bl 0x82a11788
+	ctx.lr = 0x82F54CEC;
+	sub_82A11788(ctx, base);
+	// addi r11,r1,96
+	ctx.r11.s64 = ctx.r1.s64 + 96;
+	// frsp f0,f1
+	ctx.fpscr.disableFlushMode();
+	ctx.f0.f64 = double(float(ctx.f1.f64));
+	// fmuls f1,f31,f26
+	ctx.f1.f64 = double(float(ctx.f31.f64 * ctx.f26.f64));
+	// stfsx f0,r29,r11
+	temp.f32 = float(ctx.f0.f64);
+	PPC_STORE_U32(ctx.r29.u32 + ctx.r11.u32, temp.u32);
+	// bl 0x82a116a8
+	ctx.lr = 0x82F54D00;
+	sub_82A116A8(ctx, base);
+	// frsp f13,f1
+	ctx.fpscr.disableFlushMode();
+	ctx.f13.f64 = double(float(ctx.f1.f64));
+	// stfsx f13,r31,r28
+	temp.f32 = float(ctx.f13.f64);
+	PPC_STORE_U32(ctx.r31.u32 + ctx.r28.u32, temp.u32);
+loc_82F54D08:
+	// lwz r10,36(r30)
+	ctx.r10.u64 = PPC_LOAD_U32(ctx.r30.u32 + 36);
+	// lwz r11,0(r30)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r30.u32 + 0);
+	// add r11,r10,r11
+	ctx.r11.u64 = ctx.r10.u64 + ctx.r11.u64;
+	// addi r8,r11,-1
+	ctx.r8.s64 = ctx.r11.s64 + -1;
+	// cmplwi cr6,r8,8
+	cr6.compare<uint32_t>(ctx.r8.u32, 8, xer);
+	// bge cr6,0x82f54de8
+	if (!cr6.lt) goto loc_82F54DE8;
+	// cmplw cr6,r10,r8
+	cr6.compare<uint32_t>(ctx.r10.u32, ctx.r8.u32, xer);
+	// bgt cr6,0x82f54de8
+	if (cr6.gt) goto loc_82F54DE8;
+	// subf r11,r10,r8
+	ctx.r11.s64 = ctx.r8.s64 - ctx.r10.s64;
+	// addi r11,r11,1
+	ctx.r11.s64 = ctx.r11.s64 + 1;
+	// cmpwi cr6,r11,4
+	cr6.compare<int32_t>(ctx.r11.s32, 4, xer);
+	// blt cr6,0x82f54dac
+	if (cr6.lt) goto loc_82F54DAC;
+	// addi r9,r10,-4
+	ctx.r9.s64 = ctx.r10.s64 + -4;
+	// fmuls f0,f23,f22
+	ctx.fpscr.disableFlushMode();
+	ctx.f0.f64 = double(float(ctx.f23.f64 * ctx.f22.f64));
+	// addi r7,r10,2
+	ctx.r7.s64 = ctx.r10.s64 + 2;
+	// addi r11,r1,100
+	ctx.r11.s64 = ctx.r1.s64 + 100;
+	// rlwinm r9,r9,2,0,29
+	ctx.r9.u64 = __builtin_rotateleft64(ctx.r9.u32 | (ctx.r9.u64 << 32), 2) & 0xFFFFFFFC;
+	// rlwinm r6,r7,2,0,29
+	ctx.r6.u64 = __builtin_rotateleft64(ctx.r7.u32 | (ctx.r7.u64 << 32), 2) & 0xFFFFFFFC;
+	// addi r5,r1,96
+	ctx.r5.s64 = ctx.r1.s64 + 96;
+	// addi r4,r1,100
+	ctx.r4.s64 = ctx.r1.s64 + 100;
+	// add r9,r9,r11
+	ctx.r9.u64 = ctx.r9.u64 + ctx.r11.u64;
+	// add r11,r6,r27
+	ctx.r11.u64 = ctx.r6.u64 + ctx.r27.u64;
+	// subf r6,r27,r5
+	ctx.r6.s64 = ctx.r5.s64 - ctx.r27.s64;
+	// addi r7,r8,-3
+	ctx.r7.s64 = ctx.r8.s64 + -3;
+	// subf r5,r27,r4
+	ctx.r5.s64 = ctx.r4.s64 - ctx.r27.s64;
+loc_82F54D6C:
+	// lfs f13,12(r9)
+	ctx.fpscr.disableFlushMode();
+	temp.u32 = PPC_LOAD_U32(ctx.r9.u32 + 12);
+	ctx.f13.f64 = double(temp.f32);
+	// addi r10,r10,4
+	ctx.r10.s64 = ctx.r10.s64 + 4;
+	// fmadds f11,f13,f27,f0
+	ctx.f11.f64 = double(float(ctx.f13.f64 * ctx.f27.f64 + ctx.f0.f64));
+	// lfsx f12,r11,r6
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + ctx.r6.u32);
+	ctx.f12.f64 = double(temp.f32);
+	// lfsx f10,r11,r5
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + ctx.r5.u32);
+	ctx.f10.f64 = double(temp.f32);
+	// fmadds f9,f12,f27,f0
+	ctx.f9.f64 = double(float(ctx.f12.f64 * ctx.f27.f64 + ctx.f0.f64));
+	// lfsu f13,16(r9)
+	ea = 16 + ctx.r9.u32;
+	temp.u32 = PPC_LOAD_U32(ea);
+	ctx.f13.f64 = double(temp.f32);
+	ctx.r9.u32 = ea;
+	// fmadds f8,f10,f27,f0
+	ctx.f8.f64 = double(float(ctx.f10.f64 * ctx.f27.f64 + ctx.f0.f64));
+	// fmadds f7,f13,f27,f0
+	ctx.f7.f64 = double(float(ctx.f13.f64 * ctx.f27.f64 + ctx.f0.f64));
+	// stfs f11,-8(r11)
+	temp.f32 = float(ctx.f11.f64);
+	PPC_STORE_U32(ctx.r11.u32 + -8, temp.u32);
+	// stfs f7,-4(r11)
+	temp.f32 = float(ctx.f7.f64);
+	PPC_STORE_U32(ctx.r11.u32 + -4, temp.u32);
+	// cmplw cr6,r10,r7
+	cr6.compare<uint32_t>(ctx.r10.u32, ctx.r7.u32, xer);
+	// stfs f9,0(r11)
+	temp.f32 = float(ctx.f9.f64);
+	PPC_STORE_U32(ctx.r11.u32 + 0, temp.u32);
+	// stfs f8,4(r11)
+	temp.f32 = float(ctx.f8.f64);
+	PPC_STORE_U32(ctx.r11.u32 + 4, temp.u32);
+	// addi r11,r11,16
+	ctx.r11.s64 = ctx.r11.s64 + 16;
+	// ble cr6,0x82f54d6c
+	if (!cr6.gt) goto loc_82F54D6C;
+loc_82F54DAC:
+	// cmplw cr6,r10,r8
+	cr6.compare<uint32_t>(ctx.r10.u32, ctx.r8.u32, xer);
+	// bgt cr6,0x82f54de8
+	if (cr6.gt) goto loc_82F54DE8;
+	// subf r11,r10,r8
+	ctx.r11.s64 = ctx.r8.s64 - ctx.r10.s64;
+	// fmuls f0,f23,f22
+	ctx.fpscr.disableFlushMode();
+	ctx.f0.f64 = double(float(ctx.f23.f64 * ctx.f22.f64));
+	// rlwinm r9,r10,2,0,29
+	ctx.r9.u64 = __builtin_rotateleft64(ctx.r10.u32 | (ctx.r10.u64 << 32), 2) & 0xFFFFFFFC;
+	// addi r10,r11,1
+	ctx.r10.s64 = ctx.r11.s64 + 1;
+	// addi r8,r1,96
+	ctx.r8.s64 = ctx.r1.s64 + 96;
+	// add r11,r9,r27
+	ctx.r11.u64 = ctx.r9.u64 + ctx.r27.u64;
+	// subf r9,r27,r8
+	ctx.r9.s64 = ctx.r8.s64 - ctx.r27.s64;
+	// mtctr r10
+	ctr.u64 = ctx.r10.u64;
+loc_82F54DD4:
+	// lfsx f13,r11,r9
+	ctx.fpscr.disableFlushMode();
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + ctx.r9.u32);
+	ctx.f13.f64 = double(temp.f32);
+	// fmadds f12,f13,f27,f0
+	ctx.f12.f64 = double(float(ctx.f13.f64 * ctx.f27.f64 + ctx.f0.f64));
+	// stfs f12,0(r11)
+	temp.f32 = float(ctx.f12.f64);
+	PPC_STORE_U32(ctx.r11.u32 + 0, temp.u32);
+	// addi r11,r11,4
+	ctx.r11.s64 = ctx.r11.s64 + 4;
+	// bdnz 0x82f54dd4
+	--ctr.u64;
+	if (ctr.u32 != 0) goto loc_82F54DD4;
+loc_82F54DE8:
+	// addi r1,r1,272
+	ctx.r1.s64 = ctx.r1.s64 + 272;
+	// addi r12,r1,-48
+	ctx.r12.s64 = ctx.r1.s64 + -48;
+	// bl 0x82a158f8
+	ctx.lr = 0x82F54DF4;
+	__restfpr_21(ctx, base);
+	// b 0x82a0fbb4
+	__restgprlr_27(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F54DF8"))) PPC_WEAK_FUNC(sub_82F54DF8);
+PPC_FUNC_IMPL(__imp__sub_82F54DF8) {
+	PPC_FUNC_PROLOGUE();
+	PPCRegister temp{};
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// stw r12,-8(r1)
+	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
+	// std r31,-16(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
+	// stwu r1,-128(r1)
+	ea = -128 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// mr r31,r6
+	ctx.r31.u64 = ctx.r6.u64;
+	// addi r6,r1,80
+	ctx.r6.s64 = ctx.r1.s64 + 80;
+	// bl 0x82f54a80
+	ctx.lr = 0x82F54E14;
+	sub_82F54A80(ctx, base);
+	// lis r11,-32256
+	ctx.r11.s64 = -2113929216;
+	// lfs f13,92(r1)
+	ctx.fpscr.disableFlushMode();
+	temp.u32 = PPC_LOAD_U32(ctx.r1.u32 + 92);
+	ctx.f13.f64 = double(temp.f32);
+	// lfs f12,84(r1)
+	temp.u32 = PPC_LOAD_U32(ctx.r1.u32 + 84);
+	ctx.f12.f64 = double(temp.f32);
+	// lfs f11,96(r1)
+	temp.u32 = PPC_LOAD_U32(ctx.r1.u32 + 96);
+	ctx.f11.f64 = double(temp.f32);
+	// lfs f10,80(r1)
+	temp.u32 = PPC_LOAD_U32(ctx.r1.u32 + 80);
+	ctx.f10.f64 = double(temp.f32);
+	// lfs f0,17968(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 17968);
+	ctx.f0.f64 = double(temp.f32);
+	// stfs f0,16(r31)
+	temp.f32 = float(ctx.f0.f64);
+	PPC_STORE_U32(ctx.r31.u32 + 16, temp.u32);
+	// stfs f0,20(r31)
+	temp.f32 = float(ctx.f0.f64);
+	PPC_STORE_U32(ctx.r31.u32 + 20, temp.u32);
+	// lfs f9,100(r1)
+	temp.u32 = PPC_LOAD_U32(ctx.r1.u32 + 100);
+	ctx.f9.f64 = double(temp.f32);
+	// stfs f13,4(r31)
+	temp.f32 = float(ctx.f13.f64);
+	PPC_STORE_U32(ctx.r31.u32 + 4, temp.u32);
+	// stfs f12,8(r31)
+	temp.f32 = float(ctx.f12.f64);
+	PPC_STORE_U32(ctx.r31.u32 + 8, temp.u32);
+	// stfs f11,12(r31)
+	temp.f32 = float(ctx.f11.f64);
+	PPC_STORE_U32(ctx.r31.u32 + 12, temp.u32);
+	// stfs f10,24(r31)
+	temp.f32 = float(ctx.f10.f64);
+	PPC_STORE_U32(ctx.r31.u32 + 24, temp.u32);
+	// stfs f9,28(r31)
+	temp.f32 = float(ctx.f9.f64);
+	PPC_STORE_U32(ctx.r31.u32 + 28, temp.u32);
+	// lfs f0,88(r1)
+	temp.u32 = PPC_LOAD_U32(ctx.r1.u32 + 88);
+	ctx.f0.f64 = double(temp.f32);
+	// stfs f0,0(r31)
+	temp.f32 = float(ctx.f0.f64);
+	PPC_STORE_U32(ctx.r31.u32 + 0, temp.u32);
+	// addi r1,r1,128
+	ctx.r1.s64 = ctx.r1.s64 + 128;
+	// lwz r12,-8(r1)
+	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
+	// mtlr r12
+	ctx.lr = ctx.r12.u64;
+	// ld r31,-16(r1)
+	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F54E68"))) PPC_WEAK_FUNC(sub_82F54E68);
+PPC_FUNC_IMPL(__imp__sub_82F54E68) {
+	PPC_FUNC_PROLOGUE();
+	PPCRegister ctr{};
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// stw r12,-8(r1)
+	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
+	// std r31,-16(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
+	// stwu r1,-96(r1)
+	ea = -96 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// lwz r11,0(r3)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 0);
+	// mr r31,r3
+	ctx.r31.u64 = ctx.r3.u64;
+	// lwz r10,20(r11)
+	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 20);
+	// mtctr r10
+	ctr.u64 = ctx.r10.u64;
+	// bctrl 
+	ctx.lr = 0x82F54E8C;
+	PPC_CALL_INDIRECT_FUNC(ctr.u32);
+	// lwz r9,0(r31)
+	ctx.r9.u64 = PPC_LOAD_U32(ctx.r31.u32 + 0);
+	// li r4,1
+	ctx.r4.s64 = 1;
+	// mr r3,r31
+	ctx.r3.u64 = ctx.r31.u64;
+	// lwz r8,12(r9)
+	ctx.r8.u64 = PPC_LOAD_U32(ctx.r9.u32 + 12);
+	// mtctr r8
+	ctr.u64 = ctx.r8.u64;
+	// bctrl 
+	ctx.lr = 0x82F54EA4;
+	PPC_CALL_INDIRECT_FUNC(ctr.u32);
+	// addi r1,r1,96
+	ctx.r1.s64 = ctx.r1.s64 + 96;
+	// lwz r12,-8(r1)
+	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
+	// mtlr r12
+	ctx.lr = ctx.r12.u64;
+	// ld r31,-16(r1)
+	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F54EB8"))) PPC_WEAK_FUNC(sub_82F54EB8);
+PPC_FUNC_IMPL(__imp__sub_82F54EB8) {
+	PPC_FUNC_PROLOGUE();
+	PPCRegister ctr{};
+	PPCXERRegister xer{};
+	PPCCRRegister cr6{};
+	PPCRegister temp{};
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// bl 0x82a0fb60
+	ctx.lr = 0x82F54EC0;
+	__savegprlr_26(ctx, base);
+	// addi r12,r1,-56
+	ctx.r12.s64 = ctx.r1.s64 + -56;
+	// bl 0x82a158bc
+	ctx.lr = 0x82F54EC8;
+	__savefpr_25(ctx, base);
+	// stwu r1,-224(r1)
+	ea = -224 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// mr r30,r3
+	ctx.r30.u64 = ctx.r3.u64;
+	// lwz r3,28(r3)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r3.u32 + 28);
+	// mr r31,r4
+	ctx.r31.u64 = ctx.r4.u64;
+	// bl 0x82f56b48
+	ctx.lr = 0x82F54EDC;
+	sub_82F56B48(ctx, base);
+	// cmpwi cr6,r3,0
+	cr6.compare<int32_t>(ctx.r3.s32, 0, xer);
+	// beq cr6,0x82f55180
+	if (cr6.eq) goto loc_82F55180;
+	// lbz r4,871(r31)
+	ctx.r4.u64 = PPC_LOAD_U8(ctx.r31.u32 + 871);
+	// lwz r3,28(r30)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r30.u32 + 28);
+	// bl 0x82f56d40
+	ctx.lr = 0x82F54EF0;
+	sub_82F56D40(ctx, base);
+	// lfs f0,32(r31)
+	ctx.fpscr.disableFlushMode();
+	temp.u32 = PPC_LOAD_U32(ctx.r31.u32 + 32);
+	ctx.f0.f64 = double(temp.f32);
+	// lwz r3,28(r30)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r30.u32 + 28);
+	// stfs f0,208(r30)
+	temp.f32 = float(ctx.f0.f64);
+	PPC_STORE_U32(ctx.r30.u32 + 208, temp.u32);
+	// lfs f13,212(r30)
+	temp.u32 = PPC_LOAD_U32(ctx.r30.u32 + 212);
+	ctx.f13.f64 = double(temp.f32);
+	// fmuls f1,f13,f0
+	ctx.f1.f64 = double(float(ctx.f13.f64 * ctx.f0.f64));
+	// bl 0x82f56b58
+	ctx.lr = 0x82F54F08;
+	sub_82F56B58(ctx, base);
+	// lfs f1,40(r31)
+	ctx.fpscr.disableFlushMode();
+	temp.u32 = PPC_LOAD_U32(ctx.r31.u32 + 40);
+	ctx.f1.f64 = double(temp.f32);
+	// lwz r3,28(r30)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r30.u32 + 28);
+	// bl 0x82f56b60
+	ctx.lr = 0x82F54F14;
+	sub_82F56B60(ctx, base);
+	// lfs f1,48(r31)
+	ctx.fpscr.disableFlushMode();
+	temp.u32 = PPC_LOAD_U32(ctx.r31.u32 + 48);
+	ctx.f1.f64 = double(temp.f32);
+	// lwz r3,28(r30)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r30.u32 + 28);
+	// bl 0x82f56b90
+	ctx.lr = 0x82F54F20;
+	sub_82F56B90(ctx, base);
+	// lfs f6,76(r31)
+	ctx.fpscr.disableFlushMode();
+	temp.u32 = PPC_LOAD_U32(ctx.r31.u32 + 76);
+	ctx.f6.f64 = double(temp.f32);
+	// lfs f5,72(r31)
+	temp.u32 = PPC_LOAD_U32(ctx.r31.u32 + 72);
+	ctx.f5.f64 = double(temp.f32);
+	// lwz r3,28(r30)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r30.u32 + 28);
+	// lfs f4,68(r31)
+	temp.u32 = PPC_LOAD_U32(ctx.r31.u32 + 68);
+	ctx.f4.f64 = double(temp.f32);
+	// lfs f3,64(r31)
+	temp.u32 = PPC_LOAD_U32(ctx.r31.u32 + 64);
+	ctx.f3.f64 = double(temp.f32);
+	// lfs f2,60(r31)
+	temp.u32 = PPC_LOAD_U32(ctx.r31.u32 + 60);
+	ctx.f2.f64 = double(temp.f32);
+	// lfs f1,56(r31)
+	temp.u32 = PPC_LOAD_U32(ctx.r31.u32 + 56);
+	ctx.f1.f64 = double(temp.f32);
+	// bl 0x82f56b68
+	ctx.lr = 0x82F54F40;
+	sub_82F56B68(ctx, base);
+	// lwz r4,904(r31)
+	ctx.r4.u64 = PPC_LOAD_U32(ctx.r31.u32 + 904);
+	// lwz r3,28(r30)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r30.u32 + 28);
+	// bl 0x82f570a0
+	ctx.lr = 0x82F54F4C;
+	sub_82F570A0(ctx, base);
+	// li r10,8
+	ctx.r10.s64 = 8;
+	// li r26,0
+	ctx.r26.s64 = 0;
+	// addi r11,r1,76
+	ctx.r11.s64 = ctx.r1.s64 + 76;
+	// mr r9,r26
+	ctx.r9.u64 = ctx.r26.u64;
+	// mtctr r10
+	ctr.u64 = ctx.r10.u64;
+loc_82F54F60:
+	// stwu r9,4(r11)
+	ea = 4 + ctx.r11.u32;
+	PPC_STORE_U32(ea, ctx.r9.u32);
+	ctx.r11.u32 = ea;
+	// bdnz 0x82f54f60
+	--ctr.u64;
+	if (ctr.u32 != 0) goto loc_82F54F60;
+	// lis r11,-31944
+	ctx.r11.s64 = -2093481984;
+	// lfs f2,888(r31)
+	ctx.fpscr.disableFlushMode();
+	temp.u32 = PPC_LOAD_U32(ctx.r31.u32 + 888);
+	ctx.f2.f64 = double(temp.f32);
+	// addi r6,r1,80
+	ctx.r6.s64 = ctx.r1.s64 + 80;
+	// lfs f1,880(r31)
+	temp.u32 = PPC_LOAD_U32(ctx.r31.u32 + 880);
+	ctx.f1.f64 = double(temp.f32);
+	// addi r3,r11,-23452
+	ctx.r3.s64 = ctx.r11.s64 + -23452;
+	// bl 0x82f54df8
+	ctx.lr = 0x82F54F80;
+	sub_82F54DF8(ctx, base);
+	// lfs f0,872(r31)
+	ctx.fpscr.disableFlushMode();
+	temp.u32 = PPC_LOAD_U32(ctx.r31.u32 + 872);
+	ctx.f0.f64 = double(temp.f32);
+	// lfs f13,180(r31)
+	temp.u32 = PPC_LOAD_U32(ctx.r31.u32 + 180);
+	ctx.f13.f64 = double(temp.f32);
+	// li r4,0
+	ctx.r4.s64 = 0;
+	// lfs f12,184(r31)
+	temp.u32 = PPC_LOAD_U32(ctx.r31.u32 + 184);
+	ctx.f12.f64 = double(temp.f32);
+	// lwz r3,28(r30)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r30.u32 + 28);
+	// lfs f11,188(r31)
+	temp.u32 = PPC_LOAD_U32(ctx.r31.u32 + 188);
+	ctx.f11.f64 = double(temp.f32);
+	// lfs f10,192(r31)
+	temp.u32 = PPC_LOAD_U32(ctx.r31.u32 + 192);
+	ctx.f10.f64 = double(temp.f32);
+	// lfs f5,80(r1)
+	temp.u32 = PPC_LOAD_U32(ctx.r1.u32 + 80);
+	ctx.f5.f64 = double(temp.f32);
+	// lfs f4,84(r1)
+	temp.u32 = PPC_LOAD_U32(ctx.r1.u32 + 84);
+	ctx.f4.f64 = double(temp.f32);
+	// fmadds f1,f0,f5,f13
+	ctx.f1.f64 = double(float(ctx.f0.f64 * ctx.f5.f64 + ctx.f13.f64));
+	// lfs f3,88(r1)
+	temp.u32 = PPC_LOAD_U32(ctx.r1.u32 + 88);
+	ctx.f3.f64 = double(temp.f32);
+	// fmadds f31,f0,f4,f12
+	ctx.f31.f64 = double(float(ctx.f0.f64 * ctx.f4.f64 + ctx.f12.f64));
+	// lfs f2,92(r1)
+	temp.u32 = PPC_LOAD_U32(ctx.r1.u32 + 92);
+	ctx.f2.f64 = double(temp.f32);
+	// fmadds f30,f0,f3,f11
+	ctx.f30.f64 = double(float(ctx.f0.f64 * ctx.f3.f64 + ctx.f11.f64));
+	// fmadds f29,f0,f2,f10
+	ctx.f29.f64 = double(float(ctx.f0.f64 * ctx.f2.f64 + ctx.f10.f64));
+	// lfs f9,196(r31)
+	temp.u32 = PPC_LOAD_U32(ctx.r31.u32 + 196);
+	ctx.f9.f64 = double(temp.f32);
+	// lfs f8,200(r31)
+	temp.u32 = PPC_LOAD_U32(ctx.r31.u32 + 200);
+	ctx.f8.f64 = double(temp.f32);
+	// lfs f7,204(r31)
+	temp.u32 = PPC_LOAD_U32(ctx.r31.u32 + 204);
+	ctx.f7.f64 = double(temp.f32);
+	// lfs f6,208(r31)
+	temp.u32 = PPC_LOAD_U32(ctx.r31.u32 + 208);
+	ctx.f6.f64 = double(temp.f32);
+	// lfs f13,96(r1)
+	temp.u32 = PPC_LOAD_U32(ctx.r1.u32 + 96);
+	ctx.f13.f64 = double(temp.f32);
+	// lfs f12,100(r1)
+	temp.u32 = PPC_LOAD_U32(ctx.r1.u32 + 100);
+	ctx.f12.f64 = double(temp.f32);
+	// fmadds f28,f0,f13,f9
+	ctx.f28.f64 = double(float(ctx.f0.f64 * ctx.f13.f64 + ctx.f9.f64));
+	// lfs f11,104(r1)
+	temp.u32 = PPC_LOAD_U32(ctx.r1.u32 + 104);
+	ctx.f11.f64 = double(temp.f32);
+	// fmadds f27,f0,f12,f8
+	ctx.f27.f64 = double(float(ctx.f0.f64 * ctx.f12.f64 + ctx.f8.f64));
+	// lfs f10,108(r1)
+	temp.u32 = PPC_LOAD_U32(ctx.r1.u32 + 108);
+	ctx.f10.f64 = double(temp.f32);
+	// fmadds f26,f0,f11,f7
+	ctx.f26.f64 = double(float(ctx.f0.f64 * ctx.f11.f64 + ctx.f7.f64));
+	// fmadds f25,f0,f10,f6
+	ctx.f25.f64 = double(float(ctx.f0.f64 * ctx.f10.f64 + ctx.f6.f64));
+	// bl 0x82f56b78
+	ctx.lr = 0x82F54FF0;
+	sub_82F56B78(ctx, base);
+	// li r4,1
+	ctx.r4.s64 = 1;
+	// lwz r3,28(r30)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r30.u32 + 28);
+	// fmr f1,f31
+	ctx.fpscr.disableFlushMode();
+	ctx.f1.f64 = ctx.f31.f64;
+	// bl 0x82f56b78
+	ctx.lr = 0x82F55000;
+	sub_82F56B78(ctx, base);
+	// li r4,2
+	ctx.r4.s64 = 2;
+	// lwz r3,28(r30)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r30.u32 + 28);
+	// fmr f1,f30
+	ctx.fpscr.disableFlushMode();
+	ctx.f1.f64 = ctx.f30.f64;
+	// bl 0x82f56b78
+	ctx.lr = 0x82F55010;
+	sub_82F56B78(ctx, base);
+	// li r4,3
+	ctx.r4.s64 = 3;
+	// lwz r3,28(r30)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r30.u32 + 28);
+	// fmr f1,f29
+	ctx.fpscr.disableFlushMode();
+	ctx.f1.f64 = ctx.f29.f64;
+	// bl 0x82f56b78
+	ctx.lr = 0x82F55020;
+	sub_82F56B78(ctx, base);
+	// li r4,4
+	ctx.r4.s64 = 4;
+	// lwz r3,28(r30)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r30.u32 + 28);
+	// fmr f1,f28
+	ctx.fpscr.disableFlushMode();
+	ctx.f1.f64 = ctx.f28.f64;
+	// bl 0x82f56b78
+	ctx.lr = 0x82F55030;
+	sub_82F56B78(ctx, base);
+	// li r4,5
+	ctx.r4.s64 = 5;
+	// lwz r3,28(r30)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r30.u32 + 28);
+	// fmr f1,f27
+	ctx.fpscr.disableFlushMode();
+	ctx.f1.f64 = ctx.f27.f64;
+	// bl 0x82f56b78
+	ctx.lr = 0x82F55040;
+	sub_82F56B78(ctx, base);
+	// li r4,6
+	ctx.r4.s64 = 6;
+	// lwz r3,28(r30)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r30.u32 + 28);
+	// fmr f1,f26
+	ctx.fpscr.disableFlushMode();
+	ctx.f1.f64 = ctx.f26.f64;
+	// bl 0x82f56b78
+	ctx.lr = 0x82F55050;
+	sub_82F56B78(ctx, base);
+	// li r4,7
+	ctx.r4.s64 = 7;
+	// lwz r3,28(r30)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r30.u32 + 28);
+	// fmr f1,f25
+	ctx.fpscr.disableFlushMode();
+	ctx.f1.f64 = ctx.f25.f64;
+	// bl 0x82f56b78
+	ctx.lr = 0x82F55060;
+	sub_82F56B78(ctx, base);
+	// mr r27,r26
+	ctx.r27.u64 = ctx.r26.u64;
+	// li r28,61
+	ctx.r28.s64 = 61;
+loc_82F55068:
+	// mr r29,r26
+	ctx.r29.u64 = ctx.r26.u64;
+loc_82F5506C:
+	// add r11,r28,r29
+	ctx.r11.u64 = ctx.r28.u64 + ctx.r29.u64;
+	// lwz r3,28(r30)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r30.u32 + 28);
+	// mr r5,r29
+	ctx.r5.u64 = ctx.r29.u64;
+	// rlwinm r10,r11,2,0,29
+	ctx.r10.u64 = __builtin_rotateleft64(ctx.r11.u32 | (ctx.r11.u64 << 32), 2) & 0xFFFFFFFC;
+	// mr r4,r27
+	ctx.r4.u64 = ctx.r27.u64;
+	// lfsx f1,r10,r31
+	ctx.fpscr.disableFlushMode();
+	temp.u32 = PPC_LOAD_U32(ctx.r10.u32 + ctx.r31.u32);
+	ctx.f1.f64 = double(temp.f32);
+	// bl 0x82f56b80
+	ctx.lr = 0x82F55088;
+	sub_82F56B80(ctx, base);
+	// addi r29,r29,1
+	ctx.r29.s64 = ctx.r29.s64 + 1;
+	// cmplwi cr6,r29,8
+	cr6.compare<uint32_t>(ctx.r29.u32, 8, xer);
+	// blt cr6,0x82f5506c
+	if (cr6.lt) goto loc_82F5506C;
+	// addi r28,r28,8
+	ctx.r28.s64 = ctx.r28.s64 + 8;
+	// addi r27,r27,1
+	ctx.r27.s64 = ctx.r27.s64 + 1;
+	// cmplwi cr6,r28,125
+	cr6.compare<uint32_t>(ctx.r28.u32, 125, xer);
+	// blt cr6,0x82f55068
+	if (cr6.lt) goto loc_82F55068;
+	// li r4,0
+	ctx.r4.s64 = 0;
+	// lfs f1,764(r31)
+	ctx.fpscr.disableFlushMode();
+	temp.u32 = PPC_LOAD_U32(ctx.r31.u32 + 764);
+	ctx.f1.f64 = double(temp.f32);
+	// lwz r3,28(r30)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r30.u32 + 28);
+	// bl 0x82f56b88
+	ctx.lr = 0x82F550B4;
+	sub_82F56B88(ctx, base);
+	// li r4,1
+	ctx.r4.s64 = 1;
+	// lfs f1,768(r31)
+	ctx.fpscr.disableFlushMode();
+	temp.u32 = PPC_LOAD_U32(ctx.r31.u32 + 768);
+	ctx.f1.f64 = double(temp.f32);
+	// lwz r3,28(r30)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r30.u32 + 28);
+	// bl 0x82f56b88
+	ctx.lr = 0x82F550C4;
+	sub_82F56B88(ctx, base);
+	// lfs f2,124(r31)
+	ctx.fpscr.disableFlushMode();
+	temp.u32 = PPC_LOAD_U32(ctx.r31.u32 + 124);
+	ctx.f2.f64 = double(temp.f32);
+	// lfs f1,116(r31)
+	temp.u32 = PPC_LOAD_U32(ctx.r31.u32 + 116);
+	ctx.f1.f64 = double(temp.f32);
+	// lwz r3,28(r30)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r30.u32 + 28);
+	// bl 0x82f56b70
+	ctx.lr = 0x82F550D4;
+	sub_82F56B70(ctx, base);
+	// lwz r10,168(r31)
+	ctx.r10.u64 = PPC_LOAD_U32(ctx.r31.u32 + 168);
+	// lwz r11,152(r31)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 152);
+	// lwz r3,28(r30)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r30.u32 + 28);
+	// add r4,r10,r11
+	ctx.r4.u64 = ctx.r10.u64 + ctx.r11.u64;
+	// bl 0x82f56b98
+	ctx.lr = 0x82F550E8;
+	sub_82F56B98(ctx, base);
+	// lwz r11,32(r30)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r30.u32 + 32);
+	// cmpwi cr6,r11,1
+	cr6.compare<int32_t>(ctx.r11.s32, 1, xer);
+	// beq cr6,0x82f5510c
+	if (cr6.eq) goto loc_82F5510C;
+	// cmpwi cr6,r11,2
+	cr6.compare<int32_t>(ctx.r11.s32, 2, xer);
+	// beq cr6,0x82f5510c
+	if (cr6.eq) goto loc_82F5510C;
+	// cmpwi cr6,r11,3
+	cr6.compare<int32_t>(ctx.r11.s32, 3, xer);
+	// beq cr6,0x82f5510c
+	if (cr6.eq) goto loc_82F5510C;
+	// cmpwi cr6,r11,4
+	cr6.compare<int32_t>(ctx.r11.s32, 4, xer);
+	// bne cr6,0x82f55114
+	if (!cr6.eq) goto loc_82F55114;
+loc_82F5510C:
+	// lwz r3,28(r30)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r30.u32 + 28);
+	// bl 0x82f56d28
+	ctx.lr = 0x82F55114;
+	sub_82F56D28(ctx, base);
+loc_82F55114:
+	// lwz r5,148(r31)
+	ctx.r5.u64 = PPC_LOAD_U32(ctx.r31.u32 + 148);
+	// cmplwi cr6,r5,0
+	cr6.compare<uint32_t>(ctx.r5.u32, 0, xer);
+	// beq cr6,0x82f55170
+	if (cr6.eq) goto loc_82F55170;
+	// mr r11,r5
+	ctx.r11.u64 = ctx.r5.u64;
+loc_82F55124:
+	// lbz r10,0(r11)
+	ctx.r10.u64 = PPC_LOAD_U8(ctx.r11.u32 + 0);
+	// addi r11,r11,1
+	ctx.r11.s64 = ctx.r11.s64 + 1;
+	// cmplwi cr6,r10,0
+	cr6.compare<uint32_t>(ctx.r10.u32, 0, xer);
+	// bne cr6,0x82f55124
+	if (!cr6.eq) goto loc_82F55124;
+	// subf r11,r5,r11
+	ctx.r11.s64 = ctx.r11.s64 - ctx.r5.s64;
+	// addi r11,r11,-1
+	ctx.r11.s64 = ctx.r11.s64 + -1;
+	// rotlwi r10,r11,0
+	ctx.r10.u64 = __builtin_rotateleft32(ctx.r11.u32, 0);
+	// cmplwi cr6,r10,128
+	cr6.compare<uint32_t>(ctx.r10.u32, 128, xer);
+	// blt cr6,0x82f5515c
+	if (cr6.lt) goto loc_82F5515C;
+	// lis r11,-32244
+	ctx.r11.s64 = -2113142784;
+	// li r3,0
+	ctx.r3.s64 = 0;
+	// addi r4,r11,-30640
+	ctx.r4.s64 = ctx.r11.s64 + -30640;
+	// bl 0x82f68e18
+	ctx.lr = 0x82F55158;
+	sub_82F68E18(ctx, base);
+	// stb r26,72(r30)
+	PPC_STORE_U8(ctx.r30.u32 + 72, ctx.r26.u8);
+loc_82F5515C:
+	// li r4,128
+	ctx.r4.s64 = 128;
+	// lwz r5,148(r31)
+	ctx.r5.u64 = PPC_LOAD_U32(ctx.r31.u32 + 148);
+	// addi r3,r30,72
+	ctx.r3.s64 = ctx.r30.s64 + 72;
+	// bl 0x82f6b510
+	ctx.lr = 0x82F5516C;
+	sub_82F6B510(ctx, base);
+	// b 0x82f55174
+	goto loc_82F55174;
+loc_82F55170:
+	// stb r26,72(r30)
+	PPC_STORE_U8(ctx.r30.u32 + 72, ctx.r26.u8);
+loc_82F55174:
+	// lbz r4,868(r31)
+	ctx.r4.u64 = PPC_LOAD_U8(ctx.r31.u32 + 868);
+	// lwz r3,28(r30)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r30.u32 + 28);
+	// bl 0x82f57088
+	ctx.lr = 0x82F55180;
+	sub_82F57088(ctx, base);
+loc_82F55180:
+	// addi r1,r1,224
+	ctx.r1.s64 = ctx.r1.s64 + 224;
+	// addi r12,r1,-56
+	ctx.r12.s64 = ctx.r1.s64 + -56;
+	// bl 0x82a15908
+	ctx.lr = 0x82F5518C;
+	__restfpr_25(ctx, base);
+	// b 0x82a0fbb0
+	__restgprlr_26(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F55190"))) PPC_WEAK_FUNC(sub_82F55190);
+PPC_FUNC_IMPL(__imp__sub_82F55190) {
+	PPC_FUNC_PROLOGUE();
+	PPCRegister ctr{};
+	PPCXERRegister xer{};
+	PPCRegister temp{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// bl 0x82a0fb30
+	ctx.lr = 0x82F55198;
+	__savegprlr_14(ctx, base);
+	// lbz r11,871(r4)
+	ctx.r11.u64 = PPC_LOAD_U8(ctx.r4.u32 + 871);
+	// subfic r6,r4,256
+	xer.ca = ctx.r4.u32 <= 256;
+	ctx.r6.s64 = 256 - ctx.r4.s64;
+	// lwz r10,204(r3)
+	ctx.r10.u64 = PPC_LOAD_U32(ctx.r3.u32 + 204);
+	// subfic r5,r4,4
+	xer.ca = ctx.r4.u32 <= 4;
+	ctx.r5.s64 = 4 - ctx.r4.s64;
+	// subfic r31,r4,260
+	xer.ca = ctx.r4.u32 <= 260;
+	ctx.r31.s64 = 260 - ctx.r4.s64;
+	// stw r3,-200(r1)
+	PPC_STORE_U32(ctx.r1.u32 + -200, ctx.r3.u32);
+	// subfic r30,r4,8
+	xer.ca = ctx.r4.u32 <= 8;
+	ctx.r30.s64 = 8 - ctx.r4.s64;
+	// subfic r29,r4,264
+	xer.ca = ctx.r4.u32 <= 264;
+	ctx.r29.s64 = 264 - ctx.r4.s64;
+	// subfic r28,r4,12
+	xer.ca = ctx.r4.u32 <= 12;
+	ctx.r28.s64 = 12 - ctx.r4.s64;
+	// stb r11,871(r10)
+	PPC_STORE_U8(ctx.r10.u32 + 871, ctx.r11.u8);
+	// lfs f0,36(r4)
+	ctx.fpscr.disableFlushMode();
+	temp.u32 = PPC_LOAD_U32(ctx.r4.u32 + 36);
+	ctx.f0.f64 = double(temp.f32);
+	// lwz r10,204(r3)
+	ctx.r10.u64 = PPC_LOAD_U32(ctx.r3.u32 + 204);
+	// lfs f13,32(r4)
+	temp.u32 = PPC_LOAD_U32(ctx.r4.u32 + 32);
+	ctx.f13.f64 = double(temp.f32);
+	// stfs f13,32(r10)
+	temp.f32 = float(ctx.f13.f64);
+	PPC_STORE_U32(ctx.r10.u32 + 32, temp.u32);
+	// subfic r27,r4,268
+	xer.ca = ctx.r4.u32 <= 268;
+	ctx.r27.s64 = 268 - ctx.r4.s64;
+	// stfs f0,36(r10)
+	temp.f32 = float(ctx.f0.f64);
+	PPC_STORE_U32(ctx.r10.u32 + 36, temp.u32);
+	// subfic r26,r4,16
+	xer.ca = ctx.r4.u32 <= 16;
+	ctx.r26.s64 = 16 - ctx.r4.s64;
+	// lfs f12,44(r4)
+	temp.u32 = PPC_LOAD_U32(ctx.r4.u32 + 44);
+	ctx.f12.f64 = double(temp.f32);
+	// subfic r25,r4,272
+	xer.ca = ctx.r4.u32 <= 272;
+	ctx.r25.s64 = 272 - ctx.r4.s64;
+	// lfs f11,40(r4)
+	temp.u32 = PPC_LOAD_U32(ctx.r4.u32 + 40);
+	ctx.f11.f64 = double(temp.f32);
+	// subfic r24,r4,20
+	xer.ca = ctx.r4.u32 <= 20;
+	ctx.r24.s64 = 20 - ctx.r4.s64;
+	// stfs f11,40(r10)
+	temp.f32 = float(ctx.f11.f64);
+	PPC_STORE_U32(ctx.r10.u32 + 40, temp.u32);
+	// subfic r23,r4,276
+	xer.ca = ctx.r4.u32 <= 276;
+	ctx.r23.s64 = 276 - ctx.r4.s64;
+	// stfs f12,44(r10)
+	temp.f32 = float(ctx.f12.f64);
+	PPC_STORE_U32(ctx.r10.u32 + 44, temp.u32);
+	// li r8,8
+	ctx.r8.s64 = 8;
+	// lfs f10,52(r4)
+	temp.u32 = PPC_LOAD_U32(ctx.r4.u32 + 52);
+	ctx.f10.f64 = double(temp.f32);
+	// subfic r22,r4,24
+	xer.ca = ctx.r4.u32 <= 24;
+	ctx.r22.s64 = 24 - ctx.r4.s64;
+	// lfs f9,48(r4)
+	temp.u32 = PPC_LOAD_U32(ctx.r4.u32 + 48);
+	ctx.f9.f64 = double(temp.f32);
+	// subfic r21,r4,280
+	xer.ca = ctx.r4.u32 <= 280;
+	ctx.r21.s64 = 280 - ctx.r4.s64;
+	// stfs f9,48(r10)
+	temp.f32 = float(ctx.f9.f64);
+	PPC_STORE_U32(ctx.r10.u32 + 48, temp.u32);
+	// subfic r3,r4,28
+	xer.ca = ctx.r4.u32 <= 28;
+	ctx.r3.s64 = 28 - ctx.r4.s64;
+	// stfs f10,52(r10)
+	temp.f32 = float(ctx.f10.f64);
+	PPC_STORE_U32(ctx.r10.u32 + 52, temp.u32);
+	// mr r7,r10
+	ctx.r7.u64 = ctx.r10.u64;
+	// lfs f8,884(r4)
+	temp.u32 = PPC_LOAD_U32(ctx.r4.u32 + 884);
+	ctx.f8.f64 = double(temp.f32);
+	// li r9,244
+	ctx.r9.s64 = 244;
+	// lfs f7,880(r4)
+	temp.u32 = PPC_LOAD_U32(ctx.r4.u32 + 880);
+	ctx.f7.f64 = double(temp.f32);
+	// addi r11,r4,244
+	ctx.r11.s64 = ctx.r4.s64 + 244;
+	// stfs f7,880(r10)
+	temp.f32 = float(ctx.f7.f64);
+	PPC_STORE_U32(ctx.r10.u32 + 880, temp.u32);
+	// stw r3,-208(r1)
+	PPC_STORE_U32(ctx.r1.u32 + -208, ctx.r3.u32);
+	// stfs f8,884(r10)
+	temp.f32 = float(ctx.f8.f64);
+	PPC_STORE_U32(ctx.r10.u32 + 884, temp.u32);
+	// mtctr r8
+	ctr.u64 = ctx.r8.u64;
+	// lfs f6,892(r4)
+	temp.u32 = PPC_LOAD_U32(ctx.r4.u32 + 892);
+	ctx.f6.f64 = double(temp.f32);
+	// lfs f5,888(r4)
+	temp.u32 = PPC_LOAD_U32(ctx.r4.u32 + 888);
+	ctx.f5.f64 = double(temp.f32);
+	// stfs f5,888(r10)
+	temp.f32 = float(ctx.f5.f64);
+	PPC_STORE_U32(ctx.r10.u32 + 888, temp.u32);
+	// stfs f6,892(r10)
+	temp.f32 = float(ctx.f6.f64);
+	PPC_STORE_U32(ctx.r10.u32 + 892, temp.u32);
+	// lfs f4,876(r4)
+	temp.u32 = PPC_LOAD_U32(ctx.r4.u32 + 876);
+	ctx.f4.f64 = double(temp.f32);
+	// lfs f3,872(r4)
+	temp.u32 = PPC_LOAD_U32(ctx.r4.u32 + 872);
+	ctx.f3.f64 = double(temp.f32);
+	// stfs f3,872(r10)
+	temp.f32 = float(ctx.f3.f64);
+	PPC_STORE_U32(ctx.r10.u32 + 872, temp.u32);
+	// stfs f4,876(r10)
+	temp.f32 = float(ctx.f4.f64);
+	PPC_STORE_U32(ctx.r10.u32 + 876, temp.u32);
+	// lfs f2,212(r4)
+	temp.u32 = PPC_LOAD_U32(ctx.r4.u32 + 212);
+	ctx.f2.f64 = double(temp.f32);
+	// lfs f1,180(r4)
+	temp.u32 = PPC_LOAD_U32(ctx.r4.u32 + 180);
+	ctx.f1.f64 = double(temp.f32);
+	// stfs f1,180(r10)
+	temp.f32 = float(ctx.f1.f64);
+	PPC_STORE_U32(ctx.r10.u32 + 180, temp.u32);
+	// stfs f2,212(r10)
+	temp.f32 = float(ctx.f2.f64);
+	PPC_STORE_U32(ctx.r10.u32 + 212, temp.u32);
+	// lfs f0,216(r4)
+	temp.u32 = PPC_LOAD_U32(ctx.r4.u32 + 216);
+	ctx.f0.f64 = double(temp.f32);
+	// lfs f13,184(r4)
+	temp.u32 = PPC_LOAD_U32(ctx.r4.u32 + 184);
+	ctx.f13.f64 = double(temp.f32);
+	// stfs f13,184(r10)
+	temp.f32 = float(ctx.f13.f64);
+	PPC_STORE_U32(ctx.r10.u32 + 184, temp.u32);
+	// stfs f0,216(r10)
+	temp.f32 = float(ctx.f0.f64);
+	PPC_STORE_U32(ctx.r10.u32 + 216, temp.u32);
+	// lfs f12,220(r4)
+	temp.u32 = PPC_LOAD_U32(ctx.r4.u32 + 220);
+	ctx.f12.f64 = double(temp.f32);
+	// lfs f11,188(r4)
+	temp.u32 = PPC_LOAD_U32(ctx.r4.u32 + 188);
+	ctx.f11.f64 = double(temp.f32);
+	// stfs f11,188(r10)
+	temp.f32 = float(ctx.f11.f64);
+	PPC_STORE_U32(ctx.r10.u32 + 188, temp.u32);
+	// stfs f12,220(r10)
+	temp.f32 = float(ctx.f12.f64);
+	PPC_STORE_U32(ctx.r10.u32 + 220, temp.u32);
+	// lfs f10,224(r4)
+	temp.u32 = PPC_LOAD_U32(ctx.r4.u32 + 224);
+	ctx.f10.f64 = double(temp.f32);
+	// lfs f9,192(r4)
+	temp.u32 = PPC_LOAD_U32(ctx.r4.u32 + 192);
+	ctx.f9.f64 = double(temp.f32);
+	// stfs f9,192(r10)
+	temp.f32 = float(ctx.f9.f64);
+	PPC_STORE_U32(ctx.r10.u32 + 192, temp.u32);
+	// stfs f10,224(r10)
+	temp.f32 = float(ctx.f10.f64);
+	PPC_STORE_U32(ctx.r10.u32 + 224, temp.u32);
+	// lfs f8,228(r4)
+	temp.u32 = PPC_LOAD_U32(ctx.r4.u32 + 228);
+	ctx.f8.f64 = double(temp.f32);
+	// lfs f7,196(r4)
+	temp.u32 = PPC_LOAD_U32(ctx.r4.u32 + 196);
+	ctx.f7.f64 = double(temp.f32);
+	// stfs f7,196(r10)
+	temp.f32 = float(ctx.f7.f64);
+	PPC_STORE_U32(ctx.r10.u32 + 196, temp.u32);
+	// stfs f8,228(r10)
+	temp.f32 = float(ctx.f8.f64);
+	PPC_STORE_U32(ctx.r10.u32 + 228, temp.u32);
+	// lfs f6,232(r4)
+	temp.u32 = PPC_LOAD_U32(ctx.r4.u32 + 232);
+	ctx.f6.f64 = double(temp.f32);
+	// lfs f5,200(r4)
+	temp.u32 = PPC_LOAD_U32(ctx.r4.u32 + 200);
+	ctx.f5.f64 = double(temp.f32);
+	// stfs f5,200(r10)
+	temp.f32 = float(ctx.f5.f64);
+	PPC_STORE_U32(ctx.r10.u32 + 200, temp.u32);
+	// stfs f6,232(r10)
+	temp.f32 = float(ctx.f6.f64);
+	PPC_STORE_U32(ctx.r10.u32 + 232, temp.u32);
+	// lfs f4,236(r4)
+	temp.u32 = PPC_LOAD_U32(ctx.r4.u32 + 236);
+	ctx.f4.f64 = double(temp.f32);
+	// lfs f3,204(r4)
+	temp.u32 = PPC_LOAD_U32(ctx.r4.u32 + 204);
+	ctx.f3.f64 = double(temp.f32);
+	// stfs f3,204(r10)
+	temp.f32 = float(ctx.f3.f64);
+	PPC_STORE_U32(ctx.r10.u32 + 204, temp.u32);
+	// stfs f4,236(r10)
+	temp.f32 = float(ctx.f4.f64);
+	PPC_STORE_U32(ctx.r10.u32 + 236, temp.u32);
+	// lfs f2,240(r4)
+	temp.u32 = PPC_LOAD_U32(ctx.r4.u32 + 240);
+	ctx.f2.f64 = double(temp.f32);
+	// lfs f1,208(r4)
+	temp.u32 = PPC_LOAD_U32(ctx.r4.u32 + 208);
+	ctx.f1.f64 = double(temp.f32);
+	// stfs f1,208(r10)
+	temp.f32 = float(ctx.f1.f64);
+	PPC_STORE_U32(ctx.r10.u32 + 208, temp.u32);
+	// stfs f2,240(r10)
+	temp.f32 = float(ctx.f2.f64);
+	PPC_STORE_U32(ctx.r10.u32 + 240, temp.u32);
+	// subfic r7,r4,284
+	xer.ca = ctx.r4.u32 <= 284;
+	ctx.r7.s64 = 284 - ctx.r4.s64;
+	// add r8,r6,r11
+	ctx.r8.u64 = ctx.r6.u64 + ctx.r11.u64;
+	// stw r7,-204(r1)
+	PPC_STORE_U32(ctx.r1.u32 + -204, ctx.r7.u32);
+	// add r7,r5,r11
+	ctx.r7.u64 = ctx.r5.u64 + ctx.r11.u64;
+loc_82F552EC:
+	// lfs f0,256(r11)
+	ctx.fpscr.disableFlushMode();
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 256);
+	ctx.f0.f64 = double(temp.f32);
+	// add r3,r11,r31
+	ctx.r3.u64 = ctx.r11.u64 + ctx.r31.u64;
+	// lfs f13,0(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 0);
+	ctx.f13.f64 = double(temp.f32);
+	// add r20,r11,r29
+	ctx.r20.u64 = ctx.r11.u64 + ctx.r29.u64;
+	// stfsx f0,r8,r10
+	temp.f32 = float(ctx.f0.f64);
+	PPC_STORE_U32(ctx.r8.u32 + ctx.r10.u32, temp.u32);
+	// add r19,r11,r30
+	ctx.r19.u64 = ctx.r11.u64 + ctx.r30.u64;
+	// stfsx f13,r9,r10
+	temp.f32 = float(ctx.f13.f64);
+	PPC_STORE_U32(ctx.r9.u32 + ctx.r10.u32, temp.u32);
+	// add r18,r11,r27
+	ctx.r18.u64 = ctx.r11.u64 + ctx.r27.u64;
+	// add r8,r11,r28
+	ctx.r8.u64 = ctx.r11.u64 + ctx.r28.u64;
+	// std r4,-192(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -192, ctx.r4.u64);
+	// add r17,r11,r26
+	ctx.r17.u64 = ctx.r11.u64 + ctx.r26.u64;
+	// std r31,-184(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -184, ctx.r31.u64);
+	// add r15,r11,r25
+	ctx.r15.u64 = ctx.r11.u64 + ctx.r25.u64;
+	// std r30,-176(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -176, ctx.r30.u64);
+	// add r4,r11,r24
+	ctx.r4.u64 = ctx.r11.u64 + ctx.r24.u64;
+	// std r29,-168(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -168, ctx.r29.u64);
+	// add r31,r11,r23
+	ctx.r31.u64 = ctx.r11.u64 + ctx.r23.u64;
+	// lwz r16,-208(r1)
+	ctx.r16.u64 = PPC_LOAD_U32(ctx.r1.u32 + -208);
+	// add r30,r11,r21
+	ctx.r30.u64 = ctx.r11.u64 + ctx.r21.u64;
+	// lwz r14,-204(r1)
+	ctx.r14.u64 = PPC_LOAD_U32(ctx.r1.u32 + -204);
+	// add r29,r11,r22
+	ctx.r29.u64 = ctx.r11.u64 + ctx.r22.u64;
+	// add r16,r11,r16
+	ctx.r16.u64 = ctx.r11.u64 + ctx.r16.u64;
+	// add r14,r11,r14
+	ctx.r14.u64 = ctx.r11.u64 + ctx.r14.u64;
+	// addi r9,r9,32
+	ctx.r9.s64 = ctx.r9.s64 + 32;
+	// lfs f12,260(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 260);
+	ctx.f12.f64 = double(temp.f32);
+	// lfs f11,4(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 4);
+	ctx.f11.f64 = double(temp.f32);
+	// stfsx f12,r3,r10
+	temp.f32 = float(ctx.f12.f64);
+	PPC_STORE_U32(ctx.r3.u32 + ctx.r10.u32, temp.u32);
+	// stfsx f11,r7,r10
+	temp.f32 = float(ctx.f11.f64);
+	PPC_STORE_U32(ctx.r7.u32 + ctx.r10.u32, temp.u32);
+	// lfs f10,8(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 8);
+	ctx.f10.f64 = double(temp.f32);
+	// lfs f9,264(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 264);
+	ctx.f9.f64 = double(temp.f32);
+	// stfsx f10,r19,r10
+	temp.f32 = float(ctx.f10.f64);
+	PPC_STORE_U32(ctx.r19.u32 + ctx.r10.u32, temp.u32);
+	// stfsx f9,r20,r10
+	temp.f32 = float(ctx.f9.f64);
+	PPC_STORE_U32(ctx.r20.u32 + ctx.r10.u32, temp.u32);
+	// lfs f7,12(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 12);
+	ctx.f7.f64 = double(temp.f32);
+	// lfs f8,268(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 268);
+	ctx.f8.f64 = double(temp.f32);
+	// stfsx f7,r8,r10
+	temp.f32 = float(ctx.f7.f64);
+	PPC_STORE_U32(ctx.r8.u32 + ctx.r10.u32, temp.u32);
+	// stfsx f8,r18,r10
+	temp.f32 = float(ctx.f8.f64);
+	PPC_STORE_U32(ctx.r18.u32 + ctx.r10.u32, temp.u32);
+	// lfs f6,272(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 272);
+	ctx.f6.f64 = double(temp.f32);
+	// lfs f5,16(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 16);
+	ctx.f5.f64 = double(temp.f32);
+	// stfsx f5,r17,r10
+	temp.f32 = float(ctx.f5.f64);
+	PPC_STORE_U32(ctx.r17.u32 + ctx.r10.u32, temp.u32);
+	// stfsx f6,r15,r10
+	temp.f32 = float(ctx.f6.f64);
+	PPC_STORE_U32(ctx.r15.u32 + ctx.r10.u32, temp.u32);
+	// lfs f4,276(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 276);
+	ctx.f4.f64 = double(temp.f32);
+	// lfs f3,20(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 20);
+	ctx.f3.f64 = double(temp.f32);
+	// stfsx f3,r4,r10
+	temp.f32 = float(ctx.f3.f64);
+	PPC_STORE_U32(ctx.r4.u32 + ctx.r10.u32, temp.u32);
+	// ld r4,-192(r1)
+	ctx.r4.u64 = PPC_LOAD_U64(ctx.r1.u32 + -192);
+	// stfsx f4,r31,r10
+	temp.f32 = float(ctx.f4.f64);
+	PPC_STORE_U32(ctx.r31.u32 + ctx.r10.u32, temp.u32);
+	// ld r31,-184(r1)
+	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -184);
+	// lfs f2,280(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 280);
+	ctx.f2.f64 = double(temp.f32);
+	// lfs f1,24(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 24);
+	ctx.f1.f64 = double(temp.f32);
+	// stfsx f1,r29,r10
+	temp.f32 = float(ctx.f1.f64);
+	PPC_STORE_U32(ctx.r29.u32 + ctx.r10.u32, temp.u32);
+	// ld r29,-168(r1)
+	ctx.r29.u64 = PPC_LOAD_U64(ctx.r1.u32 + -168);
+	// stfsx f2,r30,r10
+	temp.f32 = float(ctx.f2.f64);
+	PPC_STORE_U32(ctx.r30.u32 + ctx.r10.u32, temp.u32);
+	// ld r30,-176(r1)
+	ctx.r30.u64 = PPC_LOAD_U64(ctx.r1.u32 + -176);
+	// lfs f13,284(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 284);
+	ctx.f13.f64 = double(temp.f32);
+	// lfs f0,28(r11)
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 28);
+	ctx.f0.f64 = double(temp.f32);
+	// addi r11,r11,32
+	ctx.r11.s64 = ctx.r11.s64 + 32;
+	// stfsx f0,r16,r10
+	temp.f32 = float(ctx.f0.f64);
+	PPC_STORE_U32(ctx.r16.u32 + ctx.r10.u32, temp.u32);
+	// stfsx f13,r14,r10
+	temp.f32 = float(ctx.f13.f64);
+	PPC_STORE_U32(ctx.r14.u32 + ctx.r10.u32, temp.u32);
+	// add r8,r6,r11
+	ctx.r8.u64 = ctx.r6.u64 + ctx.r11.u64;
+	// add r7,r5,r11
+	ctx.r7.u64 = ctx.r5.u64 + ctx.r11.u64;
+	// bdnz 0x82f552ec
+	--ctr.u64;
+	if (ctr.u32 != 0) goto loc_82F552EC;
+	// lwz r11,-200(r1)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r1.u32 + -200);
+	// lfs f0,796(r4)
+	temp.u32 = PPC_LOAD_U32(ctx.r4.u32 + 796);
+	ctx.f0.f64 = double(temp.f32);
+	// lfs f13,764(r4)
+	temp.u32 = PPC_LOAD_U32(ctx.r4.u32 + 764);
+	ctx.f13.f64 = double(temp.f32);
+	// lwz r10,204(r11)
+	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 204);
+	// stfs f0,796(r10)
+	temp.f32 = float(ctx.f0.f64);
+	PPC_STORE_U32(ctx.r10.u32 + 796, temp.u32);
+	// stfs f13,764(r10)
+	temp.f32 = float(ctx.f13.f64);
+	PPC_STORE_U32(ctx.r10.u32 + 764, temp.u32);
+	// lfs f11,768(r4)
+	temp.u32 = PPC_LOAD_U32(ctx.r4.u32 + 768);
+	ctx.f11.f64 = double(temp.f32);
+	// lfs f12,800(r4)
+	temp.u32 = PPC_LOAD_U32(ctx.r4.u32 + 800);
+	ctx.f12.f64 = double(temp.f32);
+	// stfs f11,768(r10)
+	temp.f32 = float(ctx.f11.f64);
+	PPC_STORE_U32(ctx.r10.u32 + 768, temp.u32);
+	// stfs f12,800(r10)
+	temp.f32 = float(ctx.f12.f64);
+	PPC_STORE_U32(ctx.r10.u32 + 800, temp.u32);
+	// lfs f10,120(r4)
+	temp.u32 = PPC_LOAD_U32(ctx.r4.u32 + 120);
+	ctx.f10.f64 = double(temp.f32);
+	// lfs f9,116(r4)
+	temp.u32 = PPC_LOAD_U32(ctx.r4.u32 + 116);
+	ctx.f9.f64 = double(temp.f32);
+	// stfs f9,116(r10)
+	temp.f32 = float(ctx.f9.f64);
+	PPC_STORE_U32(ctx.r10.u32 + 116, temp.u32);
+	// stfs f10,120(r10)
+	temp.f32 = float(ctx.f10.f64);
+	PPC_STORE_U32(ctx.r10.u32 + 120, temp.u32);
+	// lfs f8,128(r4)
+	temp.u32 = PPC_LOAD_U32(ctx.r4.u32 + 128);
+	ctx.f8.f64 = double(temp.f32);
+	// lfs f7,124(r4)
+	temp.u32 = PPC_LOAD_U32(ctx.r4.u32 + 124);
+	ctx.f7.f64 = double(temp.f32);
+	// stfs f7,124(r10)
+	temp.f32 = float(ctx.f7.f64);
+	PPC_STORE_U32(ctx.r10.u32 + 124, temp.u32);
+	// stfs f8,128(r10)
+	temp.f32 = float(ctx.f8.f64);
+	PPC_STORE_U32(ctx.r10.u32 + 128, temp.u32);
+	// b 0x82a0fb80
+	__restgprlr_14(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F55428"))) PPC_WEAK_FUNC(sub_82F55428);
+PPC_FUNC_IMPL(__imp__sub_82F55428) {
+	PPC_FUNC_PROLOGUE();
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// stw r12,-8(r1)
+	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
+	// std r31,-16(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
+	// stwu r1,-96(r1)
+	ea = -96 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// mr r31,r3
+	ctx.r31.u64 = ctx.r3.u64;
+	// lwz r3,28(r3)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r3.u32 + 28);
+	// bl 0x82f56bc8
+	ctx.lr = 0x82F55444;
+	sub_82F56BC8(ctx, base);
+	// li r11,1
+	ctx.r11.s64 = 1;
+	// lwz r4,32(r31)
+	ctx.r4.u64 = PPC_LOAD_U32(ctx.r31.u32 + 32);
+	// li r5,1
+	ctx.r5.s64 = 1;
+	// stw r11,32(r31)
+	PPC_STORE_U32(ctx.r31.u32 + 32, ctx.r11.u32);
+	// lwz r3,200(r31)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 200);
+	// bl 0x82f3dfb0
+	ctx.lr = 0x82F5545C;
+	sub_82F3DFB0(ctx, base);
+	// addi r1,r1,96
+	ctx.r1.s64 = ctx.r1.s64 + 96;
+	// lwz r12,-8(r1)
+	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
+	// mtlr r12
+	ctx.lr = ctx.r12.u64;
+	// ld r31,-16(r1)
+	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F55470"))) PPC_WEAK_FUNC(sub_82F55470);
+PPC_FUNC_IMPL(__imp__sub_82F55470) {
+	PPC_FUNC_PROLOGUE();
+	PPCRegister ctr{};
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// stw r12,-8(r1)
+	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
+	// std r30,-24(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -24, ctx.r30.u64);
+	// std r31,-16(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
+	// stwu r1,-112(r1)
+	ea = -112 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// lwz r11,16(r3)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 16);
+	// mr r31,r3
+	ctx.r31.u64 = ctx.r3.u64;
+	// lwz r3,60(r11)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r11.u32 + 60);
+	// lwz r10,0(r3)
+	ctx.r10.u64 = PPC_LOAD_U32(ctx.r3.u32 + 0);
+	// lwz r9,12(r10)
+	ctx.r9.u64 = PPC_LOAD_U32(ctx.r10.u32 + 12);
+	// mtctr r9
+	ctr.u64 = ctx.r9.u64;
+	// bctrl 
+	ctx.lr = 0x82F554A0;
+	PPC_CALL_INDIRECT_FUNC(ctr.u32);
+	// lwz r3,28(r31)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 28);
+	// bl 0x82f56c48
+	ctx.lr = 0x82F554A8;
+	sub_82F56C48(ctx, base);
+	// li r8,3
+	ctx.r8.s64 = 3;
+	// lwz r7,16(r31)
+	ctx.r7.u64 = PPC_LOAD_U32(ctx.r31.u32 + 16);
+	// lwz r30,32(r31)
+	ctx.r30.u64 = PPC_LOAD_U32(ctx.r31.u32 + 32);
+	// stw r8,32(r31)
+	PPC_STORE_U32(ctx.r31.u32 + 32, ctx.r8.u32);
+	// lwz r3,60(r7)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r7.u32 + 60);
+	// lwz r6,0(r3)
+	ctx.r6.u64 = PPC_LOAD_U32(ctx.r3.u32 + 0);
+	// lwz r5,16(r6)
+	ctx.r5.u64 = PPC_LOAD_U32(ctx.r6.u32 + 16);
+	// mtctr r5
+	ctr.u64 = ctx.r5.u64;
+	// bctrl 
+	ctx.lr = 0x82F554CC;
+	PPC_CALL_INDIRECT_FUNC(ctr.u32);
+	// li r5,3
+	ctx.r5.s64 = 3;
+	// mr r4,r30
+	ctx.r4.u64 = ctx.r30.u64;
+	// lwz r3,200(r31)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 200);
+	// bl 0x82f3dfb0
+	ctx.lr = 0x82F554DC;
+	sub_82F3DFB0(ctx, base);
+	// addi r1,r1,112
+	ctx.r1.s64 = ctx.r1.s64 + 112;
+	// lwz r12,-8(r1)
+	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
+	// mtlr r12
+	ctx.lr = ctx.r12.u64;
+	// ld r30,-24(r1)
+	ctx.r30.u64 = PPC_LOAD_U64(ctx.r1.u32 + -24);
+	// ld r31,-16(r1)
+	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F554F4"))) PPC_WEAK_FUNC(sub_82F554F4);
+PPC_FUNC_IMPL(__imp__sub_82F554F4) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_82F554F8"))) PPC_WEAK_FUNC(sub_82F554F8);
+PPC_FUNC_IMPL(__imp__sub_82F554F8) {
+	PPC_FUNC_PROLOGUE();
+	PPCRegister ctr{};
+	PPCXERRegister xer{};
+	PPCCRRegister cr6{};
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// stw r12,-8(r1)
+	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
+	// std r30,-24(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -24, ctx.r30.u64);
+	// std r31,-16(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
+	// stwu r1,-112(r1)
+	ea = -112 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// lwz r11,16(r3)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 16);
+	// mr r31,r3
+	ctx.r31.u64 = ctx.r3.u64;
+	// lwz r3,60(r11)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r11.u32 + 60);
+	// lwz r10,0(r3)
+	ctx.r10.u64 = PPC_LOAD_U32(ctx.r3.u32 + 0);
+	// lwz r9,12(r10)
+	ctx.r9.u64 = PPC_LOAD_U32(ctx.r10.u32 + 12);
+	// mtctr r9
+	ctr.u64 = ctx.r9.u64;
+	// bctrl 
+	ctx.lr = 0x82F55528;
+	PPC_CALL_INDIRECT_FUNC(ctr.u32);
+	// lwz r3,28(r31)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 28);
+	// cmplwi cr6,r3,0
+	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
+	// beq cr6,0x82f55538
+	if (cr6.eq) goto loc_82F55538;
+	// bl 0x82f56cb8
+	ctx.lr = 0x82F55538;
+	sub_82F56CB8(ctx, base);
+loc_82F55538:
+	// li r11,4
+	ctx.r11.s64 = 4;
+	// lwz r30,32(r31)
+	ctx.r30.u64 = PPC_LOAD_U32(ctx.r31.u32 + 32);
+	// lwz r10,16(r31)
+	ctx.r10.u64 = PPC_LOAD_U32(ctx.r31.u32 + 16);
+	// stw r11,32(r31)
+	PPC_STORE_U32(ctx.r31.u32 + 32, ctx.r11.u32);
+	// lwz r3,60(r10)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r10.u32 + 60);
+	// lwz r9,0(r3)
+	ctx.r9.u64 = PPC_LOAD_U32(ctx.r3.u32 + 0);
+	// lwz r8,16(r9)
+	ctx.r8.u64 = PPC_LOAD_U32(ctx.r9.u32 + 16);
+	// mtctr r8
+	ctr.u64 = ctx.r8.u64;
+	// bctrl 
+	ctx.lr = 0x82F5555C;
+	PPC_CALL_INDIRECT_FUNC(ctr.u32);
+	// li r5,4
+	ctx.r5.s64 = 4;
+	// mr r4,r30
+	ctx.r4.u64 = ctx.r30.u64;
+	// lwz r3,200(r31)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 200);
+	// bl 0x82f3dfb0
+	ctx.lr = 0x82F5556C;
+	sub_82F3DFB0(ctx, base);
+	// addi r1,r1,112
+	ctx.r1.s64 = ctx.r1.s64 + 112;
+	// lwz r12,-8(r1)
+	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
+	// mtlr r12
+	ctx.lr = ctx.r12.u64;
+	// ld r30,-24(r1)
+	ctx.r30.u64 = PPC_LOAD_U64(ctx.r1.u32 + -24);
+	// ld r31,-16(r1)
+	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F55584"))) PPC_WEAK_FUNC(sub_82F55584);
+PPC_FUNC_IMPL(__imp__sub_82F55584) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_82F55588"))) PPC_WEAK_FUNC(sub_82F55588);
+PPC_FUNC_IMPL(__imp__sub_82F55588) {
+	PPC_FUNC_PROLOGUE();
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// stw r12,-8(r1)
+	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
+	// std r31,-16(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
+	// stwu r1,-96(r1)
+	ea = -96 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// mr r31,r3
+	ctx.r31.u64 = ctx.r3.u64;
+	// lwz r3,28(r3)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r3.u32 + 28);
+	// bl 0x82f56aa8
+	ctx.lr = 0x82F555A4;
+	sub_82F56AA8(ctx, base);
+	// li r11,4
+	ctx.r11.s64 = 4;
+	// lwz r4,32(r31)
+	ctx.r4.u64 = PPC_LOAD_U32(ctx.r31.u32 + 32);
+	// li r5,4
+	ctx.r5.s64 = 4;
+	// stw r11,32(r31)
+	PPC_STORE_U32(ctx.r31.u32 + 32, ctx.r11.u32);
+	// lwz r3,200(r31)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 200);
+	// bl 0x82f3dfb0
+	ctx.lr = 0x82F555BC;
+	sub_82F3DFB0(ctx, base);
+	// addi r1,r1,96
+	ctx.r1.s64 = ctx.r1.s64 + 96;
+	// lwz r12,-8(r1)
+	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
+	// mtlr r12
+	ctx.lr = ctx.r12.u64;
+	// ld r31,-16(r1)
+	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F555D0"))) PPC_WEAK_FUNC(sub_82F555D0);
+PPC_FUNC_IMPL(__imp__sub_82F555D0) {
+	PPC_FUNC_PROLOGUE();
+	PPCRegister ctr{};
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// stw r12,-8(r1)
+	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
+	// std r30,-24(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -24, ctx.r30.u64);
+	// std r31,-16(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
+	// stwu r1,-112(r1)
+	ea = -112 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// lwz r11,16(r3)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 16);
+	// mr r31,r3
+	ctx.r31.u64 = ctx.r3.u64;
+	// mr r30,r4
+	ctx.r30.u64 = ctx.r4.u64;
+	// lwz r3,60(r11)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r11.u32 + 60);
+	// lwz r10,0(r3)
+	ctx.r10.u64 = PPC_LOAD_U32(ctx.r3.u32 + 0);
+	// lwz r9,12(r10)
+	ctx.r9.u64 = PPC_LOAD_U32(ctx.r10.u32 + 12);
+	// mtctr r9
+	ctr.u64 = ctx.r9.u64;
+	// bctrl 
+	ctx.lr = 0x82F55604;
+	PPC_CALL_INDIRECT_FUNC(ctr.u32);
+	// mr r4,r30
+	ctx.r4.u64 = ctx.r30.u64;
+	// lwz r3,28(r31)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 28);
+	// bl 0x82f56d40
+	ctx.lr = 0x82F55610;
+	sub_82F56D40(ctx, base);
+	// lwz r8,16(r31)
+	ctx.r8.u64 = PPC_LOAD_U32(ctx.r31.u32 + 16);
+	// lwz r3,60(r8)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r8.u32 + 60);
+	// lwz r7,0(r3)
+	ctx.r7.u64 = PPC_LOAD_U32(ctx.r3.u32 + 0);
+	// lwz r6,16(r7)
+	ctx.r6.u64 = PPC_LOAD_U32(ctx.r7.u32 + 16);
+	// mtctr r6
+	ctr.u64 = ctx.r6.u64;
+	// bctrl 
+	ctx.lr = 0x82F55628;
+	PPC_CALL_INDIRECT_FUNC(ctr.u32);
+	// addi r1,r1,112
+	ctx.r1.s64 = ctx.r1.s64 + 112;
+	// lwz r12,-8(r1)
+	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
+	// mtlr r12
+	ctx.lr = ctx.r12.u64;
+	// ld r30,-24(r1)
+	ctx.r30.u64 = PPC_LOAD_U64(ctx.r1.u32 + -24);
+	// ld r31,-16(r1)
+	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F55640"))) PPC_WEAK_FUNC(sub_82F55640);
+PPC_FUNC_IMPL(__imp__sub_82F55640) {
+	PPC_FUNC_PROLOGUE();
+	// lwz r11,204(r3)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 204);
+	// stb r4,871(r11)
+	PPC_STORE_U8(ctx.r11.u32 + 871, ctx.r4.u8);
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F5564C"))) PPC_WEAK_FUNC(sub_82F5564C);
+PPC_FUNC_IMPL(__imp__sub_82F5564C) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_82F55650"))) PPC_WEAK_FUNC(sub_82F55650);
+PPC_FUNC_IMPL(__imp__sub_82F55650) {
+	PPC_FUNC_PROLOGUE();
+	// lwz r3,32(r3)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r3.u32 + 32);
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F55658"))) PPC_WEAK_FUNC(sub_82F55658);
+PPC_FUNC_IMPL(__imp__sub_82F55658) {
+	PPC_FUNC_PROLOGUE();
+	// lwz r3,36(r3)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r3.u32 + 36);
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F55660"))) PPC_WEAK_FUNC(sub_82F55660);
+PPC_FUNC_IMPL(__imp__sub_82F55660) {
+	PPC_FUNC_PROLOGUE();
+	// lwz r3,28(r3)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r3.u32 + 28);
+	// b 0x82f56bb0
+	sub_82F56BB0(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F55668"))) PPC_WEAK_FUNC(sub_82F55668);
+PPC_FUNC_IMPL(__imp__sub_82F55668) {
+	PPC_FUNC_PROLOGUE();
+	// addi r3,r3,72
+	ctx.r3.s64 = ctx.r3.s64 + 72;
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F55670"))) PPC_WEAK_FUNC(sub_82F55670);
+PPC_FUNC_IMPL(__imp__sub_82F55670) {
+	PPC_FUNC_PROLOGUE();
+	// lwz r11,28(r3)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 28);
+	// lwz r3,20(r11)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r11.u32 + 20);
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F5567C"))) PPC_WEAK_FUNC(sub_82F5567C);
+PPC_FUNC_IMPL(__imp__sub_82F5567C) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_82F55680"))) PPC_WEAK_FUNC(sub_82F55680);
+PPC_FUNC_IMPL(__imp__sub_82F55680) {
+	PPC_FUNC_PROLOGUE();
+	PPCXERRegister xer{};
+	PPCCRRegister cr6{};
+	// cmpwi cr6,r4,-1
+	cr6.compare<int32_t>(ctx.r4.s32, -1, xer);
+	// beq cr6,0x82f55698
+	if (cr6.eq) goto loc_82F55698;
+	// lwz r11,48(r3)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 48);
+	// li r3,0
+	ctx.r3.s64 = 0;
+	// cmplw cr6,r11,r4
+	cr6.compare<uint32_t>(ctx.r11.u32, ctx.r4.u32, xer);
+	// bnelr cr6
+	if (!cr6.eq) return;
+loc_82F55698:
+	// li r3,1
+	ctx.r3.s64 = 1;
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F556A0"))) PPC_WEAK_FUNC(sub_82F556A0);
+PPC_FUNC_IMPL(__imp__sub_82F556A0) {
+	PPC_FUNC_PROLOGUE();
+	// lwz r3,28(r3)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r3.u32 + 28);
+	// b 0x82f56f98
+	sub_82F56F98(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F556A8"))) PPC_WEAK_FUNC(sub_82F556A8);
+PPC_FUNC_IMPL(__imp__sub_82F556A8) {
+	PPC_FUNC_PROLOGUE();
+	// lwz r3,28(r3)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r3.u32 + 28);
+	// b 0x82f56fc8
+	sub_82F56FC8(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F556B0"))) PPC_WEAK_FUNC(sub_82F556B0);
+PPC_FUNC_IMPL(__imp__sub_82F556B0) {
+	PPC_FUNC_PROLOGUE();
+	PPCRegister temp{};
+	// lwz r11,28(r3)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 28);
+	// lfs f1,28(r11)
+	ctx.fpscr.disableFlushMode();
+	temp.u32 = PPC_LOAD_U32(ctx.r11.u32 + 28);
+	ctx.f1.f64 = double(temp.f32);
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F556BC"))) PPC_WEAK_FUNC(sub_82F556BC);
+PPC_FUNC_IMPL(__imp__sub_82F556BC) {
+	PPC_FUNC_PROLOGUE();
+	// .long 0x0
+}
+
+__attribute__((alias("__imp__sub_82F556C0"))) PPC_WEAK_FUNC(sub_82F556C0);
+PPC_FUNC_IMPL(__imp__sub_82F556C0) {
+	PPC_FUNC_PROLOGUE();
+	// lwz r3,28(r3)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r3.u32 + 28);
+	// b 0x82f56fe0
+	sub_82F56FE0(ctx, base);
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F556C8"))) PPC_WEAK_FUNC(sub_82F556C8);
+PPC_FUNC_IMPL(__imp__sub_82F556C8) {
+	PPC_FUNC_PROLOGUE();
+	PPCRegister ctr{};
+	PPCXERRegister xer{};
+	PPCCRRegister cr6{};
+	// lwz r11,24(r3)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 24);
+	// cmplwi cr6,r11,0
+	cr6.compare<uint32_t>(ctx.r11.u32, 0, xer);
+	// beq cr6,0x82f556e8
+	if (cr6.eq) goto loc_82F556E8;
+	// rotlwi r3,r11,0
+	ctx.r3.u64 = __builtin_rotateleft32(ctx.r11.u32, 0);
+	// lwz r11,0(r3)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r3.u32 + 0);
+	// lwz r10,48(r11)
+	ctx.r10.u64 = PPC_LOAD_U32(ctx.r11.u32 + 48);
+	// mtctr r10
+	ctr.u64 = ctx.r10.u64;
+	// bctr 
+	PPC_CALL_INDIRECT_FUNC(ctr.u32);
+	return;
+loc_82F556E8:
+	// li r3,0
+	ctx.r3.s64 = 0;
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F556F0"))) PPC_WEAK_FUNC(sub_82F556F0);
+PPC_FUNC_IMPL(__imp__sub_82F556F0) {
+	PPC_FUNC_PROLOGUE();
+	PPCXERRegister xer{};
+	PPCCRRegister cr6{};
+	PPCRegister temp{};
+	uint32_t ea{};
+	// mflr r12
+	ctx.r12.u64 = ctx.lr;
+	// stw r12,-8(r1)
+	PPC_STORE_U32(ctx.r1.u32 + -8, ctx.r12.u32);
+	// std r31,-16(r1)
+	PPC_STORE_U64(ctx.r1.u32 + -16, ctx.r31.u64);
+	// stwu r1,-96(r1)
+	ea = -96 + ctx.r1.u32;
+	PPC_STORE_U32(ea, ctx.r1.u32);
+	ctx.r1.u32 = ea;
+	// mr r31,r3
+	ctx.r31.u64 = ctx.r3.u64;
+	// lwz r3,28(r3)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r3.u32 + 28);
+	// cmplwi cr6,r3,0
+	cr6.compare<uint32_t>(ctx.r3.u32, 0, xer);
+	// stfs f1,212(r31)
+	ctx.fpscr.disableFlushMode();
+	temp.f32 = float(ctx.f1.f64);
+	PPC_STORE_U32(ctx.r31.u32 + 212, temp.u32);
+	// beq cr6,0x82f55760
+	if (cr6.eq) goto loc_82F55760;
+	// bl 0x82f56b48
+	ctx.lr = 0x82F55718;
+	sub_82F56B48(ctx, base);
+	// cmpwi cr6,r3,0
+	cr6.compare<int32_t>(ctx.r3.s32, 0, xer);
+	// beq cr6,0x82f55760
+	if (cr6.eq) goto loc_82F55760;
+	// lfs f0,208(r31)
+	ctx.fpscr.disableFlushMode();
+	temp.u32 = PPC_LOAD_U32(ctx.r31.u32 + 208);
+	ctx.f0.f64 = double(temp.f32);
+	// lwz r3,28(r31)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 28);
+	// lfs f13,212(r31)
+	temp.u32 = PPC_LOAD_U32(ctx.r31.u32 + 212);
+	ctx.f13.f64 = double(temp.f32);
+	// fmuls f1,f0,f13
+	ctx.f1.f64 = double(float(ctx.f0.f64 * ctx.f13.f64));
+	// bl 0x82f56b58
+	ctx.lr = 0x82F55734;
+	sub_82F56B58(ctx, base);
+	// lwz r11,32(r31)
+	ctx.r11.u64 = PPC_LOAD_U32(ctx.r31.u32 + 32);
+	// cmpwi cr6,r11,1
+	cr6.compare<int32_t>(ctx.r11.s32, 1, xer);
+	// beq cr6,0x82f55758
+	if (cr6.eq) goto loc_82F55758;
+	// cmpwi cr6,r11,2
+	cr6.compare<int32_t>(ctx.r11.s32, 2, xer);
+	// beq cr6,0x82f55758
+	if (cr6.eq) goto loc_82F55758;
+	// cmpwi cr6,r11,3
+	cr6.compare<int32_t>(ctx.r11.s32, 3, xer);
+	// beq cr6,0x82f55758
+	if (cr6.eq) goto loc_82F55758;
+	// cmpwi cr6,r11,4
+	cr6.compare<int32_t>(ctx.r11.s32, 4, xer);
+	// bne cr6,0x82f55760
+	if (!cr6.eq) goto loc_82F55760;
+loc_82F55758:
+	// lwz r3,28(r31)
+	ctx.r3.u64 = PPC_LOAD_U32(ctx.r31.u32 + 28);
+	// bl 0x82f56d28
+	ctx.lr = 0x82F55760;
+	sub_82F56D28(ctx, base);
+loc_82F55760:
+	// addi r1,r1,96
+	ctx.r1.s64 = ctx.r1.s64 + 96;
+	// lwz r12,-8(r1)
+	ctx.r12.u64 = PPC_LOAD_U32(ctx.r1.u32 + -8);
+	// mtlr r12
+	ctx.lr = ctx.r12.u64;
+	// ld r31,-16(r1)
+	ctx.r31.u64 = PPC_LOAD_U64(ctx.r1.u32 + -16);
+	// blr 
+	return;
+}
+
+__attribute__((alias("__imp__sub_82F55774"))) PPC_WEAK_FUNC(sub_82F55774);
+PPC_FUNC_IMPL(__imp__sub_82F55774) {
 	PPC_FUNC_PROLOGUE();
 	// .long 0x0
 }

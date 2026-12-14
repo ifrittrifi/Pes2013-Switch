@@ -30,3 +30,12 @@
 8. Ikon NRO masih ikon PES 2017 (`switch/icon.jpg`).
 
 Komentar di `runtime/` yang menyebut perilaku game berasal dari port PES 2017 (namanya ikut diganti); anggap belum terbukti untuk PES 2013.
+
+## Tes konsol 14 Des (kedua): `indirect call to 822982C4`
+
+Perbaikan ring terbukti jalan. Game berhenti di percabangan tabel tanpa `cmplwi/bgt` (indeks sudah
+dicek pemanggilnya), yang dilewati XenonAnalyse. Ada 11 percabangan seperti ini; semuanya sekarang
+dibuat oleh `tools/find_missed_switches.py` (jumlah entri tiap tabel dibaca manual dari `.rdata`,
+lihat `COUNTS`). Belum diuji di konsol.
+
+NRO sekarang bernama `pes2013-switch.nro`.

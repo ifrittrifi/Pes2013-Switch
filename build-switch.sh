@@ -10,7 +10,7 @@
 #     executable it was made from; pes/default.xex is optional)
 #
 # No game assets or generated title-specific PPC files are uploaded by this
-# script. The output is build-switch/pes2013.nro.
+# script. The output is build-switch/pes2013-switch.nro.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -60,9 +60,9 @@ if [[ "$BUILD_TARGET" != "configure" ]]; then
 fi
 
 if [[ "$BUILD_TARGET" == "pes13" ]]; then
-  test -s "$BUILD_DIR/pes2013.nro" || fail "CMake completed but pes2013.nro was not produced"
-  printf '\nSwitch NRO ready: %s\n' "$BUILD_DIR/pes2013.nro"
-  sha256sum "$BUILD_DIR/pes2013.nro"
+  test -s "$BUILD_DIR/pes2013-switch.nro" || fail "CMake completed but pes2013-switch.nro was not produced"
+  printf '\nSwitch NRO ready: %s\n' "$BUILD_DIR/pes2013-switch.nro"
+  sha256sum "$BUILD_DIR/pes2013-switch.nro"
 else
   printf '\nSwitch build stage ready: %s\n' "$BUILD_TARGET"
 fi
