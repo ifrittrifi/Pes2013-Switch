@@ -252,8 +252,10 @@ namespace
             if (fs::is_directory(modDir, ec))
                 existed = ResolveInsensitive(modDir, relative, resolved);
         }
-        if (!existed)
-            existed = !relative.empty() && ResolveInsensitive(root, relative, resolved);
+        // An empty relative name is the device's root ("D:\\"), which exists:
+        // PES 2013 opens it at boot to ask about the volume.
+        if (!existed && !guestPath.empty())
+            existed = ResolveInsensitive(root, relative, resolved);
         if (!existed)
         {
             // A name that is not there is only an error until something is allowed
@@ -545,7 +547,7 @@ PPC_FUNC(__imp__NtQueryFullAttributesFile)
     bool writable = false;
     const fs::path root = DeviceRoot(device, writable);
     fs::path resolved;
-    if (relative.empty() || !ResolveInsensitive(root, relative, resolved))
+    if (name.empty() || !ResolveInsensitive(root, relative, resolved))
     {
         NoteMissing(name);
         ctx.r3.u64 = X_STATUS_OBJECT_NAME_NOT_FOUND;
@@ -675,9 +677,46 @@ PPC_FUNC(__imp__NtFlushBuffersFile)
     ctx.r3.u64 = X_STATUS_SUCCESS;
 }
 
+// Success with the buffer left as it was handed the title whatever its stack
+// held as a sector size. The figures are those of a DVD-like volume.
 PPC_FUNC(__imp__NtQueryVolumeInformationFile)
 {
-    ctx.r3.u64 = X_STATUS_SUCCESS;
+    auto* iosb = GuestPtr<XIoStatusBlock>(ctx.r4.u32);
+    const uint32_t buffer = ctx.r5.u32, length = ctx.r6.u32, infoClass = ctx.r7.u32;
+
+    constexpr uint32_t FileFsVolumeInformation = 1;
+    constexpr uint32_t FileFsSizeInformation = 3;
+    constexpr uint32_t FileFsAttributeInformation = 5;
+
+    uint32_t status = X_STATUS_SUCCESS, written = 0;
+    if (buffer && infoClass == FileFsVolumeInformation && length >= 24)
+    {
+        std::memset(GuestPtr<uint8_t>(buffer), 0, 24);   // no serial, no label
+        written = 24;
+    }
+    else if (buffer && infoClass == FileFsSizeInformation && length >= 24)
+    {
+        *GuestPtr<be64>(buffer)      = 0x400000;   // total units: 8 GB
+        *GuestPtr<be64>(buffer + 8)  = 0x200000;   // free units
+        *GuestPtr<be32>(buffer + 16) = 1;          // sectors per unit
+        *GuestPtr<be32>(buffer + 20) = 2048;       // bytes per sector
+        written = 24;
+    }
+    else if (buffer && infoClass == FileFsAttributeInformation && length >= 16)
+    {
+        *GuestPtr<be32>(buffer)     = 0;     // attributes
+        *GuestPtr<be32>(buffer + 4) = 255;   // longest name component
+        *GuestPtr<be32>(buffer + 8) = 4;     // length of the file system's name
+        std::memcpy(GuestPtr<uint8_t>(buffer + 12), "FATX", 4);
+        written = 16;
+    }
+    else
+    {
+        LOGW("NtQueryVolumeInformationFile: class %u, length %u not answered", infoClass, length);
+        status = X_STATUS_INVALID_PARAMETER;
+    }
+    if (iosb) { iosb->status = status; iosb->information = written; }
+    ctx.r3.u64 = status;
 }
 
 PPC_FUNC(__imp__NtReadFileScatter) { ctx.r3.u64 = X_STATUS_NOT_IMPLEMENTED; }

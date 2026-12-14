@@ -292,7 +292,15 @@ PPC_FUNC(__imp__NtSuspendThread)
     auto t = ctx.r3.u32 == kCurrentThread ? nullptr : LookupHandleAs<GuestThread>(ctx.r3.u32);
     uint32_t count = 0;
     if (t_current && (ctx.r3.u32 == kCurrentThread || t.get() == t_current))
+    {
+        // The first few of each are logged: a suspend with no wake after it is
+        // a thread that nothing resumed.
+        static std::atomic<uint32_t> suspends{ 0 };
+        const bool note = suspends++ < 16;
+        if (note) LOGK("thread %u suspends itself", t_current->threadId);
         count = t_current->SuspendSelf();
+        if (note) LOGK("thread %u resumed", t_current->threadId);
+    }
     if (auto* previous = GuestPtr<be32>(ctx.r4.u32)) *previous = count;
     ctx.r3.u64 = X_STATUS_SUCCESS;
 }
