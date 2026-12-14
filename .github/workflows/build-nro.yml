@@ -89,13 +89,13 @@ jobs:
               # The PPC archive first, so it is cached even if the runtime fails.
               BUILD_SWITCH_TARGET=ppc_recomp bash ./build-switch.sh 2>&1 | tail -n 40
               bash ./build-switch.sh 2>&1 | grep -E "error|warning: unused|Error|NRO ready|^\[" | grep -v "^\[.*Building CXX object CMakeFiles/ppc_recomp" | tail -n 400
-              test -s build-switch/Pes2017-Switch.nro
+              test -s build-switch/Pes2013-Switch.nro
               aarch64-none-elf-nm -n -C --defined-only build-switch/pes13 > build-switch/pes13.map
-              cp build-switch/Pes2017-Switch.nro build-switch/pes13.map /work/
+              cp build-switch/Pes2013-Switch.nro build-switch/pes13.map /work/
             '
-          python3 -c 'f=open("Pes2017-Switch.nro","rb"); f.seek(0x10); assert f.read(4)==b"NRO0", "bad NRO header"'
-          ls -lh Pes2017-Switch.nro pes13.map
-          sha256sum Pes2017-Switch.nro
+          python3 -c 'f=open("Pes2013-Switch.nro","rb"); f.seek(0x10); assert f.read(4)==b"NRO0", "bad NRO header"'
+          ls -lh Pes2013-Switch.nro pes13.map
+          sha256sum Pes2013-Switch.nro
 
       - name: Give the build directory back to the runner user
         if: always()
@@ -120,9 +120,9 @@ jobs:
       - name: Upload
         uses: actions/upload-artifact@v4
         with:
-          name: Pes2017-Switch-nro${{ inputs.pgo && inputs.pgo != 'none' && format('-pgo-{0}', inputs.pgo) || '' }}
+          name: Pes2013-Switch-nro${{ inputs.pgo && inputs.pgo != 'none' && format('-pgo-{0}', inputs.pgo) || '' }}
           path: |
-            Pes2017-Switch.nro
+            Pes2013-Switch.nro
             pes13.map
           if-no-files-found: error
           retention-days: 14

@@ -38,7 +38,7 @@ dicek pemanggilnya), yang dilewati XenonAnalyse. Ada 11 percabangan seperti ini;
 dibuat oleh `tools/find_missed_switches.py` (jumlah entri tiap tabel dibaca manual dari `.rdata`,
 lihat `COUNTS`). Belum diuji di konsol.
 
-NRO sekarang bernama `Pes2017-Switch.nro` (atas permintaan).
+NRO sekarang bernama `Pes2013-Switch.nro` (atas permintaan).
 
 ## Tes konsol 14 Des (ketiga): frame sudah tampil
 
