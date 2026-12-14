@@ -661,6 +661,16 @@ void vk::renderer::Resolve(const gpu::RegisterFile& r)
         !MakeResolveImage(into, surfaceWidth, surfaceHeight, copyFormat, false,
                           firstThisFrame, source->scale))
     {
+        // Name the first few, to tell an empty rectangle from a failed image.
+        static uint32_t told = 0;
+        if (told < 8)
+        {
+            told++;
+            LOGW("renderer: resolve destination image skipped: to %08X, %ux%u of a %ux%u surface at %u,%u, "
+                 "source tile %u %ux%u, format %d (dest info %08X)", destination, width, height,
+                 surfaceWidth, surfaceHeight, destX, destY, sourceKey.baseTile, source->width,
+                 source->height, int(copyFormat), r[gpu::RB_COPY_DEST_INFO]);
+        }
         Skip("resolve destination image");
         SubmitIfFilling();
         return;
