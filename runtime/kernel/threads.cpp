@@ -9,6 +9,8 @@
 #include "../platform.h"
 
 #include <atomic>
+#include <condition_variable>
+#include <mutex>
 #include <cstdlib>
 #include <cstring>
 #include <thread>
@@ -50,6 +52,9 @@ namespace
     std::atomic<uint32_t> g_nextThreadId{ 2 };   // the main thread is 1
 
     // Signalled once it has exited, which is what a wait on a thread waits for.
+    struct GuestThread;
+    thread_local GuestThread* t_current = nullptr;   // null on the main thread
+
     struct GuestThread : Dispatcher
     {
         uint32_t threadId = 0;
@@ -62,6 +67,34 @@ namespace
         uint8_t processor = 0;
         bool exited = false;      // under the dispatcher lock
         Event resumeGate;         // signalled when the thread may run
+
+        std::mutex suspendLock;
+        std::condition_variable resumed;
+        uint32_t suspendCount = 0;
+
+        // Called by the thread itself only: it blocks here until resumed.
+        uint32_t SuspendSelf()
+        {
+            std::unique_lock held(suspendLock);
+            const uint32_t previous = suspendCount++;
+            resumed.wait(held, [this] { return suspendCount == 0; });
+            return previous;
+        }
+
+        // A resume of a thread that is not suspended does nothing, as on the console.
+        uint32_t Resume()
+        {
+            uint32_t previous;
+            {
+                std::lock_guard held(suspendLock);
+                previous = suspendCount;
+                if (suspendCount) --suspendCount;
+                if (suspendCount) return previous;
+            }
+            resumed.notify_all();
+            resumeGate.Set();
+            return previous;
+        }
 
         const char* TypeName() const override { return "thread"; }
         bool Signalled(uintptr_t) const override { return exited; }
@@ -140,6 +173,8 @@ namespace
             else         { ctx.r3.u32 = startContext; }
             ctx.fpscr.loadFromHost();
 
+            t_current = this;
+
             char label[64];
             std::snprintf(label, sizeof label, "guest thread %u (routine %08X)", threadId, startAddress);
             crash::RegisterThread(label);
@@ -215,8 +250,9 @@ PPC_FUNC(__imp__ExCreateThread)
     constexpr uint8_t kThreadObject = 6;
     AttachHeader(t, *GuestPtr<be32>(t->pcr + kCurrentThreadOffset), kThreadObject);
 
-    GuestThread::Launch(t);
     constexpr uint32_t kCreateSuspended = 1;
+    if (creationFlags & kCreateSuspended) t->suspendCount = 1;
+    GuestThread::Launch(t);
     if (!(creationFlags & kCreateSuspended)) t->resumeGate.Set();
 
     LOGK("ExCreateThread -> id %u handle %08X at %08X, %u KB stack at %08X, processor %u"
@@ -230,8 +266,8 @@ PPC_FUNC(__imp__ExCreateThread)
 PPC_FUNC(__imp__NtResumeThread)
 {
     auto t = LookupHandleAs<GuestThread>(ctx.r3.u32);
-    if (auto* previous = GuestPtr<be32>(ctx.r4.u32)) *previous = 1;
-    if (t) t->resumeGate.Set();
+    const uint32_t count = t ? t->Resume() : 0;
+    if (auto* previous = GuestPtr<be32>(ctx.r4.u32)) *previous = count;
     ctx.r3.u64 = X_STATUS_SUCCESS;
 }
 
@@ -240,16 +276,24 @@ PPC_FUNC(__imp__NtResumeThread)
 PPC_FUNC(__imp__KeResumeThread)
 {
     auto t = ObjectAtAs<GuestThread>(ctx.r3.u32);
-    if (t) t->resumeGate.Set();
+    uint32_t count = 0;
+    if (t) count = t->Resume();
     else LOGW("KeResumeThread: %08X is not a guest thread", ctx.r3.u32);
-    ctx.r3.u64 = 0;
+    ctx.r3.u64 = count;
 }
 
 PPC_FUNC(__imp__NtSuspendThread)
 {
-    // Suspending a running host thread safely is not possible here; report
-    // success so the title's bookkeeping stays consistent.
-    if (auto* previous = GuestPtr<be32>(ctx.r4.u32)) *previous = 0;
+    // A thread suspending itself blocks until another resumes it: PES 2013's
+    // CRI server threads pace their loops this way, and returning at once left
+    // them spinning about a million times a second. Suspending another running
+    // host thread safely is not possible here; that only reports success.
+    constexpr uint32_t kCurrentThread = 0xFFFFFFFE;
+    auto t = ctx.r3.u32 == kCurrentThread ? nullptr : LookupHandleAs<GuestThread>(ctx.r3.u32);
+    uint32_t count = 0;
+    if (t_current && (ctx.r3.u32 == kCurrentThread || t.get() == t_current))
+        count = t_current->SuspendSelf();
+    if (auto* previous = GuestPtr<be32>(ctx.r4.u32)) *previous = count;
     ctx.r3.u64 = X_STATUS_SUCCESS;
 }
 

@@ -38,4 +38,10 @@ dicek pemanggilnya), yang dilewati XenonAnalyse. Ada 11 percabangan seperti ini;
 dibuat oleh `tools/find_missed_switches.py` (jumlah entri tiap tabel dibaca manual dari `.rdata`,
 lihat `COUNTS`). Belum diuji di konsol.
 
-NRO sekarang bernama `pes2013-switch.nro`.
+NRO sekarang bernama `Pes2017-switch.nro` (atas permintaan).
+
+## Tes konsol 14 Des (ketiga): frame sudah tampil
+
+Game menampilkan frame sampai 60 fps. Thread CRI memanggil `NtSuspendThread` pada dirinya sendiri
+sekitar satu juta kali per detik karena panggilan itu langsung kembali; sekarang thread yang
+men-suspend dirinya benar-benar menunggu `NtResumeThread`/`KeResumeThread`. Belum diuji di konsol.

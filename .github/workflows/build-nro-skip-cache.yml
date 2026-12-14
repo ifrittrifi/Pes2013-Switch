@@ -99,13 +99,13 @@ jobs:
               # The PPC archive first, so it is cached even if the runtime fails.
               BUILD_SWITCH_TARGET=ppc_recomp bash ./build-switch.sh 2>&1 | tail -n 40
               bash ./build-switch.sh 2>&1 | grep -E "error|warning: unused|Error|NRO ready|^\[" | grep -v "^\[.*Building CXX object CMakeFiles/ppc_recomp" | tail -n 400
-              test -s build-switch/pes2013-switch.nro
+              test -s build-switch/Pes2017-switch.nro
               aarch64-none-elf-nm -n -C --defined-only build-switch/pes13 > build-switch/pes13.map
-              cp build-switch/pes2013-switch.nro build-switch/pes13.map /work/
+              cp build-switch/Pes2017-switch.nro build-switch/pes13.map /work/
             '
-          python3 -c 'f=open("pes2013-switch.nro","rb"); f.seek(0x10); assert f.read(4)==b"NRO0", "bad NRO header"'
-          ls -lh pes2013-switch.nro pes13.map
-          sha256sum pes2013-switch.nro
+          python3 -c 'f=open("Pes2017-switch.nro","rb"); f.seek(0x10); assert f.read(4)==b"NRO0", "bad NRO header"'
+          ls -lh Pes2017-switch.nro pes13.map
+          sha256sum Pes2017-switch.nro
 
       - name: Give the build directory back to the runner user
         if: always()
@@ -129,9 +129,9 @@ jobs:
       - name: Upload
         uses: actions/upload-artifact@v4
         with:
-          name: pes2013-switch-nro
+          name: Pes2017-switch-nro
           path: |
-            pes2013-switch.nro
+            Pes2017-switch.nro
             pes13.map
           if-no-files-found: error
           retention-days: 14

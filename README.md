@@ -10,7 +10,7 @@ Rincian ada di [docs/PORTING.md](docs/PORTING.md).
 
 ## Build
 
-Actions → Run workflow, pilih salah satu. Hasilnya artifact `pes2013-switch-nro` (`pes2013-switch.nro` dan `pes13.map`).
+Actions → Run workflow, pilih salah satu. Hasilnya artifact `Pes2017-switch-nro` (`Pes2017-switch.nro` dan `pes13.map`).
 
 - **Build Switch NRO (full build, dari nol)** — `build-nro.yml`: mengompilasi semua file, opsi PGO/LTO, lalu menyimpan cache.
 - **Build Switch NRO (cepat, pakai cache)** — `build-nro-skip-cache.yml`: memakai cache build sebelumnya.
@@ -25,7 +25,7 @@ RECOMPILE_ONLY=1 ./build.sh
 
 ## Menjalankan
 
-1. Salin `pes2013-switch.nro` ke `sdmc:/switch/Pes2013-Switch/`.
+1. Salin `Pes2017-switch.nro` ke `sdmc:/switch/Pes2013-Switch/`.
 2. Salin `default.xex` dan semua file data dari disc sendiri (`dt*.img`, dll.) ke `sdmc:/switch/Pes2013-Switch/game/`.
 3. Buka lewat hbmenu dalam mode aplikasi penuh (tahan **R** saat membuka game).
 4. Log: `sdmc:/switch/Pes2013-Switch/pes2013-switch.log`; kalau crash juga `crash.log`.
