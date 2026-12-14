@@ -1150,7 +1150,7 @@ void vk::renderer::Swap(uint32_t frontBuffer)
         const bool wasSkipped = g.skipFrame;
         static const bool enabled = [] {
             const char* text = env::Text("PES13_FRAME_SKIP");
-            return !(text && text[0] == '0' && !text[1]);
+            return text && text[0] == '1' && !text[1];
         }();
         ++g.swapTick;
         const bool settled = g.swapTick > 1200 && g.swapTick - g.lastWriteBackTick > 180;
