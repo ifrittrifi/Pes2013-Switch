@@ -35,7 +35,6 @@ namespace
     constexpr uint32_t X_ERROR_CANCELLED   = 0x000004C7;
     constexpr uint32_t X_ERROR_IO_INCOMPLETE = 0x000003E4;
     constexpr uint32_t X_ERROR_EMPTY       = 0x000010D2;
-    constexpr uint32_t X_STATUS_NO_MORE_FILES = 0x80000006;
     constexpr uint32_t X_STATUS_SEMAPHORE_LIMIT_EXCEEDED = 0xC0000047;
 
     uint32_t Load32(uint32_t a) { return *GuestPtr<be32>(a); }
@@ -651,15 +650,6 @@ PPC_FUNC(__imp__XAudioGetSpeakerConfig)
 }
 
 PPC_FUNC(__imp__VdSetDisplayModeOverride) { ctx.r3.u64 = X_STATUS_SUCCESS; }
-
-PPC_FUNC(__imp__NtQueryDirectoryFile)
-{
-    // Nothing in the game folder needs listing to boot; say so cleanly instead of
-    // "success" over an unwritten buffer.
-    LOGW("NtQueryDirectoryFile: handle %08X, pattern '%s' -- reported empty",
-         ctx.r3.u32, ctx.r10.u32 ? GuestString(Load32(ctx.r10.u32 + 4), 128).c_str() : "");
-    ctx.r3.u64 = X_STATUS_NO_MORE_FILES;
-}
 
 // ---- hashing ----------------------------------------------------------------------
 

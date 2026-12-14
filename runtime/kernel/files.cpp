@@ -64,6 +64,12 @@ namespace
         bool deleteOnClose = false;
         std::mutex lock;
 
+        // A directory scan's state (NtQueryDirectoryFile): the matches of the
+        // first call's pattern, handed out one per call.
+        bool scanned = false;
+        std::vector<fs::directory_entry> matches;
+        size_t nextMatch = 0;
+
         const char* TypeName() const override { return "file"; }
         ~FileObject() override
         {
@@ -98,6 +104,24 @@ namespace
         uint16_t len = s->length;
         if (!ptr || !len) return {};
         return std::string(reinterpret_cast<const char*>(guest::Base() + ptr), len);
+    }
+
+    // A FindFirstFile pattern: '*' and '?', without regard to case. No pattern
+    // means everything.
+    bool MatchesPattern(const std::string& name, const std::string& pattern)
+    {
+        if (pattern.empty() || pattern == "*.*") return true;
+        size_t n = 0, p = 0, star = std::string::npos, from = 0;
+        while (n < name.size())
+        {
+            if (p < pattern.size() && pattern[p] == '*') { star = p++; from = n; }
+            else if (p < pattern.size() &&
+                     (pattern[p] == '?' || std::tolower(uint8_t(pattern[p])) == std::tolower(uint8_t(name[n])))) { ++p; ++n; }
+            else if (star != std::string::npos) { p = star + 1; n = ++from; }
+            else return false;
+        }
+        while (p < pattern.size() && pattern[p] == '*') ++p;
+        return p == pattern.size();
     }
 
     // One path component at a time.
@@ -675,6 +699,72 @@ PPC_FUNC(__imp__NtFlushBuffersFile)
         if (file->handle) kernel::SyncStream(file->handle);
     }
     ctx.r3.u64 = X_STATUS_SUCCESS;
+}
+
+// (FileHandle, Event, ApcRoutine, ApcContext, IoStatusBlock, FileInformation,
+// Length, FileName, ...). One FILE_DIRECTORY_INFORMATION record a call, names in
+// ANSI. This is XAPI's FindFirstFile/FindNextFile: PES 2013 asks for each
+// dt05_<language>.img to learn which commentary the disc carries.
+PPC_FUNC(__imp__NtQueryDirectoryFile)
+{
+    auto dir = std::dynamic_pointer_cast<FileObject>(LookupHandle(ctx.r3.u32));
+    auto event = LookupHandleAs<Event>(ctx.r4.u32);
+    auto* iosb = GuestPtr<XIoStatusBlock>(ctx.r7.u32);
+    const uint32_t buffer = ctx.r8.u32, length = ctx.r9.u32;
+
+    constexpr uint32_t kStatusNoMoreFiles = 0x80000006;
+    constexpr uint32_t kNameOffset = 64;
+
+    uint32_t status = X_STATUS_SUCCESS, written = 0;
+    if (!dir || !dir->isDirectory || !buffer)
+        status = X_STATUS_INVALID_PARAMETER;
+    else
+    {
+        std::lock_guard held(dir->lock);
+        const bool first = !dir->scanned;
+        if (first)
+        {
+            std::string pattern;
+            if (auto* p = GuestPtr<XAnsiString>(ctx.r10.u32))
+                if (p->pointer && p->length)
+                    pattern.assign(reinterpret_cast<const char*>(guest::Base() + uint32_t(p->pointer)),
+                                   uint16_t(p->length));
+            std::error_code ec;
+            for (auto& e : fs::directory_iterator(dir->path, ec))
+                if (MatchesPattern(e.path().filename().string(), pattern))
+                    dir->matches.push_back(e);
+            dir->scanned = true;
+            LOGK("directory scan of %s for '%s': %zu found", dir->path.string().c_str(),
+                 pattern.c_str(), dir->matches.size());
+        }
+
+        if (dir->nextMatch >= dir->matches.size())
+            status = first ? X_STATUS_NO_SUCH_FILE : kStatusNoMoreFiles;
+        else
+        {
+            const fs::directory_entry& e = dir->matches[dir->nextMatch];
+            const std::string name = e.path().filename().string();
+            if (length < kNameOffset + name.size())
+                status = X_STATUS_INVALID_PARAMETER;
+            else
+            {
+                std::error_code ec;
+                const bool isDir = e.is_directory(ec);
+                const uint64_t size = isDir ? 0 : e.file_size(ec);
+                std::memset(GuestPtr<uint8_t>(buffer), 0, kNameOffset);
+                *GuestPtr<be64>(buffer + 40) = size;                       // end of file
+                *GuestPtr<be64>(buffer + 48) = (size + 2047) & ~2047ull;   // allocation size
+                *GuestPtr<be32>(buffer + 56) = isDir ? 0x10u : 0x80u;      // DIRECTORY / NORMAL
+                *GuestPtr<be32>(buffer + 60) = uint32_t(name.size());
+                std::memcpy(GuestPtr<uint8_t>(buffer + kNameOffset), name.data(), name.size());
+                written = uint32_t(kNameOffset + name.size());
+                ++dir->nextMatch;
+            }
+        }
+    }
+    if (iosb) { iosb->status = status; iosb->information = written; }
+    if (event) event->Set();
+    ctx.r3.u64 = status;
 }
 
 // Success with the buffer left as it was handed the title whatever its stack

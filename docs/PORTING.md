@@ -45,3 +45,8 @@ NRO sekarang bernama `Pes2013-Switch.nro` (atas permintaan).
 Game menampilkan frame sampai 60 fps. Thread CRI memanggil `NtSuspendThread` pada dirinya sendiri
 sekitar satu juta kali per detik karena panggilan itu langsung kembali; sekarang thread yang
 men-suspend dirinya benar-benar menunggu `NtResumeThread`/`KeResumeThread`. Belum diuji di konsol.
+
+## Tes konsol 14 Des (keempat): layar hitam
+
+Game membuka `D:\` lalu mencari `dt05_<bahasa>.img` lewat `NtQueryDirectoryFile`, yang tadinya
+selalu dijawab kosong. Sekarang fungsi itu benar-benar memindai folder. Belum diuji di konsol.

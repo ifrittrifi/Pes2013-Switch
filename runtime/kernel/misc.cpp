@@ -211,6 +211,7 @@ PPC_FUNC(__imp__RtlNtStatusToDosError)
     case X_STATUS_SUCCESS:                 ctx.r3.u64 = 0;    return;  // ERROR_SUCCESS
     case X_STATUS_OBJECT_NAME_NOT_FOUND:
     case X_STATUS_NO_SUCH_FILE:            ctx.r3.u64 = 2;    return;  // ERROR_FILE_NOT_FOUND
+    case 0x80000006:                       ctx.r3.u64 = 18;   return;  // STATUS_NO_MORE_FILES -> ERROR_NO_MORE_FILES
     case X_STATUS_END_OF_FILE:             ctx.r3.u64 = 38;   return;  // ERROR_HANDLE_EOF
     case X_STATUS_INVALID_PARAMETER:       ctx.r3.u64 = 87;   return;  // ERROR_INVALID_PARAMETER
     case X_STATUS_NO_MEMORY:               ctx.r3.u64 = 8;    return;  // ERROR_NOT_ENOUGH_MEMORY
