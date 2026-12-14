@@ -8,6 +8,7 @@
 #include "yield_backoff.h"
 #include "../guest.h"
 #include "../log.h"
+#include "../env.h"
 #include "../crash.h"
 #include "../platform.h"
 #include <chrono>
@@ -630,6 +631,18 @@ namespace
     }
 }
 
+namespace
+{
+    // The suggested name is the answer unless PES13_SYSTEM_KEYBOARD=1 asks for the console's keyboard,
+    // which has not yet run cleanly on a device.
+    bool AskName(const std::string& initial, uint32_t maxChars, std::string& out)
+    {
+        if (env::Flag("PES13_SYSTEM_KEYBOARD")) return platform::AskText(initial, maxChars, out);
+        out = initial.substr(0, maxChars);
+        return true;
+    }
+}
+
 PPC_FUNC(__imp__XamShowKeyboardUI)
 {
     // (User, Flags, Default, Title, Description, Buffer, Length, Overlapped). The console's own keyboard
@@ -653,7 +666,7 @@ PPC_FUNC(__imp__XamShowKeyboardUI)
     if (!overlapped)
     {
         std::string text;
-        const bool ok = platform::AskText(initial, length - 1, text);
+        const bool ok = AskName(initial, length - 1, text);
         Answer(request, ok, text);
         ctx.r3.u64 = ok ? X_ERROR_SUCCESS : X_ERROR_CANCELLED;
         return;
@@ -662,7 +675,7 @@ PPC_FUNC(__imp__XamShowKeyboardUI)
     if (auto event = LookupHandleAs<Event>(Load32(overlapped + 12))) event->Reset();
     std::thread([request, initial] {
         std::string text;
-        const bool ok = platform::AskText(initial, request.length - 1, text);
+        const bool ok = AskName(initial, request.length - 1, text);
         Answer(request, ok, text);
     }).detach();
     ctx.r3.u64 = X_ERROR_IO_PENDING;
