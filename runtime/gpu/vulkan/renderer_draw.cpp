@@ -818,6 +818,7 @@ void vk::renderer::Draw(const gpu::RegisterFile& r, const gpu::DrawCall& call)
         }
         if (std::abs(depth) < 1e-6f && (r[gpu::RB_STENCILREFMASK] & 0xFF) == 0)
             ClearAliasedColour(depthInfo.BaseTile(), endTile);
+        g_tileClears++;
         Skip("EDRAM depth clear");
         return;
     }
@@ -1302,6 +1303,7 @@ void vk::renderer::Draw(const gpu::RegisterFile& r, const gpu::DrawCall& call)
 
     VkViewport viewport{};
     ViewportOf(r, scissor, viewport);
+    if (surface.Pitch() == 640 && surface.MsaaSamples() == 1) g_tileDraws++;
     {
         // Each way a full-size surface has been tiled, once: for a half of the screen that
         // repeats the other.

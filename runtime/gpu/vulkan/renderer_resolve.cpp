@@ -671,6 +671,26 @@ void vk::renderer::Resolve(const gpu::RegisterFile& r)
             }
         if (colour32 && partial && !inside) started[destination] = { g.frames, pitchRegister };
     }
+    if (sourceKey.pitch == 640 && sourceKey.samples == 1)
+    {
+        // Each tile of the 2x scene: what was drawn and cleared for it. A few frames of every
+        // scene that tiles, to see why one half can show the other's picture.
+        static uint32_t told = 0, burst = 0;
+        static uint64_t lastFrame = 0;
+        if (g.frames > lastFrame + 120) burst = 0;
+        lastFrame = g.frames;
+        if (burst < 16 && told < 320)
+        {
+            burst++; told++;
+            LOGI("tile: frame %llu, resolve %ux%u from %u,%u to %u,%u of %08X (window offset %08X): %u draws,"
+                 " %llu recorded, %u EDRAM clears since the last", (unsigned long long)g.frames,
+                 rect.extent.width, rect.extent.height, srcX, srcY, destX, destY, destination,
+                 r[gpu::PA_SC_WINDOW_OFFSET], g_tileDraws, (unsigned long long)(g.drawsRecorded - g_tileRecorded),
+                 g_tileClears);
+        }
+        g_tileDraws = g_tileClears = 0;
+        g_tileRecorded = g.drawsRecorded;
+    }
     const auto room = [](uint32_t size, uint32_t at) { return size > at ? size - at : 0u; };
     const uint32_t width = std::min({ rect.extent.width, room(surfaceWidth, destX),
                                       room(source->width * gridScaleX, srcX) });

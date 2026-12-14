@@ -905,6 +905,9 @@ namespace vk::renderer::detail
     void NoteRenderSubmit();
 
     // ---- renderer_draw.cpp ----
+    // What happened in the current tile of the 2x tiled scene, for the log (see Resolve).
+    inline uint32_t g_tileDraws = 0, g_tileClears = 0;
+    inline uint64_t g_tileRecorded = 0;
     void WindowOffsetOf(const gpu::RegisterFile& r, int32_t& x, int32_t& y);
     void ScissorOf(const gpu::RegisterFile& r, VkRect2D& scissor);
 
