@@ -772,7 +772,7 @@ namespace vk::renderer::detail
 #ifdef __SWITCH__
             // NVK compiles on the console's CPU: the shaders and pipelines a run met are
             // rebuilt at the next start-up instead of in the middle of a match.
-            if (!asked || !asked[0]) return "sdmc:/switch/pes2013/shader/shader_cache.bin";
+            if (!asked || !asked[0]) return "sdmc:/switch/Pes2013-Switch/shader/shader_cache.bin";
 #endif
             return asked;
         }();

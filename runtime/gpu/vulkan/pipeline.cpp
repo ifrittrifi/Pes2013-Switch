@@ -279,7 +279,7 @@ namespace
         }
 #ifdef __SWITCH__
         // NVK compiles on the CPU at Tegra X1 speed: keep the pipelines between runs.
-        pathStr = "sdmc:/switch/pes2013/shader/pipeline_cache.bin";
+        pathStr = "sdmc:/switch/Pes2013-Switch/shader/pipeline_cache.bin";
         return pathStr.c_str();
 #else
         return nullptr;

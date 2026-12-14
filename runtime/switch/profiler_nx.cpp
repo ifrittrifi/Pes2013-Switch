@@ -118,7 +118,7 @@ namespace
 
     void Write(const std::string& text)
     {
-        if (FILE* f = std::fopen("sdmc:/switch/pes2013/profile.txt", "a"))
+        if (FILE* f = std::fopen("sdmc:/switch/Pes2013-Switch/profile.txt", "a"))
         {
             std::fwrite(text.data(), 1, text.size(), f);
             std::fclose(f);

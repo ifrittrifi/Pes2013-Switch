@@ -25,12 +25,12 @@ RECOMPILE_ONLY=1 ./build.sh
 
 ## Menjalankan
 
-1. Salin `pes2013.nro` ke `sdmc:/switch/pes2013/`.
-2. Salin `default.xex` dan semua file data dari disc sendiri (`dt*.img`, dll.) ke `sdmc:/switch/pes2013/game/`.
+1. Salin `pes2013.nro` ke `sdmc:/switch/Pes2013-Switch/`.
+2. Salin `default.xex` dan semua file data dari disc sendiri (`dt*.img`, dll.) ke `sdmc:/switch/Pes2013-Switch/game/`.
 3. Buka lewat hbmenu dalam mode aplikasi penuh (tahan **R** saat membuka game).
-4. Log: `sdmc:/switch/pes2013/pes2013-switch.log`; kalau crash juga `crash.log`.
+4. Log: `sdmc:/switch/Pes2013-Switch/pes2013-switch.log`; kalau crash juga `crash.log`.
    Kirim bersama `pes13.map` dari build yang sama.
 
-Pengaturan ada di `sdmc:/switch/pes2013/config.ini` (kunci berawalan `pes2013_`), dibuat otomatis.
+Pengaturan ada di `sdmc:/switch/Pes2013-Switch/config.ini` (kunci berawalan `pes2013_`), dibuat otomatis.
 
 Lisensi: GPL-3.0-only. *Pro Evolution Soccer 2013* milik Konami.

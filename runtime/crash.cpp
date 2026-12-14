@@ -69,7 +69,7 @@ namespace
 
 void crash::Install()
 {
-    LOGI("crash: Switch fault handler active (runtime/switch/exception.cpp); a crash is written to sdmc:/switch/pes2013/crash.log");
+    LOGI("crash: Switch fault handler active (runtime/switch/exception.cpp); a crash is written to sdmc:/switch/Pes2013-Switch/crash.log");
 }
 
 void crash::RegisterThread(const char* name)

@@ -145,34 +145,34 @@ void platform::Initialise()
     else
     {
         mkdir("sdmc:/switch", 0777);
-        mkdir("sdmc:/switch/pes2013", 0777);
+        mkdir("sdmc:/switch/Pes2013-Switch", 0777);
         // The shader caches live in their own folder; ones an earlier build left beside the
         // game are moved in rather than built again.
-        mkdir("sdmc:/switch/pes2013/shader", 0777);
+        mkdir("sdmc:/switch/Pes2013-Switch/shader", 0777);
         for (const char* name : { "shader_cache.bin", "pipeline_cache.bin" })
         {
             char from[96], to[96];
-            std::snprintf(from, sizeof from, "sdmc:/switch/pes2013/%s", name);
-            std::snprintf(to, sizeof to, "sdmc:/switch/pes2013/shader/%s", name);
+            std::snprintf(from, sizeof from, "sdmc:/switch/Pes2013-Switch/%s", name);
+            std::snprintf(to, sizeof to, "sdmc:/switch/Pes2013-Switch/shader/%s", name);
             struct stat info{};
             if (stat(from, &info) == 0 && stat(to, &info) != 0) std::rename(from, to);
         }
-        if (chdir("sdmc:/switch/pes2013") != 0)
+        if (chdir("sdmc:/switch/Pes2013-Switch") != 0)
         {
-            constexpr char message[] = "[PES13] failed to enter sdmc:/switch/pes2013\n";
+            constexpr char message[] = "[PES13] failed to enter sdmc:/switch/Pes2013-Switch\n";
             svcOutputDebugString(message, sizeof(message) - 1);
         }
     }
 
-    // Settings without a rebuild: sdmc:/switch/pes2013/config.ini (made with its defaults when there is none),
+    // Settings without a rebuild: sdmc:/switch/Pes2013-Switch/config.ini (made with its defaults when there is none),
     // KEY=VALUE a line (# or ; starts a comment, [sections] are ignored), read before anything
     // looks at its variables.
-    FILE* env = std::fopen("sdmc:/switch/pes2013/config.ini", "r");
+    FILE* env = std::fopen("sdmc:/switch/Pes2013-Switch/config.ini", "r");
     g_configSummary = env ? "config.ini read:" : "config.ini not found (made with defaults)";
     if (!env)
     {
         // First run: write the settings file with its defaults, for the player to edit.
-        if (FILE* made = std::fopen("sdmc:/switch/pes2013/config.ini", "w"))
+        if (FILE* made = std::fopen("sdmc:/switch/Pes2013-Switch/config.ini", "w"))
         {
             std::fputs(
                 "[log]\npes2013_report=true\npes2013_gpu_timing=true\npes2013_fps_counter=true\npes2013_spike_ms=70\npes2013_auto_dump=false\n\n"
@@ -183,7 +183,7 @@ void platform::Initialise()
                 "[performance]\npes2013_frame_skip=true\n\n"
                 "[shader]\n;pes2013_sync_shaders=false\n;pes2013_sync_pipelines=false\n;pes2013_sync_vertex=false\n;pes2013_cache_thread=true\n;pes2013_whole_clears=false\n", made);
             std::fclose(made);
-            env = std::fopen("sdmc:/switch/pes2013/config.ini", "r");
+            env = std::fopen("sdmc:/switch/Pes2013-Switch/config.ini", "r");
         }
     }
     if (env)

@@ -165,7 +165,7 @@ target_link_libraries(pes13 PRIVATE ppc_recomp)
 # Link-time and profile-guided optimization of the generated code (build-switch.sh: PES13_LTO,
 # PES13_PGO, PES13_PGO_DIR), after BO2-360-NX. A profile is worth about 9 % of CPU time, and it has
 # to match the code it was trained on. The training build instruments the generated code and the
-# renderer; the run writes sdmc:/switch/pes2013/pgo when ZL + ZR + Minus are held.
+# renderer; the run writes sdmc:/switch/Pes2013-Switch/pgo when ZL + ZR + Minus are held.
 set(PES13_PGO "" CACHE STRING "Switch: generate, use or empty")
 set(PES13_PGO_DIR "" CACHE PATH "Switch, PES13_PGO=use: the folder with the training run's profile")
 option(PES13_LTO "Switch: link-time optimization (needs a lot of memory at the link)" OFF)
@@ -183,7 +183,7 @@ if(PES13_SWITCH)
     if(PES13_PGO STREQUAL "generate")
         # -fno-profile-values: devkitA64's libgcov reaches its thread-local variables (the
         # indirect-call profiler's) through tpidr_el0, which is 0 on Horizon's threads.
-        set(_gen -fprofile-generate=/switch/pes2013/pgo -fno-profile-values -fprofile-update=single
+        set(_gen -fprofile-generate=/switch/Pes2013-Switch/pgo -fno-profile-values -fprofile-update=single
                  "-fprofile-prefix-path=${CMAKE_BINARY_DIR}")
         target_compile_options(ppc_recomp PRIVATE ${_gen})
         set_property(SOURCE ${_pes13_pgo_native} APPEND PROPERTY COMPILE_OPTIONS ${_gen})

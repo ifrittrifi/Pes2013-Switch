@@ -11,7 +11,7 @@
 
 #if defined(PES13_PGO_GENERATE)
 // The training build (build-switch.sh, PES13_PGO=generate): libgcov's counters, written to
-// sdmc:/switch/pes2013/pgo when ZL + ZR + Minus are held, so the profile is the session played.
+// sdmc:/switch/Pes2013-Switch/pgo when ZL + ZR + Minus are held, so the profile is the session played.
 extern "C" void __gcov_dump(void);
 extern "C" void __gcov_reset(void);
 #endif
@@ -73,11 +73,11 @@ switch_input::State switch_input::Poll()
         {
             written = true;
             mkdir("/switch", 0777);
-            mkdir("/switch/pes2013", 0777);
-            mkdir("/switch/pes2013/pgo", 0777);
+            mkdir("/switch/Pes2013-Switch", 0777);
+            mkdir("/switch/Pes2013-Switch/pgo", 0777);
             __gcov_dump();
             __gcov_reset();
-            if (FILE* done = std::fopen("/switch/pes2013/pgo/WRITTEN.txt", "w"))
+            if (FILE* done = std::fopen("/switch/Pes2013-Switch/pgo/WRITTEN.txt", "w"))
             {
                 std::fputs("profile written\n", done);
                 std::fclose(done);
