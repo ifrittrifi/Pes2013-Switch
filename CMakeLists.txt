@@ -382,7 +382,7 @@ if(PES13_SWITCH)
     set(PES13_SWITCH_NRO "${CMAKE_BINARY_DIR}/pes2013.nro")
     add_custom_command(TARGET pes13 POST_BUILD
         COMMAND "$ENV{DEVKITPRO}/tools/bin/nacptool"
-            --create "Pro Evolution Soccer 2017" "Pes2013-Switch" "0.1.0" "${PES13_SWITCH_NACP}"
+            --create "Pro Evolution Soccer 2013" "Pes2013-Switch" "0.1.0" "${PES13_SWITCH_NACP}"
         COMMAND "$ENV{DEVKITPRO}/tools/bin/elf2nro"
             "$<TARGET_FILE:pes13>" "${PES13_SWITCH_NRO}"
             --icon="${CMAKE_SOURCE_DIR}/switch/icon.jpg"

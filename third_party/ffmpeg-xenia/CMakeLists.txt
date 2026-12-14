@@ -22,8 +22,8 @@ set(FFMPEG_SRC "${ffmpeg_xma_SOURCE_DIR}")
 # Xenia FFmpeg fork ahead of devkitPro's portlibs for consumers of ffmpeg_xma;
 # otherwise runtime/apu/xma.cpp can silently include the system codec_id.h,
 # which does not declare AV_CODEC_ID_XMAFRAMES.
-if(TARGET pes17)
-    target_include_directories(pes17 BEFORE PRIVATE "${FFMPEG_SRC}")
+if(TARGET pes13)
+    target_include_directories(pes13 BEFORE PRIVATE "${FFMPEG_SRC}")
 endif()
 
 set(FFMPEG_SOURCES
@@ -264,10 +264,10 @@ if(MW2_FFMPEG_PORTABLE)
     # Horizon's devkitA64 sysroot has no sys/mman.h. FFmpeg's av_file_map()
     # already has a portable malloc()+read() fallback when HAVE_MMAP is zero;
     # the XMA decoder does not need mmap semantics on Switch.
-    if(PES17_SWITCH)
+    if(PES13_SWITCH)
         file(APPEND "${MW2_FFMPEG_PORTABLE_DIR}/config.h"
 "\n/* Horizon has no POSIX mmap interface: use FFmpeg's read() fallback. */\n#undef HAVE_MMAP\n#define HAVE_MMAP 0\n")
-        # The Switch libc does not provide iconv; the XMA paths used by PES 2017
+        # The Switch libc does not provide iconv; the XMA paths used by PES 2013
         # do not need character-set conversion.
         file(APPEND "${MW2_FFMPEG_PORTABLE_DIR}/config.h"
 "\n/* Horizon has no iconv implementation. */\n#undef CONFIG_ICONV\n#define CONFIG_ICONV 0\n")
