@@ -22,6 +22,7 @@
 
 // ---- XAudio2 ---------------------------------------------------------------
 #define T_XAUDIO_GateWaitReturn    0x82C5AABCu  // in sub_82C5AA30 (identical)
+#define T_XAUDIO_EngineThread      0x82C5AAF0u  // XAudio2's engine thread (PES 2017's 83A1B7D0)
 #define T_XAUDIO_RenderWaitReturn  0x82C5E77Cu  // in sub_82C5E700 (same code, other offsets)
 
 // Data the diagnostics read; zero means "not derived for this title".

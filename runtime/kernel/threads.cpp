@@ -5,6 +5,7 @@
 #include "objects.h"
 #include "../guest.h"
 #include "../log.h"
+#include "../title.h"
 #include "../crash.h"
 #include "../platform.h"
 
@@ -148,6 +149,11 @@ namespace
             Dispatcher* gate = &resumeGate;
             Wait(&gate, 1, false, nullptr);
             platform::SetThreadAffinity(platform::ThreadAffinityRole::PerformanceCore);
+            // The mixer callback (priority above everything) blocks on this thread's "done"
+            // event every 5.3 ms, so at the guest's priority a busy match made every late
+            // mix an audible gap.
+            if (startAddress == T_XAUDIO_EngineThread)
+                platform::SetThreadAffinity(platform::ThreadAffinityRole::AudioEngine);
 
             // ExCreateThread's fourth argument is XAPI's thread-startup shim, and the
             // kernel enters that rather than the routine: it installs the per-thread state
