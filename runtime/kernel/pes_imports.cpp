@@ -633,11 +633,10 @@ namespace
 
 namespace
 {
-    // The suggested name is the answer unless PES13_SYSTEM_KEYBOARD=1 asks for the console's keyboard,
-    // which has not yet run cleanly on a device.
+    // The console's keyboard asks. PES13_NO_SYSTEM_KEYBOARD=1 answers with the suggested name instead.
     bool AskName(const std::string& initial, uint32_t maxChars, std::string& out)
     {
-        if (env::Flag("PES13_SYSTEM_KEYBOARD")) return platform::AskText(initial, maxChars, out);
+        if (!env::Flag("PES13_NO_SYSTEM_KEYBOARD")) return platform::AskText(initial, maxChars, out);
         out = initial.substr(0, maxChars);
         return true;
     }
