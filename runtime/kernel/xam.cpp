@@ -12,6 +12,7 @@
 #include "objects.h"
 #include "../guest.h"
 #include "../log.h"
+#include "../platform.h"
 #include "../signin.h"
 #include "../online/service.h"
 
@@ -222,6 +223,24 @@ namespace
     bool g_inviteUnheard = false;
 }
 
+void kernel::RunDetached(std::function<void()> work)
+{
+    auto* held = new std::function<void()>(std::move(work));
+    const bool started = platform::StartThread(
+        [](void* raw)
+        {
+            std::unique_ptr<std::function<void()>> owned(static_cast<std::function<void()>*>(raw));
+            (*owned)();
+        },
+        held, 256 * 1024, "xam dialog");
+    if (!started)
+    {
+        LOGE("xam: a dialog thread could not be started; answering at once");
+        (*held)();
+        delete held;
+    }
+}
+
 void kernel::PostNotification(uint32_t id, uint32_t param)
 {
     if (id == 0x9) LOGW("xam: XN_SYS_UI posted, param %u", param);
@@ -378,12 +397,12 @@ PPC_FUNC(__imp__XamShowDeviceSelectorUI)
     pending->result = X_ERROR_IO_PENDING;
     if (auto event = LookupHandleAs<Event>(uint32_t(pending->event))) event->Reset();
     PostNotification(0x9, 1);
-    std::thread([overlapped] {
+    RunDetached([overlapped] {
         std::this_thread::sleep_for(std::chrono::milliseconds(100));
         CompleteOverlapped(overlapped, X_ERROR_SUCCESS);
         std::this_thread::sleep_for(std::chrono::milliseconds(100));
         PostNotification(0x9, 0);
-    }).detach();
+    });
     ctx.r3.u64 = X_ERROR_IO_PENDING;
 }
 PPC_FUNC(__imp__XamShowMessageBoxUIEx)     { ctx.r3.u64 = X_ERROR_NOT_FOUND; }
