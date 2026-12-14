@@ -673,23 +673,27 @@ void vk::renderer::Resolve(const gpu::RegisterFile& r)
     }
     if (sourceKey.pitch == 640 && sourceKey.samples == 1)
     {
-        // Each tile of the 2x scene: what was drawn and cleared for it. A few frames of every
-        // scene that tiles, to see why one half can show the other's picture.
+        // Each tile of the 2x scene: what was drawn, predicated away and cleared for it. A few
+        // frames each time such a scene starts (one that draws geometry into the 2x surface,
+        // not the video's single quad), to see why one half can show the other's picture.
         static uint32_t told = 0, burst = 0;
-        static uint64_t lastFrame = 0;
-        if (g.frames > lastFrame + 120) burst = 0;
-        lastFrame = g.frames;
-        if (burst < 16 && told < 320)
+        static uint64_t lastBusy = 0, predicatedBefore = 0;
+        if (g_tileDraws > 8)
+        {
+            if (g.frames > lastBusy + 90) burst = 0;
+            lastBusy = g.frames;
+        }
+        if (lastBusy && g.frames <= lastBusy + 1 && burst < 24 && told < 480)
         {
             burst++; told++;
-            LOGI("tile: frame %llu, resolve %ux%u from %u,%u to %u,%u of %08X (window offset %08X): %u draws,"
-                 " %llu recorded, %u EDRAM clears since the last", (unsigned long long)g.frames,
-                 rect.extent.width, rect.extent.height, srcX, srcY, destX, destY, destination,
-                 r[gpu::PA_SC_WINDOW_OFFSET], g_tileDraws, (unsigned long long)(g.drawsRecorded - g_tileRecorded),
-                 g_tileClears);
+            LOGI("tile: frame %llu, resolve %ux%u to %u,%u of %08X (window offset %08X): %u draws, %llu"
+                 " predicated away, %u EDRAM clears; bin select %llX mask %llX", (unsigned long long)g.frames,
+                 rect.extent.width, rect.extent.height, destX, destY, destination, r[gpu::PA_SC_WINDOW_OFFSET],
+                 g_tileDraws, (unsigned long long)(gpu::g_predicatedDraws - predicatedBefore), g_tileClears,
+                 (unsigned long long)gpu::g_binSelect, (unsigned long long)gpu::g_binMask);
         }
+        predicatedBefore = gpu::g_predicatedDraws;
         g_tileDraws = g_tileClears = 0;
-        g_tileRecorded = g.drawsRecorded;
     }
     const auto room = [](uint32_t size, uint32_t at) { return size > at ? size - at : 0u; };
     const uint32_t width = std::min({ rect.extent.width, room(surfaceWidth, destX),

@@ -32,6 +32,8 @@
 
 namespace gpu::detail { std::atomic<uint64_t> g_swapsExecuted{ 0 }; }
 
+namespace gpu { uint64_t g_predicatedDraws = 0, g_binSelect = 0, g_binMask = 0; }
+
 namespace
 {
     using namespace gpu::detail;
@@ -668,6 +670,7 @@ namespace
         {
             if (!(g.binSelect & g.binMask) || opcode == PM4_XE_SWAP)
             {
+                if (opcode == PM4_DRAW_INDX || opcode == PM4_DRAW_INDX_2) gpu::g_predicatedDraws++;
                 g.predicatedSkipped++;
                 s.Skip(count);
                 return;
@@ -800,6 +803,7 @@ namespace
                 target = (target & 0xFFFFFFFF00000000ull) | value;
             else
                 target = (target & 0xFFFFFFFFull) | (value << 32);
+            gpu::g_binSelect = g.binSelect; gpu::g_binMask = g.binMask;
             break;
         }
 
@@ -811,6 +815,7 @@ namespace
             const uint64_t high = s.Next();
             const uint64_t low  = s.Next();
             (opcode == PM4_SET_BIN_MASK ? g.binMask : g.binSelect) = (high << 32) | low;
+            gpu::g_binSelect = g.binSelect; gpu::g_binMask = g.binMask;
             break;
         }
 
