@@ -419,7 +419,12 @@ void vk::renderer::Resolve(const gpu::RegisterFile& r)
     if (g.skipFrame) return;
     const gpu::CopyControl control{ r[gpu::RB_COPY_CONTROL] };
     VkRect2D rect{};
-    ScissorOf(r, rect);
+    // The two-tile scene is one image twice as wide, resolved half at a time (see WideSurface).
+    const bool wideResolve = [&] {
+        const gpu::SurfaceInfo info{ r[gpu::RB_SURFACE_INFO] };
+        return WideSurface(info.Pitch(), info.MsaaSamples());
+    }();
+    ScissorOf(r, rect, wideResolve);
     uint32_t destination = r[gpu::RB_COPY_DEST_BASE] & ~0xFFFu;
     const gpu::SurfaceInfo surface{ r[gpu::RB_SURFACE_INFO] };
     const gpu::ColorInfo colour{ r[gpu::RB_COLOR_INFO] };
@@ -482,7 +487,7 @@ void vk::renderer::Resolve(const gpu::RegisterFile& r)
         // from the draw scissor rounded down to 8, which moves with the camera;
         // writing them at row 0 moved every shadow the atlas casts by that many
         // texels, and by a different amount as the view turned.
-        const uint32_t destX = column + uint32_t(rect.offset.x);
+        const uint32_t destX = (wideResolve ? 0u : column) + uint32_t(rect.offset.x);
         const uint32_t destY = row + uint32_t(rect.offset.y);
 
         Resolved& into = ResolveCopyFor(surfaceBase);
@@ -663,7 +668,7 @@ void vk::renderer::Resolve(const gpu::RegisterFile& r)
                 if (known.frame != g.frames || known.pitchRegister != pitchRegister || base >= destination) continue;
                 const uint32_t delta = destination - base, macroRow = rowBytes * 32;
                 if (delta >= rowBytes * surfaceHeight || (delta % macroRow) % 4096) continue;
-                destX = srcX + delta % macroRow / 128;
+                destX = wideResolve ? srcX : srcX + delta % macroRow / 128;
                 destY = srcY + delta / macroRow * 32;
                 destination = base;
                 inside = true;

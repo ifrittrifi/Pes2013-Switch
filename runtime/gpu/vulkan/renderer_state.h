@@ -38,7 +38,7 @@
 
 #include <vulkan/vulkan.h>
 
-namespace gpu { extern uint64_t g_predicatedDraws, g_binSelect, g_binMask; }
+namespace gpu { extern uint64_t g_predicatedDraws, g_binSelect, g_binMask; extern bool g_drawPredicated; }
 
 namespace vk::renderer::detail
 {
@@ -910,7 +910,15 @@ namespace vk::renderer::detail
     // What happened in the current tile of the 2x tiled scene, for the log (see Resolve).
     inline uint32_t g_tileDraws = 0, g_tileClears = 0;
     void WindowOffsetOf(const gpu::RegisterFile& r, int32_t& x, int32_t& y);
-    void ScissorOf(const gpu::RegisterFile& r, VkRect2D& scissor);
+    // `untiled`: the scissor in screen coordinates, without the window offset (see WideSurface).
+    void ScissorOf(const gpu::RegisterFile& r, VkRect2D& scissor, bool untiled = false);
+    // PES 2013 draws its cutscenes and replays as a 640x720 surface in two predicated tiles that
+    // the console's resolves join into one 1280x720 picture. Here that surface is one image twice
+    // as wide: the first tile's pass draws the whole screen, the second draws only what the first
+    // did not, and each resolve copies its own half (as pes13-nx does: one draw over both tiles).
+    inline bool WideSurface(uint32_t pitch, uint32_t samples) { return pitch == 640 && samples == 1; }
+    // The frame the wide surface was last drawn in, and the bin mask of its first tile.
+    inline uint64_t g_wideFrame = UINT64_MAX, g_firstTileMask = 0;
 
     // ---- renderer_diagnostics.cpp ----
     // PES13_ONLY_SHADER=<hex>[,<hex>] keeps only draws whose vertex or pixel shader

@@ -208,7 +208,7 @@ namespace vk::renderer::detail
         y = int32_t(value << 1) >> 17;
     }
 
-    void ScissorOf(const gpu::RegisterFile& r, VkRect2D& scissor)
+    void ScissorOf(const gpu::RegisterFile& r, VkRect2D& scissor, bool untiled)
     {
         const gpu::ScissorCorner topLeft{ r[gpu::PA_SC_WINDOW_SCISSOR_TL] };
         const gpu::ScissorCorner bottomRight{ r[gpu::PA_SC_WINDOW_SCISSOR_BR] };
@@ -216,7 +216,7 @@ namespace vk::renderer::detail
         // window offset (as Xenia's GetScissor has it). Bit 31 of the top-left
         // corner says the scissor is already in surface coordinates.
         int32_t offsetX = 0, offsetY = 0;
-        if (!(topLeft.value >> 31)) WindowOffsetOf(r, offsetX, offsetY);
+        if (!(topLeft.value >> 31) && !untiled) WindowOffsetOf(r, offsetX, offsetY);
         const int32_t left = std::max(int32_t(topLeft.X()) + offsetX, 0);
         const int32_t top = std::max(int32_t(topLeft.Y()) + offsetY, 0);
         const int32_t right = std::max(int32_t(bottomRight.X()) + offsetX, left);
@@ -227,7 +227,7 @@ namespace vk::renderer::detail
 
     // The viewport is a scale and an offset rather than a rectangle, and
     // PA_CL_VTE_CNTL says which of the six terms apply at all.
-    void ViewportOf(const gpu::RegisterFile& r, const VkRect2D& scissor, VkViewport& viewport)
+    void ViewportOf(const gpu::RegisterFile& r, const VkRect2D& scissor, VkViewport& viewport, bool untiled = false)
     {
         auto asFloat = [&](uint32_t index) { return std::bit_cast<float>(r[index]); };
         const gpu::ViewportControl control{ r[gpu::PA_CL_VTE_CNTL] };
@@ -271,7 +271,7 @@ namespace vk::renderer::detail
             y += 0.5f;
         }
         // PA_SU_SC_MODE_CNTL bit 16: vertices take the window offset too.
-        if (r[gpu::PA_SU_SC_MODE_CNTL] & (1u << 16))
+        if ((r[gpu::PA_SU_SC_MODE_CNTL] & (1u << 16)) && !untiled)
         {
             int32_t offsetX = 0, offsetY = 0;
             WindowOffsetOf(r, offsetX, offsetY);
@@ -752,11 +752,41 @@ void vk::renderer::Draw(const gpu::RegisterFile& r, const gpu::DrawCall& call)
     const gpu::EdramMode edramMode = gpu::EdramMode(r[gpu::RB_MODECONTROL] & 7);
     if (!surface.Pitch()) { Skip("no surface pitch"); return; }
 
+    // The two-tile scene (see WideSurface): its draws are in screen coordinates, with no window offset.
+    const bool wideDraw = WideSurface(surface.Pitch(), surface.MsaaSamples());
+    int32_t tileOffsetX = 0, tileOffsetY = 0;
+    WindowOffsetOf(r, tileOffsetX, tileOffsetY);
+    const bool secondTile = tileOffsetX == -640 && g_wideFrame == g.frames;
+    if (wideDraw)
+    {
+        ScissorOf(r, scissor, true);
+        if (!scissor.extent.width || !scissor.extent.height) { Skip("empty scissor"); return; }
+    }
+
     // MW2 clears EDRAM by drawing rectangles with the depth test ALWAYS, depth
     // writes on and the viewport transform off (see ClearAliasedDepth).
     const bool clearRectangles = call.primitive == 8 && depthState.ZWrite() &&
                                  depthState.ZFunc() == 7 &&
                                  !viewportControl.XScale() && !viewportControl.YScale();
+
+    // The second tile of the wide scene draws only what the first did not: its clears would wipe the
+    // first tile's half, and a draw that ran in both tiles is already on the screen.
+    if (secondTile)
+    {
+        const bool stencilRect = call.primitive == 8 && !depthState.ZWrite() && depthState.StencilEnable() &&
+                                 !viewportControl.XScale() && !viewportControl.YScale();
+        if (clearRectangles || stencilRect) { Skip("clear in the second tile"); return; }
+        if (wideDraw && (!gpu::g_drawPredicated || (gpu::g_binSelect & g_firstTileMask)))
+        {
+            Skip("drawn in the first tile");
+            return;
+        }
+    }
+    else if (wideDraw)
+    {
+        g_wideFrame = g.frames;
+        if (tileOffsetX == 0) g_firstTileMask = gpu::g_binMask;
+    }
 
     // A frame left unrendered keeps its clears, resolves and CPU work (memexport ran above) and
     // drops the drawing itself; the screen keeps the last real frame (vk::renderer::Swap).
@@ -870,7 +900,7 @@ void vk::renderer::Draw(const gpu::RegisterFile& r, const gpu::DrawCall& call)
     // 4096, not 2048: PES 2013 draws its crowd's sprites into a 128x3328 atlas,
     // and every sprite below row 2048 was dropped as outside the target.
     const uint32_t maxAllowedHeight = std::min(4096u, std::max(32u, maxEdramLines));
-    const uint32_t width = std::min(usePitch, 2048u);
+    const uint32_t width = std::min(WideSurface(usePitch, useSamples) ? usePitch * 2 : usePitch, 2048u);
     const uint32_t height = std::clamp(uint32_t(scissor.offset.y) + scissor.extent.height,
                                        32u, maxAllowedHeight);
 
@@ -1301,7 +1331,7 @@ void vk::renderer::Draw(const gpu::RegisterFile& r, const gpu::DrawCall& call)
     if (!textureSet) { Skip("no texture descriptor set"); return; }
 
     VkViewport viewport{};
-    ViewportOf(r, scissor, viewport);
+    ViewportOf(r, scissor, viewport, wideDraw);
     if (surface.Pitch() == 640 && surface.MsaaSamples() == 1) g_tileDraws++;
     {
         // Each way a full-size surface has been tiled, once: for a half of the screen that
@@ -1387,7 +1417,7 @@ void vk::renderer::Draw(const gpu::RegisterFile& r, const gpu::DrawCall& call)
         if (!viewportControl.XScale() && !viewportControl.YScale() &&
             g.currentWidth && g.currentHeight)
         {
-            ndc[0] = 2.0f / float(surface.Pitch());
+            ndc[0] = 2.0f / float(wideDraw ? surface.Pitch() * 2 : surface.Pitch());
             // A 4x rectangle drawn into the 1x surface: its rows are sample pairs.
             const float rows = (surface.MsaaSamples() == 2 && useSamples < 2) ? 2.0f : 1.0f;
             ndc[1] = 2.0f * rows / float(g.currentHeight);

@@ -1025,6 +1025,16 @@ namespace vk::renderer::detail
         }
         if (!control.ClearsColor() && !control.ClearsDepth()) return;
 
+        // The first tile of the wide scene was drawn across the whole image: clearing it now would
+        // wipe the second tile's half before that tile's pass adds to it. The second tile's resolve
+        // clears the image for the next frame.
+        {
+            const gpu::SurfaceInfo info{ r[gpu::RB_SURFACE_INFO] };
+            int32_t offsetX = 0, offsetY = 0;
+            WindowOffsetOf(r, offsetX, offsetY);
+            if (WideSurface(info.Pitch(), info.MsaaSamples()) && offsetX == 0 && g_wideFrame == g.frames) return;
+        }
+
         if (control.ClearsColor())
         {
             const gpu::SurfaceInfo surface{ r[gpu::RB_SURFACE_INFO] };

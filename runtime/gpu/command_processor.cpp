@@ -32,7 +32,7 @@
 
 namespace gpu::detail { std::atomic<uint64_t> g_swapsExecuted{ 0 }; }
 
-namespace gpu { uint64_t g_predicatedDraws = 0, g_binSelect = 0, g_binMask = 0; }
+namespace gpu { uint64_t g_predicatedDraws = 0, g_binSelect = 0, g_binMask = 0; bool g_drawPredicated = false; }
 
 namespace
 {
@@ -666,6 +666,7 @@ namespace
 
         // A predicated packet (bit 0) runs only when the bin select and the bin
         // mask share a bit, and a predicated swap never does -- as Xenia has it.
+        gpu::g_drawPredicated = (header & 1) != 0;
         if (header & 1)
         {
             if (!(g.binSelect & g.binMask) || opcode == PM4_XE_SWAP)
