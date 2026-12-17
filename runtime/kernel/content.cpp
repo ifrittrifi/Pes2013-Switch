@@ -277,9 +277,20 @@ PPC_FUNC(__imp__XamContentCreateEx)
 
     // XCONTENT_NEW / XCONTENT_EXISTING, and a licence mask of nothing, which is
     // what a package made on this console rather than bought carries.
-    if (auto* d = GuestPtr<be32>(dispositionOut)) *d = existed ? 2u : 1u;
+    //
+    // As Xenia answers it: a package that was emptied for a new save is a *new* one (1), not an
+    // existing one (2) -- reporting "existing" for the emptied package made the title look for a
+    // save in it and give up -- and a refused call reports neither (0). With an overlapped block
+    // the call says "pending" and the result comes through the block, the disposition as its length.
+    const uint32_t disposition_ = result ? 0u : (existed && !clear) ? 2u : 1u;
+    if (auto* d = GuestPtr<be32>(dispositionOut)) *d = disposition_;
     if (auto* l = GuestPtr<be32>(licenseOut)) *l = 0;
-    CompleteOverlapped(overlapped, result);
+    if (overlapped)
+    {
+        CompleteOverlappedEx(overlapped, result, result, disposition_);
+        ctx.r3.u64 = X_ERROR_IO_PENDING;
+        return;
+    }
     ctx.r3.u64 = result;
 }
 
@@ -288,7 +299,7 @@ PPC_FUNC(__imp__XamContentClose)
     const std::string drive = GuestString(ctx.r3.u32, 32);
     if (!drive.empty()) UnmountDevice(drive);
     CompleteOverlapped(ctx.r4.u32, X_ERROR_SUCCESS);
-    ctx.r3.u64 = X_ERROR_SUCCESS;
+    ctx.r3.u64 = ctx.r4.u32 ? X_ERROR_IO_PENDING : X_ERROR_SUCCESS;   // as Xenia: pending with an overlapped block
 }
 
 PPC_FUNC(__imp__XamContentDelete)
@@ -318,7 +329,7 @@ PPC_FUNC(__imp__XamContentDelete)
         }
     }
     CompleteOverlapped(ctx.r5.u32, result);
-    ctx.r3.u64 = result;
+    ctx.r3.u64 = ctx.r5.u32 ? X_ERROR_IO_PENDING : result;
 }
 
 // The packages on the save device as XCONTENT_DATA records, for XamContentCreateEnumerator.
