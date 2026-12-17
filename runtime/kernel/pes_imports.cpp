@@ -636,7 +636,15 @@ namespace
     // The console's keyboard asks. PES13_NO_SYSTEM_KEYBOARD=1 answers with the suggested name instead.
     bool AskName(const std::string& initial, uint32_t maxChars, std::string& out)
     {
-        if (!env::Flag("PES13_NO_SYSTEM_KEYBOARD")) return platform::AskText(initial, maxChars, out);
+        if (!env::Flag("PES13_NO_SYSTEM_KEYBOARD"))
+        {
+            if (!platform::AskText(initial, maxChars, out)) return false;
+            // A name of spaces, or one that ends in one, is not a name the title keeps: it asks again.
+            const size_t first = out.find_first_not_of(" \t");
+            const size_t last = out.find_last_not_of(" \t");
+            out = first == std::string::npos ? initial.substr(0, maxChars) : out.substr(first, last - first + 1);
+            return true;
+        }
         out = initial.substr(0, maxChars);
         return true;
     }
