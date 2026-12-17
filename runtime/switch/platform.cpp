@@ -256,9 +256,25 @@ bool platform::AskText(const std::string& initial, uint32_t maxChars, std::strin
     swkbdConfigMakePresetDefault(&keyboard);
     swkbdConfigSetInitialText(&keyboard, initial.c_str());
     swkbdConfigSetStringLenMax(&keyboard, maxChars < 32 ? maxChars : 32);
+    swkbdConfigSetReturnButtonFlag(&keyboard, 0);          // a name is one line (as pes13-nx's keyboard)
+    swkbdConfigSetGuideText(&keyboard, initial.c_str());
     char text[256] = {};
     const Result result = swkbdShow(&keyboard, text, sizeof text);
     swkbdClose(&keyboard);
+    // pes13-nx waits for the buttons to come up before the game is told: the button that pressed the
+    // keyboard's OK is still down when the applet returns the controller, and the title reads it as a
+    // press of its own -- the name screen's OK again, so the screen came back to where it was.
+    {
+        PadState pad;
+        padInitializeAny(&pad);
+        const uint64_t deadline = armGetSystemTick() + armNsToTicks(1000000000ull);
+        while (armGetSystemTick() < deadline)
+        {
+            padUpdate(&pad);
+            if (padGetButtons(&pad) == 0) break;
+            svcSleepThread(16000000ll);
+        }
+    }
     if (R_FAILED(result) || !text[0]) return false;
     out = text;
     return true;
