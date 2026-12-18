@@ -2,7 +2,9 @@
 
 *Pro Evolution Soccer 2013* (Xbox 360) on Nintendo Switch, as native homebrew.
 
-Based on [Erikssen04/pes13-nx](https://github.com/Erikssen04/pes13-nx) (GPL-3.0). This is not an emulator. The game's Xbox 360 PowerPC executable is statically recompiled to C++ ahead of time, linked against the ReXGlue Xbox 360 runtime and a native **deko3d** GPU backend for the Switch's Tegra X1, and compiled into an ARM64 `.nro`.
+> **Attribution:** Pes2013-Switch is a modified copy of [pes13-nx](https://github.com/Erikssen04/pes13-nx) by Erikssen04, licensed under GPL-3.0 (see `LICENSE`). Changes in this copy: the SD folder, NRO file name, NRO title and icon. All original code and credits remain as in the upstream project (see *Credits* below).
+
+This is not an emulator. The game's Xbox 360 PowerPC executable is statically recompiled to C++ ahead of time, linked against the ReXGlue Xbox 360 runtime and a native **deko3d** GPU backend for the Switch's Tegra X1, and compiled into an ARM64 `.nro`.
 
 **This repository contains no game code, assets, shaders, icons, or pre-built `.nro`.** You build your own package locally from your own legal copy of the game with the included builder.
 
