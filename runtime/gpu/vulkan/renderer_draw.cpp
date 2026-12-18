@@ -763,8 +763,21 @@ void vk::renderer::Draw(const gpu::RegisterFile& r, const gpu::DrawCall& call)
         if (!scissor.extent.width || !scissor.extent.height) { Skip("empty scissor"); return; }
         // What both tiles run is drawn once, here in the first tile, so it has to reach the second
         // tile's half too: the console clipped it to the tile, this image holds both.
-        if (!secondTile && !gpu::g_drawPredicated && scissor.offset.x == 0 && scissor.extent.width == 640)
-            scissor.extent.width = 1280;
+        {
+            // Every few draws of the wide scene, what the tiles did with them (to see which half gets what).
+            static uint32_t told = 0, seen = 0;
+            const bool widen = !secondTile && !gpu::g_drawPredicated && scissor.offset.x == 0 && scissor.extent.width == 640;
+            if (!(seen++ % 40) && told < 120)
+            {
+                told++;
+                LOGI("wide: frame %llu, tile %s, offset %d, predicated %d, bin %llX/%llX, scissor %d,%d %ux%u%s, prim %u, %u verts",
+                     (unsigned long long)g.frames, secondTile ? "2" : "1", tileOffsetX, gpu::g_drawPredicated ? 1 : 0,
+                     (unsigned long long)gpu::g_binSelect, (unsigned long long)gpu::g_binMask, scissor.offset.x,
+                     scissor.offset.y, scissor.extent.width, scissor.extent.height, widen ? " (widened)" : "",
+                     unsigned(call.primitive), unsigned(call.indexCount));
+            }
+            if (widen) scissor.extent.width = 1280;
+        }
     }
 
     // MW2 clears EDRAM by drawing rectangles with the depth test ALWAYS, depth
