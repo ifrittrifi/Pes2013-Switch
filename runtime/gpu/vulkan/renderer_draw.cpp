@@ -776,7 +776,8 @@ void vk::renderer::Draw(const gpu::RegisterFile& r, const gpu::DrawCall& call)
                      scissor.offset.y, scissor.extent.width, scissor.extent.height, widen ? " (widened)" : "",
                      unsigned(call.primitive), unsigned(call.indexCount));
             }
-            if (widen) scissor.extent.width = 1280;
+            if (widen && gpu::g_wideSide == 2) scissor.offset.x = 640;
+            else if (widen && gpu::g_wideSide == 0) scissor.extent.width = 1280;
         }
     }
 

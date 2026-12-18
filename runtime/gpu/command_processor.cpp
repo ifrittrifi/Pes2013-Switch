@@ -32,7 +32,7 @@
 
 namespace gpu::detail { std::atomic<uint64_t> g_swapsExecuted{ 0 }; }
 
-namespace gpu { uint64_t g_predicatedDraws = 0, g_binSelect = 0, g_binMask = 0; bool g_drawPredicated = false; }
+namespace gpu { uint64_t g_predicatedDraws = 0, g_binSelect = 0, g_binMask = 0; bool g_drawPredicated = false; uint32_t g_wideSide = 0; }
 
 namespace
 {
@@ -667,6 +667,7 @@ namespace
         // A predicated packet (bit 0) runs only when the bin select and the bin
         // mask share a bit, and a predicated swap never does -- as Xenia has it.
         gpu::g_drawPredicated = (header & 1) != 0;
+        gpu::g_wideSide = 0;
         if (header & 1)
         {
             // The two-tile scene (640 wide, 2x) is drawn once for both tiles, in the first tile's pass and
@@ -676,7 +677,16 @@ namespace
             const bool wideFirstTile = wideInfo.Pitch() == 640 && wideInfo.MsaaSamples() == 1 &&
                                        (g.registers[gpu::PA_SC_WINDOW_OFFSET] & 0x7FFF) == 0 &&
                                        (opcode == PM4_DRAW_INDX || opcode == PM4_DRAW_INDX_2);
-            if (wideFirstTile) goto runPredicated;
+            if (wideFirstTile)
+            {
+                // Which half the draw was meant for: the first tile's bins are 0-1, the second's 2-3.
+                // Both halves: the whole width, once. One half: only that half, as the console's tile
+                // would have clipped it.
+                const bool inFirst = (g.binMask & 0x3) != 0, inSecond = (g.binMask & 0xC) != 0;
+                if (!inFirst && !inSecond) { g.predicatedSkipped++; s.Skip(count); return; }
+                gpu::g_wideSide = inFirst && inSecond ? 0 : inFirst ? 1 : 2;
+                goto runPredicated;
+            }
             if (!(g.binSelect & g.binMask) || opcode == PM4_XE_SWAP)
             {
                 if (opcode == PM4_DRAW_INDX || opcode == PM4_DRAW_INDX_2) gpu::g_predicatedDraws++;

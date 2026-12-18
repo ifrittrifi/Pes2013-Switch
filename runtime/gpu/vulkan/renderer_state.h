@@ -38,7 +38,7 @@
 
 #include <vulkan/vulkan.h>
 
-namespace gpu { extern uint64_t g_predicatedDraws, g_binSelect, g_binMask; extern bool g_drawPredicated; }
+namespace gpu { extern uint64_t g_predicatedDraws, g_binSelect, g_binMask; extern bool g_drawPredicated; extern uint32_t g_wideSide; }
 
 namespace vk::renderer::detail
 {
