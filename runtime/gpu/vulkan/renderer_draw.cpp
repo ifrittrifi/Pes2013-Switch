@@ -761,6 +761,10 @@ void vk::renderer::Draw(const gpu::RegisterFile& r, const gpu::DrawCall& call)
     {
         ScissorOf(r, scissor, true);
         if (!scissor.extent.width || !scissor.extent.height) { Skip("empty scissor"); return; }
+        // What both tiles run is drawn once, here in the first tile, so it has to reach the second
+        // tile's half too: the console clipped it to the tile, this image holds both.
+        if (!secondTile && !gpu::g_drawPredicated && scissor.offset.x == 0 && scissor.extent.width == 640)
+            scissor.extent.width = 1280;
     }
 
     // MW2 clears EDRAM by drawing rectangles with the depth test ALWAYS, depth
