@@ -1,56 +1,73 @@
 #!/usr/bin/env python3
-"""Call graph over the flat guest image, using .pdata for function bounds."""
-import struct, bisect, sys, json
-import title
-img=title.image(); BASE=title.BASE
-TVA,TSZ=title.text(img)
-def w(a): return struct.unpack_from(">I",img,a-BASE)[0]
+"""Call graph of the generated code, for finding the game's Direct3D (finding where it is called).
 
-FUNCS=sorted(title.functions(img).items()); FS=[f[0] for f in FUNCS]
-def owner(a):
-    i=bisect.bisect_right(FS,a)-1
-    if i>=0 and FUNCS[i][0]<=a<FUNCS[i][0]+FUNCS[i][1]: return FUNCS[i][0]
-    return None
+  tools/callgraph.py build                 # index generated/default -> out/callgraph.json
+  tools/callgraph.py callers <name>        # functions that call <name> (sub_XXXXXXXX or an import)
+  tools/callgraph.py callees <name>
+  tools/callgraph.py grep <regex>          # functions whose PPC listing matches <regex>
+"""
+import glob, json, os, re, sys
 
-# import thunks: XEX import stubs are 4-instruction sequences that the loader
-# patches; in the decrypted image they appear as li r3/blr or jump stubs.
-callers={}   # callee -> set(caller)
-callees={}   # caller -> set(callee)
-sites=[]
-for a in range(TVA, TVA+TSZ, 4):
-    x=w(a)
-    if (x>>26)!=18:  continue
-    if not (x&1):    continue          # need LK (bl)
-    if x&2:          continue          # absolute
-    d=x&0x03FFFFFC
-    if d&0x02000000: d-=0x04000000
-    t=(a+d)&0xFFFFFFFF
-    c=owner(a)
-    if c is None: continue
-    callers.setdefault(t,set()).add(c)
-    callees.setdefault(c,set()).add(t)
-    sites.append((a,c,t))
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+GEN = os.path.join(ROOT, "app", "generated", "default")
+IDX = os.path.join(ROOT, "out", "callgraph.json")
+DEF = re.compile(r"^(?:DEFINE_REX_FUNC|PPC_FUNC_IMPL)\((?:__imp__)?(\w+)\)")
+CALL = re.compile(r"\b(?:__imp__)?(sub_[0-9A-F]{8}|[A-Z][A-Za-z0-9_]+)\(ctx, base\)")
 
-if __name__=="__main__":
-    cmd=sys.argv[1]
-    if cmd=="callers":
-        t=int(sys.argv[2],16)
-        for c in sorted(callers.get(t,())): print(f"0x{c:08X}  {title.label(c)}")
-    elif cmd=="callees":
-        c=int(sys.argv[2],16)
-        for t in sorted(callees.get(c,())): print(f"0x{t:08X}  ({len(callers.get(t,()))} callers)  {title.label(t)}")
-    elif cmd=="cross":
-        # functions in [lo,hi) called from outside [lo,hi)
-        lo=int(sys.argv[2],16); hi=int(sys.argv[3],16)
-        rows=[]
-        for t,cs in callers.items():
-            if lo<=t<hi:
-                out=[c for c in cs if not (lo<=c<hi)]
-                if out: rows.append((len(out),t,sorted(out)))
-        rows.sort(reverse=True)
-        print(f"{len(rows)} entry points into [{lo:08X},{hi:08X}) from outside")
-        for n,t,out in rows: print(f"0x{t:08X}  {n} external callers  {title.label(t)}")
-    elif cmd=="funcs":
-        lo=int(sys.argv[2],16); hi=int(sys.argv[3],16)
-        for a,s in FUNCS:
-            if lo<=a<hi: print(f"0x{a:08X}  size 0x{s:X}  {len(callers.get(a,()))} callers  {title.label(a)}")
+
+def build():
+    funcs = {}
+    for path in sorted(glob.glob(os.path.join(GEN, "*_recomp.*.cpp"))):
+        cur = None
+        with open(path, errors="replace") as f:
+            for n, line in enumerate(f, 1):
+                m = DEF.match(line)
+                if m:
+                    cur = m.group(1)
+                    funcs[cur] = {"file": os.path.basename(path), "line": n, "calls": []}
+                    continue
+                if cur:
+                    for c in CALL.findall(line):
+                        if c != cur and c not in funcs[cur]["calls"]:
+                            funcs[cur]["calls"].append(c)
+    os.makedirs(os.path.dirname(IDX), exist_ok=True)
+    json.dump(funcs, open(IDX, "w"))
+    print(f"{len(funcs)} functions -> {IDX}")
+
+
+def load():
+    return json.load(open(IDX))
+
+
+def listing(fn, info):
+    lines = open(os.path.join(GEN, info["file"]), errors="replace").read().splitlines()
+    out = []
+    for line in lines[info["line"] - 1:]:
+        out.append(line)
+        if line.startswith("}"):
+            break
+    return out
+
+
+def main():
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "build"
+    if cmd == "build":
+        return build()
+    funcs = load()
+    arg = sys.argv[2]
+    if cmd == "callers":
+        for k, v in sorted(funcs.items()):
+            if arg in v["calls"]:
+                print(k, v["file"], v["line"])
+    elif cmd == "callees":
+        print(" ".join(funcs[arg]["calls"]))
+    elif cmd == "grep":
+        rx = re.compile(arg)
+        for k, v in sorted(funcs.items()):
+            hits = [l.strip() for l in listing(k, v) if rx.search(l)]
+            if hits:
+                print(k, len(hits), hits[0][:100])
+
+
+if __name__ == "__main__":
+    main()

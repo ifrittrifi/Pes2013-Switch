@@ -1,5 +1,0 @@
-Generated PPC output recompiled from default.xex (not kept in this repository)
-(RECOMPILE_ONLY=1 ./build.sh, XenonRecomp from third_party/).
-XEX title ID: 0x4B4E084C
-XEX version: 0x00000003
-XEX SHA-256: 905c6211b01dfdc1198e439af16b2075ab498891ddc8d0526c49062c1ad90ada
