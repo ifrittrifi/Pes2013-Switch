@@ -18,9 +18,9 @@ renut_aa_handheld = "SMAA"
 # EDRAM MSAA samples: PES 2013 uses 1x on Xbox 360 (keep 1; use SMAA/FXAA above).
 msaa_level = 1
 
-# Frame rate cap: "Game" (default: 60 fps match / 30 fps replays & cutscenes as on Xbox 360),
-# "Off" (uncapped up to display refresh), or "30".
-frame_cap = "Game"
+# Frame rate cap: "Off" (default: no cap, up to the display refresh), "Game" (60 fps match / 30 fps
+# replays & cutscenes as on Xbox 360), or "30".
+frame_cap = "Off"
 
 # ---- Commentary & Text Language Redirection ----------------------------------
 

@@ -49,7 +49,7 @@ REXCVAR_DEFINE_BOOL(disable_msaa, false, "Katamari/Graphics",
 // game ran at the display's refresh or faster (72-98 game frames a second in a PC race) and its speed motion blur,
 // which follows the camera's movement in a frame, was a half to a third of the console's (Tokyo at 101 mph: none
 // visible; the emulated GPU's reference blurred). Interval 1 or immediate (Geometry Wars, Katamari): as "Off".
-REXCVAR_DEFINE_STRING(frame_cap, "Game", "Katamari/Performance",
+REXCVAR_DEFINE_STRING(frame_cap, "Off", "Katamari/Performance",
                       "Frame rate cap: Game (the default: the game's own presentation interval, PGR3's 30 fps as on "
                       "the Xbox 360), Off (no cap: up to the display's refresh; smoother, PGR3's motion blur weaker) or "
                       "a number of frames a second")
