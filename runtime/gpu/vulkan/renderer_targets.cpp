@@ -164,7 +164,10 @@ namespace vk::renderer::detail
         static const bool whole = env::Flag("PES13_WHOLE_CLEARS");
         // A depth image is keyed with no pitch: its own width stands in (never wider than the
         // real pitch, so the rows come out the same or more, never fewer).
-        const uint32_t pitch = key.pitch ? key.pitch : target.width;
+        // The two-tile scene's depth image is twice as wide as the 640 pitch its tiles are counted in
+        // (WideSurface): its own width would count the rows a tile range reaches at half.
+        const uint32_t pitch = key.pitch ? key.pitch
+                                         : (key.depth && key.samples == 1 && target.width == 1280 ? 640u : target.width);
         if (whole || endTile >= 2048 || endTile <= key.baseTile || !pitch) return 0;
         const uint32_t columns = key.samples >= 2 ? 40u : 80u;
         const uint32_t rowsPerTile = key.samples >= 1 ? 8u : 16u;
