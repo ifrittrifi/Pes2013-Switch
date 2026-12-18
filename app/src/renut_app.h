@@ -389,9 +389,13 @@ public:
         if (paths.game_data_root.empty()) {
             const auto folder = rex::filesystem::GetExecutableFolder();
             std::error_code ec;
-            const auto extracted = folder / "game_root";
+            // Pes2013-Switch: "game" next to the NRO (the old build's layout) first, then pes13-nx's "game_root".
+            const auto extracted = folder / "game";
+            const auto extracted_nx = folder / "game_root";
             if (!folder.empty() && std::filesystem::is_directory(extracted, ec)) {
                 paths.game_data_root = extracted;
+            } else if (!folder.empty() && std::filesystem::is_directory(extracted_nx, ec)) {
+                paths.game_data_root = extracted_nx;
             }
         }
         // pgr4-nx (2026-12-04): the title update's data (UPDATE:\Pgr4TitleUpdate.bin, which PGR4 opens) in an "update"

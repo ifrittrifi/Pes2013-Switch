@@ -8,7 +8,7 @@ Builds `Pes2013-Switch.nro` and a ready-to-copy `build/sd/switch/Pes2013-Switch/
 |---|---|
 | `Pes2013-Switch.nro` | Statically recompiled ARM64 executable (from your EU or USA `default.xex`) |
 | `pes2013.toml` | Default settings (dynamic docked 720p–1080p, fixed handheld 720p, SMAA 1×, native 30/60 fps pacing) |
-| `game_root/` | Game data (`dt*.img` + `.sfd` + optional extra-region `dt00_*.img`/`dt05_*.img`), with optional lossless ZXC (`.lz4b`) |
+| `game/` | Game data (`dt*.img` + `.sfd` + optional extra-region `dt00_*.img`/`dt05_*.img`), with optional lossless ZXC (`.lz4b`) |
 | `dlc/` | Optional Data Packs 1–6 (STFS packages extracted from files or `.zip` archives) |
 
 ## Your game files
@@ -33,7 +33,7 @@ Both regions share the same Title ID (`4B4E084C`) and decrypt to a byte-identica
 Double-click **`Pes2013-Switch Builder.bat`** in the repo root:
 1. **Environment:** if Docker Desktop is missing or stopped, click **Install Docker** or **Start Docker**.
 2. **Base ROM (required):** select your PES 2013 EU or USA `.iso` or extracted folder.
-3. **Extra region (optional):** select `.iso` or folders from another region to extract commentary (`dt00_*.img`) and text (`dt05_*.img`) into `game_root/`.
+3. **Extra region (optional):** select `.iso` or folders from another region to extract commentary (`dt00_*.img`) and text (`dt05_*.img`) into `game/`.
 4. **Data Packs 1–6 (optional):** select a folder with STFS packages or `.zip` archives.
 5. **Icon (optional):** `.png`/`.jpg` (converted locally to 256×256 JPEG).
 6. Click **Build**. When done, insert your microSD card and click **Copy to SD card** (or copy `build\sd\switch` manually).

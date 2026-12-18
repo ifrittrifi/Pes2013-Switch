@@ -40,7 +40,7 @@ Copy the `switch` folder from `build/sd/` to the root of your microSD card:
 sdmc:/switch/Pes2013-Switch/
   Pes2013-Switch.nro    the game
   pes2013.toml    player settings (created on first start if missing)
-  game_root/      extracted game data
+  game/           game data (dt*.img, .sfd, ...)
   dlc/            optional Data Packs 1–6
   logs/           session logs
 ```

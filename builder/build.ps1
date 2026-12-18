@@ -270,7 +270,7 @@ function Place-File([string]$src, [string]$dst) {
 }
 
 if ($GameCopy -ne "skip") {
-    $GameRootOut = Join-Path $SdDir "game_root"
+    $GameRootOut = Join-Path $SdDir "game"
     New-Item -ItemType Directory -Force -Path $GameRootOut | Out-Null
     $BaseFilesDir = if ($GameIsIso -eq 1) { Join-Path $WorkDir "game_files" } else { $SourceFull }
     $PackedDir = Join-Path $WorkDir "packed"
@@ -296,7 +296,7 @@ if ($GameCopy -ne "skip") {
             }
             $extraAdded++
         }
-        if ($extraAdded -gt 0) { Write-Host "  Extra region language files added to game_root/: $extraAdded" }
+        if ($extraAdded -gt 0) { Write-Host "  Extra region language files added to game/: $extraAdded" }
     }
 }
 

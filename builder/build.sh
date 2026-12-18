@@ -270,7 +270,7 @@ place_file() {
 }
 
 if [ "$GAME_COPY" != "skip" ]; then
-    GAME_ROOT_OUT="$SD_DIR/game_root"
+    GAME_ROOT_OUT="$SD_DIR/game"
     mkdir -p "$GAME_ROOT_OUT"
     if [ "$GAME_IS_ISO" = "1" ]; then
         BASE_FILES_DIR="$WORK_DIR/game_files"
@@ -302,7 +302,7 @@ if [ "$GAME_COPY" != "skip" ]; then
             fi
             extra_added=$((extra_added + 1))
         done
-        [ "$extra_added" -gt 0 ] && echo "  Extra region language files added to game_root/: $extra_added"
+        [ "$extra_added" -gt 0 ] && echo "  Extra region language files added to game/: $extra_added"
     fi
 fi
 
