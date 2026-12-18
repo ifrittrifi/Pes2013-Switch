@@ -766,7 +766,7 @@ void vk::renderer::Draw(const gpu::RegisterFile& r, const gpu::DrawCall& call)
         {
             // Every few draws of the wide scene, what the tiles did with them (to see which half gets what).
             static uint32_t told = 0, seen = 0;
-            const bool widen = !secondTile && !gpu::g_drawPredicated && scissor.offset.x == 0 && scissor.extent.width == 640;
+            const bool widen = !secondTile && scissor.offset.x == 0 && scissor.extent.width == 640;
             if (!(seen++ % 40) && told < 120)
             {
                 told++;
@@ -793,7 +793,7 @@ void vk::renderer::Draw(const gpu::RegisterFile& r, const gpu::DrawCall& call)
         const bool stencilRect = call.primitive == 8 && !depthState.ZWrite() && depthState.StencilEnable() &&
                                  !viewportControl.XScale() && !viewportControl.YScale();
         if (clearRectangles || stencilRect) { Skip("clear in the second tile"); return; }
-        if (wideDraw && (!gpu::g_drawPredicated || (gpu::g_binSelect & g_firstTileMask)))
+        if (wideDraw)
         {
             Skip("drawn in the first tile");
             return;

@@ -669,6 +669,14 @@ namespace
         gpu::g_drawPredicated = (header & 1) != 0;
         if (header & 1)
         {
+            // The two-tile scene (640 wide, 2x) is drawn once for both tiles, in the first tile's pass and
+            // as wide as the screen (as pes13-nx runs every draw once): predication only says which tile a
+            // draw is meant for, so a draw the first tile would skip still has to run there.
+            const gpu::SurfaceInfo wideInfo{ g.registers[gpu::RB_SURFACE_INFO] };
+            const bool wideFirstTile = wideInfo.Pitch() == 640 && wideInfo.MsaaSamples() == 1 &&
+                                       (g.registers[gpu::PA_SC_WINDOW_OFFSET] & 0x7FFF) == 0 &&
+                                       (opcode == PM4_DRAW_INDX || opcode == PM4_DRAW_INDX_2);
+            if (wideFirstTile) goto runPredicated;
             if (!(g.binSelect & g.binMask) || opcode == PM4_XE_SWAP)
             {
                 if (opcode == PM4_DRAW_INDX || opcode == PM4_DRAW_INDX_2) gpu::g_predicatedDraws++;
@@ -678,6 +686,7 @@ namespace
             }
             g.predicatedRun++;
         }
+        runPredicated:
 
         if (gpu::backend::DumpingDraws())
         {
